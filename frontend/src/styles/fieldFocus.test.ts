@@ -8,6 +8,15 @@ const src = path.join(__dirname, '..');
 const read = (rel: string) => readFileSync(path.join(src, rel), 'utf8');
 
 describe('foco dos campos', () => {
+  // No build, o globals.css carrega depois do CSS dos componentes; com o mesmo peso, o contorno global ganhava do `outline: none`
+  // dos campos. Com :where() o peso é zero e o componente sempre decide.
+  test('o contorno global de :focus-visible tem peso zero (:where)', () => {
+    const css = read('app/globals.css');
+    const outside = css.replace(/@media \(forced-colors: active\) \{[\s\S]*?\n\}/, '');
+    expect(outside).toMatch(/:where\(:focus-visible\)\s*\{[^}]*outline:\s*2px solid var\(--focus\)/);
+    expect(outside).not.toMatch(/(^|[\s}]):focus-visible\s*\{/);
+  });
+
   test('--field-focus-ring existe e não usa o vão em --bg', () => {
     const m = read('styles/tokens.css').match(/--field-focus-ring:\s*([^;]+);/);
     expect(m).not.toBeNull();

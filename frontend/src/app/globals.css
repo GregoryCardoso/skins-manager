@@ -33,7 +33,10 @@ main:has([data-wide-table]) { max-width: 120rem; }
 h1 { margin-top: 0; }
 a { color: var(--brand); }
 
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* Contorno padrão para o que não tem foco próprio. Em :where() (peso zero): no build, este arquivo carrega depois do CSS dos
+   componentes e, com o mesmo peso, passava por cima do `outline: none` deles (campos ganhavam um contorno verde por dentro ao
+   clicar; v2.0.1, B5). */
+:where(:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* Modo de alto contraste do Windows (forced-colors): o anel de foco dos componentes é um box-shadow, que o sistema remove; sem isto o foco some. */
 @media (forced-colors: active) {
