@@ -7,8 +7,10 @@
 .sticky th { position: sticky; top: 0; z-index: var(--z-sticky); }
 .caption { padding: 0; }
 
-.table { --row-h: var(--row-height); width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.table[data-density='comfortable'] { --row-h: var(--row-height-comfortable); }
+/* Densidade (v2.0.1, B3): a altura da célula é só um mínimo, então o que muda de fato a linha é o padding vertical e o tamanho da
+   imagem do item (`ItemImage fitRow`, via --row-image). */
+.table { --row-h: var(--row-height); --cell-pad-y: var(--space-2); --row-image: 2rem; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.table[data-density='comfortable'] { --row-h: var(--row-height-comfortable); --cell-pad-y: var(--space-3); --row-image: 3rem; }
 
 .table th {
   padding: var(--space-2) var(--space-3);
@@ -20,7 +22,7 @@
   text-align: start;
   white-space: nowrap;
 }
-.table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--line); vertical-align: middle; overflow-wrap: break-word; }
+.table td { padding: var(--cell-pad-y) var(--space-3); border-bottom: 1px solid var(--line); vertical-align: middle; overflow-wrap: break-word; }
 /* Botões e links na célula não encolhem letra por letra: a tabela rola antes de espremer o rótulo. */
 .table td button, .table td a { white-space: nowrap; }
 .table tbody > tr[data-row-id] > td { height: var(--row-h); }

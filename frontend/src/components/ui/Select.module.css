@@ -13,10 +13,11 @@
   appearance: none;
   cursor: pointer;
   text-overflow: ellipsis;
-  transition: border-color var(--dur-fast) var(--ease);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 .select:hover:not(:disabled) { border-color: var(--muted); }
-.select:focus-visible { outline: none; border-color: var(--brand); box-shadow: var(--focus-ring); }
+/* :focus (não só :focus-visible): igual aos outros campos, o destaque aparece também ao clicar (v2.0.1, B5). */
+.select:focus { outline: none; border-color: var(--brand); box-shadow: var(--field-focus-ring); }
 .select[aria-invalid='true'], .select[aria-invalid='true']:hover { border-color: var(--loss); }
 .select:disabled { opacity: 0.6; cursor: not-allowed; }
 .chevron { position: absolute; inset-inline-end: var(--space-3); pointer-events: none; color: var(--muted); }

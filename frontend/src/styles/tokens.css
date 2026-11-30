@@ -125,8 +125,9 @@
   --z-base: 0;
   --z-sticky: 10;
   --z-nav: 50;
-  --z-dropdown: 100;
   --z-modal: 200;
+  /* Popovers por portal (lista do autocompletar, Menu, HelpTip, preferências): acima do modal, porque também abrem dentro dele (v2.0.1, B1). */
+  --z-popover: 250;
   --z-toast: 300;
   --z-tooltip: 400;
 
@@ -142,6 +143,9 @@
 
   /* Foco visível dos componentes: anel duplo (fundo + cor de foco). */
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--focus);
+  /* Campos (texto, busca, número, autocompletar, lista): borda --brand + halo suave, sem o vão em --bg do --focus-ring, que aparecia
+     como uma faixa de outra cor sobre cards e modais (v2.0.1, B5). */
+  --field-focus-ring: 0 0 0 3px color-mix(in srgb, var(--focus) 28%, transparent);
   --focus-offset: 2px;
 
   /* Listras para o que está retido (trade lock) ou pendente (saldo ainda não liberado). */

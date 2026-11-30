@@ -9,14 +9,20 @@ import { ApiRequestError } from '@/services/api';
 import styles from './PriceStatusIndicator.module.css';
 import { useMarketSummary } from './useMarketSummary';
 
+interface Props {
+  // Esconde o aviso "Configure a chave do CSFloat" onde o botão "Importar automaticamente" já leva à configuração (Inventário;
+  // v2.0.1, B4). Os outros estados continuam.
+  hideNotConfigured?: boolean;
+}
+
 // Indicador discreto do estado dos preços de mercado (10.6, D365 item 5). O texto do `title` também vai num `srOnly`.
-export default function PriceStatusIndicator() {
+export default function PriceStatusIndicator({ hideNotConfigured = false }: Props = {}) {
   const t = useT();
   const tLoose = useTLoose();
   const locale = useLocale();
   const { summary, refreshing } = useMarketSummary();
   const view = priceStatusView({ summary, refreshing });
-  if (view.kind === 'HIDDEN') return null;
+  if (view.kind === 'HIDDEN' || (hideNotConfigured && view.kind === 'NOT_CONFIGURED')) return null;
   const now = new Date();
   const date = view.at ? formatDateTime(view.at, locale) : null;
 

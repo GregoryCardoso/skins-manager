@@ -8,10 +8,10 @@
   border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--text);
-  transition: border-color var(--dur-fast) var(--ease);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
 }
 .wrap:hover:not(.disabled) { border-color: var(--muted); }
-.wrap:focus-within { border-color: var(--brand); box-shadow: var(--focus-ring); }
+.wrap:focus-within { border-color: var(--brand); box-shadow: var(--field-focus-ring); }
 .wrap.invalid, .wrap.invalid:hover:not(.disabled) { border-color: var(--loss); }
 .disabled { opacity: 0.6; cursor: not-allowed; }
 .leading { flex: none; color: var(--muted); }
@@ -34,7 +34,7 @@
 .adornment:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
 
 .popover {
-  z-index: var(--z-dropdown);
+  z-index: var(--z-popover);
   display: flex;
   flex-direction: column;
   min-width: max(16rem, var(--radix-popover-trigger-width));

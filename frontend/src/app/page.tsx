@@ -193,7 +193,8 @@ function InventoryPageContent() {
         liveSubtitle
         actions={
           <>
-            <PriceStatusIndicator />
+            {/* Sem chave, o botão de importar ao lado já leva à configuração (v2.0.1, B4). */}
+            <PriceStatusIndicator hideNotConfigured />
             <ImportButton />
             <Button variant="primary" icon="plus" onClick={openCreate}>
               {t('inventory.actions.newItem')}

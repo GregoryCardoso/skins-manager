@@ -3,7 +3,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { errorMessageFor } from '@/i18n/errorMessage';
 import { useLocale, useT, useTLoose, useTPlural } from '@/i18n/I18nProvider';
-import { CURRENCY_GROUP_IDS, CURRENCY_PINNED, currencyComboboxOptions, currencySymbol, isCurrencyCode, moneyErrorParams } from '@/lib/currencies';
+import { CURRENCY_GROUP_IDS, currencyComboboxOptions, currencySymbol, isCurrencyCode, moneyErrorParams } from '@/lib/currencies';
 import { resolveErrorTarget } from '@/lib/formErrors';
 import { parseIntegerInput } from '@/lib/numberInput';
 import {
@@ -226,7 +226,6 @@ export default function StoreFormModal({ store, onClose, onSaved, onGone }: Prop
               value={state.currency}
               options={currencyOptions}
               groups={currencyGroups}
-              pinned={[...CURRENCY_PINNED]}
               disabled={currencyLocked}
               hint={currencyLocked ? t('storeForm.currencyLocked') : undefined}
               error={errors.currency}

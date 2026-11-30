@@ -14,7 +14,7 @@ import styles from './sales.module.css';
 export function SaleItemCell({ item }: { item: ItemView }) {
   return (
     <div className={styles.itemRow}>
-      <ItemImage category={item.category} url={item.catalog?.imageUrl} />
+      <ItemImage category={item.category} url={item.catalog?.imageUrl} fitRow />
       <ItemNameCell item={item} hideSoldBadge />
     </div>
   );

@@ -48,7 +48,7 @@ function imageColumn<R extends { category: ItemView['category']; catalog?: ItemV
     hideHeader: true,
     priority: 1,
     width: '4.5rem',
-    cell: (row) => <ItemImage category={row.category} url={row.catalog?.imageUrl} />,
+    cell: (row) => <ItemImage category={row.category} url={row.catalog?.imageUrl} fitRow />,
   };
 }
 

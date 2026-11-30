@@ -2,3 +2,4 @@
   display: block; object-fit: contain; border-radius: 6px;
   background: var(--surface-2); border: 1px solid var(--line);
 }
+.fitRow { width: var(--row-image, 48px); height: var(--row-image, 48px); }

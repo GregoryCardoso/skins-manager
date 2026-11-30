@@ -4,7 +4,7 @@ import { cleanup, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, describe, expect, test, vi } from 'vitest';
-import { CURRENCY_GROUP_IDS, CURRENCY_PINNED, currencyComboboxOptions } from '@/lib/currencies';
+import { CURRENCY_GROUP_IDS, currencyComboboxOptions } from '@/lib/currencies';
 import { loadMessages, renderUi } from '@/test/renderUi';
 import type { Language } from '@/types/api';
 import Combobox, { type ComboboxOption, type ComboboxProps } from './Combobox';
@@ -159,7 +159,6 @@ describe('Combobox de moedas', () => {
     renderUi(
       <Wrapper
         options={options as ComboboxOption[]}
-        pinned={[...CURRENCY_PINNED]}
         groups={CURRENCY_GROUP_IDS.map((id) => ({ id, label: id }))}
       />,
       { language, messages: language === 'en' ? undefined : await loadMessages(language) },
@@ -188,11 +187,12 @@ describe('Combobox de moedas', () => {
     expect(screen.getAllByRole('option').some((o) => /JPY/.test(o.textContent ?? ''))).toBe(true);
   });
 
-  test('USD, BRL e EUR no topo, uma vez cada', async () => {
+  test('só por região, sem moedas no topo: 42, uma vez cada, começando pela América (v2.0.1, B6)', async () => {
     const input = await currencySetup('en');
     await userEvent.click(input);
-    const texts = screen.getAllByRole('option').map((o) => o.textContent ?? '');
-    expect(texts).toHaveLength(42);
-    expect(texts.slice(0, 3).map((x) => x.slice(0, 3))).toEqual(['USD', 'BRL', 'EUR']);
+    const codes = screen.getAllByRole('option').map((o) => (o.textContent ?? '').slice(0, 3));
+    expect(codes).toHaveLength(42);
+    expect(new Set(codes).size).toBe(42);
+    expect(codes[0]).toBe('ARS');
   });
 });

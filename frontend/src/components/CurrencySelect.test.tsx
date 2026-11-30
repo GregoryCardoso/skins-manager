@@ -27,17 +27,21 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('CurrencySelect (lista simples, igual à do idioma; pedido do usuário na 12.11)', () => {
-  test('é uma lista nativa sem campo de busca: 42 moedas, USD, BRL e EUR soltos no topo e as outras por região', () => {
+  test('é uma lista nativa sem campo de busca: 42 moedas, todas por região (USD, BRL e EUR nos seus grupos; v2.0.1, B6)', () => {
     renderSelect();
     const select = screen.getByRole('combobox', { name: 'Conversion currency' }) as HTMLSelectElement;
     expect(select.tagName).toBe('SELECT');
     expect(select.value).toBe('BRL');
     expect(select.options).toHaveLength(42);
-    expect([...select.options].slice(0, 3).map((o) => o.value)).toEqual(['USD', 'BRL', 'EUR']);
     expect(new Set([...select.options].map((o) => o.value)).size).toBe(42);
     const groups = [...select.querySelectorAll('optgroup')].map((g) => g.label);
     expect(groups).toEqual(['Americas', 'Europe', 'Asia', 'Other']);
-    expect(select.querySelector('optgroup option[value="USD"]')).toBeNull();
+    // Nenhuma moeda solta fora de grupo.
+    expect(select.querySelectorAll('optgroup option')).toHaveLength(42);
+    expect(select.querySelector('optgroup[label="Americas"] option[value="USD"]')).not.toBeNull();
+    expect(select.querySelector('optgroup[label="Americas"] option[value="BRL"]')).not.toBeNull();
+    expect(select.querySelector('optgroup[label="Europe"] option[value="EUR"]')).not.toBeNull();
+    expect(select.options[0].value).toBe('ARS');
     expect(screen.queryByRole('textbox')).toBeNull();
   });
 

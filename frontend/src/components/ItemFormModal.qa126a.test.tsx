@@ -261,8 +261,9 @@ describe('CatalogCombobox', () => {
     api.refreshCatalog.mockRejectedValue(new ApiRequestError('NETWORK_ERROR', 'x', 0, {}));
     renderForm();
     await userEvent.type(screen.getByLabelText('Catalog item'), 'zzzz');
-    await userEvent.click(await screen.findByRole('button', { name: UPDATE_CATALOG }));
-    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Catalog item' })).toHaveAttribute('aria-invalid', 'true'));
+    // Espera maior que o padrão (1 s): com a suíte inteira rodando, a busca com debounce às vezes passava disso (v2.0.1, B2).
+    await userEvent.click(await screen.findByRole('button', { name: UPDATE_CATALOG }, { timeout: 5000 }));
+    await waitFor(() => expect(screen.getByRole('combobox', { name: 'Catalog item' })).toHaveAttribute('aria-invalid', 'true'), { timeout: 5000 });
   });
 
   test('um erro ABORTED da busca é ignorado', async () => {

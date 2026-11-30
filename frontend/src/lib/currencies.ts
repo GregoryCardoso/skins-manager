@@ -81,7 +81,7 @@ export function moneyErrorParams(locale: string, currency: string | undefined, f
   return { example, currency: currency ?? '' };
 }
 
-// Organização da lista de moedas no Combobox (D370, 12.3a): grupos por região e "mais usadas" no topo. É só a ordem de exibição;
+// Organização da lista de moedas (D370, 12.3a): só grupos por região, sem "mais usadas" no topo (v2.0.1, B6). É só a ordem de exibição;
 // nenhuma regra muda. Toda moeda de CURRENCIES está em exatamente um grupo (o teste confere).
 export const CURRENCY_GROUPS: Readonly<Record<'america' | 'europe' | 'asia' | 'other', readonly CurrencyCode[]>> = {
   america: ['ARS', 'BRL', 'CAD', 'CLP', 'COP', 'CRC', 'MXN', 'PEN', 'USD', 'UYU'],
@@ -95,9 +95,6 @@ export type CurrencyGroupId = keyof typeof CURRENCY_GROUPS;
 // Ordem dos grupos; o rótulo vem de `currency.groups.<id>`.
 export const CURRENCY_GROUP_IDS: readonly CurrencyGroupId[] = ['america', 'europe', 'asia', 'other'];
 
-// Fixadas no topo do Combobox ("Mais usadas").
-export const CURRENCY_PINNED: readonly CurrencyCode[] = ['USD', 'BRL', 'EUR'];
-
 export interface CurrencyComboboxOption {
   value: CurrencyCode;
   label: string;
@@ -105,14 +102,10 @@ export interface CurrencyComboboxOption {
   group: CurrencyGroupId;
 }
 
-// Lista simples (Select nativo) da moeda de conversão, igual à do idioma (pedido do usuário, 12.11): USD, BRL e EUR soltos no topo e as
-// outras por região (`group`), sem repetir.
+// Lista simples (Select nativo) da moeda de conversão: todas por região (`group`), USD, BRL e EUR nos seus grupos (pedido do usuário,
+// v2.0.1, B6; antes, as três ficavam soltas no topo).
 export function currencySelectOptions(locale: string): { value: string; label: string; group?: string }[] {
-  const pinned = CURRENCY_PINNED.map((code) => ({ value: code as string, label: currencyLabel(code, locale) }));
-  const rest = currencyComboboxOptions(locale)
-    .filter((option) => !(CURRENCY_PINNED as readonly string[]).includes(option.value))
-    .map(({ value, label, group }) => ({ value, label, group }));
-  return [...pinned, ...rest];
+  return currencyComboboxOptions(locale).map(({ value, label, group }) => ({ value, label, group }));
 }
 
 // Opções do Combobox de moedas: rótulo no idioma, busca também pelo código e pelo nome em inglês, grupo por região (dentro do grupo,

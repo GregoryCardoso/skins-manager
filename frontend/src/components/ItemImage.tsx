@@ -9,10 +9,12 @@ interface Props {
   category: Category;
   url: string | null | undefined;
   size?: number;
+  // Na linha de uma tabela: o tamanho acompanha a densidade (--row-image do DataTable; 48px fora dela).
+  fitRow?: boolean;
 }
 
 // Imagem do catálogo (somente https://) com troca para o ícone da categoria se faltar, for insegura ou falhar.
-export default function ItemImage({ category, url, size = 48 }: Props) {
+export default function ItemImage({ category, url, size = 48, fitRow = false }: Props) {
   const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const showRemote = isSafeImageUrl(url) && failedUrl !== url;
   const src = showRemote ? url : `/icons/${category}.svg`;
@@ -20,7 +22,7 @@ export default function ItemImage({ category, url, size = 48 }: Props) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      className={styles.image}
+      className={fitRow ? `${styles.image} ${styles.fitRow}` : styles.image}
       src={src}
       alt=""
       width={size}

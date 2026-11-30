@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
-import { CURRENCIES, CURRENCY_GROUP_IDS, CURRENCY_GROUPS, CURRENCY_PINNED, currencyComboboxOptions } from './currencies';
+import * as currencies from './currencies';
+import { CURRENCIES, CURRENCY_GROUP_IDS, CURRENCY_GROUPS, currencyComboboxOptions, currencySelectOptions } from './currencies';
 
 describe('currencyComboboxOptions (12.3a)', () => {
   const options = currencyComboboxOptions('en');
@@ -19,8 +20,15 @@ describe('currencyComboboxOptions (12.3a)', () => {
     }
   });
 
-  test('USD, BRL e EUR fixados; busca por código e nome em inglês', () => {
-    expect([...CURRENCY_PINNED]).toEqual(['USD', 'BRL', 'EUR']);
+  test('sem moedas fixadas no topo; a lista simples é só por região (v2.0.1, B6)', () => {
+    expect('CURRENCY_PINNED' in currencies).toBe(false);
+    const simple = currencySelectOptions('en');
+    expect(simple).toHaveLength(42);
+    expect(simple.every((o) => o.group !== undefined)).toBe(true);
+    expect(simple.map((o) => o.value)).toEqual(options.map((o) => o.value));
+  });
+
+  test('busca por código e nome em inglês', () => {
     const brl = currencyComboboxOptions('pt-BR').find((o) => o.value === 'BRL');
     expect(brl?.keywords).toContain('BRL');
     expect(brl?.keywords.some((k) => /real/i.test(k))).toBe(true);

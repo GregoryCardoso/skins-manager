@@ -21,7 +21,7 @@ import Switch from '@/components/ui/Switch';
 import Tabs, { TabPanel } from '@/components/ui/Tabs';
 import TextField from '@/components/ui/TextField';
 import Tooltip from '@/components/ui/Tooltip';
-import { CURRENCY_GROUP_IDS, CURRENCY_PINNED, currencyComboboxOptions, type CurrencyCode } from '@/lib/currencies';
+import { CURRENCY_GROUP_IDS, currencyComboboxOptions } from '@/lib/currencies';
 import { StaticI18nProvider, useLocale, useT } from '@/i18n/I18nProvider';
 import { loadDictionary, type Dictionary } from '@/i18n/dictionaries';
 import type { Language } from '@/types/api';
@@ -233,7 +233,6 @@ function ComboboxSection() {
           onChange={(v) => setCurrency(v)}
           options={currencyComboboxOptions(locale)}
           groups={groups}
-          pinned={[...CURRENCY_PINNED] as CurrencyCode[]}
           clearable
         />
         <Combobox
