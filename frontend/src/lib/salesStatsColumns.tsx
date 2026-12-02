@@ -57,7 +57,9 @@ export function salesStatsColumns(deps: SalesStatsColumnsDeps): Column<SalesStat
       id: 'item',
       header: t('sales.columns.item'),
       priority: 1,
-      minWidth: '10rem',
+      // Largura que mantém os nomes comuns numa linha só (mesma altura em todas as linhas) e ainda cabe em 1280 px; nomes muito
+      // longos quebram linha em vez de alargar a tabela.
+      minWidth: '11.75rem',
       cell: (group) => <StatsNameCell group={group} onOpen={() => onOpen(group)} openLabel={t('stats.openHistory', { name: itemDisplayName(group) })} extra={fxTip(group)} />,
     },
     {

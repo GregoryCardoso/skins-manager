@@ -23,6 +23,34 @@ const usesRecordedFx = (item) => notUsd(item.saleCurrency) || notUsd(item.purcha
 
 const mean = (values) => values.reduce((acc, v) => acc + v, 0) / values.length;
 
+// Tempo médio até vender, em dias com uma casa, sem as vendas feitas fora de venda (D263); nulo sem nenhuma com giro.
+function averageDaysToSell(sold) {
+  const withTurnover = sold.filter((item) => !soldWhileOffSale(item));
+  return withTurnover.length ? Math.round(mean(withTurnover.map((item) => turnaroundDaysOf(item))) * 10) / 10 : null;
+}
+
+// Totais das vendas (USD, com a cotação gravada de cada venda e de cada compra). `sold`: só unidades VENDIDO.
+function sumSaleInfos(sold, { fx = null, costIndex = EMPTY_COST_INDEX } = {}) {
+  const infos = sold.map((item) => buildSaleInfo(item, fx, { inheritedUsdCents: costIndex.inheritedUsdCents(item) }));
+  const sum = (pick) => infos.reduce((acc, info) => acc + pick(info), 0);
+  const totalSalePriceUsdCents = sum((i) => i.salePriceUsdCents);
+  const totalNetReceivedUsdCents = sum((i) => i.netReceivedUsdCents);
+  const totalPurchaseCostUsdCents = sum((i) => i.purchaseCostUsdCents);
+  return {
+    totalSalePriceUsdCents,
+    totalNetReceivedUsdCents,
+    totalPurchaseCostUsdCents,
+    totalProfitUsdCents: totalNetReceivedUsdCents - totalPurchaseCostUsdCents,
+    soldWithFxCount: infos.filter((i) => i.usesRecordedFx).length,
+  };
+}
+
+// "≈" de um valor em USD na moeda de conversão (cotação atual); nulo sem cotação ou sem valor.
+function approxUsd(cents, fx) {
+  const r = approxCounterpart(cents, 'USD', fx);
+  return r ? r.cents : null;
+}
+
 // Métricas das unidades vendidas (2.7 e 2.7.1): contagens, tempo médio (sem as vendas SEM_GIRO, D263), preço e lucro médios em USD.
 // Compartilhado por `computeStats` e pelas estatísticas de vendas (salesStatsService). `sold`: só unidades VENDIDO.
 function summarizeSoldUnits(sold, { costIndex = EMPTY_COST_INDEX } = {}) {
@@ -31,13 +59,11 @@ function summarizeSoldUnits(sold, { costIndex = EMPTY_COST_INDEX } = {}) {
     return { soldCount: 0, soldOffSaleCount: 0, soldWithFxCount, avgDaysToSell: null, avgSalePriceUsdCents: null, avgProfitUsdCents: null };
   }
   const profitOf = (item) => computeSaleProfitUsdCents(item, { inheritedUsdCents: costIndex.inheritedUsdCents(item) });
-  // Vendas feitas fora de venda não têm giro e ficam fora do tempo médio (D263).
-  const withTurnover = sold.filter((item) => !soldWhileOffSale(item));
   return {
     soldCount: sold.length,
-    soldOffSaleCount: sold.length - withTurnover.length,
+    soldOffSaleCount: sold.filter(soldWhileOffSale).length,
     soldWithFxCount,
-    avgDaysToSell: withTurnover.length ? Math.round(mean(withTurnover.map((item) => turnaroundDaysOf(item))) * 10) / 10 : null,
+    avgDaysToSell: averageDaysToSell(sold),
     avgSalePriceUsdCents: roundCents(
       mean(sold.map((item) => toUsdCents(item.salePriceCents, item.saleCurrency, item.fxRateAtSale, 'ROUND'))),
       'ROUND'
@@ -107,34 +133,22 @@ function buildStatsIndex(items, { costIndex = EMPTY_COST_INDEX } = {}) {
 // `fx`: contexto de conversão ({ displayCurrency, rates }) ou, no legado, a cotação do BRL.
 function computeSalesSummary(items, { fx = null, costIndex = EMPTY_COST_INDEX } = {}) {
   const sold = items.filter((item) => item.status === 'VENDIDO');
-  const withTurnover = sold.filter((item) => !soldWhileOffSale(item));
-  const infos = sold.map((item) => buildSaleInfo(item, fx, { inheritedUsdCents: costIndex.inheritedUsdCents(item) }));
-  const sum = (pick) => infos.reduce((acc, info) => acc + pick(info), 0);
-  const totalSalePriceUsdCents = sum((i) => i.salePriceUsdCents);
-  const totalNetReceivedUsdCents = sum((i) => i.netReceivedUsdCents);
-  const totalPurchaseCostUsdCents = sum((i) => i.purchaseCostUsdCents);
-  const totalProfitUsdCents = totalNetReceivedUsdCents - totalPurchaseCostUsdCents;
-  const approx = (cents) => {
-    const r = approxCounterpart(cents, 'USD', fx);
-    return r ? r.cents : null;
-  };
+  const totals = sumSaleInfos(sold, { fx, costIndex });
   return {
     count: sold.length,
-    totalSalePriceUsdCents,
-    totalNetReceivedUsdCents,
-    totalPurchaseCostUsdCents,
-    totalProfitUsdCents,
-    avgTurnaroundDays: withTurnover.length
-      ? Math.round(mean(withTurnover.map((item) => turnaroundDaysOf(item))) * 10) / 10
-      : null,
-    soldWithFxCount: infos.filter((i) => i.usesRecordedFx).length,
+    totalSalePriceUsdCents: totals.totalSalePriceUsdCents,
+    totalNetReceivedUsdCents: totals.totalNetReceivedUsdCents,
+    totalPurchaseCostUsdCents: totals.totalPurchaseCostUsdCents,
+    totalProfitUsdCents: totals.totalProfitUsdCents,
+    avgTurnaroundDays: averageDaysToSell(sold),
+    soldWithFxCount: totals.soldWithFxCount,
     approxCurrency: displayCurrencyOf(fx),
     approx: {
-      totalSalePrice: approx(totalSalePriceUsdCents),
-      totalNetReceived: approx(totalNetReceivedUsdCents),
-      totalProfit: approx(totalProfitUsdCents),
+      totalSalePrice: approxUsd(totals.totalSalePriceUsdCents, fx),
+      totalNetReceived: approxUsd(totals.totalNetReceivedUsdCents, fx),
+      totalProfit: approxUsd(totals.totalProfitUsdCents, fx),
     },
   };
 }
 
-module.exports = { normalizeName, buildStatsKey, summarizeSoldUnits, computeStats, buildStatsIndex, computeSalesSummary };
+module.exports = { normalizeName, buildStatsKey, summarizeSoldUnits, sumSaleInfos, approxUsd, averageDaysToSell, computeStats, buildStatsIndex, computeSalesSummary };

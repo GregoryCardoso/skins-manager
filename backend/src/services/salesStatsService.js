@@ -3,10 +3,8 @@
 // Estatísticas de vendas por item (2.7.1, Revisão 37): a 2.7 aplicada só às vendas de um recorte já filtrado. Puro, sem banco.
 // Todas as contas em centavos inteiros de USD, com a cotação gravada de cada venda e de cada compra (2.9).
 const { roundCents } = require('./fees/rounding');
-const { approxCounterpart } = require('./currencyService');
 const { EMPTY_COST_INDEX } = require('./operations/costService');
-const { buildStatsKey, normalizeName, summarizeSoldUnits } = require('./itemStatsService');
-const { buildSaleInfo } = require('./profitService');
+const { buildStatsKey, normalizeName, summarizeSoldUnits, sumSaleInfos, approxUsd } = require('./itemStatsService');
 
 const SALES_STATS_SORT_KEYS = ['soldCount', 'avgDaysToSell', 'avgSalePrice', 'avgPurchaseCost', 'avgProfit', 'totalProfit', 'margin'];
 
@@ -41,20 +39,12 @@ function buildSalesStatsGroups(soldItems, {
     if (!buckets.has(key)) buckets.set(key, []);
     buckets.get(key).push(item);
   }
-  const approx = (cents) => {
-    const r = approxCounterpart(cents, 'USD', fx);
-    return r ? r.cents : null;
-  };
+  const approx = (cents) => approxUsd(cents, fx);
   const groups = [];
   for (const [key, units] of buckets) {
     const first = units[0];
     const summary = summarizeSoldUnits(units, { costIndex });
-    const infos = units.map((item) => buildSaleInfo(item, fx, { inheritedUsdCents: costIndex.inheritedUsdCents(item) }));
-    const sum = (pick) => infos.reduce((acc, info) => acc + pick(info), 0);
-    const totalSalePriceUsdCents = sum((i) => i.salePriceUsdCents);
-    const totalNetReceivedUsdCents = sum((i) => i.netReceivedUsdCents);
-    const totalPurchaseCostUsdCents = sum((i) => i.purchaseCostUsdCents);
-    const totalProfitUsdCents = totalNetReceivedUsdCents - totalPurchaseCostUsdCents;
+    const { totalSalePriceUsdCents, totalNetReceivedUsdCents, totalPurchaseCostUsdCents, totalProfitUsdCents } = sumSaleInfos(units, { fx, costIndex });
     const avgPurchaseCostUsdCents = roundCents(
       units.reduce((acc, item) => acc + costIndex.effectiveUsdCents(item), 0) / units.length,
       'ROUND'

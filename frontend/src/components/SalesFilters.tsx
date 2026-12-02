@@ -12,23 +12,25 @@ import Select from './ui/Select';
 import TextField from './ui/TextField';
 import styles from './sales.module.css';
 
-interface Props<F extends SalesRangeFilters> {
+interface BaseProps<F extends SalesRangeFilters> {
   // Qualquer filtro que contenha o recorte (loja e período); os campos extras são preservados ao mudar.
   filters: F;
   stores: Store[];
   loading: boolean;
-  // Sem o seletor de ordenação da lista de vendas (a página Estatísticas ordena pelos cabeçalhos). Padrão: mostra.
-  showSort?: boolean;
   onChange: (next: F) => void;
   onClear: () => void;
   onRefresh: () => void;
 }
 
-export default function SalesFilters<F extends SalesRangeFilters = ListFilters>({ filters, stores, loading, showSort = true, onChange, onClear, onRefresh }: Props<F>) {
+// O seletor de ordenação da lista de vendas só existe quando os filtros têm `sort` e `order`; sem ele (`showSort={false}`, a página
+// Estatísticas, que ordena pelos cabeçalhos) qualquer recorte serve.
+type Props<F extends SalesRangeFilters> = BaseProps<F> & ({ showSort: false } | { showSort?: true; filters: F & ListFilters });
+
+export default function SalesFilters<F extends SalesRangeFilters = ListFilters>(props: Props<F>) {
+  const { filters, stores, loading, onChange, onClear, onRefresh } = props;
   const t = useT();
   const tLoose = useTLoose();
-  // Só lido com `showSort` (a página de vendas, que sempre tem `sort` e `order`).
-  const listFilters = filters as unknown as ListFilters;
+  const sortFilters = props.showSort === false ? null : props.filters;
 
   // Datas do período personalizado: rascunho local; só intervalos válidos vão para a URL.
   const [draftFrom, setDraftFrom] = useState(filters.from ?? '');
@@ -72,10 +74,10 @@ export default function SalesFilters<F extends SalesRangeFilters = ListFilters>(
           <TextField label={t('salesFilters.to')} type="date" value={draftTo} onChange={(value) => changeDate('to', value)} error={invalidRange ? t('salesFilters.invalidRange') : null} />
         </>
       )}
-      {showSort && (
+      {sortFilters && (
         <Select
           label={t('salesFilters.sort')}
-          value={`${listFilters.sort}:${listFilters.order}`}
+          value={`${sortFilters.sort}:${sortFilters.order}`}
           onChange={(value) => {
             const option = SALES_SORT_OPTIONS.find((o) => o.value === value);
             if (option) onChange({ ...filters, sort: option.sort, order: option.order });

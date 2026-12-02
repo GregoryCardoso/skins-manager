@@ -9,6 +9,7 @@ import Badge from '../ui/Badge';
 import ComponentThumbs from '../ComponentThumbs';
 import GeneratedFromNote from '../GeneratedFromNote';
 import styles from './inventory.module.css';
+import statsStyles from '../SalesStatsTable.module.css';
 
 type Named = Pick<ItemView, 'name' | 'category' | 'variant' | 'exterior' | 'phase' | 'catalog'>;
 
@@ -62,11 +63,11 @@ export function StatsNameCell({ group, onOpen, openLabel, extra }: { group: Name
   if (group.phase) details.push(group.phase);
   return (
     <div className={styles.itemCell}>
-      <button type="button" className={styles.nameButton} aria-label={openLabel} onClick={onOpen}>
+      <button type="button" className={statsStyles.nameButton} aria-label={openLabel} onClick={onOpen}>
         <strong className={styles.name}>{itemDisplayName(group)}</strong>
       </button>
       <EnglishName item={group} />
-      <span className={styles.metaLine}>
+      <span className={statsStyles.metaLine}>
         <Badge tone="neutral">{tLoose(`enums.category.${group.category}`)}</Badge>
         {details.length > 0 && <span className={styles.details}>{details.join(' · ')}</span>}
         {extra}

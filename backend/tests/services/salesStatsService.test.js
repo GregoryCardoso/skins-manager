@@ -58,6 +58,20 @@ describe('buildSalesStatsGroups', () => {
     expect(buildSalesStatsGroups([stock(100), stock(200)])).toEqual([]);
   });
 
+  test('uma unidade CONSUMIDO da mesma chave nunca entra: nem contagem, nem totais, nem custo médio', () => {
+    const vendida = sold(100, 125, 122, '2026-10-05T12:00:00.000Z');
+    const consumida = { ...stock(900), status: 'CONSUMIDO', consumedAt: '2026-10-04T12:00:00.000Z' };
+    const [sem] = buildSalesStatsGroups([vendida]);
+    const [com, ...resto] = buildSalesStatsGroups([vendida, consumida]);
+    expect(resto).toEqual([]);
+    expect(com).toEqual(sem);
+    expect(com.soldCount).toBe(1);
+    expect(com.avgPurchaseCostUsdCents).toBe(100);
+    expect(com.totalPurchaseCostUsdCents).toBe(100);
+    // Só consumidas: nenhum grupo.
+    expect(buildSalesStatsGroups([consumida])).toEqual([]);
+  });
+
   test('custo médio só das vendidas, médias, totais e margem', () => {
     const items = [
       sold(100, 125, 122, '2026-10-05T12:00:00.000Z'),

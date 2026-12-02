@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import '@/test/setupDom';
 import { QueryClient } from '@tanstack/react-query';
-import { cleanup, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
-import { makeStats, makeStatsGroup } from '@/lib/statsFixtures';
+import { HISTORY, makeStats, makeStatsGroup } from '@/lib/statsFixtures';
 import { STORES } from '@/lib/testFixtures';
 import { renderUi } from '@/test/renderUi';
 
@@ -43,7 +43,7 @@ describe('página Estatísticas', () => {
     renderPage();
     expect(await screen.findByText('AK-47 | Redline')).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 1, name: 'Statistics' })).toBeInTheDocument();
-    expect(screen.getByText('2 items sold')).toBeInTheDocument();
+    expect(screen.getByText('2 items · 4 sales')).toBeInTheDocument();
     expect(screen.getByRole('group', { name: 'Period summary' })).toBeInTheDocument();
     expect(screen.getByText('AWP | Asiimov')).toBeInTheDocument();
     expect(screen.queryByRole('combobox', { name: 'Sort by' })).not.toBeInTheDocument();
@@ -93,6 +93,20 @@ describe('página Estatísticas', () => {
     expect(await screen.findByRole('dialog', { name: 'History: AK-47 | Redline' })).toBeInTheDocument();
     expect(screen.getByText('All time and all stores, regardless of the filters.')).toBeInTheDocument();
     await user.keyboard('{Escape}');
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  test('o diálogo acompanha os dados atuais (invalidação) e fecha se o grupo some', async () => {
+    const user = userEvent.setup();
+    const { client } = renderPage();
+    await user.click(await screen.findByRole('button', { name: 'Open the history of AK-47 | Redline' }));
+    const dialog = await screen.findByRole('dialog', { name: 'History: AK-47 | Redline' });
+    expect(within(dialog).getByText('Units sold')).toBeInTheDocument();
+    api.listSalesStats.mockResolvedValue(makeStats([makeStatsGroup({ history: { ...HISTORY, soldCount: 7, unitCount: 9 } })]));
+    await act(async () => { await client.invalidateQueries(); });
+    await waitFor(() => expect(within(screen.getByRole('dialog')).getByText('7')).toBeInTheDocument());
+    api.listSalesStats.mockResolvedValue(makeStats([makeStatsGroup({ key: 'k2', name: 'AWP | Asiimov', catalog: null })]));
+    await act(async () => { await client.invalidateQueries(); });
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 

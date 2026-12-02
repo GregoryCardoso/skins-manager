@@ -1094,10 +1094,16 @@
   "stats": {
     "title": "Статистика",
     "itemCount": {
-      "one": "{count} проданий предмет",
-      "few": "{count} проданих предмети",
-      "many": "{count} проданих предметів",
-      "other": "{count} проданого предмета"
+      "one": "{count} предмет",
+      "few": "{count} предмети",
+      "many": "{count} предметів",
+      "other": "{count} предмета"
+    },
+    "saleCount": {
+      "one": "{count} продаж",
+      "few": "{count} продажі",
+      "many": "{count} продажів",
+      "other": "{count} продажу"
     },
     "loadError": "Не вдалося завантажити статистику ({reason}). Спробуйте ще раз.",
     "emptyTitle": "Немає продажів для аналізу",
@@ -1112,7 +1118,7 @@
       "soldCount": "Продано",
       "avgDaysToSell": "Середній час до продажу",
       "avgSalePrice": "Середня ціна продажу",
-      "avgPurchaseCost": "Середня вартість",
+      "avgPurchaseCost": "Сер. вартість (проданих)",
       "avgProfit": "Середній прибуток",
       "totalProfit": "Загальний прибуток",
       "margin": "Маржа"

@@ -120,24 +120,32 @@ export function splitColumns<R>(
   return { visible: columns.filter((column) => !hides(column)), hidden: columns.filter(hides) };
 }
 
-// Mede a largura útil do rolável e se ele precisa rolar (as colunas de prioridade 1 não couberam).
-function useMeasure() {
+// Mede a largura útil do rolável e se ele precisa rolar: `scrollable` = na horizontal (as colunas de prioridade 1 não couberam; liga a sombra
+// da coluna presa); `focusable` = em qualquer sentido (com cabeçalho preso/altura preenchida a rolagem vertical também conta, para a região
+// ser rotulada e focável pelo teclado). Remede quando as linhas, as colunas ou o carregamento mudam e observa o rolável e a tabela.
+function useMeasure(vertical: boolean, deps: readonly unknown[]) {
   const ref = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState<{ width: number | null; scrollable: boolean }>({ width: null, scrollable: false });
+  const [state, setState] = useState<{ width: number | null; scrollable: boolean; focusable: boolean }>({ width: null, scrollable: false, focusable: false });
+  const measureRef = useRef<() => void>(() => {});
   useLayoutEffect(() => {
     const element = ref.current;
     if (!element) return;
     const measure = () => {
       const width = element.clientWidth || null;
       const scrollable = element.scrollWidth > element.clientWidth + 1;
-      setState((current) => (current.width === width && current.scrollable === scrollable ? current : { width, scrollable }));
+      const focusable = scrollable || (vertical && element.scrollHeight > element.clientHeight + 1);
+      setState((current) => (current.width === width && current.scrollable === scrollable && current.focusable === focusable ? current : { width, scrollable, focusable }));
     };
+    measureRef.current = measure;
     measure();
     if (typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(measure);
     observer.observe(element);
+    if (element.firstElementChild) observer.observe(element.firstElementChild);
     return () => observer.disconnect();
-  }, []);
+  }, [vertical]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => measureRef.current(), deps);
   return { ref, ...state };
 }
 
@@ -195,7 +203,8 @@ export default function DataTable<R>({
 }: DataTableProps<R>) {
   const t = useT();
   const uid = useId();
-  const { ref, width, scrollable } = useMeasure();
+  const columnsKey = columns.map((column) => column.id).join(',');
+  const { ref, width, scrollable, focusable } = useMeasure(stickyHeader || fillHeight, [rows, columnsKey, loading]);
   const [internalOpen, setInternalOpen] = useState<ReadonlySet<string>>(new Set());
 
   const { visible, hidden } = splitColumns(columns, width, hideAt);
@@ -256,9 +265,9 @@ export default function DataTable<R>({
         data-scrollable={scrollable || undefined}
         // Largura visível do rolável, para conteúdo da linha expandida que deve caber na tela (a tabela das unidades do grupo).
         style={width !== null ? ({ '--scroller-w': `${width}px` } as CSSProperties) : undefined}
-        role={scrollable ? 'region' : undefined}
-        tabIndex={scrollable ? 0 : undefined}
-        aria-label={scrollable ? t('ui.table.scrollRegion', { caption }) : undefined}
+        role={focusable ? 'region' : undefined}
+        tabIndex={focusable ? 0 : undefined}
+        aria-label={focusable ? t('ui.table.scrollRegion', { caption }) : undefined}
         aria-busy={loading || undefined}
       >
         <table className={styles.table} data-density={density}>
@@ -359,7 +368,11 @@ export default function DataTable<R>({
                 <tbody key={id} id={groupId}>
                   <tr data-row-id={id} data-tone={tone} data-open={open || undefined} aria-current={highlightedId === id ? 'true' : undefined} data-selected={selection?.selectedIds.has(id) || undefined}
                     data-clickable={onRowClick ? true : undefined}
-                    onClick={onRowClick ? (event) => { if (!(event.target as HTMLElement).closest('button, a, input, select, textarea, [role="button"]')) onRowClick(row); } : undefined}
+                    onClick={onRowClick ? (event) => {
+                      // Os eventos React sobem pelos portais (o balão do HelpTip): só vale o clique que de fato aconteceu dentro da linha.
+                      if (!event.currentTarget.contains(event.target as Node)) return;
+                      if (!(event.target as HTMLElement).closest('button, a, input, select, textarea, [role="button"]')) onRowClick(row);
+                    } : undefined}
                   >
                     {hasExpander && (
                       <td className={styles.utility}>

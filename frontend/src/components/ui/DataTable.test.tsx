@@ -251,6 +251,40 @@ describe('DataTable: colunas por largura (container)', () => {
     expect(region).toHaveAttribute('tabindex', '0');
   });
 
+  test('com cabeçalho preso, a rolagem vertical também faz do rolável uma região focável', () => {
+    mockWidth(1200);
+    vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(1000);
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(900);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(300);
+    const { container } = renderUi(<DataTable caption="Inventory" columns={COLUMNS} rows={ROWS} getRowId={(r) => r.id} stickyHeader />);
+    expect(screen.getByRole('region', { name: 'Inventory, scrollable' })).toHaveAttribute('tabindex', '0');
+    // Rolagem só vertical não liga a sombra da coluna presa à direita.
+    expect(container.querySelector('[data-scrollable]')).toBeNull();
+  });
+
+  test('sem cabeçalho preso, a rolagem vertical não conta', () => {
+    mockWidth(1200);
+    vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(1000);
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(900);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(300);
+    renderUi(<DataTable caption="Inventory" columns={COLUMNS} rows={ROWS} getRowId={(r) => r.id} />);
+    expect(screen.queryByRole('region')).toBeNull();
+  });
+
+  test('remede quando as linhas mudam (depois de carregar ou filtrar)', () => {
+    mockWidth(1200);
+    const scrollHeight = vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(100);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(300);
+    const { rerender } = renderUi(<DataTable caption="Inventory" columns={COLUMNS} rows={[]} getRowId={(r) => r.id} stickyHeader loading />);
+    expect(screen.queryByRole('region')).toBeNull();
+    scrollHeight.mockReturnValue(900);
+    rerender(<DataTable caption="Inventory" columns={COLUMNS} rows={ROWS} getRowId={(r) => r.id} stickyHeader />);
+    expect(screen.getByRole('region', { name: 'Inventory, scrollable' })).toHaveAttribute('tabindex', '0');
+    scrollHeight.mockReturnValue(100);
+    rerender(<DataTable caption="Inventory" columns={COLUMNS} rows={ROWS.slice(0, 1)} getRowId={(r) => r.id} stickyHeader />);
+    expect(screen.queryByRole('region')).toBeNull();
+  });
+
   test('sem precisar rolar, não há região', () => {
     mockWidth(1200);
     vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(1000);

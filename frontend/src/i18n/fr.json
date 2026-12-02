@@ -1070,8 +1070,12 @@
   "stats": {
     "title": "Statistiques",
     "itemCount": {
-      "one": "{count} objet vendu",
-      "other": "{count} objets vendus"
+      "one": "{count} objet",
+      "other": "{count} objets"
+    },
+    "saleCount": {
+      "one": "{count} vente",
+      "other": "{count} ventes"
     },
     "loadError": "Impossible de charger les statistiques ({reason}). Réessayez.",
     "emptyTitle": "Aucune vente à analyser",
@@ -1086,7 +1090,7 @@
       "soldCount": "Vendus",
       "avgDaysToSell": "Délai de vente moyen",
       "avgSalePrice": "Prix de vente moyen",
-      "avgPurchaseCost": "Coût moyen",
+      "avgPurchaseCost": "Coût moyen (vendues)",
       "avgProfit": "Bénéfice moyen",
       "totalProfit": "Bénéfice total",
       "margin": "Marge"

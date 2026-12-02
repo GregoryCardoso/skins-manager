@@ -21,7 +21,7 @@ describe('SalesStatsTable', () => {
     renderUi(<SalesStatsTable {...props([makeStatsGroup()])} />);
     const headers = screen.getAllByRole('columnheader').map((th) => th.getAttribute('aria-label') ?? th.textContent?.trim());
     expect(headers).toEqual(expect.arrayContaining([
-      'Item', 'Sold', 'Avg. time to sell', 'Avg. sale price', 'Avg. cost', 'Avg. profit', 'Total profit', 'Margin',
+      'Item', 'Sold', 'Avg. time to sell', 'Avg. sale price', 'Avg. cost (sold)', 'Avg. profit', 'Total profit', 'Margin',
     ]));
     const row = screen.getByText('AK-47 | Redline').closest('tr') as HTMLElement;
     expect(within(row).getByText('FT')).toBeInTheDocument();
@@ -60,7 +60,9 @@ describe('SalesStatsTable', () => {
     renderUi(<SalesStatsTable {...props([makeStatsGroup({ soldWithFxCount: 2 })])} />);
     const row = screen.getByText('AK-47 | Redline').closest('tr') as HTMLElement;
     expect(within(row).getByText('≈ $13.00')).toBeInTheDocument();
-    await user.click(within(row).getAllByRole('button', { name: 'Help: Recorded exchange rate' })[0]);
+    // Uma dica de cotação por linha: `getByRole` falha se houver mais de uma.
+    const tip = within(row).getByRole('button', { name: 'Help: Recorded exchange rate' });
+    await user.click(tip);
     expect(await screen.findByText('Sales with a recorded exchange rate: 2 of 3')).toBeInTheDocument();
   });
 
@@ -104,6 +106,21 @@ describe('SalesStatsTable', () => {
     expect(onOpen).toHaveBeenCalledTimes(3);
     await user.click(screen.getByRole('button', { name: 'Help: Total profit' }));
     expect(onOpen).toHaveBeenCalledTimes(3);
+  });
+
+  test('abrir uma dica de dentro da linha (gatilho ou texto do balão, que sobe pelo portal) não abre o histórico', async () => {
+    const user = userEvent.setup();
+    const onOpen = vi.fn();
+    renderUi(<SalesStatsTable {...props([makeStatsGroup({ soldWithFxCount: 2, avgDaysToSell: null })], { onOpen })} />);
+    const row = screen.getByText('AK-47 | Redline').closest('tr') as HTMLElement;
+    await user.click(within(row).getByRole('button', { name: 'Help: Recorded exchange rate' }));
+    const fxText = await screen.findByText('Sales with a recorded exchange rate: 2 of 3');
+    await user.click(fxText);
+    expect(onOpen).not.toHaveBeenCalled();
+    await user.click(within(row).getByRole('button', { name: /Help: Avg\. time to sell/ }));
+    const noTurnover = await screen.findByText('Sold from holding (no turnover)');
+    await user.click(noTurnover);
+    expect(onOpen).not.toHaveBeenCalled();
   });
 
   test('carregando mostra o esqueleto e vazio mostra o conteúdo recebido', () => {

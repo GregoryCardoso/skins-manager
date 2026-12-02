@@ -1058,7 +1058,10 @@
   "stats": {
     "title": "통계",
     "itemCount": {
-      "other": "판매한 아이템 {count}종"
+      "other": "{count}종의 아이템"
+    },
+    "saleCount": {
+      "other": "{count}건 판매"
     },
     "loadError": "통계를 불러오지 못했어요 ({reason}). 다시 시도해 주세요.",
     "emptyTitle": "분석할 판매가 없습니다",
@@ -1073,7 +1076,7 @@
       "soldCount": "판매 수량",
       "avgDaysToSell": "평균 판매까지 걸린 기간",
       "avgSalePrice": "평균 판매 가격",
-      "avgPurchaseCost": "평균 비용",
+      "avgPurchaseCost": "판매분 평균 비용",
       "avgProfit": "평균 수익",
       "totalProfit": "총 수익",
       "margin": "수익률"

@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { useLocale, useT, useTPlural } from '@/i18n/I18nProvider';
 import { salesStatsColumns } from '@/lib/salesStatsColumns';
 import type { SalesStatsGroup, SalesStatsSortBy } from '@/types/api';
-import inventoryStyles from './inventory/inventory.module.css';
+import styles from './SalesStatsTable.module.css';
 import DataTable, { type SortOrder } from './ui/DataTable';
 
 export interface SalesStatsTableProps {
@@ -32,7 +32,7 @@ export default function SalesStatsTable({ groups, approxCurrency, sort, order, o
   return (
     <DataTable<SalesStatsGroup>
       caption={t('stats.caption')}
-      className={inventoryStyles.statsTable}
+      className={styles.statsTable}
       stickyHeader
       fillHeight={fillHeight}
       columns={columns}

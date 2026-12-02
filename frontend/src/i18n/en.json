@@ -1070,8 +1070,12 @@
   "stats": {
     "title": "Statistics",
     "itemCount": {
-      "one": "{count} item sold",
-      "other": "{count} items sold"
+      "one": "{count} item",
+      "other": "{count} items"
+    },
+    "saleCount": {
+      "one": "{count} sale",
+      "other": "{count} sales"
     },
     "loadError": "Could not load the statistics ({reason}). Try again.",
     "emptyTitle": "No sales to analyze",
@@ -1086,7 +1090,7 @@
       "soldCount": "Sold",
       "avgDaysToSell": "Avg. time to sell",
       "avgSalePrice": "Avg. sale price",
-      "avgPurchaseCost": "Avg. cost",
+      "avgPurchaseCost": "Avg. cost (sold)",
       "avgProfit": "Avg. profit",
       "totalProfit": "Total profit",
       "margin": "Margin"

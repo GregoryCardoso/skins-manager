@@ -19,7 +19,6 @@ import { useLocale, useT, useTLoose, useTPlural } from '@/i18n/I18nProvider';
 import { queryKeys } from '@/lib/queryKeys';
 import { clearStatsRange, hasActiveStatsFilters, parseStatsFilters, toStatsApiQuery, toStatsSearchString, type StatsFilters } from '@/lib/statsQuery';
 import { listSalesStats, listStores } from '@/services/api';
-import type { SalesStatsGroup } from '@/types/api';
 
 // Página Estatísticas (14.2, D388): vendas agrupadas por item igual, sobre um recorte (período e loja de venda) próprio, só na URL.
 function StatsView() {
@@ -33,7 +32,7 @@ function StatsView() {
   const { inventoryDensity } = usePreferences();
   const searchKey = searchParams.toString();
   const filters = useMemo(() => parseStatsFilters(new URLSearchParams(searchKey)), [searchKey]);
-  const [opened, setOpened] = useState<SalesStatsGroup | null>(null);
+  const [openedKey, setOpenedKey] = useState<string | null>(null);
 
   // A chave leva a consulta da API (sob o prefixo `sales`, que a invalidação central já recarrega). O "hoje" dos períodos é calculado a cada busca.
   const statsQuery = useQuery({
@@ -43,6 +42,8 @@ function StatsView() {
   });
   const storesQuery = useQuery({ queryKey: queryKeys.stores.all, queryFn: ({ signal }) => listStores(signal) });
   const data = statsQuery.data ?? null;
+  // O diálogo guarda só a chave: o grupo vem sempre dos dados atuais (atualiza depois de uma invalidação e fecha se o grupo sumir).
+  const opened = useMemo(() => (openedKey === null ? null : (data?.groups.find((group) => group.key === openedKey) ?? null)), [data, openedKey]);
   const stores = storesQuery.data ?? [];
   const error = statsQuery.error ?? storesQuery.error;
   const loading = statsQuery.isFetching || storesQuery.isFetching;
@@ -76,7 +77,7 @@ function StatsView() {
     <>
       <PageHeader
         title={t('stats.title')}
-        subtitle={data ? tPlural('stats.itemCount', data.meta.groupCount) : undefined}
+        subtitle={data ? `${tPlural('stats.itemCount', data.meta.groupCount)} · ${tPlural('stats.saleCount', data.meta.soldCount)}` : undefined}
         liveSubtitle
       />
 
@@ -102,7 +103,7 @@ function StatsView() {
             sort={filters.sort}
             order={filters.order}
             onSortChange={(sort, order) => setFilters({ ...filters, sort, order })}
-            onOpen={setOpened}
+            onOpen={(group) => setOpenedKey(group.key)}
             density={inventoryDensity === 'COMFORTABLE' ? 'comfortable' : 'compact'}
             loading={firstLoad}
             empty={empty}
@@ -112,7 +113,7 @@ function StatsView() {
         </>
       )}
 
-      {opened && <SalesStatsHistoryDialog group={opened} onClose={() => setOpened(null)} />}
+      {opened && <SalesStatsHistoryDialog group={opened} onClose={() => setOpenedKey(null)} />}
     </>
   );
 }

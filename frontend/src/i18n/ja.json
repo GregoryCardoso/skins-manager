@@ -1058,7 +1058,10 @@
   "stats": {
     "title": "統計",
     "itemCount": {
-      "other": "販売したアイテム {count}種類"
+      "other": "{count}種類のアイテム"
+    },
+    "saleCount": {
+      "other": "{count}件の販売"
     },
     "loadError": "統計を読み込めませんでした（{reason}）。もう一度お試しください。",
     "emptyTitle": "分析できる販売がありません",
@@ -1073,7 +1076,7 @@
       "soldCount": "販売数",
       "avgDaysToSell": "平均販売日数",
       "avgSalePrice": "平均販売価格",
-      "avgPurchaseCost": "平均原価",
+      "avgPurchaseCost": "販売分の平均原価",
       "avgProfit": "平均利益",
       "totalProfit": "利益合計",
       "margin": "利益率"

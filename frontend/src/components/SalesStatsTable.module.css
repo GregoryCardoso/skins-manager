@@ -1,0 +1,19 @@
+/* Tabela e célula de nome da página Estatísticas (14.2). Só tokens. */
+
+/* Os cabeçalhos quebram linha para a tabela caber na largura da página sem rolar para o lado
+   (seletor mais forte que o `.table th` do DataTable, que não deixa quebrar). */
+.statsTable table th { white-space: normal; }
+.statsTable table th button { text-align: start; }
+/* Colunas mais justas (menos recuo lateral), para caber no tamanho padrão da janela do app (1280 px). */
+.statsTable table th, .statsTable table td { padding-inline: var(--space-2); }
+
+/* Nome que abre o histórico: botão sem moldura, com o texto do nome. Nomes longos quebram linha em vez de alargar a tabela. */
+.nameButton { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.statsTable .nameButton { white-space: normal; }
+.nameButton:hover strong { text-decoration: underline; }
+
+/* Categoria, detalhes (desgaste, variante, fase) e a dica da cotação numa linha só, para todas as linhas terem a mesma altura
+   (arma, chaveiro, caixa...). */
+.metaLine { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+/* A dica (?) mantém a área de toque, mas sem aumentar a altura da linha (senão as linhas com dica ficam mais altas). */
+.metaLine > button { margin-block: -0.25rem; }

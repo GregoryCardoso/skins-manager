@@ -1094,10 +1094,16 @@
   "stats": {
     "title": "Статистика",
     "itemCount": {
-      "one": "{count} проданный предмет",
-      "few": "{count} проданных предмета",
-      "many": "{count} проданных предметов",
-      "other": "{count} проданного предмета"
+      "one": "{count} предмет",
+      "few": "{count} предмета",
+      "many": "{count} предметов",
+      "other": "{count} предмета"
+    },
+    "saleCount": {
+      "one": "{count} продажа",
+      "few": "{count} продажи",
+      "many": "{count} продаж",
+      "other": "{count} продажи"
     },
     "loadError": "Не удалось загрузить статистику ({reason}). Повторите попытку.",
     "emptyTitle": "Нет продаж для анализа",
@@ -1112,7 +1118,7 @@
       "soldCount": "Продано",
       "avgDaysToSell": "Среднее время до продажи",
       "avgSalePrice": "Средняя цена продажи",
-      "avgPurchaseCost": "Средняя стоимость",
+      "avgPurchaseCost": "Ср. стоимость (проданных)",
       "avgProfit": "Средняя прибыль",
       "totalProfit": "Общая прибыль",
       "margin": "Маржа"

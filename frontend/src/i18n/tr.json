@@ -1070,8 +1070,12 @@
   "stats": {
     "title": "İstatistikler",
     "itemCount": {
-      "one": "{count} eşya satıldı",
-      "other": "{count} eşya satıldı"
+      "one": "{count} eşya",
+      "other": "{count} eşya"
+    },
+    "saleCount": {
+      "one": "{count} satış",
+      "other": "{count} satış"
     },
     "loadError": "İstatistikler yüklenemedi ({reason}). Tekrar deneyin.",
     "emptyTitle": "İncelenecek satış yok",
@@ -1086,7 +1090,7 @@
       "soldCount": "Satılan",
       "avgDaysToSell": "Ort. satış süresi",
       "avgSalePrice": "Ort. satış fiyatı",
-      "avgPurchaseCost": "Ort. maliyet",
+      "avgPurchaseCost": "Ort. maliyet (satılan)",
       "avgProfit": "Ort. kâr",
       "totalProfit": "Toplam kâr",
       "margin": "Marj"

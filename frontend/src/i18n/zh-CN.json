@@ -1070,7 +1070,10 @@
   "stats": {
     "title": "统计",
     "itemCount": {
-      "other": "已售出 {count} 种物品"
+      "other": "{count} 种物品"
+    },
+    "saleCount": {
+      "other": "{count} 笔销售"
     },
     "loadError": "无法加载统计（{reason}）。请重试。",
     "emptyTitle": "没有可分析的销售",
@@ -1085,7 +1088,7 @@
       "soldCount": "已售",
       "avgDaysToSell": "平均售出用时",
       "avgSalePrice": "平均售价",
-      "avgPurchaseCost": "平均成本",
+      "avgPurchaseCost": "已售平均成本",
       "avgProfit": "平均利润",
       "totalProfit": "利润合计",
       "margin": "利润率"

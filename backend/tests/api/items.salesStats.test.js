@@ -59,6 +59,23 @@ describe('GET /api/items/sales-stats', () => {
     expect(summary.count).toBe(3);
   });
 
+  test('componente aplicado do estoque: o consumido não aparece e o custo médio inclui o custo herdado', async () => {
+    const ak = await createItemViaApi(app);
+    const sticker = await createItemViaApi(app, purchaseBody({ catalogId: CAT.STICKER_TITAN, purchasePriceCents: 50 }));
+    const applied = await request(app).post(`/api/items/${ak.id}/apply-component`).send({ sourceItemId: sticker.id, slot: 1, appliedAt: '2026-11-15T12:00:00.000Z' });
+    expect(applied.status).toBe(201);
+    const sale = await sell(ak.id, { saleStoreId: storeId('CSFloat'), salePriceCents: 400, soldAt: '2026-11-18T12:00:00.000Z' });
+    expect(sale.status).toBe(200);
+    const { groups, summary, meta } = (await salesStats({})).body.data;
+    expect(groups).toHaveLength(1);
+    expect(groups[0]).toMatchObject({ name: 'AK-47 | Redline', soldCount: 1, avgPurchaseCostUsdCents: 150, totalPurchaseCostUsdCents: 150 });
+    expect(groups.map((g) => g.name)).not.toContain('Sticker | Titan | Katowice 2014');
+    expect(groups[0].history).toMatchObject({ consumedCount: 0, soldCount: 1 });
+    expect(meta).toMatchObject({ groupCount: 1, soldCount: 1 });
+    expect(summary.count).toBe(1);
+    expect(summary.totalPurchaseCostUsdCents).toBe(150);
+  });
+
   test('soma dos grupos e summary iguais ao /sales com os mesmos filtros', async () => {
     Setting.update({ usdBrlRate: 5 });
     await sellItem({}, { soldAt: '2026-11-15T12:00:00.000Z' });

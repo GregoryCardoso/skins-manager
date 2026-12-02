@@ -39,8 +39,8 @@ describe('textos da página Estatísticas nos 13 idiomas', () => {
       }
     });
 
-    test('o plural da contagem de itens tem as categorias que o idioma usa e o marcador {count}', () => {
-      const node = get(dict, 'stats.itemCount') as Json;
+    test.each(['stats.itemCount', 'stats.saleCount'])('o plural de %s tem as categorias que o idioma usa e o marcador {count}', (key) => {
+      const node = get(dict, key) as Json;
       const rules = new Intl.PluralRules(code);
       const needed = new Set<string>(['other']);
       for (let n = 0; n <= 1200; n += 1) needed.add(rules.select(n));

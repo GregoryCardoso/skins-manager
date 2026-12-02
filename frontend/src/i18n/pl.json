@@ -1094,10 +1094,16 @@
   "stats": {
     "title": "Statystyki",
     "itemCount": {
-      "one": "{count} sprzedany przedmiot",
-      "few": "{count} sprzedane przedmioty",
-      "many": "{count} sprzedanych przedmiotów",
-      "other": "{count} sprzedanego przedmiotu"
+      "one": "{count} przedmiot",
+      "few": "{count} przedmioty",
+      "many": "{count} przedmiotów",
+      "other": "{count} przedmiotu"
+    },
+    "saleCount": {
+      "one": "{count} sprzedaż",
+      "few": "{count} sprzedaże",
+      "many": "{count} sprzedaży",
+      "other": "{count} sprzedaży"
     },
     "loadError": "Nie udało się wczytać statystyk ({reason}). Spróbuj ponownie.",
     "emptyTitle": "Brak sprzedaży do analizy",
@@ -1112,7 +1118,7 @@
       "soldCount": "Sprzedane",
       "avgDaysToSell": "Średni czas sprzedaży",
       "avgSalePrice": "Średnia cena sprzedaży",
-      "avgPurchaseCost": "Średni koszt",
+      "avgPurchaseCost": "Śr. koszt (sprzedanych)",
       "avgProfit": "Średni zysk",
       "totalProfit": "Zysk łącznie",
       "margin": "Marża"
