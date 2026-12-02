@@ -61,6 +61,8 @@ import type {
   SaleQuote,
   SalesList,
   SalesQuery,
+  SalesStats,
+  SalesStatsQuery,
   SellBody,
   SellResult,
   Settings,
@@ -268,6 +270,18 @@ export const listItemGroups = (query: ItemGroupQuery, signal?: AbortSignal) =>
 // `order` só é enviado junto com `sortBy` (que aqui é sempre enviado).
 export const listSales = (query: SalesQuery, signal?: AbortSignal) =>
   request<SalesList>('GET', '/items/sales', {
+    signal,
+    query: {
+      saleStoreId: query.saleStoreId,
+      soldFrom: query.soldFrom,
+      soldTo: query.soldTo,
+      sortBy: query.sortBy,
+      order: query.order,
+    },
+  });
+
+export const listSalesStats = (query: SalesStatsQuery, signal?: AbortSignal) =>
+  request<SalesStats>('GET', '/items/sales-stats', {
     signal,
     query: {
       saleStoreId: query.saleStoreId,

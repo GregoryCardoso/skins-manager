@@ -22,10 +22,12 @@ describe('activeNavId (12.4)', () => {
   test('desconhecida dá null e a consulta é ignorada', () => {
     expect(activeNavId('/nada/')).toBeNull();
     expect(activeNavId('/sales/?status=VENDIDO')).toBe('sales');
+    expect(activeNavId('/stats/?period=LAST_7')).toBe('stats');
+    expect(activeNavId('/stores/')).toBe('stores');
   });
 
-  test('o menu tem os cinco itens na ordem e Importações está entre eles', () => {
-    expect(NAV_ITEMS.map((item) => item.id)).toEqual(['inventory', 'sales', 'profit', 'stores', 'imports']);
+  test('o menu tem os seis itens na ordem (Estatísticas logo depois de Vendas) e Importações está entre eles', () => {
+    expect(NAV_ITEMS.map((item) => item.id)).toEqual(['inventory', 'sales', 'stats', 'profit', 'stores', 'imports']);
     expect(SETTINGS_ITEM.id).toBe('settings');
   });
 });

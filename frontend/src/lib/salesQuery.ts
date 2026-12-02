@@ -4,15 +4,21 @@ export type SalesPeriod =
   | 'ALL' | 'LAST_7' | 'LAST_30' | 'LAST_90' | 'THIS_MONTH' | 'LAST_MONTH' | 'THIS_YEAR' | 'CUSTOM';
 export type SalesOrder = 'asc' | 'desc';
 
-export interface SalesFilters {
+// Recorte de vendas (loja de venda e período): a parte comum das páginas Vendas e Estatísticas (D383, D388).
+export interface SalesRangeFilters {
   storeId: number | null;
   period: SalesPeriod;
   // Só valem com period === 'CUSTOM' ("YYYY-MM-DD"; qualquer lado pode faltar).
   from: string | null;
   to: string | null;
+}
+
+export interface SalesFilters extends SalesRangeFilters {
   sort: SalesSortBy;
   order: SalesOrder;
 }
+
+export const DEFAULT_SALES_RANGE: SalesRangeFilters = { storeId: null, period: 'ALL', from: null, to: null };
 
 // Padrão (4B4-Q4): data da venda, mais recentes primeiro.
 export const DEFAULT_SALES_FILTERS: SalesFilters = {
@@ -78,28 +84,34 @@ export function periodRange(preset: SalesPeriod, now: Date): { from?: string; to
   }
 }
 
-// URL -> filtros. Valores inválidos voltam ao padrão.
-export function parseSalesFilters(params: ParamsReader): SalesFilters {
+// URL -> recorte (loja e período). Valores inválidos voltam ao padrão.
+export function parseSalesRange(params: ParamsReader): SalesRangeFilters {
   const storeRaw = params.get('store');
   const period = params.get('period');
-  const sort = params.get('sort');
-  const order = params.get('order');
-  const filters: SalesFilters = { ...DEFAULT_SALES_FILTERS };
-  if (storeRaw !== null && /^[1-9]\d{0,14}$/.test(storeRaw)) filters.storeId = Number(storeRaw);
-  if (SALES_PERIODS.includes(period as SalesPeriod)) filters.period = period as SalesPeriod;
-  if (sort === 'soldAt' || sort === 'turnaround') filters.sort = sort;
-  filters.order = order === 'asc' || order === 'desc' ? order : defaultOrder(filters.sort);
-  if (filters.period === 'CUSTOM') {
+  const range: SalesRangeFilters = { ...DEFAULT_SALES_RANGE };
+  if (storeRaw !== null && /^[1-9]\d{0,14}$/.test(storeRaw)) range.storeId = Number(storeRaw);
+  if (SALES_PERIODS.includes(period as SalesPeriod)) range.period = period as SalesPeriod;
+  if (range.period === 'CUSTOM') {
     const from = parseDayString(params.get('from'));
     const to = parseDayString(params.get('to'));
     if (from !== null && to !== null && from > to) {
       // Intervalo invertido é ignorado (volta a "Tudo").
-      filters.period = 'ALL';
+      range.period = 'ALL';
     } else {
-      filters.from = from;
-      filters.to = to;
+      range.from = from;
+      range.to = to;
     }
   }
+  return range;
+}
+
+// URL -> filtros. Valores inválidos voltam ao padrão.
+export function parseSalesFilters(params: ParamsReader): SalesFilters {
+  const sort = params.get('sort');
+  const order = params.get('order');
+  const filters: SalesFilters = { ...DEFAULT_SALES_FILTERS, ...parseSalesRange(params) };
+  if (sort === 'soldAt' || sort === 'turnaround') filters.sort = sort;
+  filters.order = order === 'asc' || order === 'desc' ? order : defaultOrder(filters.sort);
   return filters;
 }
 
@@ -107,15 +119,20 @@ export function defaultOrder(sort: SalesSortBy): SalesOrder {
   return sort === 'turnaround' ? 'asc' : 'desc';
 }
 
+// Recorte -> parâmetros da URL (só o que difere do padrão).
+export function writeSalesRange(params: URLSearchParams, range: SalesRangeFilters): void {
+  if (range.storeId !== null) params.set('store', String(range.storeId));
+  if (range.period !== 'ALL') params.set('period', range.period);
+  if (range.period === 'CUSTOM') {
+    if (range.from) params.set('from', range.from);
+    if (range.to) params.set('to', range.to);
+  }
+}
+
 // Filtros -> query string (só o que difere do padrão; sem "?").
 export function toSalesSearchString(filters: SalesFilters): string {
   const params = new URLSearchParams();
-  if (filters.storeId !== null) params.set('store', String(filters.storeId));
-  if (filters.period !== 'ALL') params.set('period', filters.period);
-  if (filters.period === 'CUSTOM') {
-    if (filters.from) params.set('from', filters.from);
-    if (filters.to) params.set('to', filters.to);
-  }
+  writeSalesRange(params, filters);
   if (filters.sort !== DEFAULT_SALES_FILTERS.sort) params.set('sort', filters.sort);
   if (filters.sort !== DEFAULT_SALES_FILTERS.sort || filters.order !== DEFAULT_SALES_FILTERS.order) {
     params.set('order', filters.order);
@@ -123,20 +140,29 @@ export function toSalesSearchString(filters: SalesFilters): string {
   return params.toString();
 }
 
-// Filtros -> consulta da API. `now` fixa o "hoje" dos presets.
-export function toSalesApiQuery(filters: SalesFilters, now: Date): SalesQuery {
-  const range = filters.period === 'CUSTOM'
-    ? { from: filters.from ?? undefined, to: filters.to ?? undefined }
-    : periodRange(filters.period, now);
-  const query: SalesQuery = { sortBy: filters.sort, order: filters.order };
-  if (filters.storeId !== null) query.saleStoreId = filters.storeId;
-  if (range.from) query.soldFrom = range.from;
-  if (range.to) query.soldTo = range.to;
+// Recorte -> parte da consulta da API (loja e datas). `now` fixa o "hoje" dos presets.
+export function toSalesRangeApiQuery(range: SalesRangeFilters, now: Date): Pick<SalesQuery, 'saleStoreId' | 'soldFrom' | 'soldTo'> {
+  const days = range.period === 'CUSTOM'
+    ? { from: range.from ?? undefined, to: range.to ?? undefined }
+    : periodRange(range.period, now);
+  const query: Pick<SalesQuery, 'saleStoreId' | 'soldFrom' | 'soldTo'> = {};
+  if (range.storeId !== null) query.saleStoreId = range.storeId;
+  if (days.from) query.soldFrom = days.from;
+  if (days.to) query.soldTo = days.to;
   return query;
 }
 
+// Filtros -> consulta da API. `now` fixa o "hoje" dos presets.
+export function toSalesApiQuery(filters: SalesFilters, now: Date): SalesQuery {
+  return { sortBy: filters.sort, order: filters.order, ...toSalesRangeApiQuery(filters, now) };
+}
+
+export function hasActiveSalesRange(range: SalesRangeFilters): boolean {
+  return range.storeId !== null || range.period !== 'ALL';
+}
+
 export function hasActiveSalesFilters(filters: SalesFilters): boolean {
-  return filters.storeId !== null || filters.period !== 'ALL';
+  return hasActiveSalesRange(filters);
 }
 
 // Opções do seletor único de ordenação.

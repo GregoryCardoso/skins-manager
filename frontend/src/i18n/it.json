@@ -40,7 +40,8 @@
       "one": "{count} da verificare",
       "other": "{count} da verificare"
     },
-    "countMax": "{count}+"
+    "countMax": "{count}+",
+    "stats": "Statistiche"
   },
   "layout": {
     "skipToContent": "Vai al contenuto",
@@ -1065,6 +1066,36 @@
     },
     "usdNote": "Importi in US$, con il tasso registrato in ogni vendita.",
     "profitTitle": "Netto {net}, meno costo {cost}"
+  },
+  "stats": {
+    "title": "Statistiche",
+    "itemCount": {
+      "one": "{count} oggetto venduto",
+      "other": "{count} oggetti venduti"
+    },
+    "loadError": "Impossibile caricare le statistiche ({reason}). Riprova.",
+    "emptyTitle": "Nessuna vendita da analizzare",
+    "empty": "Registra delle vendite per vedere le statistiche per oggetto.",
+    "caption": "Statistiche di vendita per oggetto",
+    "openHistory": "Apri la cronologia di {name}",
+    "historyScope": "Tutto il periodo e tutti i negozi, a prescindere dai filtri.",
+    "fxTopic": "Tasso di cambio registrato",
+    "noTurnover": "Venduto dall'holding (senza rotazione)",
+    "offSale": "{count} dall'holding (senza rotazione)",
+    "columns": {
+      "soldCount": "Venduti",
+      "avgDaysToSell": "Tempo medio di vendita",
+      "avgSalePrice": "Prezzo medio di vendita",
+      "avgPurchaseCost": "Costo medio",
+      "avgProfit": "Profitto medio",
+      "totalProfit": "Profitto totale",
+      "margin": "Margine"
+    },
+    "help": {
+      "avgPurchaseCost": "Costo medio delle sole unità vendute in questo periodo; quelle ancora in magazzino non contano.",
+      "profit": "Il profitto usa il netto ricevuto (dopo la commissione di vendita), quindi il prezzo medio meno il costo medio può essere superiore al profitto medio.",
+      "margin": "Profitto totale diviso per il costo totale delle unità vendute. Mostra — quando il costo è zero."
+    }
   },
   "history": {
     "heading": "Cronologia dell'oggetto",

@@ -40,7 +40,8 @@
       "one": "{count} à vérifier",
       "other": "{count} à vérifier"
     },
-    "countMax": "{count}+"
+    "countMax": "{count}+",
+    "stats": "Statistiques"
   },
   "layout": {
     "skipToContent": "Aller au contenu",
@@ -1065,6 +1066,36 @@
     },
     "usdNote": "Montants en US$, avec le taux enregistré à chaque vente.",
     "profitTitle": "Net {net}, moins le coût {cost}"
+  },
+  "stats": {
+    "title": "Statistiques",
+    "itemCount": {
+      "one": "{count} objet vendu",
+      "other": "{count} objets vendus"
+    },
+    "loadError": "Impossible de charger les statistiques ({reason}). Réessayez.",
+    "emptyTitle": "Aucune vente à analyser",
+    "empty": "Enregistrez des ventes pour voir les statistiques par objet.",
+    "caption": "Statistiques de vente par objet",
+    "openHistory": "Ouvrir l'historique de {name}",
+    "historyScope": "Toute la période et toutes les boutiques, quels que soient les filtres.",
+    "fxTopic": "Taux de change enregistré",
+    "noTurnover": "Vendu depuis le holding (sans rotation)",
+    "offSale": "{count} depuis le holding (sans rotation)",
+    "columns": {
+      "soldCount": "Vendus",
+      "avgDaysToSell": "Délai de vente moyen",
+      "avgSalePrice": "Prix de vente moyen",
+      "avgPurchaseCost": "Coût moyen",
+      "avgProfit": "Bénéfice moyen",
+      "totalProfit": "Bénéfice total",
+      "margin": "Marge"
+    },
+    "help": {
+      "avgPurchaseCost": "Coût moyen des seules unités vendues sur cette période ; ce qui reste en stock n'est pas compté.",
+      "profit": "Le bénéfice utilise le net reçu (après les frais de vente) ; le prix moyen moins le coût moyen peut donc dépasser le bénéfice moyen.",
+      "margin": "Bénéfice total divisé par le coût total des unités vendues. Affiché — quand le coût est nul."
+    }
   },
   "history": {
     "heading": "Historique de l'objet",

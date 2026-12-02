@@ -53,6 +53,25 @@ export function ItemNameCell({ item, hideSoldBadge = false }: { item: ItemView; 
   );
 }
 
+// Nome da linha de uma estatística de vendas (14.2): nome, detalhes e categoria. O nome é um botão (teclado) que abre o histórico.
+export function StatsNameCell({ group, onOpen, openLabel }: { group: Named; onOpen: () => void; openLabel: string }) {
+  const tLoose = useTLoose();
+  const details = baseDetails(group, tLoose);
+  if (group.phase) details.push(group.phase);
+  return (
+    <div className={styles.itemCell}>
+      <button type="button" className={styles.nameButton} aria-label={openLabel} onClick={onOpen}>
+        <strong className={styles.name}>{itemDisplayName(group)}</strong>
+      </button>
+      <EnglishName item={group} />
+      {details.length > 0 && <span className={styles.details}>{details.join(' · ')}</span>}
+      <span className={styles.badges}>
+        <Badge tone="neutral">{tLoose(`enums.category.${group.category}`)}</Badge>
+      </span>
+    </div>
+  );
+}
+
 // Nome da linha do grupo: nome, detalhes comuns e selos (categoria, encalhados, com componentes).
 export function GroupNameCell({ group }: { group: ItemGroup }) {
   const tLoose = useTLoose();

@@ -40,7 +40,8 @@
       "one": "{count} 笔待核对",
       "other": "{count} 笔待核对"
     },
-    "countMax": "{count}+"
+    "countMax": "{count}+",
+    "stats": "统计"
   },
   "layout": {
     "skipToContent": "跳到内容",
@@ -1065,6 +1066,35 @@
     },
     "usdNote": "金额以 US$ 计，按每笔销售记录的汇率计算。",
     "profitTitle": "净额 {net}，减去成本 {cost}"
+  },
+  "stats": {
+    "title": "统计",
+    "itemCount": {
+      "other": "已售出 {count} 种物品"
+    },
+    "loadError": "无法加载统计（{reason}）。请重试。",
+    "emptyTitle": "没有可分析的销售",
+    "empty": "记录销售后，即可查看按物品汇总的统计。",
+    "caption": "按物品统计的销售数据",
+    "openHistory": "打开 {name} 的历史",
+    "historyScope": "全部时间和全部商店，不受筛选条件影响。",
+    "fxTopic": "已记录汇率",
+    "noTurnover": "从 Holding 售出（无周转）",
+    "offSale": "{count} 件来自 Holding（无周转）",
+    "columns": {
+      "soldCount": "已售",
+      "avgDaysToSell": "平均售出用时",
+      "avgSalePrice": "平均售价",
+      "avgPurchaseCost": "平均成本",
+      "avgProfit": "平均利润",
+      "totalProfit": "利润合计",
+      "margin": "利润率"
+    },
+    "help": {
+      "avgPurchaseCost": "仅统计本期间已售出单位的平均成本；仍在库存中的不计入。",
+      "profit": "利润按实收净额（扣除销售手续费后）计算，所以平均售价减去平均成本可能大于平均利润。",
+      "margin": "利润合计除以已售单位的总成本。成本为零时显示 —。"
+    }
   },
   "history": {
     "heading": "物品历史",

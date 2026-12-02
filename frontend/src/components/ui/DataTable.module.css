@@ -71,6 +71,7 @@
 
 /* Linhas: hover e tom (o texto da linha continua sendo a fonte do significado). O tom é 70% do fundo suave: o texto apagado (--muted) precisa manter 4,5:1 sobre ele no tema escuro. */
 .table tr[data-row-id]:hover > td { background: var(--surface-2); }
+.table tr[data-clickable] { cursor: pointer; }
 .table tr[data-tone='stuck'] > td { background: color-mix(in srgb, var(--stuck-soft) 70%, transparent); }
 .table tr[data-tone='lock'] > td { background: color-mix(in srgb, var(--lock-soft) 70%, transparent); }
 .table tr[data-open] > td { border-bottom-color: transparent; }

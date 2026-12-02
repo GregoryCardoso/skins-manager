@@ -18,7 +18,12 @@ export const queryKeys = {
     retroSource: (id: number) => ['items', 'retroSource', id] as const,
     retroTarget: (id: number) => ['items', 'retroTarget', id] as const,
   },
-  sales: { all: ['sales'] as const, list: (query: unknown) => ['sales', query] as const },
+  sales: {
+    all: ['sales'] as const,
+    list: (query: unknown) => ['sales', query] as const,
+    // Estatísticas por item (14.2): sob o prefixo `sales`, então toda invalidação das vendas as recarrega.
+    stats: (query: unknown) => ['sales', 'stats', query] as const,
+  },
   // `feePreview`: exemplo da taxa do formulário de loja (12.8), sob o prefixo `stores`.
   stores: { all: ['stores'] as const, feePreview: (params: unknown) => ['stores', 'feePreview', params] as const },
   // Prévia da troca da moeda de conversão (11.3): sob o prefixo `settings`.

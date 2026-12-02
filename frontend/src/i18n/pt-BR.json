@@ -40,7 +40,8 @@
       "one": "{count} para conferir",
       "other": "{count} para conferir"
     },
-    "countMax": "{count}+"
+    "countMax": "{count}+",
+    "stats": "Estatísticas"
   },
   "layout": {
     "skipToContent": "Pular para o conteúdo",
@@ -1065,6 +1066,36 @@
     },
     "usdNote": "Valores em US$, pela cotação gravada em cada venda.",
     "profitTitle": "Líquido {net}, menos custo {cost}"
+  },
+  "stats": {
+    "title": "Estatísticas",
+    "itemCount": {
+      "one": "{count} item vendido",
+      "other": "{count} itens vendidos"
+    },
+    "loadError": "Não foi possível carregar as estatísticas ({reason}). Tente de novo.",
+    "emptyTitle": "Nenhuma venda para analisar",
+    "empty": "Registre vendas para ver as estatísticas por item.",
+    "caption": "Estatísticas de vendas por item",
+    "openHistory": "Abrir o histórico de {name}",
+    "historyScope": "Todo o período e todas as lojas, sem considerar os filtros.",
+    "fxTopic": "Cotação gravada",
+    "noTurnover": "Vendido do holding (sem giro)",
+    "offSale": "{count} do holding (sem giro)",
+    "columns": {
+      "soldCount": "Vendidos",
+      "avgDaysToSell": "Tempo médio até vender",
+      "avgSalePrice": "Preço médio de venda",
+      "avgPurchaseCost": "Custo médio",
+      "avgProfit": "Lucro médio",
+      "totalProfit": "Lucro total",
+      "margin": "Margem"
+    },
+    "help": {
+      "avgPurchaseCost": "Custo médio só das unidades vendidas neste período; o que ainda está em estoque não conta.",
+      "profit": "O lucro usa o líquido recebido (depois da taxa de venda), por isso o preço médio menos o custo médio pode ser maior que o lucro médio.",
+      "margin": "Lucro total dividido pelo custo total das unidades vendidas. Aparece — quando o custo é zero."
+    }
   },
   "history": {
     "heading": "Histórico do item",

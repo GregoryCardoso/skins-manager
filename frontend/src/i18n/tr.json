@@ -40,7 +40,8 @@
       "one": "{count} incelenecek",
       "other": "{count} incelenecek"
     },
-    "countMax": "{count}+"
+    "countMax": "{count}+",
+    "stats": "İstatistikler"
   },
   "layout": {
     "skipToContent": "İçeriğe geç",
@@ -1065,6 +1066,36 @@
     },
     "usdNote": "Tutarlar US$ cinsindendir; her satışta kaydedilen kur kullanılır.",
     "profitTitle": "Net {net}, eksi maliyet {cost}"
+  },
+  "stats": {
+    "title": "İstatistikler",
+    "itemCount": {
+      "one": "{count} eşya satıldı",
+      "other": "{count} eşya satıldı"
+    },
+    "loadError": "İstatistikler yüklenemedi ({reason}). Tekrar deneyin.",
+    "emptyTitle": "İncelenecek satış yok",
+    "empty": "Eşya başına istatistikleri görmek için satış kaydedin.",
+    "caption": "Eşya başına satış istatistikleri",
+    "openHistory": "{name} geçmişini aç",
+    "historyScope": "Tüm dönem ve tüm mağazalar, filtrelerden bağımsız.",
+    "fxTopic": "Kayıtlı kur",
+    "noTurnover": "Holding'den satıldı (devirsiz)",
+    "offSale": "{count} adet Holding'den (devirsiz)",
+    "columns": {
+      "soldCount": "Satılan",
+      "avgDaysToSell": "Ort. satış süresi",
+      "avgSalePrice": "Ort. satış fiyatı",
+      "avgPurchaseCost": "Ort. maliyet",
+      "avgProfit": "Ort. kâr",
+      "totalProfit": "Toplam kâr",
+      "margin": "Marj"
+    },
+    "help": {
+      "avgPurchaseCost": "Yalnızca bu dönemde satılan birimlerin ortalama maliyeti; hâlâ stokta olanlar sayılmaz.",
+      "profit": "Kâr, alınan net tutarı (satış ücretinden sonra) kullanır; bu yüzden ortalama fiyat eksi ortalama maliyet, ortalama kârdan büyük olabilir.",
+      "margin": "Toplam kârın, satılan birimlerin toplam maliyetine bölünmesi. Maliyet sıfırsa — gösterilir."
+    }
   },
   "history": {
     "heading": "Eşya geçmişi",

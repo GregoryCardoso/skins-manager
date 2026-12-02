@@ -40,7 +40,8 @@
       "one": "{count} to review",
       "other": "{count} to review"
     },
-    "countMax": "{count}+"
+    "countMax": "{count}+",
+    "stats": "Statistics"
   },
   "layout": {
     "skipToContent": "Skip to content",
@@ -1065,6 +1066,36 @@
     },
     "usdNote": "Amounts in US$, using the rate recorded on each sale.",
     "profitTitle": "Net {net}, minus cost {cost}"
+  },
+  "stats": {
+    "title": "Statistics",
+    "itemCount": {
+      "one": "{count} item sold",
+      "other": "{count} items sold"
+    },
+    "loadError": "Could not load the statistics ({reason}). Try again.",
+    "emptyTitle": "No sales to analyze",
+    "empty": "Record sales to see the statistics per item.",
+    "caption": "Sales statistics per item",
+    "openHistory": "Open the history of {name}",
+    "historyScope": "All time and all stores, regardless of the filters.",
+    "fxTopic": "Recorded exchange rate",
+    "noTurnover": "Sold from holding (no turnover)",
+    "offSale": "{count} from holding (no turnover)",
+    "columns": {
+      "soldCount": "Sold",
+      "avgDaysToSell": "Avg. time to sell",
+      "avgSalePrice": "Avg. sale price",
+      "avgPurchaseCost": "Avg. cost",
+      "avgProfit": "Avg. profit",
+      "totalProfit": "Total profit",
+      "margin": "Margin"
+    },
+    "help": {
+      "avgPurchaseCost": "Average cost of the units sold in this period only; items still in stock are not counted.",
+      "profit": "Profit uses the net received (after the sale fee), so the average price minus the average cost can be higher than the average profit.",
+      "margin": "Total profit divided by the total cost of the units sold. Shown as — when the cost is zero."
+    }
   },
   "history": {
     "heading": "Item history",

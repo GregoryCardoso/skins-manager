@@ -40,7 +40,8 @@
       "one": "{count} por revisar",
       "other": "{count} por revisar"
     },
-    "countMax": "{count}+"
+    "countMax": "{count}+",
+    "stats": "Estadísticas"
   },
   "layout": {
     "skipToContent": "Saltar al contenido",
@@ -1065,6 +1066,36 @@
     },
     "usdNote": "Montos en US$, con el tipo de cambio registrado en cada venta.",
     "profitTitle": "Neto {net}, menos costo {cost}"
+  },
+  "stats": {
+    "title": "Estadísticas",
+    "itemCount": {
+      "one": "{count} ítem vendido",
+      "other": "{count} ítems vendidos"
+    },
+    "loadError": "No se pudieron cargar las estadísticas ({reason}). Inténtalo de nuevo.",
+    "emptyTitle": "No hay ventas que analizar",
+    "empty": "Registra ventas para ver las estadísticas por ítem.",
+    "caption": "Estadísticas de ventas por ítem",
+    "openHistory": "Abrir el historial de {name}",
+    "historyScope": "Todo el período y todas las tiendas, sin importar los filtros.",
+    "fxTopic": "Tipo de cambio registrado",
+    "noTurnover": "Vendido desde el holding (sin rotación)",
+    "offSale": "{count} del holding (sin rotación)",
+    "columns": {
+      "soldCount": "Vendidos",
+      "avgDaysToSell": "Tiempo medio hasta vender",
+      "avgSalePrice": "Precio medio de venta",
+      "avgPurchaseCost": "Costo promedio",
+      "avgProfit": "Ganancia promedio",
+      "totalProfit": "Ganancia total",
+      "margin": "Margen"
+    },
+    "help": {
+      "avgPurchaseCost": "Costo promedio solo de las unidades vendidas en este período; lo que sigue en stock no cuenta.",
+      "profit": "La ganancia usa el neto recibido (después de la comisión de venta), por eso el precio medio menos el costo promedio puede ser mayor que la ganancia promedio.",
+      "margin": "Ganancia total dividida entre el costo total de las unidades vendidas. Aparece — cuando el costo es cero."
+    }
   },
   "history": {
     "heading": "Historial del ítem",

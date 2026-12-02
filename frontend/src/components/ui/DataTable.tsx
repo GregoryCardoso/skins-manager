@@ -84,6 +84,8 @@ export interface DataTableProps<R> {
   stickyHeader?: boolean;
   // Rodapé dentro do cartão (por exemplo, a legenda da régua de giro).
   footer?: ReactNode;
+  // Clique na linha (mouse). Cliques em botões, links e campos da própria linha não contam: a ação por teclado fica num botão da linha.
+  onRowClick?: (row: R) => void;
   // Larguras da tabela (px) abaixo das quais somem as colunas de prioridade 2 e 3 (padrão: 720 e 960).
   hideAt?: HideAt;
   className?: string;
@@ -182,6 +184,7 @@ export default function DataTable<R>({
   empty,
   stickyHeader = false,
   footer,
+  onRowClick,
   hideAt,
   className,
 }: DataTableProps<R>) {
@@ -349,7 +352,10 @@ export default function DataTable<R>({
               const groupId = `${uid}-row-${rowIndex}`;
               return (
                 <tbody key={id} id={groupId}>
-                  <tr data-row-id={id} data-tone={tone} data-open={open || undefined} aria-current={highlightedId === id ? 'true' : undefined} data-selected={selection?.selectedIds.has(id) || undefined}>
+                  <tr data-row-id={id} data-tone={tone} data-open={open || undefined} aria-current={highlightedId === id ? 'true' : undefined} data-selected={selection?.selectedIds.has(id) || undefined}
+                    data-clickable={onRowClick ? true : undefined}
+                    onClick={onRowClick ? (event) => { if (!(event.target as HTMLElement).closest('button, a, input, select, textarea, [role="button"]')) onRowClick(row); } : undefined}
+                  >
                     {hasExpander && (
                       <td className={styles.utility}>
                         {expandableRow && (

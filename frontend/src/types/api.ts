@@ -720,6 +720,62 @@ export interface SalesQuery {
   order: 'asc' | 'desc';
 }
 
+// --- Estatísticas de vendas por item (14.1, 2.7.1) ---
+
+export type SalesStatsSortBy =
+  | 'soldCount' | 'avgDaysToSell' | 'avgSalePrice' | 'avgPurchaseCost' | 'avgProfit' | 'totalProfit' | 'margin';
+
+export interface SalesStatsQuery {
+  saleStoreId?: number;
+  soldFrom?: string;
+  soldTo?: string;
+  sortBy: SalesStatsSortBy;
+  order: 'asc' | 'desc';
+}
+
+export interface SalesStatsGroup {
+  key: string;
+  name: string;
+  category: ItemView['category'];
+  variant: ItemView['variant'];
+  exterior: ItemView['exterior'];
+  phase: string | null;
+  catalog: CatalogSummary | null;
+  soldCount: number;
+  // Vendas feitas do holding (sem giro) e vendas que usaram cotação gravada.
+  soldOffSaleCount: number;
+  soldWithFxCount: number;
+  avgDaysToSell: number | null;
+  avgSalePriceUsdCents: number;
+  avgPurchaseCostUsdCents: number;
+  avgProfitUsdCents: number;
+  totalSalePriceUsdCents: number;
+  totalNetReceivedUsdCents: number;
+  totalPurchaseCostUsdCents: number;
+  totalProfitUsdCents: number;
+  // Lucro total ÷ custo total, em % com uma casa; nulo com custo total 0.
+  marginPercent: number | null;
+  approx: { avgSalePrice: number | null; avgPurchaseCost: number | null; avgProfit: number | null; totalProfit: number | null };
+  // Histórico agregado de todo o período e de todas as lojas (2.7).
+  history: ItemStats | null;
+}
+
+export interface SalesStats {
+  groups: SalesStatsGroup[];
+  summary: SalesSummary;
+  meta: {
+    groupCount: number;
+    soldCount: number;
+    sortBy: SalesStatsSortBy;
+    order: 'asc' | 'desc';
+    saleStoreId: number | null;
+    soldFrom: string | null;
+    soldTo: string | null;
+    approxCurrency: string;
+    generatedAt: string;
+  };
+}
+
 export type SaleFeeType = 'DEDUCTED' | 'ADDED';
 
 export type SaleFeeRounding = 'CEIL' | 'ROUND' | 'FLOOR';

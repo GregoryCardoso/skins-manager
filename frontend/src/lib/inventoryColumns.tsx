@@ -41,7 +41,7 @@ export interface GroupColumnsDeps {
   showMarket: boolean;
 }
 
-function imageColumn<R extends { category: ItemView['category']; catalog?: ItemView['catalog'] }>(header: string): Column<R> {
+export function imageColumn<R extends { category: ItemView['category']; catalog?: ItemView['catalog'] }>(header: string): Column<R> {
   return {
     id: 'image',
     header,

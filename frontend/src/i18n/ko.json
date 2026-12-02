@@ -38,7 +38,8 @@
     "reviewCount": {
       "other": "확인 필요 {count}건"
     },
-    "countMax": "{count}+"
+    "countMax": "{count}+",
+    "stats": "통계"
   },
   "layout": {
     "skipToContent": "본문으로 건너뛰기",
@@ -1053,6 +1054,35 @@
     },
     "usdNote": "금액은 US$이며, 각 판매에 기록된 환율을 사용해요.",
     "profitTitle": "순액 {net}, 비용 {cost} 제외"
+  },
+  "stats": {
+    "title": "통계",
+    "itemCount": {
+      "other": "판매한 아이템 {count}종"
+    },
+    "loadError": "통계를 불러오지 못했어요 ({reason}). 다시 시도해 주세요.",
+    "emptyTitle": "분석할 판매가 없습니다",
+    "empty": "판매를 기록하면 아이템별 통계를 볼 수 있어요.",
+    "caption": "아이템별 판매 통계",
+    "openHistory": "{name} 기록 열기",
+    "historyScope": "필터와 관계없이 전체 기간, 모든 상점의 기록입니다.",
+    "fxTopic": "기록된 환율",
+    "noTurnover": "holding에서 판매함 (회전 없음)",
+    "offSale": "holding에서 {count}건 (회전 없음)",
+    "columns": {
+      "soldCount": "판매 수량",
+      "avgDaysToSell": "평균 판매까지 걸린 기간",
+      "avgSalePrice": "평균 판매 가격",
+      "avgPurchaseCost": "평균 비용",
+      "avgProfit": "평균 수익",
+      "totalProfit": "총 수익",
+      "margin": "수익률"
+    },
+    "help": {
+      "avgPurchaseCost": "이 기간에 판매한 수량만의 평균 비용입니다. 아직 재고에 있는 것은 포함되지 않아요.",
+      "profit": "수익은 실수령액(판매 수수료를 뺀 금액)으로 계산하므로, 평균 가격에서 평균 비용을 뺀 값이 평균 수익보다 클 수 있어요.",
+      "margin": "총 수익을 판매한 수량의 총 비용으로 나눈 값입니다. 비용이 0이면 — 로 표시돼요."
+    }
   },
   "history": {
     "heading": "아이템 기록",

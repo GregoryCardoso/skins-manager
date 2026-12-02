@@ -3,8 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useT, useTLoose } from '@/i18n/I18nProvider';
 import {
-  SALES_PERIODS, SALES_SORT_OPTIONS, hasActiveSalesFilters, parseDayString,
-  type SalesFilters as Filters, type SalesPeriod,
+  SALES_PERIODS, SALES_SORT_OPTIONS, hasActiveSalesRange, parseDayString,
+  type SalesFilters as ListFilters, type SalesPeriod, type SalesRangeFilters,
 } from '@/lib/salesQuery';
 import type { Store } from '@/types/api';
 import Button from './ui/Button';
@@ -12,18 +12,23 @@ import Select from './ui/Select';
 import TextField from './ui/TextField';
 import styles from './sales.module.css';
 
-interface Props {
-  filters: Filters;
+interface Props<F extends SalesRangeFilters> {
+  // Qualquer filtro que contenha o recorte (loja e período); os campos extras são preservados ao mudar.
+  filters: F;
   stores: Store[];
   loading: boolean;
-  onChange: (next: Filters) => void;
+  // Sem o seletor de ordenação da lista de vendas (a página Estatísticas ordena pelos cabeçalhos). Padrão: mostra.
+  showSort?: boolean;
+  onChange: (next: F) => void;
   onClear: () => void;
   onRefresh: () => void;
 }
 
-export default function SalesFilters({ filters, stores, loading, onChange, onClear, onRefresh }: Props) {
+export default function SalesFilters<F extends SalesRangeFilters = ListFilters>({ filters, stores, loading, showSort = true, onChange, onClear, onRefresh }: Props<F>) {
   const t = useT();
   const tLoose = useTLoose();
+  // Só lido com `showSort` (a página de vendas, que sempre tem `sort` e `order`).
+  const listFilters = filters as unknown as ListFilters;
 
   // Datas do período personalizado: rascunho local; só intervalos válidos vão para a URL.
   const [draftFrom, setDraftFrom] = useState(filters.from ?? '');
@@ -67,17 +72,19 @@ export default function SalesFilters({ filters, stores, loading, onChange, onCle
           <TextField label={t('salesFilters.to')} type="date" value={draftTo} onChange={(value) => changeDate('to', value)} error={invalidRange ? t('salesFilters.invalidRange') : null} />
         </>
       )}
-      <Select
-        label={t('salesFilters.sort')}
-        value={`${filters.sort}:${filters.order}`}
-        onChange={(value) => {
-          const option = SALES_SORT_OPTIONS.find((o) => o.value === value);
-          if (option) onChange({ ...filters, sort: option.sort, order: option.order });
-        }}
-        options={SALES_SORT_OPTIONS.map((o) => ({ value: o.value, label: tLoose(o.key) }))}
-      />
+      {showSort && (
+        <Select
+          label={t('salesFilters.sort')}
+          value={`${listFilters.sort}:${listFilters.order}`}
+          onChange={(value) => {
+            const option = SALES_SORT_OPTIONS.find((o) => o.value === value);
+            if (option) onChange({ ...filters, sort: option.sort, order: option.order });
+          }}
+          options={SALES_SORT_OPTIONS.map((o) => ({ value: o.value, label: tLoose(o.key) }))}
+        />
+      )}
       <div className={styles.filterActions}>
-        {hasActiveSalesFilters(filters) && (
+        {hasActiveSalesRange(filters) && (
           <Button size="sm" variant="ghost" onClick={onClear}>{t('sales.clearFilters')}</Button>
         )}
         <Button icon="refresh" loading={loading} onClick={onRefresh}>{t('sales.refresh')}</Button>

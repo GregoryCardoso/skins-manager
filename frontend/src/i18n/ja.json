@@ -38,7 +38,8 @@
     "reviewCount": {
       "other": "要確認{count}件"
     },
-    "countMax": "{count}+"
+    "countMax": "{count}+",
+    "stats": "統計"
   },
   "layout": {
     "skipToContent": "コンテンツへスキップ",
@@ -1053,6 +1054,35 @@
     },
     "usdNote": "金額はUS$で、各販売時に記録したレートを使っています。",
     "profitTitle": "純額{net}から原価{cost}を引いた額"
+  },
+  "stats": {
+    "title": "統計",
+    "itemCount": {
+      "other": "販売したアイテム {count}種類"
+    },
+    "loadError": "統計を読み込めませんでした（{reason}）。もう一度お試しください。",
+    "emptyTitle": "分析できる販売がありません",
+    "empty": "販売を記録すると、アイテムごとの統計が表示されます。",
+    "caption": "アイテム別の販売統計",
+    "openHistory": "{name} の履歴を開く",
+    "historyScope": "期間とストアのフィルターに関係なく、全期間・全ストアの履歴です。",
+    "fxTopic": "記録された為替レート",
+    "noTurnover": "Holdingから販売（回転なし）",
+    "offSale": "Holdingから {count}件（回転なし）",
+    "columns": {
+      "soldCount": "販売数",
+      "avgDaysToSell": "平均販売日数",
+      "avgSalePrice": "平均販売価格",
+      "avgPurchaseCost": "平均原価",
+      "avgProfit": "平均利益",
+      "totalProfit": "利益合計",
+      "margin": "利益率"
+    },
+    "help": {
+      "avgPurchaseCost": "この期間に販売した分だけの平均原価です。在庫に残っているものは含まれません。",
+      "profit": "利益は受取純額（販売手数料の差引後）で計算するため、平均価格から平均原価を引いた額が平均利益より大きくなることがあります。",
+      "margin": "利益合計を、販売した分の原価合計で割った値です。原価が0のときは — と表示されます。"
+    }
   },
   "history": {
     "heading": "アイテムの履歴",

@@ -44,7 +44,8 @@
       "many": "{count} do sprawdzenia",
       "other": "{count} do sprawdzenia"
     },
-    "countMax": "{count}+"
+    "countMax": "{count}+",
+    "stats": "Statystyki"
   },
   "layout": {
     "skipToContent": "Przejdź do treści",
@@ -1089,6 +1090,38 @@
     },
     "usdNote": "Kwoty w US$, według kursu zapisanego przy każdej sprzedaży.",
     "profitTitle": "Netto {net}, minus koszt {cost}"
+  },
+  "stats": {
+    "title": "Statystyki",
+    "itemCount": {
+      "one": "{count} sprzedany przedmiot",
+      "few": "{count} sprzedane przedmioty",
+      "many": "{count} sprzedanych przedmiotów",
+      "other": "{count} sprzedanego przedmiotu"
+    },
+    "loadError": "Nie udało się wczytać statystyk ({reason}). Spróbuj ponownie.",
+    "emptyTitle": "Brak sprzedaży do analizy",
+    "empty": "Dodaj sprzedaże, aby zobaczyć statystyki według przedmiotów.",
+    "caption": "Statystyki sprzedaży według przedmiotów",
+    "openHistory": "Otwórz historię: {name}",
+    "historyScope": "Cały okres i wszystkie sklepy, niezależnie od filtrów.",
+    "fxTopic": "Zapisany kurs",
+    "noTurnover": "Sprzedane z holdingu (bez rotacji)",
+    "offSale": "{count} z holdingu (bez rotacji)",
+    "columns": {
+      "soldCount": "Sprzedane",
+      "avgDaysToSell": "Średni czas sprzedaży",
+      "avgSalePrice": "Średnia cena sprzedaży",
+      "avgPurchaseCost": "Średni koszt",
+      "avgProfit": "Średni zysk",
+      "totalProfit": "Zysk łącznie",
+      "margin": "Marża"
+    },
+    "help": {
+      "avgPurchaseCost": "Średni koszt tylko sztuk sprzedanych w tym okresie; to, co zostało w magazynie, się nie liczy.",
+      "profit": "Zysk liczy się od kwoty netto (po prowizji od sprzedaży), więc średnia cena minus średni koszt może być wyższa niż średni zysk.",
+      "margin": "Zysk łącznie podzielony przez łączny koszt sprzedanych sztuk. Pokazuje —, gdy koszt wynosi zero."
+    }
   },
   "history": {
     "heading": "Historia przedmiotu",

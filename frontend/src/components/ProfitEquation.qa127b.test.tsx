@@ -50,7 +50,7 @@ describe('ProfitEquation (QA 12.7b): a tela só mostra o que a API manda', () =>
   test('cotação recente: o relógio de "cotação velha" não aparece', () => {
     const now = new Date().toISOString();
     const base = makeProfit().fx;
-    const fresh = makeProfit({ fx: { ...base, quotedAt: now, display: { ...base.display, quotedAt: now } } });
+    const fresh = makeProfit({ fx: { ...base, quotedAt: now, display: { ...base.display!, quotedAt: now } } });
     renderUi(<ProfitEquation data={fresh} />);
     expect(within(rowOf('Real profit')).queryByRole('button', { name: /exchange rate may be outdated/i })).toBeNull();
   });

@@ -42,17 +42,18 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('SideNav: itens e rota ativa', () => {
-  test('tem os cinco itens e Configurações, com Importações presente', () => {
+  test('tem os seis itens e Configurações, com Importações presente', () => {
     renderNav();
     expect(screen.getByRole('navigation', { name: 'Main navigation' })).toBeInTheDocument();
-    const hrefs = ['Inventory', 'Sales', 'Real profit', 'Stores', 'Imports', 'Settings'].map((name) => (screen.getByRole('link', { name }).getAttribute('href') ?? '').replace(/(.)\/$/, '$1'));
+    const hrefs = ['Inventory', 'Sales', 'Statistics', 'Real profit', 'Stores', 'Imports', 'Settings'].map((name) => (screen.getByRole('link', { name }).getAttribute('href') ?? '').replace(/(.)\/$/, '$1'));
     // O next/link do teste não aplica o trailingSlash do next.config; a barra final é conferida em routes.test.ts.
-    expect(hrefs).toEqual(['/', '/sales', '/profit', '/stores', '/imports', '/settings']);
+    expect(hrefs).toEqual(['/', '/sales', '/stats', '/profit', '/stores', '/imports', '/settings']);
   });
 
   test.each([
     ['/', 'Inventory'],
     ['/sales/', 'Sales'],
+    ['/stats/', 'Statistics'],
     ['/profit', 'Real profit'],
     ['/stores/', 'Stores'],
     ['/imports/', 'Imports'],
@@ -72,8 +73,8 @@ describe('SideNav: itens e rota ativa', () => {
   });
 
   test.each([
-    ['de', ['Inventar', 'Verkäufe', 'Echter Gewinn', 'Shops', 'Importe', 'Einstellungen']],
-    ['ja', ['インベントリ', '販売', '実利益', 'ストア', 'インポート', '設定']],
+    ['de', ['Inventar', 'Verkäufe', 'Statistik', 'Echter Gewinn', 'Shops', 'Importe', 'Einstellungen']],
+    ['ja', ['インベントリ', '販売', '統計', '実利益', 'ストア', 'インポート', '設定']],
   ] as const)('os nomes vêm do idioma (%s)', async (language, names) => {
     const messages = await loadMessages(language);
     renderNav({}, { language, messages });

@@ -3,6 +3,9 @@
 
 .itemCell { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
 .name { font-weight: var(--fw-bold); overflow-wrap: anywhere; }
+/* Nome que abre o histórico (Estatísticas): botão sem moldura, com o texto do nome. */
+.nameButton { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.nameButton:hover .name { text-decoration: underline; }
 .english { color: var(--muted); font-size: var(--fs-xs); overflow-wrap: anywhere; }
 .details { color: var(--muted); font-size: var(--fs-sm); overflow-wrap: anywhere; }
 .badges { display: flex; flex-wrap: wrap; gap: var(--space-1); }
