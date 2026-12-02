@@ -23,6 +23,29 @@ const usesRecordedFx = (item) => notUsd(item.saleCurrency) || notUsd(item.purcha
 
 const mean = (values) => values.reduce((acc, v) => acc + v, 0) / values.length;
 
+// Métricas das unidades vendidas (2.7 e 2.7.1): contagens, tempo médio (sem as vendas SEM_GIRO, D263), preço e lucro médios em USD.
+// Compartilhado por `computeStats` e pelas estatísticas de vendas (salesStatsService). `sold`: só unidades VENDIDO.
+function summarizeSoldUnits(sold, { costIndex = EMPTY_COST_INDEX } = {}) {
+  const soldWithFxCount = sold.filter(usesRecordedFx).length;
+  if (sold.length === 0) {
+    return { soldCount: 0, soldOffSaleCount: 0, soldWithFxCount, avgDaysToSell: null, avgSalePriceUsdCents: null, avgProfitUsdCents: null };
+  }
+  const profitOf = (item) => computeSaleProfitUsdCents(item, { inheritedUsdCents: costIndex.inheritedUsdCents(item) });
+  // Vendas feitas fora de venda não têm giro e ficam fora do tempo médio (D263).
+  const withTurnover = sold.filter((item) => !soldWhileOffSale(item));
+  return {
+    soldCount: sold.length,
+    soldOffSaleCount: sold.length - withTurnover.length,
+    soldWithFxCount,
+    avgDaysToSell: withTurnover.length ? Math.round(mean(withTurnover.map((item) => turnaroundDaysOf(item))) * 10) / 10 : null,
+    avgSalePriceUsdCents: roundCents(
+      mean(sold.map((item) => toUsdCents(item.salePriceCents, item.saleCurrency, item.fxRateAtSale, 'ROUND'))),
+      'ROUND'
+    ),
+    avgProfitUsdCents: roundCents(mean(sold.map(profitOf)), 'ROUND'),
+  };
+}
+
 // `costIndex`: custo efetivo (D362). As unidades consumidas (CONSUMIDO) não contam como unidade nem como venda: só no `consumedCount`.
 function computeStats(allItems, { costIndex = EMPTY_COST_INDEX } = {}) {
   const items = allItems.filter((item) => item.status !== 'CONSUMIDO');
@@ -33,8 +56,8 @@ function computeStats(allItems, { costIndex = EMPTY_COST_INDEX } = {}) {
   const lossUsdCents = lostItems.reduce((acc, item) => acc + costIndex.effectiveUsdCents(item), 0);
   const sold = items.filter((item) => item.status === 'VENDIDO');
   const unitCount = items.length;
-  const soldWithFxCount = sold.filter(usesRecordedFx).length;
-  const profitOf = (item) => computeSaleProfitUsdCents(item, { inheritedUsdCents: costIndex.inheritedUsdCents(item) });
+  const soldSummary = summarizeSoldUnits(sold, { costIndex });
+  const { soldWithFxCount } = soldSummary;
   const empty = {
     unitCount,
     consumedCount,
@@ -52,8 +75,6 @@ function computeStats(allItems, { costIndex = EMPTY_COST_INDEX } = {}) {
     ? roundCents(mean(items.map((item) => costIndex.effectiveUsdCents(item))), 'ROUND')
     : null;
   if (sold.length === 0) return { ...empty, avgPurchaseCostUsdCents };
-  // Vendas feitas fora de venda não têm giro e ficam fora do tempo médio (D263).
-  const withTurnover = sold.filter((item) => !soldWhileOffSale(item));
 
   return {
     unitCount,
@@ -61,15 +82,12 @@ function computeStats(allItems, { costIndex = EMPTY_COST_INDEX } = {}) {
     lossCount,
     lossUsdCents,
     soldWithFxCount,
-    soldCount: sold.length,
-    soldOffSaleCount: sold.length - withTurnover.length,
-    avgDaysToSell: withTurnover.length ? Math.round(mean(withTurnover.map((item) => turnaroundDaysOf(item))) * 10) / 10 : null,
+    soldCount: soldSummary.soldCount,
+    soldOffSaleCount: soldSummary.soldOffSaleCount,
+    avgDaysToSell: soldSummary.avgDaysToSell,
     avgPurchaseCostUsdCents,
-    avgSalePriceUsdCents: roundCents(
-      mean(sold.map((item) => toUsdCents(item.salePriceCents, item.saleCurrency, item.fxRateAtSale, 'ROUND'))),
-      'ROUND'
-    ),
-    avgProfitUsdCents: roundCents(mean(sold.map(profitOf)), 'ROUND'),
+    avgSalePriceUsdCents: soldSummary.avgSalePriceUsdCents,
+    avgProfitUsdCents: soldSummary.avgProfitUsdCents,
   };
 }
 
@@ -119,4 +137,4 @@ function computeSalesSummary(items, { fx = null, costIndex = EMPTY_COST_INDEX } 
   };
 }
 
-module.exports = { normalizeName, buildStatsKey, computeStats, buildStatsIndex, computeSalesSummary };
+module.exports = { normalizeName, buildStatsKey, summarizeSoldUnits, computeStats, buildStatsIndex, computeSalesSummary };

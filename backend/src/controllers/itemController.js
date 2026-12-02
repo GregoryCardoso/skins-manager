@@ -15,6 +15,10 @@ function sales(req, res) {
   ok(res, itemService.listSales(req.validatedQuery, ctx(req)));
 }
 
+function salesStats(req, res) {
+  ok(res, itemService.listSalesStats(req.validatedQuery, ctx(req)));
+}
+
 function stats(req, res) {
   ok(res, itemService.getItemStats(req.validatedQuery));
 }
@@ -64,4 +68,4 @@ function bulkForSale(req, res) {
   ok(res, itemService.bulkMarkForSale(req.body, ctx(req)));
 }
 
-module.exports = { list, groups, sales, stats, getById, create, update, remove, sell, unsell, unsellPreview, offSale, forSale, bulkOffSale, bulkForSale };
+module.exports = { list, groups, sales, salesStats, stats, getById, create, update, remove, sell, unsell, unsellPreview, offSale, forSale, bulkOffSale, bulkForSale };

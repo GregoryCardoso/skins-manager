@@ -29,6 +29,7 @@ const { minPricesForItem, resolveSaleNet } = require('./pricingService');
 const { computeSaleProfitUsdCents, buildSaleInfo } = require('./profitService');
 const { buildStatsIndex, buildStatsKey, computeStats, computeSalesSummary } = require('./itemStatsService');
 const { groupByStatsKey, summarizeGroupCost, summarizeStockStates, countStagnant, pickUnitsForSaleState } = require('./inventoryGroupService');
+const { buildSalesStatsGroups, sortSalesStatsGroups } = require('./salesStatsService');
 const { getStoreOrFail } = require('./storeService');
 const { buildUnsellEffect } = require('./storeBalanceService');
 const { normalizeInventorySearch, matchesInventorySearch, buildPosition } = require('./inventoryPositionService');
@@ -725,12 +726,17 @@ function listItemGroups(query = {}, { now = new Date(), thresholds = getAgingThr
   };
 }
 
+// Vendas do recorte (loja de venda e período em dias de São Paulo), usado pela lista e pelas estatísticas para nunca divergirem (D382).
+function selectSoldInRange(all, query) {
+  let items = all.filter((i) => i.status === 'VENDIDO');
+  if (!isNil(query.saleStoreId)) items = items.filter((i) => i.saleStoreId === query.saleStoreId);
+  return filterSoldInPeriod(items, { soldFrom: query.soldFrom, soldTo: query.soldTo });
+}
+
 // Vendas (D124/D127): lista filtrada/ordenada + resumo sobre o mesmo conjunto. Estatísticas usam todos os itens.
 function listSales(query = {}, { now = new Date(), thresholds = getAgingThresholds() } = {}) {
   const { items: all, stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, operationContext, stockKeys } = loadContext(now, { withValuation: false });
-  let items = all.filter((i) => i.status === 'VENDIDO');
-  if (!isNil(query.saleStoreId)) items = items.filter((i) => i.saleStoreId === query.saleStoreId);
-  items = filterSoldInPeriod(items, { soldFrom: query.soldFrom, soldTo: query.soldTo });
+  let items = selectSoldInRange(all, query);
   const sortKey = query.sortBy ?? 'soldAt';
   if (sortKey === 'turnaround') items = sortByTurnaround(items, query.order ?? 'asc');
   else items = sortBySoldAt(items, query.order ?? 'desc');
@@ -745,6 +751,36 @@ function listSales(query = {}, { now = new Date(), thresholds = getAgingThreshol
       generatedAt: now.toISOString(),
       soldFrom: query.soldFrom ?? null,
       soldTo: query.soldTo ?? null,
+    },
+  };
+}
+
+// Estatísticas de vendas por item (Revisão 37, 2.7.1, D381/D382): mesmo recorte da `listSales`, agrupado pela chave do itemStats.
+function listSalesStats(query = {}, { now = new Date() } = {}) {
+  const { items: all, settings, statsIndex, catalogById, operationContext } = loadContext(now, { withValuation: false });
+  const fx = fxFromSettings(settings);
+  const sold = selectSoldInRange(all, query);
+  const sortBy = query.sortBy ?? 'soldCount';
+  const order = query.order ?? 'desc';
+  const groups = sortSalesStatsGroups(
+    buildSalesStatsGroups(sold, { costIndex: operationContext.costIndex, fx, catalogById, statsIndex, toCatalog: toCatalogSummary }),
+    sortBy,
+    order
+  );
+  const summary = computeSalesSummary(sold, { fx, costIndex: operationContext.costIndex });
+  return {
+    groups,
+    summary,
+    meta: {
+      groupCount: groups.length,
+      soldCount: sold.length,
+      sortBy,
+      order,
+      saleStoreId: query.saleStoreId ?? null,
+      soldFrom: query.soldFrom ?? null,
+      soldTo: query.soldTo ?? null,
+      approxCurrency: summary.approxCurrency,
+      generatedAt: now.toISOString(),
     },
   };
 }
@@ -1025,6 +1061,7 @@ module.exports = {
   listItems,
   listItemGroups,
   listSales,
+  listSalesStats,
   getItem,
   createItem,
   updateItem,

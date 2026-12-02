@@ -8,6 +8,8 @@ const {
   CATEGORIES, VARIANTS, EXTERIORS, isWeaponCategory, assertWeaponAttributesAllowed, isAllowedInspectLink,
 } = require('../services/itemAttributesService');
 
+const { SALES_STATS_SORT_KEYS } = require('../services/salesStatsService');
+
 // Validação de FORMA (tipos JSON, campos permitidos, query). Regras semânticas ficam nos services.
 
 const STRING = 'string';
@@ -323,8 +325,8 @@ function dayParam(q, key) {
   throw fail(`Valor inválido para ${key}.`, 'INVALID_QUERY', { field: key });
 }
 
-const validateSalesQuery = wrap((req) => {
-  const q = req.query;
+// Filtros comuns da lista de vendas e das estatísticas de vendas (D381): loja de venda e período em dias.
+function parseSalesFilterQuery(q) {
   const rawStore = queryValue(q, 'saleStoreId');
   if (rawStore !== undefined && !/^[1-9]\d{0,14}$/.test(rawStore)) {
     throw fail('Valor inválido para saleStoreId.', 'INVALID_QUERY', { field: 'saleStoreId' });
@@ -334,6 +336,24 @@ const validateSalesQuery = wrap((req) => {
   if (soldFrom !== undefined && soldTo !== undefined && soldFrom > soldTo) {
     throw fail('soldFrom não pode ser posterior a soldTo.', 'INVALID_QUERY', { field: 'soldTo' });
   }
+  return { saleStoreId: rawStore === undefined ? undefined : Number(rawStore), soldFrom, soldTo };
+}
+
+// Estatísticas de vendas por item (D381): mesmos filtros da lista; padrão soldCount/desc.
+const validateSalesStatsQuery = wrap((req) => {
+  const q = req.query;
+  const filters = parseSalesFilterQuery(q);
+  const sortBy = queryValue(q, 'sortBy', SALES_STATS_SORT_KEYS);
+  const order = queryValue(q, 'order', ['asc', 'desc']);
+  if (order !== undefined && sortBy === undefined) {
+    throw fail('order só pode ser usado junto com sortBy.', 'INVALID_QUERY', { field: 'order' });
+  }
+  req.validatedQuery = { ...filters, sortBy: sortBy ?? 'soldCount', order: order ?? 'desc' };
+});
+
+const validateSalesQuery = wrap((req) => {
+  const q = req.query;
+  const { saleStoreId, soldFrom, soldTo } = parseSalesFilterQuery(q);
   const sortBy = queryValue(q, 'sortBy', ['turnaround', 'soldAt']);
   const order = queryValue(q, 'order', ['asc', 'desc']);
   if (order !== undefined && sortBy === undefined) {
@@ -341,7 +361,7 @@ const validateSalesQuery = wrap((req) => {
   }
   const effectiveSort = sortBy ?? 'soldAt';
   req.validatedQuery = {
-    saleStoreId: rawStore === undefined ? undefined : Number(rawStore),
+    saleStoreId,
     soldFrom,
     soldTo,
     sortBy: effectiveSort,
@@ -356,6 +376,7 @@ module.exports = {
   validateGroupQuery,
   validateStatsQuery,
   validateSalesQuery,
+  validateSalesStatsQuery,
   validateCreateItemBody,
   validateUpdateItemBody,
   validateSellBody,
