@@ -12,6 +12,7 @@ import PageSkeleton from '@/components/layout/PageSkeleton';
 import Button from '@/components/ui/Button';
 import EmptyState from '@/components/ui/EmptyState';
 import ErrorState from '@/components/ui/ErrorState';
+import ListArea from '@/components/ui/ListArea';
 import PageHeader from '@/components/ui/PageHeader';
 import { errorMessageFor } from '@/i18n/errorMessage';
 import { useLocale, useT, useTLoose, useTPlural } from '@/i18n/I18nProvider';
@@ -19,7 +20,6 @@ import { queryKeys } from '@/lib/queryKeys';
 import { clearStatsRange, hasActiveStatsFilters, parseStatsFilters, toStatsApiQuery, toStatsSearchString, type StatsFilters } from '@/lib/statsQuery';
 import { listSalesStats, listStores } from '@/services/api';
 import type { SalesStatsGroup } from '@/types/api';
-import styles from '../sales/page.module.css';
 
 // Página Estatísticas (14.2, D388): vendas agrupadas por item igual, sobre um recorte (período e loja de venda) próprio, só na URL.
 function StatsView() {
@@ -93,8 +93,9 @@ function StatsView() {
       {error !== null && <ErrorState message={t('stats.loadError', { reason: errorMessageFor(error, tLoose, locale) })} onRetry={reload} retrying={loading} />}
 
       {error === null && (
-        <div className={loading && !firstLoad ? styles.dim : undefined} aria-busy={loading}>
+        <>
           {data !== null && <SalesSummary summary={data.summary} />}
+          <ListArea dim={loading && !firstLoad} busy={loading}>
           <SalesStatsTable
             groups={data?.groups ?? []}
             approxCurrency={data?.meta.approxCurrency ?? 'USD'}
@@ -105,8 +106,10 @@ function StatsView() {
             density={inventoryDensity === 'COMFORTABLE' ? 'comfortable' : 'compact'}
             loading={firstLoad}
             empty={empty}
+            fillHeight
           />
-        </div>
+          </ListArea>
+        </>
       )}
 
       {opened && <SalesStatsHistoryDialog group={opened} onClose={() => setOpened(null)} />}

@@ -82,6 +82,10 @@ export interface DataTableProps<R> {
   // Mostrado no lugar das linhas quando não há nenhuma (por exemplo, um <EmptyState>).
   empty?: ReactNode;
   stickyHeader?: boolean;
+  // Preenche a altura que sobra do pai (um <ListArea>): o cartão cresce até o fim da janela e só o rolável rola, nos dois sentidos, com
+  // os títulos presos no topo e a barra de rolar para o lado sempre à vista no pé. Implica stickyHeader. Em janela estreita volta à
+  // altura máxima do stickyHeader.
+  fillHeight?: boolean;
   // Rodapé dentro do cartão (por exemplo, a legenda da régua de giro).
   footer?: ReactNode;
   // Clique na linha (mouse). Cliques em botões, links e campos da própria linha não contam: a ação por teclado fica num botão da linha.
@@ -183,6 +187,7 @@ export default function DataTable<R>({
   loading = false,
   empty,
   stickyHeader = false,
+  fillHeight = false,
   footer,
   onRowClick,
   hideAt,
@@ -244,10 +249,10 @@ export default function DataTable<R>({
   };
 
   return (
-    <div className={`${styles.card} ${className ?? ''}`}>
+    <div className={`${styles.card} ${fillHeight ? styles.fillCard : ''} ${className ?? ''}`}>
       <div
         ref={ref}
-        className={`${styles.scroller} ${stickyHeader ? styles.sticky : ''}`}
+        className={`${styles.scroller} ${stickyHeader || fillHeight ? styles.sticky : ''} ${fillHeight ? styles.fill : ''}`}
         data-scrollable={scrollable || undefined}
         // Largura visível do rolável, para conteúdo da linha expandida que deve caber na tela (a tabela das unidades do grupo).
         style={width !== null ? ({ '--scroller-w': `${width}px` } as CSSProperties) : undefined}

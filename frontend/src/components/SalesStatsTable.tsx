@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { useLocale, useT, useTPlural } from '@/i18n/I18nProvider';
 import { salesStatsColumns } from '@/lib/salesStatsColumns';
 import type { SalesStatsGroup, SalesStatsSortBy } from '@/types/api';
+import inventoryStyles from './inventory/inventory.module.css';
 import DataTable, { type SortOrder } from './ui/DataTable';
 
 export interface SalesStatsTableProps {
@@ -18,10 +19,12 @@ export interface SalesStatsTableProps {
   density?: 'compact' | 'comfortable';
   loading?: boolean;
   empty?: ReactNode;
+  // Preenche a altura do <ListArea> (a página não rola; só a lista).
+  fillHeight?: boolean;
 }
 
 // Estatísticas de vendas por item (2.7.1): uma linha por item igual, sobre o `DataTable` (cabeçalhos ordenáveis com aria-sort).
-export default function SalesStatsTable({ groups, approxCurrency, sort, order, onSortChange, onOpen, density = 'compact', loading = false, empty }: SalesStatsTableProps) {
+export default function SalesStatsTable({ groups, approxCurrency, sort, order, onSortChange, onOpen, density = 'compact', loading = false, empty, fillHeight = false }: SalesStatsTableProps) {
   const t = useT();
   const tPlural = useTPlural();
   const locale = useLocale();
@@ -29,6 +32,9 @@ export default function SalesStatsTable({ groups, approxCurrency, sort, order, o
   return (
     <DataTable<SalesStatsGroup>
       caption={t('stats.caption')}
+      className={inventoryStyles.statsTable}
+      stickyHeader
+      fillHeight={fillHeight}
       columns={columns}
       rows={groups}
       getRowId={(group) => group.key}

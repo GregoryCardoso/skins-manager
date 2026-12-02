@@ -26,6 +26,11 @@ body:lang(ko) { font-family: system-ui, -apple-system, 'Segoe UI', 'Malgun Gothi
 main { padding: 1.5rem; max-width: 80rem; margin: 0 auto; }
 /* Páginas com tabelas largas (inventário, vendas) usam a largura da janela; as demais seguem em 80rem. */
 main:has([data-wide-table]) { max-width: 120rem; }
+/* Páginas de lista (<ListArea>): a página não rola, o <main> tem a altura da janela e a lista ocupa o que sobra (ConnectionGate usa
+   display: contents, então os blocos da página são itens diretos deste flex). Abaixo de 800 px de largura, a página volta a rolar. */
+@media (width >= 800px) {
+  main:has([data-fill-page]) { display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+}
 @media (width < 1100px) {
   main { padding: 1rem 0.75rem; }
 }

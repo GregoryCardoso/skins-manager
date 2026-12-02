@@ -1,6 +1,6 @@
 // Colunas da tabela de estatísticas de vendas (14.2, D383). Só apresentação: nenhum valor é calculado aqui (tudo vem pronto da API).
 // Os ids das colunas ordenáveis são as chaves `sortBy` da API. Prioridade 1 = sempre visível; 2 e 3 somem em janela estreita
-// (lucro total e tempo médio ficam até o fim; preço e custo médios somem primeiro).
+// (lucro total e tempo médio ficam até o fim; preço, custo e lucro médios somem primeiro).
 import type { useT, useTPlural } from '@/i18n/I18nProvider';
 import { StatsNameCell } from '@/components/inventory/ItemNameCell';
 import styles from '@/components/inventory/inventory.module.css';
@@ -31,25 +31,25 @@ export function formatMargin(value: number | null, locale: string, none: string)
 export function salesStatsColumns(deps: SalesStatsColumnsDeps): Column<SalesStatsGroup>[] {
   const { t, tPlural, locale, approxCurrency, onOpen } = deps;
 
-  // Valor em US$ com "≈" na moeda de conversão abaixo; grupo com cotação gravada marca "≈" e explica numa dica.
+  // Valor em US$ com "≈" na moeda de conversão abaixo; grupo com cotação gravada marca "≈". A dica que explica o "≈" aparece uma
+  // vez só, ao lado do nome do item (uma dica em cada valor alargava a tabela além da página).
   const money = (group: SalesStatsGroup, cents: number, approxCents: number | null, signed = false) => (
-    <span className={styles.cellWithHelp}>
-      <Money
-        size="sm"
-        align="end"
-        signed={signed}
-        cents={cents}
-        currency="USD"
-        estimated={group.soldWithFxCount > 0}
-        estimatedBadge={false}
-        approxCents={approxCents}
-        approxCurrency={approxCurrency}
-      />
-      {group.soldWithFxCount > 0 && (
-        <HelpTip topic={t('stats.fxTopic')}>{t('history.fxNote', { count: group.soldWithFxCount, total: group.soldCount })}</HelpTip>
-      )}
-    </span>
+    <Money
+      size="sm"
+      align="end"
+      signed={signed}
+      cents={cents}
+      currency="USD"
+      estimated={group.soldWithFxCount > 0}
+      estimatedBadge={false}
+      approxCents={approxCents}
+      approxCurrency={approxCurrency}
+    />
   );
+  const fxTip = (group: SalesStatsGroup) =>
+    group.soldWithFxCount > 0 ? (
+      <HelpTip topic={t('stats.fxTopic')}>{t('history.fxNote', { count: group.soldWithFxCount, total: group.soldCount })}</HelpTip>
+    ) : undefined;
 
   return [
     imageColumn<SalesStatsGroup>(t('inventory.columns.image')),
@@ -57,8 +57,8 @@ export function salesStatsColumns(deps: SalesStatsColumnsDeps): Column<SalesStat
       id: 'item',
       header: t('sales.columns.item'),
       priority: 1,
-      minWidth: '12rem',
-      cell: (group) => <StatsNameCell group={group} onOpen={() => onOpen(group)} openLabel={t('stats.openHistory', { name: itemDisplayName(group) })} />,
+      minWidth: '10rem',
+      cell: (group) => <StatsNameCell group={group} onOpen={() => onOpen(group)} openLabel={t('stats.openHistory', { name: itemDisplayName(group) })} extra={fxTip(group)} />,
     },
     {
       id: 'soldCount',
@@ -77,7 +77,7 @@ export function salesStatsColumns(deps: SalesStatsColumnsDeps): Column<SalesStat
       align: 'end',
       sortable: true,
       firstOrder: 'asc',
-      minWidth: '8rem',
+      minWidth: '6.5rem',
       cell: (group) => {
         if (group.avgDaysToSell === null) {
           return (
@@ -118,7 +118,8 @@ export function salesStatsColumns(deps: SalesStatsColumnsDeps): Column<SalesStat
     {
       id: 'avgProfit',
       header: t('stats.columns.avgProfit'),
-      priority: 2,
+      // 3 (some antes do lucro total e da margem): com a janela estreita, a tabela cabe sem rolar para o lado.
+      priority: 3,
       align: 'end',
       sortable: true,
       firstOrder: 'desc',

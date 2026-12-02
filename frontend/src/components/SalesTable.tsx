@@ -38,12 +38,14 @@ export interface SalesTableProps {
   density?: 'compact' | 'comfortable';
   loading?: boolean;
   empty?: ReactNode;
+  // Preenche a altura do <ListArea> (a página não rola; só a lista).
+  fillHeight?: boolean;
 }
 
 const noop = () => undefined;
 
 export default function SalesTable({
-  items, stores, limits, handlers, sort, order, onSortChange, highlightedItemId = null, density = 'compact', loading = false, empty,
+  items, stores, limits, handlers, sort, order, onSortChange, highlightedItemId = null, density = 'compact', loading = false, empty, fillHeight = false,
 }: SalesTableProps) {
   const t = useT();
   const tPlural = useTPlural();
@@ -189,6 +191,7 @@ export default function SalesTable({
   return (
     <DataTable<ItemView>
       hideAt={SALES_HIDE_AT}
+      fillHeight={fillHeight}
       caption={t('sales.title')}
       columns={columns}
       rows={items}

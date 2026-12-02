@@ -13,6 +13,7 @@ import PageSkeleton from '@/components/layout/PageSkeleton';
 import Button from '@/components/ui/Button';
 import EmptyState from '@/components/ui/EmptyState';
 import ErrorState from '@/components/ui/ErrorState';
+import ListArea from '@/components/ui/ListArea';
 import PageHeader from '@/components/ui/PageHeader';
 import { useToast } from '@/components/ui/Toast';
 import { errorMessageFor } from '@/i18n/errorMessage';
@@ -24,7 +25,6 @@ import {
 import { parseItemParam } from '@/lib/importSummary';
 import { queryKeys } from '@/lib/queryKeys';
 import { listSales, listStores } from '@/services/api';
-import styles from './page.module.css';
 
 function SalesView() {
   const t = useT();
@@ -118,8 +118,9 @@ function SalesView() {
       {error !== null && <ErrorState message={t('sales.loadError', { reason: errorMessageFor(error, tLoose, locale) })} onRetry={reload} retrying={loading} />}
 
       {error === null && (
-        <div className={loading && !firstLoad ? styles.dim : undefined} aria-busy={loading}>
+        <>
           {data !== null && <SalesSummary summary={data.summary} />}
+          <ListArea dim={loading && !firstLoad} busy={loading}>
           <SalesTable
             items={data?.items ?? []}
             stores={stores}
@@ -132,8 +133,10 @@ function SalesView() {
             density={inventoryDensity === 'COMFORTABLE' ? 'comfortable' : 'compact'}
             loading={firstLoad}
             empty={empty}
+            fillHeight
           />
-        </div>
+          </ListArea>
+        </>
       )}
 
       {dialogs}

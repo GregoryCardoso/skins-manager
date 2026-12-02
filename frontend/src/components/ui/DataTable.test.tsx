@@ -177,6 +177,32 @@ describe('DataTable: colunas por largura (container)', () => {
     expect(container.querySelectorAll('th[class*="stickyEnd"]')).toHaveLength(1);
   });
 
+  test('fillHeight: o cartão e o rolável ganham as classes de preencher a altura (e o cabeçalho fixo); sem a opção, não', () => {
+    const plain = renderUi(<DataTable caption="Inventory" columns={COLUMNS} rows={ROWS} getRowId={(r) => r.id} />);
+    expect(plain.container.querySelector('[class*="fillCard"]')).toBeNull();
+    expect(plain.container.querySelector('[class*="fill"]')).toBeNull();
+    cleanup();
+    const { container } = renderUi(<DataTable caption="Inventory" columns={COLUMNS} rows={ROWS} getRowId={(r) => r.id} fillHeight />);
+    expect(container.querySelector('[class*="fillCard"]')).not.toBeNull();
+    const scroller = container.querySelector('[class*="scroller"]');
+    expect(scroller?.className).toMatch(/fill/);
+    expect(scroller?.className).toMatch(/sticky/);
+  });
+
+  test('stickyHeader: o rolável ganha a classe do cabeçalho fixo, sem preencher a altura (listas curtas não ganham barra nem vão)', () => {
+    const { container } = renderUi(<DataTable caption="Inventory" columns={COLUMNS} rows={ROWS} getRowId={(r) => r.id} stickyHeader />);
+    const scroller = container.querySelector('[class*="scroller"]');
+    expect(scroller?.className).toMatch(/sticky/);
+    expect(scroller?.className).not.toMatch(/fill/);
+  });
+
+  test('fillHeight: o rolável continua focável como região quando a tabela rola na horizontal', () => {
+    vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockReturnValue(900);
+    mockWidth(400);
+    renderUi(<DataTable caption="Inventory" columns={COLUMNS} rows={ROWS} getRowId={(r) => r.id} fillHeight />);
+    expect(screen.getByRole('region', { name: /Inventory/ })).toHaveAttribute('tabindex', '0');
+  });
+
   test('largura média: some a coluna 3 e a linha ganha o expansor (sem `expandable`)', async () => {
     mockWidth(800);
     renderUi(<DataTable caption="Inventory" columns={COLUMNS} rows={ROWS} getRowId={(r) => r.id} rowLabel={(r) => r.name} />);

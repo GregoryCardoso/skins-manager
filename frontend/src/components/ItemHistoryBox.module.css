@@ -1,11 +1,13 @@
 /* Histórico do "mesmo item" (2.7), no design system (12.6b). As métricas são StatCards numa faixa só. */
 .box { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; container-type: inline-size; }
+/* Faixa com quebra de linha (flex, não grid): os cards da última linha se esticam e nunca sobra célula vazia (o fundo
+   --line aparecia como um "buraco" quando o StatCard esticava o último card numa grade de 3 colunas). */
 .grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 1px; margin: 0; overflow: hidden;
+  display: flex; flex-wrap: wrap; gap: 1px; margin: 0; overflow: hidden;
   border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--line);
 }
-.grid > div { padding: var(--space-2) var(--space-3); background: var(--surface); }
-.compact .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid > div { flex: 1 1 10rem; min-width: 0; padding: var(--space-2) var(--space-3); background: var(--surface); }
+.compact .grid > div { flex-basis: calc(50% - 1px); }
 .compact .grid > div { padding: var(--space-1) var(--space-3); }
 .none { margin: 0; color: var(--muted); font-size: var(--fs-md); }
 .note { margin: 0; font-size: var(--fs-sm); color: var(--muted); }

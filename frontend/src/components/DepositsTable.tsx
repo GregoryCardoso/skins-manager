@@ -77,6 +77,7 @@ export default function DepositsTable({ deposits, onEdit, onDelete }: Props) {
 
   return (
     <DataTable
+      stickyHeader
       caption={t('deposits.title')}
       columns={columns}
       rows={deposits}

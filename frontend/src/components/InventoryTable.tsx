@@ -28,17 +28,20 @@ export interface InventoryTableProps {
   empty?: ReactNode;
   // Seleção única da página (12.5b); sem ela, não há caixas.
   selection?: InventorySelection;
+  // Preenche a altura do <ListArea> (a página não rola; só a lista).
+  fillHeight?: boolean;
 }
 
 // Visão individual (D370, 12.5a): uma unidade por linha, sobre o DataTable. A ordem (por dias à venda) pede a API; nada é ordenado aqui.
 export default function InventoryTable({
-  items, stores, handlers, limits, forSalePendingId = null, highlightedItemId = null, showMarket = true, density, order, onOrderChange, loading = false, empty, selection,
+  items, stores, handlers, limits, forSalePendingId = null, highlightedItemId = null, showMarket = true, density, order, onOrderChange, loading = false, empty, selection, fillHeight = false,
 }: InventoryTableProps) {
   const t = useT();
   const columns = unitColumns({ t, stores, limits, handlers, forSalePendingId, showMarket });
   return (
     <DataTable<ItemView>
       hideAt={INVENTORY_HIDE_AT}
+      fillHeight={fillHeight}
       caption={t('inventory.title')}
       columns={columns}
       rows={items}

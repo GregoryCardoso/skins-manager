@@ -1,0 +1,3 @@
+/* Lista própria que rola por dentro (páginas com várias listas ou com muito conteúdo além dela). Sem barra enquanto a lista cabe. */
+.region { max-height: min(65dvh, 48rem); overflow-y: auto; padding: var(--space-1); scrollbar-width: thin; }
+.region:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }

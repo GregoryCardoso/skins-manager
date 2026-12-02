@@ -70,6 +70,7 @@ export default function WithdrawalsTable({ withdrawals, onEdit, onDelete }: Prop
 
   return (
     <DataTable
+      stickyHeader
       caption={t('withdrawals.title')}
       columns={columns}
       rows={withdrawals}

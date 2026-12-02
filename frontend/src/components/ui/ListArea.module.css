@@ -1,0 +1,7 @@
+/* Área da lista de uma página que não rola (Inventário, Vendas, Estatísticas): ocupa o que sobra da altura da janela e entrega essa
+   altura ao <DataTable fillHeight>. Em janela baixa, a lista nunca fica menor que --list-min; a página então rola. */
+.area { --list-min: 16rem; display: flex; flex-direction: column; flex: 1 1 0; min-height: var(--list-min); }
+.dim { opacity: 0.6; transition: opacity var(--dur-fast); }
+@media (width < 800px) {
+  .area { flex: none; min-height: 0; }
+}

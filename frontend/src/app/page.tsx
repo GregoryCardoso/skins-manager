@@ -19,6 +19,7 @@ import PageSkeleton from '@/components/layout/PageSkeleton';
 import Button from '@/components/ui/Button';
 import EmptyState from '@/components/ui/EmptyState';
 import ErrorState from '@/components/ui/ErrorState';
+import ListArea from '@/components/ui/ListArea';
 import PageHeader from '@/components/ui/PageHeader';
 import Tabs from '@/components/ui/Tabs';
 import { useToast } from '@/components/ui/Toast';
@@ -250,7 +251,7 @@ function InventoryPageContent() {
       {error !== null && <ErrorState message={t('inventory.loadError', { reason: errorMessageFor(error, tLoose, locale) })} onRetry={reload} retrying={loading} />}
 
       {error === null && (
-        <div className={loading && !firstLoad ? styles.dim : undefined} aria-busy={loading}>
+        <ListArea dim={loading && !firstLoad} busy={loading}>
           {grouped ? (
             <InventoryGroupTable
               groups={groupsData?.groups ?? []}
@@ -269,6 +270,7 @@ function InventoryPageContent() {
               loading={firstLoad}
               empty={empty}
               selection={selection}
+              fillHeight
             />
           ) : (
             <InventoryTable
@@ -285,9 +287,10 @@ function InventoryPageContent() {
               loading={firstLoad}
               empty={empty}
               selection={selection}
+              fillHeight
             />
           )}
-        </div>
+        </ListArea>
       )}
 
       {selectionEnabled && <SelectionBar count={selected.size} direction={direction} onMove={() => setBulkOpen(true)} onClear={() => setSelected(new Set())} />}

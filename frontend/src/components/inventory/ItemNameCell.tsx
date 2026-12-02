@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useLocale, useT, useTLoose, useTPlural } from '@/i18n/I18nProvider';
 import { formatFloat } from '@/lib/format';
 import { itemDisplayName } from '@/lib/itemName';
@@ -54,7 +55,8 @@ export function ItemNameCell({ item, hideSoldBadge = false }: { item: ItemView; 
 }
 
 // Nome da linha de uma estatística de vendas (14.2): nome, detalhes e categoria. O nome é um botão (teclado) que abre o histórico.
-export function StatsNameCell({ group, onOpen, openLabel }: { group: Named; onOpen: () => void; openLabel: string }) {
+// `extra`: elemento opcional no fim da linha de detalhes (a dica da cotação gravada do grupo).
+export function StatsNameCell({ group, onOpen, openLabel, extra }: { group: Named; onOpen: () => void; openLabel: string; extra?: ReactNode }) {
   const tLoose = useTLoose();
   const details = baseDetails(group, tLoose);
   if (group.phase) details.push(group.phase);
@@ -64,9 +66,10 @@ export function StatsNameCell({ group, onOpen, openLabel }: { group: Named; onOp
         <strong className={styles.name}>{itemDisplayName(group)}</strong>
       </button>
       <EnglishName item={group} />
-      {details.length > 0 && <span className={styles.details}>{details.join(' · ')}</span>}
-      <span className={styles.badges}>
+      <span className={styles.metaLine}>
         <Badge tone="neutral">{tLoose(`enums.category.${group.category}`)}</Badge>
+        {details.length > 0 && <span className={styles.details}>{details.join(' · ')}</span>}
+        {extra}
       </span>
     </div>
   );

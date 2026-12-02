@@ -37,6 +37,8 @@ export interface InventoryGroupTableProps {
   empty?: ReactNode;
   // Seleção única da página (12.5b): a caixa da linha do grupo marca as unidades do grupo que estão na tela.
   selection?: InventorySelection;
+  // Preenche a altura do <ListArea> (a página não rola; só a lista).
+  fillHeight?: boolean;
 }
 
 type BulkTarget = { groupKey: string; available: number };
@@ -45,7 +47,7 @@ type BulkTarget = { groupKey: string; available: number };
 // régua e as mesmas ações. A seleção é a única da página; o lote por quantidade continua no menu do grupo.
 export default function InventoryGroupTable({
   groups, stores, handlers, limits, expandedKeys, onToggle, forSalePendingId = null, highlightedItemId = null, saleState = 'FOR_SALE', showMarket = true,
-  density, order, onOrderChange, loading = false, empty, selection,
+  density, order, onOrderChange, loading = false, empty, selection, fillHeight = false,
 }: InventoryGroupTableProps) {
   const t = useT();
   const locale = useLocale();
@@ -107,6 +109,7 @@ export default function InventoryGroupTable({
     <>
       <DataTable<ItemGroup>
         hideAt={INVENTORY_HIDE_AT}
+        fillHeight={fillHeight}
         caption={t('inventory.title')}
         columns={columns}
         rows={groups}

@@ -96,6 +96,7 @@ export default function StoreBalanceHistory({ store, onClose }: Props) {
         {query.error && <ErrorState message={errorMessageFor(query.error, tLoose, locale)} onRetry={() => query.refetch()} retrying={query.isFetching} />}
         {!query.error && (
           <DataTable
+            stickyHeader
             caption={t('storeBalances.history.title', { store: store.storeName })}
             columns={columns}
             rows={entries ?? []}

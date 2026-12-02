@@ -14,6 +14,7 @@ import ErrorState from '@/components/ui/ErrorState';
 import Menu from '@/components/ui/Menu';
 import PageHeader from '@/components/ui/PageHeader';
 import Panel from '@/components/ui/Panel';
+import ScrollRegion from '@/components/ui/ScrollRegion';
 import Skeleton from '@/components/ui/Skeleton';
 import Tabs, { TabPanel } from '@/components/ui/Tabs';
 import { useCsfloatImport } from '@/components/useCsfloatImport';
@@ -169,7 +170,11 @@ export default function ImportsPage() {
             )}
             {entriesQuery.isPending && <Skeleton height="8rem" radius="md" />}
             {entriesQuery.data && entries.length === 0 && <EmptyState icon="circleCheck" title={t('imports.page.noOpen')} />}
-            {entries.length > 0 && <ImportEntriesList entries={entries} />}
+            {entries.length > 0 && (
+              <ScrollRegion label={t('imports.tabs.review')}>
+                <ImportEntriesList entries={entries} />
+              </ScrollRegion>
+            )}
           </TabPanel>
 
           <TabPanel value="ignored">
@@ -181,7 +186,9 @@ export default function ImportsPage() {
             {ignored.length > 0 && (
               <div className={styles.stack}>
                 <p className={styles.muted}>{t('imports.page.ignoredHint')}</p>
-                <ImportEntriesList entries={ignored} ignoredList />
+                <ScrollRegion label={t('imports.tabs.ignored')}>
+                  <ImportEntriesList entries={ignored} ignoredList />
+                </ScrollRegion>
               </div>
             )}
           </TabPanel>
@@ -222,7 +229,11 @@ export default function ImportsPage() {
                 )}
                 {batchesQuery.isPending && <Skeleton height="8rem" radius="md" />}
                 {batchesQuery.data && batches.length === 0 && <EmptyState icon="imports" title={t('imports.page.noBatches')} />}
-                {batches.length > 0 && <ImportBatchList batches={batches} onUndo={setUndoId} />}
+                {batches.length > 0 && (
+                  <ScrollRegion label={t('imports.page.batches')}>
+                    <ImportBatchList batches={batches} onUndo={setUndoId} />
+                  </ScrollRegion>
+                )}
                 {batchesQuery.hasNextPage && (
                   <div>
                     <Button onClick={() => batchesQuery.fetchNextPage()} loading={batchesQuery.isFetchingNextPage}>{t('imports.page.loadMore')}</Button>
