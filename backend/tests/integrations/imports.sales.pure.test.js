@@ -39,6 +39,16 @@ describe('pickSoldUnit', () => {
     expect(pickSoldUnit(trade(), units)).toEqual({ kind: 'UNIT', itemId: 3 });
     expect(pickSoldUnit(trade(), units.filter((u) => u.offSaleAt))).toEqual({ kind: 'UNIT', itemId: 4 });
   });
+  test('sem float: a unidade em trade lock na data da venda fica por último, mesmo sendo a mais antiga', () => {
+    const units = [
+      unit(1, { acquiredAt: '2026-11-01T00:00:00.000Z', tradeUnlockAt: '2026-11-25T00:00:00.000Z' }),
+      unit(2, { acquiredAt: '2026-11-18T00:00:00.000Z', offSaleAt: '2026-11-19T00:00:00.000Z' }),
+      unit(3, { acquiredAt: '2026-11-19T00:00:00.000Z', tradeUnlockAt: '2026-11-19T12:00:00.000Z' }),
+    ];
+    expect(pickSoldUnit(trade(), units)).toEqual({ kind: 'UNIT', itemId: 3 });
+    expect(pickSoldUnit(trade(), units.filter((u) => u.id !== 3))).toEqual({ kind: 'UNIT', itemId: 2 });
+    expect(pickSoldUnit(trade(), [units[0]])).toEqual({ kind: 'UNIT', itemId: 1 });
+  });
   test('ignora unidades vendidas, compradas depois da venda, de outro item, de outra variante ou de outra fase', () => {
     const units = [
       unit(1, { status: 'VENDIDO' }),

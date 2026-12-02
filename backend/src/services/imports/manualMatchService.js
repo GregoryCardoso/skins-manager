@@ -135,11 +135,12 @@ function matchSales(trades, candidates, { localDayOf = localDayNumber } = {}) {
 const sameVariant = (trade, unit) =>
   !isWeaponCategory(trade.category) || (trade.variant || 'NORMAL') === (unit.variant || 'NORMAL');
 
-// Ordem da venda sem float (E9-Q11): as unidades à venda antes das do holding; dentro de cada grupo, a mais antiga.
-function bySaleOrder(a, b) {
-  const holdA = isNil(a.offSaleAt) ? 0 : 1;
-  const holdB = isNil(b.offSaleAt) ? 0 : 1;
-  return holdA - holdB || Date.parse(a.acquiredAt) - Date.parse(b.acquiredAt) || a.id - b.id;
+// Ordem da venda sem float (E9-Q11): primeiro as que já podiam ser trocadas na data da venda (a Steam não deixa vender uma em
+// trade lock); depois, as à venda antes das do holding; dentro de cada grupo, a mais antiga.
+function bySaleOrder(saleMs) {
+  const locked = (u) => (!isNil(u.tradeUnlockAt) && Date.parse(u.tradeUnlockAt) > saleMs ? 1 : 0);
+  const held = (u) => (isNil(u.offSaleAt) ? 0 : 1);
+  return (a, b) => locked(a) - locked(b) || held(a) - held(b) || Date.parse(a.acquiredAt) - Date.parse(b.acquiredAt) || a.id - b.id;
 }
 
 // Unidade vendida por uma venda importada sem lançamento manual (D299). Função pura.
@@ -163,7 +164,7 @@ function pickSoldUnit(trade, units) {
     candidates = pool.filter((u) => phaseKey(u.phase) === phaseKey(trade.phase));
   }
   if (candidates.length === 0) return { kind: 'NONE' };
-  return { kind: 'UNIT', itemId: [...candidates].sort(bySaleOrder)[0].id };
+  return { kind: 'UNIT', itemId: [...candidates].sort(bySaleOrder(saleMs))[0].id };
 }
 
 // Aportes e saques (9.6, D306): mesma loja (os candidatos já vêm filtrados), mesmo valor e dia vizinho, com a regra de quantidade
