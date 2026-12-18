@@ -155,9 +155,9 @@ describe('collectTargets e pickStale', () => {
     const { targets } = collectTargets({ items, componentsByItemId });
     const byKey = Object.fromEntries(targets.map((t) => [t.priceKey, t.level]));
     expect(byKey).toEqual({
-      [AK]: 1, 'AK-47 | Redline (Minimal Wear)|': 1, 'Sticker | A|': 3, 'Patch | P|': 3, 'Charm | C|': 2, 'Sticker Slab | S|': 2,
+      [AK]: 1, 'AK-47 | Redline (Minimal Wear)|': 1, 'Sticker | A|': 3, 'Patch | P|': 3, 'Charm | C|': 2,
     });
-    expect(targets).toHaveLength(6);
+    expect(targets).toHaveLength(5);
   });
 
   test('uma chave que é item e componente ao mesmo tempo fica no nível mais alto (1)', () => {
@@ -228,12 +228,12 @@ describe('valueUnit: complementos', () => {
     expect(v).toMatchObject({ isComplete: true, marketValueUsdCents: 1000, parts: { stickersInfoCents: 0, patchesInfoCents: 0 } });
   });
 
-  test('dois pendurados (dado inconsistente) somam; um componente não avaliável (sem nome) conta como sem preço', () => {
+  test('dois pendurados (dado inconsistente): o chaveiro soma e o slab preso fica fora (D391); um componente não avaliável (sem nome) conta como sem preço', () => {
     const two = valueUnit({
       item: ak(), components: [{ kind: 'CHARM', name: 'Charm | A' }, { kind: 'STICKER_SLAB', name: 'Sticker Slab | B' }], costIndex: costIndex(0), now: NOW,
       priceOf: prices({ [AK]: row(1000), 'Charm | A|': row(10), 'Sticker Slab | B|': row(20) }),
     });
-    expect(two.marketValueUsdCents).toBe(1030);
+    expect(two).toMatchObject({ marketValueUsdCents: 1010, isComplete: true });
     const unnamed = valueUnit({ item: ak(), components: [{ kind: 'CHARM', name: '' }], priceOf: prices({ [AK]: row(1000) }), costIndex: costIndex(0), now: NOW });
     expect(unnamed).toMatchObject({ isComplete: false, missing: ['HANGING'] });
   });

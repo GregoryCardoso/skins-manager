@@ -70,7 +70,8 @@ describe('buildPriceTarget (nome de mercado e chave)', () => {
     expect(buildPriceTarget({ category: 'OUTRO', name: 'Patch | Crazy Banana' }).marketHashName).toBe('Patch | Crazy Banana');
     expect(buildPriceTarget({ kind: 'STICKER', name: 'Sticker | Titan | Katowice 2014' }).marketHashName).toBe('Sticker | Titan | Katowice 2014');
     expect(buildPriceTarget({ kind: 'CHARM', name: "Charm | Lil' Ava", pattern: 123 }).priceKey).toBe("Charm | Lil' Ava|");
-    expect(buildPriceTarget({ kind: 'STICKER_SLAB', name: 'Sticker Slab | Titan | Katowice 2014' }).marketHashName).toBe('Sticker Slab | Titan | Katowice 2014');
+    expect(buildPriceTarget({ kind: 'STICKER_SLAB', name: 'Sticker Slab | Titan | Katowice 2014' })).toEqual({ notPriceable: 'NOT_PRICEABLE' });
+    expect(buildPriceTarget({ category: 'OUTRO', name: 'Sticker Slab | Titan | Katowice 2014' }).marketHashName).toBe('Sticker Slab | Titan | Katowice 2014');
     expect(buildPriceTarget({ kind: 'PATCH', name: 'Patch | The Boss' }).marketHashName).toBe('Patch | The Boss');
   });
 
@@ -193,7 +194,7 @@ describe('valueUnit e totais', () => {
     const partial = valueUnit({ item: ak(), components, priceOf: prices(withoutCharm), costIndex: costIndex(100), saleStore: csfloatStore, now: NOW });
     expect(partial).toMatchObject({ marketValueUsdCents: 1000, isComplete: false, missing: ['HANGING'] });
     const slab = valueUnit({ item: ak(), components: [{ kind: 'STICKER_SLAB', name: 'Sticker Slab | A' }], priceOf: prices({ [AK_KEY]: row(1000), 'Sticker Slab | A|': row(40) }), costIndex: costIndex(0), now: NOW });
-    expect(slab.marketValueUsdCents).toBe(1040);
+    expect(slab).toMatchObject({ marketValueUsdCents: 1000, isComplete: true, missing: [], parts: { hangingCents: null } });
   });
 
   test('sem preço do item igual: sem valor, mesmo com o chaveiro avaliado', () => {

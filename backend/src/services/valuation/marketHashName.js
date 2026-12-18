@@ -71,7 +71,9 @@ function buildPriceTarget(subject, { catalogById = new Map() } = {}) {
   if (!subject) return { notPriceable: 'NOT_PRICEABLE' };
   const entry = !isNil(subject.catalogId) ? catalogById.get(subject.catalogId) ?? null : null;
   if (!isNil(subject.kind)) {
-    // Componentes: o nome gravado ("Sticker | …", "Patch | …", "Charm | …", "Sticker Slab | …"). Sem o pattern do chaveiro.
+    // Componentes: o nome gravado ("Sticker | …", "Patch | …", "Charm | …"). Sem o pattern do chaveiro.
+    // Sticker Slab preso na arma não tem preço buscado (D391): só depois de separado, como a unidade `OUTRO` "Sticker Slab | X".
+    if (subject.kind === 'STICKER_SLAB') return { notPriceable: 'NOT_PRICEABLE' };
     const name = String(subject.name ?? (entry ? entry.name : '')).trim();
     return name === '' ? { notPriceable: 'NOT_PRICEABLE' } : target(name);
   }

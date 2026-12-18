@@ -71,6 +71,7 @@ function valueUnit({ item, components = [], priceOf, catalogById = new Map(), co
   let patchesInfoCents = 0;
   let oldestPricedAt = base.row.pricedAt;
   for (const component of components) {
+    if (component.kind === 'STICKER_SLAB') continue; // slab preso na arma fica fora do valor (D391)
     const found = priceOfSubject(component, env);
     if (HANGING.includes(component.kind)) {
       if (found.row) {

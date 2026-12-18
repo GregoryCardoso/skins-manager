@@ -185,7 +185,6 @@ const MARKET_PRICES = {
   'M4A1-S | Printstream (Minimal Wear)|': 12400,
   "Charm | Lil' SAS|": 310,
   'Desert Eagle | Blaze (Factory New)|': 56000,
-  'Sticker Slab | Crown (Foil)|': 4200,
   'MP9 | Bee-Tron (Field-Tested)|': 850,
   'USP-S | Kill Confirmed (Field-Tested)|': 5200,
   'StatTrak™ M4A4 | Howl (Field-Tested)|': 310000,
