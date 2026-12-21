@@ -313,7 +313,8 @@
     "COMPONENT_NOT_DETACHABLE": "Yalnızca anahtarlık ve Sticker Slab silahtan ayrılabilir. Listeyi yenileyin.",
     "SPLIT_SHARE_REQUIRED": "Referans fiyatlar eksik olduğundan maliyetin anahtarlığa/slab'a giden payını girin.",
     "CONVERTED_FIELD_LOCKED": "Bu silah Souvenir'e dönüştürüldü. Bu alanı değiştirmek için dönüştürmeyi geri alın.",
-    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Bu eşya Souvenir'e dönüştürülemez."
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Bu eşya Souvenir'e dönüştürülemez.",
+    "SLAB_SEAL_NOT_ALLOWED": "Bu eşya bir Sticker Slab'e mühürlenemez."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Tarih gelecekte olamaz.",
@@ -353,7 +354,13 @@
     "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "Tarih, bu eşyanın son işleminden ({date}) önce olamaz.",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "Trade lock bitişi dönüştürmeden önce olamaz.",
     "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "Sticker'lardan birinde izin verilmeyen bir alan var. Yalnızca katalog eşyasını ve konumu gönderin.",
-    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "Dönüştürme yalnızca sticker kabul eder."
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "Dönüştürme yalnızca sticker kabul eder.",
+    "SLAB_SEAL_NOT_ALLOWED_CATEGORY": "Yalnızca stickerlar bir Sticker Slab'e mühürlenebilir.",
+    "SLAB_SEAL_NOT_ALLOWED_CATALOG_REQUIRED": "Eşyayı düzenleyin ve Sticker Slab'e mühürlemeden önce stickerı katalogdan seçin.",
+    "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Bu sticker mühürlenemez: katalogdaki adı bir Sticker Slab ile eşleşmiyor.",
+    "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Yalnızca envanterdeki eşyalar bir Sticker Slab'e mühürlenebilir.",
+    "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Bu birim tüketildi. Önce işlemi geri alın.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Trade lock bitişi mühürlemeden önce olamaz."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Mağazada satış ücreti tanımlı değil.",
@@ -445,7 +452,10 @@
       "noSellableUnit": "Şu anda hiçbir birim satılamaz: hepsi trade lock altında.",
       "components": "Bileşenler",
       "convertSouvenirNeedsVariant": "Eşyayı düzenleyin ve Souvenir'e dönüştürmeden önce varyantı Normal olarak belirtin.",
-      "convertSouvenir": "Souvenir'e dönüştür"
+      "convertSouvenir": "Souvenir'e dönüştür",
+      "sealSlab": "Sticker Slab'e mühürle",
+      "sealSlabNeedsCatalog": "Eşyayı düzenleyin ve Sticker Slab'e mühürlemeden önce stickerı katalogdan seçin.",
+      "sealSlabNameNotSupported": "Bu sticker mühürlenemez: katalogdaki adı bir Sticker Slab ile eşleşmiyor."
     },
     "itemGone": "Bu eşya artık yok. Başka bir sekmede silinmiş olabilir. Liste yenilendi.",
     "inTradeLock": "Trade lock altında · {time}",
@@ -844,7 +854,9 @@
       "OPEN_CASE": "Kasa açıldı",
       "OPEN_TERMINAL": "Terminal açıldı",
       "TRADE_UP": "Takas sözleşmesi",
-      "SOUVENIR_CONVERSION": "Souvenir'e dönüştürüldü"
+      "SOUVENIR_CONVERSION": "Souvenir'e dönüştürüldü",
+      "SEAL_SLAB": "Sticker Slab'e mühürlendi",
+      "UNSEAL_SLAB": "Sticker Slab'den çıkarıldı"
     },
     "role": {
       "CONSUMED": "tüketilen",
@@ -892,7 +904,8 @@
       "CASE_KEY": "açılan: {container}, anahtar: {key}",
       "CAPSULE": "açılan: {container}",
       "PACKAGE": "açılan: {container}",
-      "TERMINAL": "terminalden satın alındı: {container}"
+      "TERMINAL": "terminalden satın alındı: {container}",
+      "SEAL_SLAB": "mühürlenen: {container}"
     },
     "convertedToSouvenir": "{date} tarihinde Souvenir'e dönüştürüldü",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -904,7 +917,15 @@
     "undoSouvenir": "Dönüştürmeyi geri al",
     "undoSouvenirTitle": "Souvenir'e dönüştürme geri alınsın mı?",
     "undoSouvenirMessage": "Silah yeniden Normal olur, eski stickerlar geri gelir, token ödemesi silinir ve Steam mağazası bakiyesi tutarı geri alır. Bunu yalnızca yanlış bir kaydı düzeltmek için kullanın.",
-    "undoSouvenirDone": "Dönüştürme geri alındı. Silah yeniden Normal."
+    "undoSouvenirDone": "Dönüştürme geri alındı. Silah yeniden Normal.",
+    "consumedInSeal": "Tüketildi ({date}): {target} içine mühürlendi",
+    "emptySlab": "Sticker Slab (boş)",
+    "slabPaid": "boş slab için {value} ödendi",
+    "slabPaymentReturned": "{value} tutarındaki ödeme iade edildi",
+    "undoSeal": "Mühürlemeyi geri al",
+    "undoSealTitle": "Sticker Slab'e mühürleme geri alınsın mı?",
+    "undoSealMessage": "Sticker Slab ve boş slab ödemesi silinir, sticker envantere olduğu gibi geri döner ve Steam mağazası bakiyesi tutarı geri alır. Bunu yalnızca yanlış bir kaydı düzeltmek için kullanın.",
+    "undoSealDone": "Mühürleme geri alındı. Sticker envantere döndü."
   },
   "sellForm": {
     "title": "Eşyayı sat",
@@ -2567,5 +2588,20 @@
     "summary": "Silah Souvenir olur. Maliyeti ({cost}) tokenların fiyatı kadar artar, Steam mağazası bakiyesi ödenen tutar kadar azalır, devir {date} tarihinde yeniden başlar ve gerçek kâr değişmez.",
     "submit": "Souvenir'e dönüştür",
     "success": "{name} Souvenir'e dönüştürüldü."
+  },
+  "slabSealForm": {
+    "title": "{name} eşyasını bir Sticker Slab'e mühürle",
+    "intro": "Mühürleme, stickerı oyundan alınmış boş bir Sticker Slab'in içine koyar. Sticker tüketilir ve onu içeren bir Sticker Slab envanterinize girer. Maliyeti, stickerın maliyeti artı boş slabın maliyetidir.",
+    "paymentTitle": "Ödeme",
+    "paymentHint": "Boş slab için oyunda ödenen tutar. Ücretsiz aldıysanız 0 yazın. Steam mağazası bakiyesi bu tutar kadar azalır.",
+    "noSteamStore": "Boş slabı ödemek için Mağazalar sayfasında Steam mağazanızı seçin.",
+    "sealedAt": "Mühürleme tarihi",
+    "earliestHint": "Kabul edilen en eski tarih: {date}",
+    "tradeLock": "Takas kilidi bitişi",
+    "note": "Not",
+    "summary": "Sticker, Sticker Slab olur. Maliyeti ({cost}) boş slabın fiyatı kadar artar, Steam mağazası bakiyesi ödenen tutar kadar azalır ve gerçek kâr değişmez.",
+    "submit": "Sticker Slab'e mühürle",
+    "success": "{name} bir Sticker Slab'e mühürlendi.",
+    "hangHint": "Bir silaha takmak için silahta \"Stoktan uygula\" seçeneğini kullanın."
   }
 }

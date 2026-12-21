@@ -310,7 +310,8 @@
     "COMPONENT_NOT_DETACHABLE": "武器から分離できるのは、チャームとSticker Slabだけです。一覧を更新してください。",
     "SPLIT_SHARE_REQUIRED": "参考価格がないため、チャーム／slabに割り当てる原価の割合を入力してください。",
     "CONVERTED_FIELD_LOCKED": "この武器はSouvenirに変換済みです。この項目を変更するには、変換を取り消してください。",
-    "SOUVENIR_CONVERSION_NOT_ALLOWED": "このアイテムはSouvenirに変換できません。"
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "このアイテムはSouvenirに変換できません。",
+    "SLAB_SEAL_NOT_ALLOWED": "このアイテムはSticker Slabに封入できません。"
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "日付は未来にできません。",
@@ -350,7 +351,13 @@
     "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "日付は、このアイテムの直近の操作（{date}）より前にできません。",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "trade lockの終了日は、変換日より前にできません。",
     "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "ステッカーの1つに許可されていない項目があります。カタログのアイテムと位置だけを送ってください。",
-    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "変換できるのはステッカーだけです。"
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "変換できるのはステッカーだけです。",
+    "SLAB_SEAL_NOT_ALLOWED_CATEGORY": "Sticker Slabに封入できるのはステッカーだけです。",
+    "SLAB_SEAL_NOT_ALLOWED_CATALOG_REQUIRED": "Sticker Slabに封入する前に、アイテムを編集してカタログからステッカーを選んでください。",
+    "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "このステッカーは封入できません。カタログ上の名前がSticker Slabと一致しません。",
+    "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Sticker Slabに封入できるのは在庫のアイテムだけです。",
+    "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "このユニットは消費済みです。先に操作を取り消してください。",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "trade lockの終了日は、封入日より前にできません。"
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "このストアには販売手数料が設定されていません。",
@@ -438,7 +445,10 @@
       "noSellableUnit": "今は売却できるアイテムがありません。すべて Trade lock 中です。",
       "components": "コンポーネント",
       "convertSouvenirNeedsVariant": "Souvenirに変換する前に、アイテムを編集してバリエーションをNormalにしてください。",
-      "convertSouvenir": "Souvenirに変換"
+      "convertSouvenir": "Souvenirに変換",
+      "sealSlab": "Sticker Slabに封入",
+      "sealSlabNeedsCatalog": "Sticker Slabに封入する前に、アイテムを編集してカタログからステッカーを選んでください。",
+      "sealSlabNameNotSupported": "このステッカーは封入できません。カタログ上の名前がSticker Slabと一致しません。"
     },
     "itemGone": "このアイテムはもう存在しません。別のタブで削除された可能性があります。一覧を更新しました。",
     "inTradeLock": "trade lock中 · {time}",
@@ -834,7 +844,9 @@
       "OPEN_CASE": "ケースを開封",
       "OPEN_TERMINAL": "ターミナルを開封",
       "TRADE_UP": "トレードアップ契約",
-      "SOUVENIR_CONVERSION": "Souvenirに変換済み"
+      "SOUVENIR_CONVERSION": "Souvenirに変換済み",
+      "SEAL_SLAB": "Sticker Slabに封入済み",
+      "UNSEAL_SLAB": "Sticker Slabから取り出し"
     },
     "role": {
       "CONSUMED": "消費",
@@ -882,7 +894,8 @@
       "CASE_KEY": "{container}を{key}で開封",
       "CAPSULE": "{container}から開封",
       "PACKAGE": "{container}から開封",
-      "TERMINAL": "ターミナル{container}で購入"
+      "TERMINAL": "ターミナル{container}で購入",
+      "SEAL_SLAB": "{container}から封入"
     },
     "convertedToSouvenir": "{date}にSouvenirに変換",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -894,7 +907,15 @@
     "undoSouvenir": "変換を取り消す",
     "undoSouvenirTitle": "Souvenirへの変換を取り消しますか？",
     "undoSouvenirMessage": "武器はNormalに戻り、元のステッカーが戻り、トークンの支払いは削除され、Steamストアの残高に金額が戻ります。入力ミスを直すときだけ使ってください。",
-    "undoSouvenirDone": "変換を取り消しました。武器はNormalに戻りました。"
+    "undoSouvenirDone": "変換を取り消しました。武器はNormalに戻りました。",
+    "consumedInSeal": "{date}に消費：{target}に封入",
+    "emptySlab": "Sticker Slab（空）",
+    "slabPaid": "空のslabに{value}を支払い",
+    "slabPaymentReturned": "{value}の支払いを返金",
+    "undoSeal": "封入を取り消す",
+    "undoSealTitle": "Sticker Slabへの封入を取り消しますか？",
+    "undoSealMessage": "Sticker Slabと空のslabの支払いは削除され、ステッカーは元の状態で在庫に戻り、Steamストアの残高に金額が戻ります。入力ミスを直すときだけ使ってください。",
+    "undoSealDone": "封入を取り消しました。ステッカーは在庫に戻りました。"
   },
   "sellForm": {
     "title": "アイテムを販売",
@@ -2474,5 +2495,20 @@
     "summary": "武器がSouvenirになります。原価（{cost}）はトークンの価格だけ増え、Steamストアの残高は支払った金額だけ減り、回転は{date}からやり直しになります。実質利益は変わりません。",
     "submit": "Souvenirに変換",
     "success": "{name}をSouvenirに変換しました。"
+  },
+  "slabSealForm": {
+    "title": "{name}をSticker Slabに封入",
+    "intro": "封入すると、ゲームで買った空のSticker Slabにステッカーを入れます。ステッカーは消費され、それが入ったSticker Slabが在庫に入ります。原価はステッカーの原価に空のslabの原価を足したものです。",
+    "paymentTitle": "支払い",
+    "paymentHint": "ゲームで空のslabに支払った金額です。無料で入手した場合は0にしてください。Steamストアの残高がこの金額だけ減ります。",
+    "noSteamStore": "空のslabを支払うには、ストアのページで自分のSteamストアを選んでください。",
+    "sealedAt": "封入日",
+    "earliestHint": "指定できる最も古い日時：{date}",
+    "tradeLock": "トレードロックの終了",
+    "note": "メモ",
+    "summary": "ステッカーがSticker Slabになります。原価（{cost}）は空のslabの価格だけ増え、Steamストアの残高は支払った金額だけ減ります。実質利益は変わりません。",
+    "submit": "Sticker Slabに封入",
+    "success": "{name}をSticker Slabに封入しました。",
+    "hangHint": "武器に付けるには、武器の「在庫から適用」を使ってください。"
   }
 }

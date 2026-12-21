@@ -51,6 +51,9 @@ import type {
   MarketValueSummary,
   ConvertSouvenirBody,
   ConvertSouvenirResult,
+  SealSlabBody,
+  SealSlabResult,
+  SlabSealOptions,
   SouvenirOptions,
   OpenContainerBody,
   OpenContainerResult,
@@ -409,6 +412,11 @@ export const openContainer = (id: number, body: OpenContainerBody) => request<Op
 export const getSouvenirOptions = (id: number, signal?: AbortSignal) => request<SouvenirOptions>('GET', `/items/${id}/souvenir-options`, { signal });
 
 export const convertToSouvenir = (id: number, body: ConvertSouvenirBody) => request<ConvertSouvenirResult>('POST', `/items/${id}/convert-souvenir`, { body });
+
+// Selar no Sticker Slab (15.3, D406): prévia (elegibilidade, loja Steam, nome do slab) e a selagem.
+export const getSlabSealOptions = (id: number, signal?: AbortSignal) => request<SlabSealOptions>('GET', `/items/${id}/slab-seal-options`, { signal });
+
+export const sealSlab = (id: number, body: SealSlabBody) => request<SealSlabResult>('POST', `/items/${id}/seal-slab`, { body });
 
 // Escolhe (ou limpa, com null) a loja Steam do app (10.4, D363).
 export const setSteamStore = (storeId: number | null) => request<Settings>('PUT', '/settings/steam-store', { body: { storeId } });

@@ -39,7 +39,7 @@ test('importar um backup v27 deixa todas as lojas com sellsHere true', async () 
   database.openDatabase(file, { migrations: MIGRATIONS.filter((m) => m.version <= 27) }).close();
   const res = await octet(fs.readFileSync(file));
   expect(res.status).toBe(200);
-  expect(res.body.data).toMatchObject({ fileVersion: 27, schemaVersion: 29 });
+  expect(res.body.data).toMatchObject({ fileVersion: 27, schemaVersion: 30 });
   expect((await stores()).every((s) => s.sellsHere === true)).toBe(true);
 });
 
@@ -54,6 +54,6 @@ test('exportar com sellsHere false, religar e importar de volta restaura false',
   await setSells(id, true);
   const res = await octet(exported);
   expect(res.status).toBe(200);
-  expect(res.body.data).toMatchObject({ fileVersion: 29, schemaVersion: 29 });
+  expect(res.body.data).toMatchObject({ fileVersion: 30, schemaVersion: 30 });
   expect((await steam()).sellsHere).toBe(false);
 });

@@ -161,4 +161,26 @@ const validateConvertSouvenirBody = wrap((req) => {
   }
 });
 
-module.exports = { validateConvertSouvenirBody, validateDetachPreviewQuery, validateDetachBody, validateOpenBody, validateApplyBody, validateScrapeBody, validateUndoBody, validateComponentIdParam, checkApplyFields };
+// POST /api/items/:id/seal-slab (D406): só a FORMA; `paidPriceCents` ausente vira PURCHASE_PRICE_REQUIRED no service.
+const validateSealSlabBody = wrap((req) => {
+  const body = req.body;
+  if (!isPlainObject(body)) throw fail('O corpo da requisição deve ser um objeto JSON.', 'INVALID_BODY');
+  rejectUnknownFields(body, ['sealedAt', 'paidPriceCents', 'fxRateAtPurchase', 'tradeUnlockAt', 'note']);
+  for (const field of ['sealedAt', 'tradeUnlockAt']) {
+    if (body[field] !== undefined && body[field] !== null && typeof body[field] !== 'string') throw fail('Data inválida.', 'INVALID_FIELD', field);
+  }
+  if (body.paidPriceCents !== undefined && body.paidPriceCents !== null) {
+    if (!isInt(body.paidPriceCents)) throw fail('O valor pago deve ser um número inteiro de centavos.', 'INVALID_FIELD', 'paidPriceCents');
+    if (body.paidPriceCents > MAX_ANY_AMOUNT_CENTS) {
+      throw new ValidationError('O valor excede o máximo permitido.', 'INVALID_AMOUNT', { field: 'paidPriceCents', params: { maxCents: MAX_ANY_AMOUNT_CENTS } });
+    }
+  }
+  if (body.fxRateAtPurchase !== undefined && body.fxRateAtPurchase !== null && (typeof body.fxRateAtPurchase !== 'number' || !Number.isFinite(body.fxRateAtPurchase))) {
+    throw fail('A cotação deve ser um número.', 'INVALID_FIELD', 'fxRateAtPurchase');
+  }
+  if (body.note !== undefined && body.note !== null && (typeof body.note !== 'string' || body.note.length > MAX_NOTE_SHAPE)) {
+    throw fail('Observação inválida.', 'INVALID_FIELD', 'note');
+  }
+});
+
+module.exports = { validateSealSlabBody, validateConvertSouvenirBody, validateDetachPreviewQuery, validateDetachBody, validateOpenBody, validateApplyBody, validateScrapeBody, validateUndoBody, validateComponentIdParam, checkApplyFields };

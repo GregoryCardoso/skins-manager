@@ -313,7 +313,8 @@
     "COMPONENT_NOT_DETACHABLE": "Só o chaveiro e o Sticker Slab podem ser separados da arma. Atualize a lista.",
     "SPLIT_SHARE_REQUIRED": "Informe a porcentagem do custo que vai para o chaveiro/slab, porque faltam preços de referência.",
     "CONVERTED_FIELD_LOCKED": "Esta arma foi convertida em lembrança. Desfaça a conversão para mudar este campo.",
-    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Este item não pode ser convertido em lembrança."
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Este item não pode ser convertido em lembrança.",
+    "SLAB_SEAL_NOT_ALLOWED": "Este item não pode ser selado em um Sticker Slab."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "A data não pode estar no futuro.",
@@ -353,7 +354,13 @@
     "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "A data não pode ser antes da última operação deste item ({date}).",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "O fim do trade lock não pode ser antes da conversão.",
     "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "Um dos stickers tem um campo não permitido. Envie só o item do catálogo e a posição.",
-    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "A conversão só aceita stickers."
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "A conversão só aceita stickers.",
+    "SLAB_SEAL_NOT_ALLOWED_CATEGORY": "Só stickers podem ser selados em um Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_CATALOG_REQUIRED": "Edite o item e escolha o sticker do catálogo antes de selá-lo no Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Este sticker não pode ser selado: o nome dele no catálogo não corresponde a um Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Só itens em estoque podem ser selados em um Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Esta unidade foi consumida. Desfaça a operação antes.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "O fim do trade lock não pode ser antes da selagem."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "A loja não tem taxa de venda cadastrada.",
@@ -445,7 +452,10 @@
       "noSellableUnit": "Nenhuma unidade pode ser vendida agora: todas estão em trade lock.",
       "components": "Componentes",
       "convertSouvenirNeedsVariant": "Edite o item e informe a variante Normal antes de convertê-lo em lembrança.",
-      "convertSouvenir": "Converter em lembrança"
+      "convertSouvenir": "Converter em lembrança",
+      "sealSlab": "Selar no Sticker Slab",
+      "sealSlabNeedsCatalog": "Edite o item e escolha o sticker do catálogo antes de selá-lo no Sticker Slab.",
+      "sealSlabNameNotSupported": "Este sticker não pode ser selado: o nome dele no catálogo não corresponde a um Sticker Slab."
     },
     "itemGone": "Este item não existe mais (talvez tenha sido excluído em outra aba). A lista foi atualizada.",
     "inTradeLock": "Em trade lock · {time}",
@@ -844,7 +854,9 @@
       "OPEN_CASE": "Abertura de caixa",
       "OPEN_TERMINAL": "Abertura de terminal",
       "TRADE_UP": "Contrato de troca",
-      "SOUVENIR_CONVERSION": "Convertida em lembrança"
+      "SOUVENIR_CONVERSION": "Convertida em lembrança",
+      "SEAL_SLAB": "Selado no Sticker Slab",
+      "UNSEAL_SLAB": "Retirado do Sticker Slab"
     },
     "role": {
       "CONSUMED": "consumida",
@@ -892,7 +904,8 @@
       "CASE_KEY": "aberto de {container} com {key}",
       "CAPSULE": "aberto de {container}",
       "PACKAGE": "aberto de {container}",
-      "TERMINAL": "comprado no terminal {container}"
+      "TERMINAL": "comprado no terminal {container}",
+      "SEAL_SLAB": "selado de {container}"
     },
     "convertedToSouvenir": "convertida em lembrança em {date}",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -904,7 +917,15 @@
     "undoSouvenir": "Desfazer conversão",
     "undoSouvenirTitle": "Desfazer a conversão em lembrança?",
     "undoSouvenirMessage": "A arma volta a ser Normal, os stickers antigos voltam, o pagamento dos tokens é apagado e o saldo da loja Steam recebe o valor de volta. Use só para corrigir um lançamento errado.",
-    "undoSouvenirDone": "Conversão desfeita. A arma voltou a ser Normal."
+    "undoSouvenirDone": "Conversão desfeita. A arma voltou a ser Normal.",
+    "consumedInSeal": "Consumido em {date}: selado em {target}",
+    "emptySlab": "Sticker Slab (vazio)",
+    "slabPaid": "pagos {value} pelo slab vazio",
+    "slabPaymentReturned": "pagamento de {value} devolvido",
+    "undoSeal": "Desfazer selagem",
+    "undoSealTitle": "Desfazer a selagem no Sticker Slab?",
+    "undoSealMessage": "O Sticker Slab e o pagamento do slab vazio são apagados, o sticker volta ao estoque como estava e o saldo da loja Steam recebe o valor de volta. Use só para corrigir um lançamento errado.",
+    "undoSealDone": "Selagem desfeita. O sticker voltou ao estoque."
   },
   "sellForm": {
     "title": "Vender item",
@@ -2567,5 +2588,20 @@
     "summary": "A arma vira Souvenir. O custo dela ({cost}) sobe o preço dos tokens, o saldo da loja Steam cai o valor pago, o giro recomeça em {date} e o lucro real não muda.",
     "submit": "Converter em lembrança",
     "success": "{name} foi convertida em lembrança."
+  },
+  "slabSealForm": {
+    "title": "Selar {name} em um Sticker Slab",
+    "intro": "Selar coloca o sticker dentro de um Sticker Slab vazio comprado no jogo. O sticker é consumido e um Sticker Slab com ele entra no seu estoque. O custo dele é o custo do sticker mais o do slab vazio.",
+    "paymentTitle": "Pagamento",
+    "paymentHint": "Valor pago pelo slab vazio no jogo. Use 0 se ganhou de graça. O saldo da loja Steam cai esse valor.",
+    "noSteamStore": "Para pagar o slab vazio, escolha sua loja Steam na tela Lojas.",
+    "sealedAt": "Data da selagem",
+    "earliestHint": "Mais antiga aceita: {date}",
+    "tradeLock": "Fim do trade lock",
+    "note": "Observação",
+    "summary": "O sticker vira o Sticker Slab. O custo dele ({cost}) sobe o preço do slab vazio, o saldo da loja Steam cai o valor pago e o lucro real não muda.",
+    "submit": "Selar no Sticker Slab",
+    "success": "{name} foi selado em um Sticker Slab.",
+    "hangHint": "Para pendurar numa arma, use \"Aplicar do estoque\" na arma."
   }
 }

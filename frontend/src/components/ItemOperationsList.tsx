@@ -10,6 +10,7 @@ import { queryKeys } from '@/lib/queryKeys';
 import { useInvalidate } from '@/lib/useInvalidate';
 import { listItemOperations, undoOperation } from '@/services/api';
 import { localizedOrName } from '@/lib/itemName';
+import { isEmptySlabName } from '@/lib/slabSeal';
 import { isSouvenirTokensName } from '@/lib/souvenir';
 import type { ItemOperation, ItemView } from '@/types/api';
 import styles from './ItemHistoryBox.module.css';
@@ -28,9 +29,13 @@ interface Props {
 const isOpening = (operation: { kind: string }) => operation.kind === 'OPEN_CASE' || operation.kind === 'OPEN_TERMINAL';
 // Conversão em lembrança (15.2): textos próprios de desfazer.
 const isSouvenir = (operation: { kind: string }) => operation.kind === 'SOUVENIR_CONVERSION';
+// Selagem no Sticker Slab (15.3): textos próprios de desfazer.
+const isSeal = (operation: { kind: string }) => operation.kind === 'SEAL_SLAB';
 const undoTexts = (operation: { kind: string }) =>
   isOpening(operation)
     ? { done: 'operations.undoOpenDone', button: 'operations.undoOpen', title: 'operations.undoOpenTitle', message: 'operations.undoOpenMessage' }
+    : isSeal(operation)
+      ? { done: 'operations.undoSealDone', button: 'operations.undoSeal', title: 'operations.undoSealTitle', message: 'operations.undoSealMessage' }
     : isSouvenir(operation)
       ? { done: 'operations.undoSouvenirDone', button: 'operations.undoSouvenir', title: 'operations.undoSouvenirTitle', message: 'operations.undoSouvenirMessage' }
       : { done: 'operations.undoDone', button: 'operations.undo', title: 'operations.undoTitle', message: 'operations.undoMessage' };
@@ -50,6 +55,19 @@ function SouvenirDetail({ souvenir }: { souvenir: NonNullable<NonNullable<ItemOp
       <span className={styles.sub}>{' · '}{t('operations.souvenirRemoved', { count: removedStickers.length })}</span>
       <span className={styles.sub}>{' · '}{t('operations.souvenirAdded', { count: addedStickers.length })}</span>
     </>
+  );
+}
+
+// Selagem no Sticker Slab no histórico (15.3): valor pago pelo slab vazio na moeda da loja Steam (devolvido, depois do desfazer).
+function SealDetail({ seal }: { seal: NonNullable<NonNullable<ItemOperation['detail']>['seal']> }) {
+  const t = useT();
+  const locale = useLocale();
+  const { payment } = seal;
+  if (!payment) return null;
+  return (
+    <span className={styles.sub}>
+      {' · '}{t(seal.paymentUndone ? 'operations.slabPaymentReturned' : 'operations.slabPaid', { value: formatMoney(payment.priceCents, payment.currency, locale) })}
+    </span>
   );
 }
 
@@ -110,6 +128,8 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
         <p className={styles.note}>
           {consumed.lost
             ? t('operations.consumedInLost', { date: formatDate(consumed.occurredAt, locale) })
+            : consumed.kind === 'SEAL_SLAB'
+              ? t('operations.consumedInSeal', { date: formatDate(consumed.occurredAt, locale), target: consumed.targetName ?? t('common.none') })
             : consumed.kind === 'SOUVENIR_CONVERSION'
               ? t('operations.consumedInSouvenir', { date: formatDate(consumed.occurredAt, locale), target: consumed.targetName ?? t('common.none') })
               : consumed.kind === 'OPEN_CASE' || consumed.kind === 'OPEN_TERMINAL'
@@ -125,7 +145,7 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
             <strong>{t('operations.line', { kind: kindLabel(operation), date: formatDate(operation.occurredAt, locale) })}</strong>
             {operation.counterparts.map((c) => (
               <span key={c.itemId} className={styles.sub}>
-                {' · '}{t('operations.counterpart', { role: tLoose(`operations.role.${c.role}`), name: c.name ? (isSouvenirTokensName(c.name) ? t('operations.souvenirTokens') : localizedOrName(c.name, c.localizedName)) : t('common.none') })}
+                {' · '}{t('operations.counterpart', { role: tLoose(`operations.role.${c.role}`), name: c.name ? (isSouvenirTokensName(c.name) ? t('operations.souvenirTokens') : isEmptySlabName(c.name) ? t('operations.emptySlab') : localizedOrName(c.name, c.localizedName)) : t('common.none') })}
               </span>
             ))}
             {operation.lossUsdCents !== null && operation.lossUsdCents !== undefined && (
@@ -138,6 +158,7 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
               <span className={styles.sub}>{' · '}{detachText(operation.detail.detach)}</span>
             )}
             {operation.detail?.souvenir && <SouvenirDetail souvenir={operation.detail.souvenir} />}
+            {operation.detail?.seal && <SealDetail seal={operation.detail.seal} />}
             {operation.undoneAt && <span className={styles.sub}>{' · '}{t('operations.undone', { date: formatDate(operation.undoneAt, locale) })}</span>}
             {operation.undoneAt && operation.detail?.undoneGenerated && (
               <span className={styles.sub}>{' · '}{t('operations.undoneGenerated', { name: operation.detail.undoneGenerated.name })}</span>

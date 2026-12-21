@@ -47,6 +47,8 @@ export const API_ERROR_CODES = [
   'COMPONENT_NOT_DETACHABLE', 'SPLIT_SHARE_REQUIRED',
   // Converter em lembrança (Etapa 15, D396, D397).
   'CONVERTED_FIELD_LOCKED', 'SOUVENIR_CONVERSION_NOT_ALLOWED',
+  // Selar no Sticker Slab (Etapa 15, D406).
+  'SLAB_SEAL_NOT_ALLOWED',
 ] as const;
 
 export const LOCAL_ERROR_CODES = ['NETWORK_ERROR', 'TIMEOUT', 'INVALID_RESPONSE', 'ABORTED', 'UNKNOWN'] as const;

@@ -135,7 +135,7 @@ function InventoryPageContent() {
   // Mensagens de sucesso e de erro das ações viram avisos rápidos (o de erro fica até ser dispensado).
   const notify = useCallback((message: string, tone: 'success' | 'danger') => toast.show({ tone, message }), [toast]);
   const {
-    openCreate, openEdit, openComponents, openSell, openUnsell, openDelete, openHistory, openOffSale, openApply, openOpen, openDetach, openRegisterKey, openConvertSouvenir, putForSale, forSalePendingId, dialogs,
+    openCreate, openEdit, openComponents, openSell, openUnsell, openDelete, openHistory, openOffSale, openApply, openOpen, openDetach, openRegisterKey, openConvertSouvenir, openSealSlab, putForSale, forSalePendingId, dialogs,
   } = useItemDialogs(stores, { notify });
   const handlers = {
     onEdit: openEdit,
@@ -150,6 +150,7 @@ function InventoryPageContent() {
     onOpen: openOpen,
     onDetach: openDetach,
     onConvertSouvenir: openConvertSouvenir,
+    onSealSlab: openSealSlab,
     onRegisterKey: openRegisterKey,
   };
 

@@ -319,7 +319,8 @@
     "COMPONENT_NOT_DETACHABLE": "От оружия можно отделить только брелок и Sticker Slab. Обновите список.",
     "SPLIT_SHARE_REQUIRED": "Укажите долю стоимости, которая приходится на брелок/slab, потому что нет справочных цен.",
     "CONVERTED_FIELD_LOCKED": "Это оружие превращено в Souvenir. Отмените преобразование, чтобы изменить это поле.",
-    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Этот предмет нельзя превратить в Souvenir."
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Этот предмет нельзя превратить в Souvenir.",
+    "SLAB_SEAL_NOT_ALLOWED": "Этот предмет нельзя запечатать в Sticker Slab."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Дата не может быть в будущем.",
@@ -359,7 +360,13 @@
     "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "Дата не может быть раньше последней операции с этим предметом ({date}).",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "Окончание trade lock не может быть раньше преобразования.",
     "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "У одного из стикеров есть недопустимое поле. Отправьте только предмет из каталога и позицию.",
-    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "Преобразование принимает только стикеры."
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "Преобразование принимает только стикеры.",
+    "SLAB_SEAL_NOT_ALLOWED_CATEGORY": "В Sticker Slab можно запечатать только стикеры.",
+    "SLAB_SEAL_NOT_ALLOWED_CATALOG_REQUIRED": "Измените предмет и выберите стикер из каталога, прежде чем запечатывать его в Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Этот стикер нельзя запечатать: его название в каталоге не соответствует Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "В Sticker Slab можно запечатать только предметы из запаса.",
+    "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Эта единица использована. Сначала отмените операцию.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Окончание trade lock не может быть раньше запечатывания."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Для магазина не задана комиссия за продажу.",
@@ -459,7 +466,10 @@
       "noSellableUnit": "Сейчас нельзя продать ни одну единицу: все в trade lock.",
       "components": "Компоненты",
       "convertSouvenirNeedsVariant": "Измените предмет и укажите вариант Normal, прежде чем превращать его в Souvenir.",
-      "convertSouvenir": "Превратить в Souvenir"
+      "convertSouvenir": "Превратить в Souvenir",
+      "sealSlab": "Запечатать в Sticker Slab",
+      "sealSlabNeedsCatalog": "Измените предмет и выберите стикер из каталога, прежде чем запечатывать его в Sticker Slab.",
+      "sealSlabNameNotSupported": "Этот стикер нельзя запечатать: его название в каталоге не соответствует Sticker Slab."
     },
     "itemGone": "Этого предмета больше нет. Возможно, он был удалён в другой вкладке. Список обновлён.",
     "inTradeLock": "В trade lock · {time}",
@@ -864,7 +874,9 @@
       "OPEN_CASE": "Кейс открыт",
       "OPEN_TERMINAL": "Терминал открыт",
       "TRADE_UP": "Контракт обмена",
-      "SOUVENIR_CONVERSION": "Превращено в Souvenir"
+      "SOUVENIR_CONVERSION": "Превращено в Souvenir",
+      "SEAL_SLAB": "Запечатано в Sticker Slab",
+      "UNSEAL_SLAB": "Извлечено из Sticker Slab"
     },
     "role": {
       "CONSUMED": "израсходовано",
@@ -912,7 +924,8 @@
       "CASE_KEY": "открыто из {container} ключом {key}",
       "CAPSULE": "открыто из {container}",
       "PACKAGE": "открыто из {container}",
-      "TERMINAL": "куплено в терминале {container}"
+      "TERMINAL": "куплено в терминале {container}",
+      "SEAL_SLAB": "запечатано из {container}"
     },
     "convertedToSouvenir": "превращено в Souvenir {date}",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -924,7 +937,15 @@
     "undoSouvenir": "Отменить превращение",
     "undoSouvenirTitle": "Отменить превращение в Souvenir?",
     "undoSouvenirMessage": "Оружие снова станет обычным (Normal), прежние стикеры вернутся, оплата токенов будет удалена, а баланс магазина Steam вернёт эту сумму. Используйте только для исправления ошибочной записи.",
-    "undoSouvenirDone": "Превращение отменено. Оружие снова обычное (Normal)."
+    "undoSouvenirDone": "Превращение отменено. Оружие снова обычное (Normal).",
+    "consumedInSeal": "Израсходовано {date}: запечатано в {target}",
+    "emptySlab": "Sticker Slab (пустой)",
+    "slabPaid": "за пустой слаб оплачено {value}",
+    "slabPaymentReturned": "оплата {value} возвращена",
+    "undoSeal": "Отменить запечатывание",
+    "undoSealTitle": "Отменить запечатывание в Sticker Slab?",
+    "undoSealMessage": "Sticker Slab и оплата пустого слаба будут удалены, стикер вернётся в запас таким, каким был, а баланс магазина Steam вернёт эту сумму. Используйте только для исправления ошибочной записи.",
+    "undoSealDone": "Запечатывание отменено. Стикер снова в запасе."
   },
   "sellForm": {
     "title": "Продать предмет",
@@ -2753,5 +2774,20 @@
     "summary": "Оружие станет Souvenir. Его стоимость ({cost}) вырастет на цену токенов, баланс магазина Steam уменьшится на уплаченную сумму, оборот начнётся заново {date}, а реальная прибыль не изменится.",
     "submit": "Превратить в Souvenir",
     "success": "{name} превращено в Souvenir."
+  },
+  "slabSealForm": {
+    "title": "Запечатать {name} в Sticker Slab",
+    "intro": "При запечатывании стикер помещается в пустой Sticker Slab, купленный в игре. Стикер расходуется, а в ваш запас поступает Sticker Slab с ним. Его стоимость — это стоимость стикера плюс пустого слаба.",
+    "paymentTitle": "Оплата",
+    "paymentHint": "Сумма, заплаченная в игре за пустой слаб. Укажите 0, если получили его бесплатно. Баланс магазина Steam уменьшится на эту сумму.",
+    "noSteamStore": "Чтобы оплатить пустой слаб, выберите свой магазин Steam на странице «Магазины».",
+    "sealedAt": "Дата запечатывания",
+    "earliestHint": "Самая ранняя допустимая: {date}",
+    "tradeLock": "Конец блокировки обмена",
+    "note": "Заметка",
+    "summary": "Стикер станет Sticker Slab. Его стоимость ({cost}) вырастет на цену пустого слаба, баланс магазина Steam уменьшится на уплаченную сумму, а реальная прибыль не изменится.",
+    "submit": "Запечатать в Sticker Slab",
+    "success": "{name} запечатано в Sticker Slab.",
+    "hangHint": "Чтобы повесить его на оружие, используйте у оружия «Применить из запаса»."
   }
 }

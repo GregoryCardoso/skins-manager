@@ -359,6 +359,8 @@ export interface ItemView {
   souvenirConversion?: SouvenirConversionState | null;
   // Conversão em lembrança ativa da arma; senão nulo.
   convertedToSouvenir?: { operationId: number; occurredAt: string } | null;
+  // Selar no Sticker Slab (15.3, D406): nulo fora de STICKER em estoque; `allowed: false` com o motivo (sem catálogo ou nome sem slab).
+  slabSeal?: SlabSealState | null;
   consumedAt?: string | null;
   stats: ItemStats;
   // Valor de mercado (10.5, D364): só informativo; null para vendidas e consumidas. A tela chega na 10.6.
@@ -518,6 +520,35 @@ export interface ConvertSouvenirResult {
   tokenItemId: number;
 }
 
+// Selar no Sticker Slab (15.3, D406).
+export type SlabSealState = { allowed: true } | { allowed: false; reason: 'CATALOG_REQUIRED' | 'NAME_NOT_SUPPORTED' };
+export type SlabSealIneligibleReason = 'CATEGORY' | 'CATALOG_REQUIRED' | 'NAME_NOT_SUPPORTED' | 'CONSUMED' | 'NOT_IN_STOCK';
+export interface SlabSealOptions {
+  eligible: boolean;
+  reason: SlabSealIneligibleReason | null;
+  steamStore: { id: number; name: string; currency: Currency } | null;
+  // Cotação padrão da moeda da loja Steam (nula se a Steam é em USD ou falta a cotação).
+  defaultFxRate: number | null;
+  sticker: { name: string; localizedName: string | null; imageUrl: string | null; effectiveCostUsdCents: number | null; costEstimated: boolean; tradeUnlockAt: string | null; saleState: SaleState | null };
+  // Nome do slab que nasce ("Sticker Slab | X"); nulo se o sticker não tem como virar slab.
+  slab: { name: string; localizedName: string | null } | null;
+  // Data mais antiga aceita para a selagem (aquisição do sticker ou a operação mais recente dele).
+  earliestDate: string;
+}
+export interface SealSlabBody {
+  sealedAt?: string | null;
+  paidPriceCents: number;
+  fxRateAtPurchase?: number | null;
+  tradeUnlockAt?: string | null;
+  note?: string | null;
+}
+export interface SealSlabResult {
+  operation: OperationSummary;
+  slabItem: ItemView;
+  stickerItemId: number;
+  emptySlabItemId: number;
+}
+
 // Abrir caixa, cápsula, pacote e terminal (10.4, D363).
 export interface OpenOptionKey {
   itemId: number;
@@ -581,7 +612,7 @@ export interface ApplyComponentBody {
   pattern?: number | null;
   appliedAt?: string | null;
 }
-export type OperationKind = 'APPLY_COMPONENT' | 'DETACH_COMPONENT' | 'SCRAPE_OFF' | 'OPEN_CASE' | 'OPEN_TERMINAL' | 'TRADE_UP' | 'SOUVENIR_CONVERSION';
+export type OperationKind = 'APPLY_COMPONENT' | 'DETACH_COMPONENT' | 'SCRAPE_OFF' | 'OPEN_CASE' | 'OPEN_TERMINAL' | 'TRADE_UP' | 'SOUVENIR_CONVERSION' | 'SEAL_SLAB' | 'UNSEAL_SLAB';
 export type OperationRole = 'CONSUMED' | 'TARGET' | 'CREATED';
 export type OperationBlockReason = 'ALREADY_UNDONE' | 'DETACHED' | 'HANGING_OCCUPIED' | 'NOT_LATEST' | 'TARGET_SOLD' | 'TARGET_NOT_IN_STOCK' | 'COMPONENT_LIMIT' | 'COMPONENTS_NOT_ALLOWED';
 export interface OperationSummary {
@@ -602,6 +633,14 @@ export interface ItemOperation extends OperationSummary {
     undoneGenerated: { name: string; catalogId: string | null; category: Category; acquisitionType: AcquisitionType; purchasePriceCents?: number; purchaseCurrency?: Currency } | null;
     // Separação (10.7): modo, componente e a divisão (porcentagem em pontos-base e os preços usados).
     // Conversão em lembrança (15.1): valor pago (da unidade de tokens ou, depois do desfazer, o gravado), stickers que saíram e entraram.
+    // Selagem no Sticker Slab (15.3): valor pago pelo slab vazio (da unidade ou, depois do desfazer, o gravado).
+    seal?: {
+      stickerItemId: number | null;
+      slabItemId: number | null;
+      stickerName: string | null;
+      payment: { priceCents: number; currency: Currency; fxRate: number | null; storeId: number | null } | null;
+      paymentUndone: boolean;
+    } | null;
     souvenir?: {
       previousVariant: Variant | null;
       payment: { priceCents: number; currency: Currency; fxRate: number | null; storeId: number | null } | null;

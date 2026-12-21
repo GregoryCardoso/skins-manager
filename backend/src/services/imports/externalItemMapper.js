@@ -9,8 +9,9 @@ const { DOPPLER_PHASES } = require('./adapters/csfloatStates');
 const { IMPORT_DEFAULT_TRADE_LOCK_DAYS } = require('../../config/constants');
 
 const EXTERIOR_SUFFIX = /\s+\((?:Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)\s*$/;
-// Itens sem equivalente no catálogo que entram como OUTRO (E9-Q8): patch, grafite, music kit e chave de caixa.
-const FREE_NAME_PREFIXES = Object.freeze(['Patch |', 'Sealed Graffiti |', 'Graffiti |', 'Music Kit |', 'StatTrak™ Music Kit |']);
+// Itens sem equivalente no catálogo que entram como OUTRO (E9-Q8): patch, grafite, music kit, chave de caixa e Sticker Slab solto (D404, E15-Q9;
+// o nome é o mesmo do slab gerado ou separado, então a venda casa sozinha).
+const FREE_NAME_PREFIXES = Object.freeze(['Patch |', 'Sealed Graffiti |', 'Graffiti |', 'Music Kit |', 'StatTrak™ Music Kit |', 'Sticker Slab |']);
 const FREE_NAME_SUFFIX = / Key$/;
 
 // Nome do catálogo a procurar: sem ★, sem "StatTrak™ " (se for StatTrak), sem "Souvenir " (se for Souvenir; assim não estraga

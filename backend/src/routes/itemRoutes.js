@@ -34,6 +34,9 @@ router.post('/:id/open', validateIdParam, operationValidators.validateOpenBody, 
 // Converter em lembrança (Etapa 15, D397).
 router.get('/:id/souvenir-options', validateIdParam, operationController.souvenirOptions);
 router.post('/:id/convert-souvenir', validateIdParam, operationValidators.validateConvertSouvenirBody, operationController.convertSouvenir);
+// Selar no Sticker Slab (Etapa 15, D406).
+router.get('/:id/slab-seal-options', validateIdParam, operationController.slabSealOptions);
+router.post('/:id/seal-slab', validateIdParam, operationValidators.validateSealSlabBody, operationController.sealSlab);
 router.post('/:id/apply-component', validateIdParam, operationValidators.validateApplyBody, operationController.apply);
 router.post(
   '/:id/components/:componentId/scrape-off', validateIdParam, operationValidators.validateComponentIdParam,

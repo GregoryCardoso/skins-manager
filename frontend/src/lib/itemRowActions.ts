@@ -3,6 +3,7 @@
 import type { ItemGroup, ItemView, SaleState } from '@/types/api';
 import { groupBulkAction } from '@/lib/bulkSaleState';
 import { isSafeInspectLink } from '@/lib/safeUrl';
+import { slabSealMenuState } from '@/lib/slabSeal';
 import { souvenirMenuState } from '@/lib/souvenir';
 
 export type ItemActionId =
@@ -16,6 +17,7 @@ export type ItemActionId =
   | 'open'
   | 'registerKey'
   | 'convertSouvenir'
+  | 'sealSlab'
   | 'inspect'
   | 'history'
   | 'unsell'
@@ -25,7 +27,7 @@ export type ItemActionId =
   | 'bulkForSale';
 
 // `TRADE_LOCK`: vender só depois da liberação. `NEEDS_KEY` / `NEEDS_KEY_OTHER`: a caixa não tem chave compatível em estoque.
-export type DisabledReason = 'TRADE_LOCK' | 'NEEDS_KEY' | 'NEEDS_KEY_OTHER' | 'NO_SELLABLE_UNIT' | 'VARIANT_NOT_INFORMED';
+export type DisabledReason = 'TRADE_LOCK' | 'NEEDS_KEY' | 'NEEDS_KEY_OTHER' | 'NO_SELLABLE_UNIT' | 'VARIANT_NOT_INFORMED' | 'SLAB_CATALOG_REQUIRED' | 'SLAB_NAME_NOT_SUPPORTED';
 
 export interface RowAction {
   id: ItemActionId;
@@ -74,6 +76,9 @@ export function rowActions(item: ItemView): RowActions {
   if (souvenir.visible) {
     common.push(act('convertSouvenir', souvenir.disabled ? { disabled: true, disabledReason: 'VARIANT_NOT_INFORMED' } : {}));
   }
+  // Selar no Sticker Slab (15.3): só em sticker em estoque (a API traz `slabSeal`); sem catálogo ou sem nome de slab fica desabilitada com o motivo.
+  const slab = slabSealMenuState(item);
+  if (slab.visible) common.push(act('sealSlab', slab.reason ? { disabled: true, disabledReason: slab.reason } : {}));
 
   const tail: RowAction[] = [];
   if (isSafeInspectLink(item.inspectLink)) tail.push(act('inspect'));

@@ -313,7 +313,8 @@
     "COMPONENT_NOT_DETACHABLE": "Seuls la breloque et le Sticker Slab peuvent être séparés de l'arme. Actualisez la liste.",
     "SPLIT_SHARE_REQUIRED": "Saisissez la part du coût qui revient à la breloque ou au slab, car les prix de référence sont manquants.",
     "CONVERTED_FIELD_LOCKED": "Cette arme a été convertie en Souvenir. Annulez la conversion pour modifier ce champ.",
-    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Cet objet ne peut pas être converti en Souvenir."
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Cet objet ne peut pas être converti en Souvenir.",
+    "SLAB_SEAL_NOT_ALLOWED": "Cet objet ne peut pas être scellé dans un Sticker Slab."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "La date ne peut pas être dans le futur.",
@@ -353,7 +354,13 @@
     "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "La date ne peut pas être antérieure à la dernière opération de cet objet ({date}).",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "La fin du trade lock ne peut pas être antérieure à la conversion.",
     "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "L'un des stickers contient un champ non autorisé. Envoyez uniquement l'objet du catalogue et la position.",
-    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "La conversion n'accepte que des stickers."
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "La conversion n'accepte que des stickers.",
+    "SLAB_SEAL_NOT_ALLOWED_CATEGORY": "Seuls les stickers peuvent être scellés dans un Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_CATALOG_REQUIRED": "Modifiez l'objet et choisissez le sticker du catalogue avant de le sceller dans un Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Ce sticker ne peut pas être scellé : son nom dans le catalogue ne correspond pas à un Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Seuls les objets en stock peuvent être scellés dans un Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Cette unité a été consommée. Annulez d'abord l'opération.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "La fin du trade lock ne peut pas être antérieure au scellage."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "La boutique n'a pas de frais de vente définis.",
@@ -445,7 +452,10 @@
       "noSellableUnit": "Aucune unité ne peut être vendue maintenant : toutes sont en trade lock.",
       "components": "Composants",
       "convertSouvenirNeedsVariant": "Modifiez l'objet et indiquez la variante Normal avant de le convertir en Souvenir.",
-      "convertSouvenir": "Convertir en Souvenir"
+      "convertSouvenir": "Convertir en Souvenir",
+      "sealSlab": "Sceller dans un Sticker Slab",
+      "sealSlabNeedsCatalog": "Modifiez l'objet et choisissez le sticker du catalogue avant de le sceller dans un Sticker Slab.",
+      "sealSlabNameNotSupported": "Ce sticker ne peut pas être scellé : son nom dans le catalogue ne correspond pas à un Sticker Slab."
     },
     "itemGone": "Cet objet n'existe plus. Il a peut-être été supprimé dans un autre onglet. La liste a été actualisée.",
     "inTradeLock": "En trade lock · {time}",
@@ -844,7 +854,9 @@
       "OPEN_CASE": "Caisse ouverte",
       "OPEN_TERMINAL": "Terminal ouvert",
       "TRADE_UP": "Contrat d'échange",
-      "SOUVENIR_CONVERSION": "Convertie en Souvenir"
+      "SOUVENIR_CONVERSION": "Convertie en Souvenir",
+      "SEAL_SLAB": "Scellé dans un Sticker Slab",
+      "UNSEAL_SLAB": "Retiré du Sticker Slab"
     },
     "role": {
       "CONSUMED": "consommé",
@@ -892,7 +904,8 @@
       "CASE_KEY": "ouvert depuis {container} avec {key}",
       "CAPSULE": "ouvert depuis {container}",
       "PACKAGE": "ouvert depuis {container}",
-      "TERMINAL": "acheté au terminal {container}"
+      "TERMINAL": "acheté au terminal {container}",
+      "SEAL_SLAB": "scellé depuis {container}"
     },
     "convertedToSouvenir": "convertie en Souvenir le {date}",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -904,7 +917,15 @@
     "undoSouvenir": "Annuler la conversion",
     "undoSouvenirTitle": "Annuler la conversion en Souvenir ?",
     "undoSouvenirMessage": "L'arme redevient Normal, les anciens stickers reviennent, le paiement des tokens est supprimé et le solde de la boutique Steam récupère le montant. À utiliser uniquement pour corriger une saisie erronée.",
-    "undoSouvenirDone": "Conversion annulée. L'arme est de nouveau Normal."
+    "undoSouvenirDone": "Conversion annulée. L'arme est de nouveau Normal.",
+    "consumedInSeal": "Consommé le {date} : scellé dans {target}",
+    "emptySlab": "Sticker Slab (vide)",
+    "slabPaid": "{value} payés pour le slab vide",
+    "slabPaymentReturned": "paiement de {value} restitué",
+    "undoSeal": "Annuler le scellage",
+    "undoSealTitle": "Annuler le scellage dans le Sticker Slab ?",
+    "undoSealMessage": "Le Sticker Slab et le paiement du slab vide sont supprimés, le sticker revient en stock tel qu'il était et le solde de la boutique Steam récupère le montant. À utiliser uniquement pour corriger une saisie erronée.",
+    "undoSealDone": "Scellage annulé. Le sticker est de retour en stock."
   },
   "sellForm": {
     "title": "Vendre l'objet",
@@ -2567,5 +2588,20 @@
     "summary": "L'arme devient un Souvenir. Son coût ({cost}) augmente du prix des tokens, le solde de la boutique Steam baisse du montant payé, la rotation repart le {date} et le profit réel ne change pas.",
     "submit": "Convertir en Souvenir",
     "success": "{name} a été convertie en Souvenir."
+  },
+  "slabSealForm": {
+    "title": "Sceller {name} dans un Sticker Slab",
+    "intro": "Sceller place le sticker dans un Sticker Slab vide acheté dans le jeu. Le sticker est consommé et un Sticker Slab qui le contient entre dans votre stock. Son coût est celui du sticker plus celui du slab vide.",
+    "paymentTitle": "Paiement",
+    "paymentHint": "Montant payé pour le slab vide dans le jeu. Mettez 0 si vous l'avez obtenu gratuitement. Le solde de la boutique Steam baisse de ce montant.",
+    "noSteamStore": "Pour payer le slab vide, choisissez votre boutique Steam dans la page Boutiques.",
+    "sealedAt": "Date du scellage",
+    "earliestHint": "La plus ancienne acceptée : {date}",
+    "tradeLock": "Fin du blocage d'échange",
+    "note": "Note",
+    "summary": "Le sticker devient le Sticker Slab. Son coût ({cost}) augmente du prix du slab vide, le solde de la boutique Steam baisse du montant payé et le profit réel ne change pas.",
+    "submit": "Sceller dans un Sticker Slab",
+    "success": "{name} a été scellé dans un Sticker Slab.",
+    "hangHint": "Pour l'accrocher à une arme, utilisez « Appliquer depuis le stock » sur l'arme."
   }
 }

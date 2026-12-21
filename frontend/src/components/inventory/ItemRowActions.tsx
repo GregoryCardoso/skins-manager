@@ -27,6 +27,7 @@ export interface UnitRowHandlers {
   onRegisterKey?: (keyName: string) => void;
   onDetach?: (item: ItemView) => void;
   onConvertSouvenir?: (item: ItemView) => void;
+  onSealSlab?: (item: ItemView) => void;
 }
 
 interface Props {
@@ -59,6 +60,8 @@ export default function ItemRowActions({ item, handlers, forSalePendingId = null
       return t(reason === 'NEEDS_KEY_OTHER' ? 'inventory.actions.openNeedsKeyOther' : 'inventory.actions.openNeedsKey', { keyName: item.openable?.requiredKeyName ?? '' });
     }
     if (reason === 'VARIANT_NOT_INFORMED') return t('inventory.actions.convertSouvenirNeedsVariant');
+    if (reason === 'SLAB_CATALOG_REQUIRED') return t('inventory.actions.sealSlabNeedsCatalog');
+    if (reason === 'SLAB_NAME_NOT_SUPPORTED') return t('inventory.actions.sealSlabNameNotSupported');
     return undefined;
   };
 
@@ -74,6 +77,7 @@ export default function ItemRowActions({ item, handlers, forSalePendingId = null
       case 'open': return tLoose(openLabelKey(item));
       case 'registerKey': return t('inventory.actions.registerKey');
       case 'convertSouvenir': return t('inventory.actions.convertSouvenir');
+      case 'sealSlab': return t('inventory.actions.sealSlab');
       case 'inspect': return t('inventory.inspect');
       case 'history': return t('inventory.actions.history');
       case 'unsell': return t('inventory.actions.unsell');
@@ -94,6 +98,7 @@ export default function ItemRowActions({ item, handlers, forSalePendingId = null
       case 'open': return handlers.onOpen?.(item);
       case 'registerKey': return item.openable?.requiredKeyName ? handlers.onRegisterKey?.(item.openable.requiredKeyName) : undefined;
       case 'convertSouvenir': return handlers.onConvertSouvenir?.(item);
+      case 'sealSlab': return handlers.onSealSlab?.(item);
       case 'history': return handlers.onHistory(item);
       case 'unsell': return handlers.onUnsell(item);
       case 'delete': return handlers.onDelete(item);
@@ -109,6 +114,7 @@ export default function ItemRowActions({ item, handlers, forSalePendingId = null
     if (action.id === 'open') return handlers.onOpen !== undefined;
     if (action.id === 'registerKey') return handlers.onRegisterKey !== undefined;
     if (action.id === 'convertSouvenir') return handlers.onConvertSouvenir !== undefined;
+    if (action.id === 'sealSlab') return handlers.onSealSlab !== undefined;
     return true;
   };
 

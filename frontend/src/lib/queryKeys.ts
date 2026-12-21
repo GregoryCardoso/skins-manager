@@ -16,6 +16,8 @@ export const queryKeys = {
     openOptions: (id: number) => ['items', 'openOptions', id] as const,
     // Prévia da conversão em lembrança (15.2).
     souvenirOptions: (id: number) => ['items', 'souvenirOptions', id] as const,
+    // Prévia de "Selar no Sticker Slab" (15.3).
+    slabSealOptions: (id: number) => ['items', 'slabSealOptions', id] as const,
     // Unidade sugerida e arma vendida da aplicação retroativa (10.3, E-P2-Q47).
     retroSource: (id: number) => ['items', 'retroSource', id] as const,
     retroTarget: (id: number) => ['items', 'retroTarget', id] as const,

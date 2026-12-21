@@ -313,7 +313,8 @@
     "COMPONENT_NOT_DETACHABLE": "Solo il ciondolo e lo Sticker Slab si possono separare dall'arma. Aggiorna l'elenco.",
     "SPLIT_SHARE_REQUIRED": "Inserisci la quota del costo che va al ciondolo/slab, perché mancano i prezzi di riferimento.",
     "CONVERTED_FIELD_LOCKED": "Quest'arma è stata convertita in Souvenir. Annulla la conversione per cambiare questo campo.",
-    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Questo oggetto non può essere convertito in Souvenir."
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Questo oggetto non può essere convertito in Souvenir.",
+    "SLAB_SEAL_NOT_ALLOWED": "Questo oggetto non può essere sigillato in uno Sticker Slab."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "La data non può essere nel futuro.",
@@ -353,7 +354,13 @@
     "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "La data non può essere precedente all'ultima operazione di questo oggetto ({date}).",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "La fine del trade lock non può essere precedente alla conversione.",
     "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "Uno degli sticker ha un campo non consentito. Invia solo l'oggetto del catalogo e la posizione.",
-    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "La conversione accetta solo sticker."
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "La conversione accetta solo sticker.",
+    "SLAB_SEAL_NOT_ALLOWED_CATEGORY": "Solo gli sticker possono essere sigillati in uno Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_CATALOG_REQUIRED": "Modifica l'oggetto e scegli lo sticker dal catalogo prima di sigillarlo in uno Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Questo sticker non può essere sigillato: il suo nome nel catalogo non corrisponde a uno Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Solo gli oggetti in magazzino possono essere sigillati in uno Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Questa unità è stata consumata. Annulla prima l'operazione.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "La fine del trade lock non può essere precedente alla sigillatura."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Il negozio non ha una commissione di vendita impostata.",
@@ -445,7 +452,10 @@
       "noSellableUnit": "Nessuna unità può essere venduta ora: tutte sono in trade lock.",
       "components": "Componenti",
       "convertSouvenirNeedsVariant": "Modifica l'oggetto e indica la variante Normal prima di convertirlo in Souvenir.",
-      "convertSouvenir": "Converti in Souvenir"
+      "convertSouvenir": "Converti in Souvenir",
+      "sealSlab": "Sigilla in uno Sticker Slab",
+      "sealSlabNeedsCatalog": "Modifica l'oggetto e scegli lo sticker dal catalogo prima di sigillarlo in uno Sticker Slab.",
+      "sealSlabNameNotSupported": "Questo sticker non può essere sigillato: il suo nome nel catalogo non corrisponde a uno Sticker Slab."
     },
     "itemGone": "Questo oggetto non esiste più. Potrebbe essere stato eliminato in un'altra scheda. L'elenco è stato aggiornato.",
     "inTradeLock": "In trade lock · {time}",
@@ -844,7 +854,9 @@
       "OPEN_CASE": "Cassa aperta",
       "OPEN_TERMINAL": "Terminale aperto",
       "TRADE_UP": "Contratto di scambio",
-      "SOUVENIR_CONVERSION": "Convertita in Souvenir"
+      "SOUVENIR_CONVERSION": "Convertita in Souvenir",
+      "SEAL_SLAB": "Sigillato in uno Sticker Slab",
+      "UNSEAL_SLAB": "Rimosso dallo Sticker Slab"
     },
     "role": {
       "CONSUMED": "consumato",
@@ -892,7 +904,8 @@
       "CASE_KEY": "aperto da {container} con {key}",
       "CAPSULE": "aperto da {container}",
       "PACKAGE": "aperto da {container}",
-      "TERMINAL": "comprato al terminale {container}"
+      "TERMINAL": "comprato al terminale {container}",
+      "SEAL_SLAB": "sigillato da {container}"
     },
     "convertedToSouvenir": "convertita in Souvenir il {date}",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -904,7 +917,15 @@
     "undoSouvenir": "Annulla conversione",
     "undoSouvenirTitle": "Annullare la conversione in Souvenir?",
     "undoSouvenirMessage": "L'arma torna Normal, i vecchi sticker tornano, il pagamento dei token viene eliminato e il saldo del negozio Steam riceve indietro l'importo. Usalo solo per correggere una registrazione sbagliata.",
-    "undoSouvenirDone": "Conversione annullata. L'arma è di nuovo Normal."
+    "undoSouvenirDone": "Conversione annullata. L'arma è di nuovo Normal.",
+    "consumedInSeal": "Consumato il {date}: sigillato in {target}",
+    "emptySlab": "Sticker Slab (vuoto)",
+    "slabPaid": "pagati {value} per lo slab vuoto",
+    "slabPaymentReturned": "pagamento di {value} restituito",
+    "undoSeal": "Annulla sigillatura",
+    "undoSealTitle": "Annullare la sigillatura nello Sticker Slab?",
+    "undoSealMessage": "Lo Sticker Slab e il pagamento dello slab vuoto vengono eliminati, lo sticker torna in magazzino com'era e il saldo del negozio Steam riceve indietro l'importo. Usalo solo per correggere una registrazione sbagliata.",
+    "undoSealDone": "Sigillatura annullata. Lo sticker è tornato in magazzino."
   },
   "sellForm": {
     "title": "Vendi oggetto",
@@ -2567,5 +2588,20 @@
     "summary": "L'arma diventa un Souvenir. Il suo costo ({cost}) aumenta del prezzo dei token, il saldo del negozio Steam scende dell'importo pagato, la rotazione riparte il {date} e il profitto reale non cambia.",
     "submit": "Converti in Souvenir",
     "success": "{name} è stata convertita in Souvenir."
+  },
+  "slabSealForm": {
+    "title": "Sigilla {name} in uno Sticker Slab",
+    "intro": "Sigillare mette lo sticker dentro uno Sticker Slab vuoto comprato nel gioco. Lo sticker viene consumato e uno Sticker Slab con dentro lo sticker entra nel tuo magazzino. Il suo costo è quello dello sticker più quello dello slab vuoto.",
+    "paymentTitle": "Pagamento",
+    "paymentHint": "Importo pagato per lo slab vuoto nel gioco. Usa 0 se lo hai ottenuto gratis. Il saldo del negozio Steam scende di questo importo.",
+    "noSteamStore": "Per pagare lo slab vuoto, scegli il tuo negozio Steam nella pagina Negozi.",
+    "sealedAt": "Data della sigillatura",
+    "earliestHint": "La più vecchia accettata: {date}",
+    "tradeLock": "Fine del blocco scambi",
+    "note": "Nota",
+    "summary": "Lo sticker diventa lo Sticker Slab. Il suo costo ({cost}) aumenta del prezzo dello slab vuoto, il saldo del negozio Steam scende dell'importo pagato e il profitto reale non cambia.",
+    "submit": "Sigilla in uno Sticker Slab",
+    "success": "{name} è stato sigillato in uno Sticker Slab.",
+    "hangHint": "Per appenderlo a un'arma, usa \"Applica dal magazzino\" sull'arma."
   }
 }

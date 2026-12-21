@@ -40,6 +40,7 @@ const { buildValuationIndex, groupValuation } = require('./valuation/valuationIn
 const operationContextService = require('./operations/operationContext');
 const openingRules = require('./operations/openingRules');
 const { souvenirConversionView } = require('./operations/souvenirRules');
+const { slabSealView } = require('./operations/slabSealRules');
 
 // `GERADO` só nasce de uma transformação (2.1, D363): o cadastro e a edição não o aceitam (a edição só mantém uma unidade que já é `GERADO`).
 const ACQUISITION_TYPES = ['GANHEI', 'COMPRA'];
@@ -390,7 +391,7 @@ function consumedInOf(item, opCtx) {
   if (!link) return null;
   const operation = opCtx.opsById.get(link.operationId);
   // Na abertura o destino é a unidade gerada (`CREATED`), ou nenhum no terminal recusado (`lost`); na aplicação, o alvo (`TARGET`).
-  const opening = Boolean(operation) && operation.kind.startsWith('OPEN_');
+  const opening = Boolean(operation) && (operation.kind.startsWith('OPEN_') || operation.kind === 'SEAL_SLAB');
   const targetLink = (opCtx.linksByOperation.get(link.operationId) ?? []).find((l) => l.role === (opening ? 'CREATED' : 'TARGET'));
   const target = targetLink ? opCtx.itemsById.get(targetLink.itemId) : null;
   return {
@@ -415,6 +416,14 @@ function generatedFromOf(item, opCtx) {
     detail = operation.detailJson ? JSON.parse(operation.detailJson) : {};
   } catch (err) {
     detail = {};
+  }
+  if (operation.kind === 'SEAL_SLAB') {
+    // Selagem (D406): "selado de <sticker>"; o sticker é lido do detalhe (o slab vazio também é um vínculo CONSUMED).
+    const sticker = isNil(detail.stickerItemId) ? null : opCtx.itemsById.get(detail.stickerItemId) ?? null;
+    return {
+      operationId: operation.id, occurredAt: operation.occurredAt, kind: operation.kind, container: null, decision: null,
+      containerName: sticker ? sticker.name : detail.stickerName ?? null, keyName: null,
+    };
   }
   return {
     operationId: operation.id,
@@ -497,6 +506,8 @@ function toItemView(
     // Converter em lembrança (Revisão 38, D397): `souvenirConversion` nulo fora de SKIN em estoque, StatTrak e Souvenir.
     souvenirConversion: souvenirConversionView(item),
     convertedToSouvenir: convertedToSouvenirOf(item, opCtx),
+    // Selar no Sticker Slab (Revisão 39, D406): nulo fora de STICKER em estoque.
+    slabSeal: slabSealView(item, isNil(item.catalogId) ? null : catalogById.get(item.catalogId) ?? null),
     openable: inStock ? openableOf(item, isNil(item.catalogId) ? null : catalogById.get(item.catalogId) ?? null, stockKeys) : null,
     canReceiveComponents: inStock && itemComponentService.allowedKindsFor(item.category).length > 0,
     // Origem da importação (D318): 'CSFLOAT' se o item tem vínculo de compra ou venda com a loja externa; senão null.

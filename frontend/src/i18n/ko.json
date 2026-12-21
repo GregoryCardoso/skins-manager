@@ -310,7 +310,8 @@
     "COMPONENT_NOT_DETACHABLE": "무기에서 분리할 수 있는 것은 키체인과 Sticker Slab뿐이에요. 목록을 새로고침해 주세요.",
     "SPLIT_SHARE_REQUIRED": "기준 가격이 없어서 키체인/slab에 배분할 비용 비율을 입력해 주세요.",
     "CONVERTED_FIELD_LOCKED": "이 무기는 Souvenir로 변환됐어요. 이 입력란을 바꾸려면 변환을 취소해 주세요.",
-    "SOUVENIR_CONVERSION_NOT_ALLOWED": "이 아이템은 Souvenir로 변환할 수 없어요."
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "이 아이템은 Souvenir로 변환할 수 없어요.",
+    "SLAB_SEAL_NOT_ALLOWED": "이 아이템은 Sticker Slab에 봉인할 수 없어요."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "날짜는 미래일 수 없어요.",
@@ -350,7 +351,13 @@
     "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "날짜는 이 아이템의 마지막 작업({date})보다 앞설 수 없어요.",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "trade lock 종료일은 변환일보다 앞설 수 없어요.",
     "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "스티커 중 하나에 허용되지 않는 항목이 있어요. 카탈로그 아이템과 위치만 보내 주세요.",
-    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "변환에는 스티커만 사용할 수 있어요."
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "변환에는 스티커만 사용할 수 있어요.",
+    "SLAB_SEAL_NOT_ALLOWED_CATEGORY": "스티커만 Sticker Slab에 봉인할 수 있어요.",
+    "SLAB_SEAL_NOT_ALLOWED_CATALOG_REQUIRED": "Sticker Slab에 봉인하기 전에 아이템을 수정해 카탈로그에서 스티커를 선택해 주세요.",
+    "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "이 스티커는 봉인할 수 없어요. 카탈로그의 이름이 Sticker Slab과 맞지 않아요.",
+    "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "재고에 있는 아이템만 Sticker Slab에 봉인할 수 있어요.",
+    "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "이 유닛은 이미 소모됐어요. 먼저 작업을 취소해 주세요.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "trade lock 종료일은 봉인일보다 앞설 수 없어요."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "이 상점에는 판매 수수료가 설정되어 있지 않아요.",
@@ -438,7 +445,10 @@
       "noSellableUnit": "지금은 판매할 수 있는 아이템이 없습니다. 모두 Trade lock 상태입니다.",
       "components": "구성 요소",
       "convertSouvenirNeedsVariant": "Souvenir로 변환하기 전에 아이템을 수정해 변형을 Normal로 지정해 주세요.",
-      "convertSouvenir": "Souvenir로 변환"
+      "convertSouvenir": "Souvenir로 변환",
+      "sealSlab": "Sticker Slab에 봉인",
+      "sealSlabNeedsCatalog": "Sticker Slab에 봉인하기 전에 아이템을 수정해 카탈로그에서 스티커를 선택해 주세요.",
+      "sealSlabNameNotSupported": "이 스티커는 봉인할 수 없어요. 카탈로그의 이름이 Sticker Slab과 맞지 않아요."
     },
     "itemGone": "이 아이템은 더 이상 존재하지 않아요. 다른 탭에서 삭제되었을 수 있어요. 목록을 새로고침했어요.",
     "inTradeLock": "trade lock 중 · {time}",
@@ -834,7 +844,9 @@
       "OPEN_CASE": "케이스 개봉",
       "OPEN_TERMINAL": "터미널 개봉",
       "TRADE_UP": "트레이드업 계약",
-      "SOUVENIR_CONVERSION": "Souvenir로 변환됨"
+      "SOUVENIR_CONVERSION": "Souvenir로 변환됨",
+      "SEAL_SLAB": "Sticker Slab에 봉인됨",
+      "UNSEAL_SLAB": "Sticker Slab에서 꺼냄"
     },
     "role": {
       "CONSUMED": "소진",
@@ -882,7 +894,8 @@
       "CASE_KEY": "{container} 개봉으로 획득 ({key} 사용)",
       "CAPSULE": "{container} 개봉으로 획득",
       "PACKAGE": "{container} 개봉으로 획득",
-      "TERMINAL": "터미널 {container}에서 구매"
+      "TERMINAL": "터미널 {container}에서 구매",
+      "SEAL_SLAB": "{container}에서 봉인"
     },
     "convertedToSouvenir": "{date}에 Souvenir로 변환됨",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -894,7 +907,15 @@
     "undoSouvenir": "변환 취소",
     "undoSouvenirTitle": "Souvenir 변환을 취소할까요?",
     "undoSouvenirMessage": "무기가 Normal로 돌아가고, 이전 스티커가 복원되며, 토큰 결제가 삭제되고 Steam 상점 잔액에 금액이 되돌아와요. 잘못 입력한 내용을 고칠 때만 사용하세요.",
-    "undoSouvenirDone": "변환을 취소했어요. 무기가 다시 Normal이에요."
+    "undoSouvenirDone": "변환을 취소했어요. 무기가 다시 Normal이에요.",
+    "consumedInSeal": "{date}에 소진됨: {target}에 봉인",
+    "emptySlab": "Sticker Slab(비어 있음)",
+    "slabPaid": "빈 slab 값으로 {value} 지불",
+    "slabPaymentReturned": "{value} 결제가 환불됨",
+    "undoSeal": "봉인 취소",
+    "undoSealTitle": "Sticker Slab 봉인을 취소할까요?",
+    "undoSealMessage": "Sticker Slab과 빈 slab 결제가 삭제되고, 스티커는 원래대로 재고에 돌아오며, Steam 상점 잔액에 금액이 되돌아와요. 잘못 입력한 내용을 고칠 때만 사용하세요.",
+    "undoSealDone": "봉인을 취소했어요. 스티커가 재고로 돌아왔어요."
   },
   "sellForm": {
     "title": "아이템 판매",
@@ -2474,5 +2495,20 @@
     "summary": "무기가 Souvenir가 돼요. 원가({cost})는 토큰 가격만큼 늘고, Steam 상점 잔액은 지불한 금액만큼 줄며, 회전은 {date}부터 다시 시작해요. 실제 이익은 바뀌지 않아요.",
     "submit": "Souvenir로 변환",
     "success": "{name}을(를) Souvenir로 변환했어요."
+  },
+  "slabSealForm": {
+    "title": "{name}을(를) Sticker Slab에 봉인",
+    "intro": "봉인하면 게임에서 산 빈 Sticker Slab 안에 스티커를 넣어요. 스티커는 소진되고, 그 스티커가 든 Sticker Slab이 재고에 들어와요. 원가는 스티커 원가에 빈 slab 원가를 더한 값이에요.",
+    "paymentTitle": "결제",
+    "paymentHint": "게임에서 빈 slab에 지불한 금액이에요. 무료로 받았다면 0을 입력하세요. Steam 상점 잔액이 이 금액만큼 줄어요.",
+    "noSteamStore": "빈 slab을 결제하려면 상점 화면에서 내 Steam 상점을 선택해 주세요.",
+    "sealedAt": "봉인 날짜",
+    "earliestHint": "선택 가능한 가장 이른 날짜: {date}",
+    "tradeLock": "트레이드 제한 종료",
+    "note": "메모",
+    "summary": "스티커가 Sticker Slab이 돼요. 원가({cost})는 빈 slab 가격만큼 늘고, Steam 상점 잔액은 지불한 금액만큼 줄어요. 실제 이익은 바뀌지 않아요.",
+    "submit": "Sticker Slab에 봉인",
+    "success": "{name}을(를) Sticker Slab에 봉인했어요.",
+    "hangHint": "무기에 달려면 무기에서 \"재고에서 적용\"을 사용하세요."
   }
 }

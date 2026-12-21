@@ -33,7 +33,7 @@ describe('migração v27', () => {
     old.close();
     const db = openDatabase(dbPath, { now: new Date('2026-11-27T12:00:00.000Z') });
     try {
-      expect(db.pragma('user_version', { simple: true })).toBe(29);
+      expect(db.pragma('user_version', { simple: true })).toBe(30);
       const { inventory_density: density, ...rest } = db.prepare('SELECT * FROM settings').get();
       expect(density).toBe('COMPACT');
       expect(rest).toEqual(before);
@@ -58,7 +58,7 @@ describe('migração v27', () => {
     }
     const third = openDatabase(dbPath);
     try {
-      expect(third.pragma('user_version', { simple: true })).toBe(29);
+      expect(third.pragma('user_version', { simple: true })).toBe(30);
       expect(third.prepare('SELECT inventory_density AS d FROM settings').get().d).toBe('COMFORTABLE');
     } finally {
       third.close();

@@ -41,6 +41,8 @@ export const INVALIDATION_MAP = {
   'item.open': ITEM_IMPORTS,
   // Converter em lembrança (15.2, D398): a variante da arma muda, uma unidade de tokens é paga na loja Steam (saldo, custo e lucro real).
   'item.convertSouvenir': ITEM_IMPORTS,
+  // Selar no Sticker Slab (15.3, D407): o sticker é consumido, nasce o slab e o slab vazio é pago na loja Steam (saldo, custo, lucro real e valor de mercado).
+  'item.sealSlab': ITEM_IMPORTS,
   // Loja Steam do app (10.4): muda a configuração, o selo nas lojas e o que o modal de abertura mostra.
   'settings.steamStore': [K.settings.all, K.stores.all, K.items.all, K.marketValues.all],
   'import.run': IMPORT_CHANGE,

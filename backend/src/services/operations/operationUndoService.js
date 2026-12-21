@@ -89,6 +89,42 @@ function undoOperation(operationId, { now = new Date() } = {}) {
       }
       ItemOperation.updateDetail(operation.id, JSON.stringify({ ...detail, undonePayment }));
       itemIds = itemIds.filter((id) => !removedItemIds.includes(id));
+    } else if (operation.kind === 'SEAL_SLAB') {
+      // Selagem (D405): o slab gerado e o slab vazio pago são excluídos (o saldo da Steam volta) e o sticker volta como estava (holding, trade
+      // lock e giro não foram tocados). Um retrato do slab e o pagamento ficam no histórico.
+      const detail = operation.detailJson ? JSON.parse(operation.detailJson) : {};
+      const created = links.find((link) => link.role === 'CREATED');
+      const slab = created ? Item.findById(created.itemId) : null;
+      let undoneGenerated = null;
+      if (slab) {
+        undoneGenerated = {
+          name: slab.name, catalogId: slab.catalogId, category: slab.category, acquisitionType: slab.acquisitionType,
+          tradeUnlockAt: slab.tradeUnlockAt, acquiredAt: slab.acquiredAt,
+        };
+        ItemOperation.deleteCreatedLink(operation.id, slab.id); // o vínculo é RESTRICT
+        ItemOperation.deleteUndoneForItem(slab.id);
+        externalLinkService.detachOnRemove('ITEM_PURCHASE', slab.id, { now });
+        externalLinkService.detachOnRemove('ITEM_SALE', slab.id, { now });
+        Item.remove(slab.id);
+        removedItemIds.push(slab.id);
+      }
+      const emptyLink = links.find((link) => link.role === 'CONSUMED' && link.itemId === detail.emptySlabItemId);
+      const empty = emptyLink ? Item.findById(emptyLink.itemId) : null;
+      let undonePayment = null;
+      if (empty) {
+        undonePayment = {
+          priceCents: empty.purchasePriceCents, currency: empty.purchaseCurrency, fxRate: empty.fxRateAtPurchase ?? null, storeId: empty.purchaseStoreId ?? null,
+        };
+        ItemOperation.deleteLink(operation.id, empty.id); // o vínculo é RESTRICT
+        ItemOperation.deleteUndoneForItem(empty.id);
+        externalLinkService.detachOnRemove('ITEM_PURCHASE', empty.id, { now });
+        externalLinkService.detachOnRemove('ITEM_SALE', empty.id, { now });
+        Item.remove(empty.id);
+        removedItemIds.push(empty.id);
+      }
+      ItemOperation.updateDetail(operation.id, JSON.stringify({ ...detail, undoneGenerated, undonePayment }));
+      for (const link of links) if (link.role === 'CONSUMED' && link.itemId !== detail.emptySlabItemId) Item.update(link.itemId, { status: 'EM_ESTOQUE', consumedAt: null }, { now });
+      itemIds = itemIds.filter((id) => !removedItemIds.includes(id));
     } else if (operation.kind === 'DETACH_COMPONENT') {
       // Separação (D366 item 6): o pendurado volta para a arma, que não pode ter outro (colocado à mão depois).
       const detail = operation.detailJson ? JSON.parse(operation.detailJson) : {};

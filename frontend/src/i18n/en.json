@@ -313,7 +313,8 @@
     "COMPONENT_NOT_DETACHABLE": "Only the charm and the Sticker Slab can be separated from the weapon. Refresh the list.",
     "SPLIT_SHARE_REQUIRED": "Enter the share of the cost that goes to the charm/slab, because reference prices are missing.",
     "CONVERTED_FIELD_LOCKED": "This weapon was converted to a Souvenir. Undo the conversion to change this field.",
-    "SOUVENIR_CONVERSION_NOT_ALLOWED": "This item cannot be converted to a Souvenir."
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "This item cannot be converted to a Souvenir.",
+    "SLAB_SEAL_NOT_ALLOWED": "This item cannot be sealed in a Sticker Slab."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "The date cannot be in the future.",
@@ -353,7 +354,13 @@
     "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "The date cannot be before the latest operation on this item ({date}).",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "The trade lock end cannot be before the conversion.",
     "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "One of the stickers has a field that is not allowed. Send only the catalog item and the position.",
-    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "The conversion only accepts stickers."
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "The conversion only accepts stickers.",
+    "SLAB_SEAL_NOT_ALLOWED_CATEGORY": "Only stickers can be sealed in a Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_CATALOG_REQUIRED": "Edit the item and pick the sticker from the catalog before sealing it in a Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "This sticker cannot be sealed: its catalog name does not match a Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Only items in stock can be sealed in a Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "This unit was consumed. Undo the operation first.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "The trade lock end cannot be before the sealing."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "The store has no sale fee set.",
@@ -445,7 +452,10 @@
       "noSellableUnit": "No unit can be sold right now: all of them are in trade lock.",
       "components": "Components",
       "convertSouvenirNeedsVariant": "Edit the item and set the variant to Normal before converting it to a Souvenir.",
-      "convertSouvenir": "Convert to Souvenir"
+      "convertSouvenir": "Convert to Souvenir",
+      "sealSlab": "Seal in Sticker Slab",
+      "sealSlabNeedsCatalog": "Edit the item and pick the sticker from the catalog before sealing it in a Sticker Slab.",
+      "sealSlabNameNotSupported": "This sticker cannot be sealed: its catalog name does not match a Sticker Slab."
     },
     "itemGone": "This item no longer exists. It may have been deleted in another tab. The list was refreshed.",
     "inTradeLock": "In trade lock · {time}",
@@ -844,7 +854,9 @@
       "OPEN_CASE": "Case opened",
       "OPEN_TERMINAL": "Terminal opened",
       "TRADE_UP": "Trade-up contract",
-      "SOUVENIR_CONVERSION": "Converted to Souvenir"
+      "SOUVENIR_CONVERSION": "Converted to Souvenir",
+      "SEAL_SLAB": "Sealed in Sticker Slab",
+      "UNSEAL_SLAB": "Removed from Sticker Slab"
     },
     "role": {
       "CONSUMED": "consumed",
@@ -892,7 +904,8 @@
       "CASE_KEY": "opened from {container} with {key}",
       "CAPSULE": "opened from {container}",
       "PACKAGE": "opened from {container}",
-      "TERMINAL": "bought at the terminal {container}"
+      "TERMINAL": "bought at the terminal {container}",
+      "SEAL_SLAB": "sealed from {container}"
     },
     "convertedToSouvenir": "converted to Souvenir on {date}",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -904,7 +917,15 @@
     "undoSouvenir": "Undo conversion",
     "undoSouvenirTitle": "Undo the conversion to Souvenir?",
     "undoSouvenirMessage": "The weapon goes back to Normal, the old stickers return, the tokens payment is deleted and the Steam store balance gets the amount back. Use this only to fix a wrong entry.",
-    "undoSouvenirDone": "Conversion undone. The weapon is Normal again."
+    "undoSouvenirDone": "Conversion undone. The weapon is Normal again.",
+    "consumedInSeal": "Consumed on {date}: sealed into {target}",
+    "emptySlab": "Sticker Slab (empty)",
+    "slabPaid": "paid {value} for the empty slab",
+    "slabPaymentReturned": "payment of {value} returned",
+    "undoSeal": "Undo sealing",
+    "undoSealTitle": "Undo the sealing in the Sticker Slab?",
+    "undoSealMessage": "The Sticker Slab and the payment for the empty slab are deleted, the sticker goes back to stock as it was and the Steam store balance gets the amount back. Use this only to fix a wrong entry.",
+    "undoSealDone": "Sealing undone. The sticker is back in stock."
   },
   "sellForm": {
     "title": "Sell item",
@@ -2567,5 +2588,20 @@
     "summary": "The weapon becomes a Souvenir. Its cost ({cost}) goes up by the price of the tokens, the Steam store balance drops by the amount paid, turnover restarts on {date} and real profit does not change.",
     "submit": "Convert to Souvenir",
     "success": "{name} was converted to a Souvenir."
+  },
+  "slabSealForm": {
+    "title": "Seal {name} in a Sticker Slab",
+    "intro": "Sealing puts the sticker inside an empty Sticker Slab bought in the game. The sticker is consumed and a Sticker Slab with it enters your stock. Its cost is the sticker cost plus the empty slab.",
+    "paymentTitle": "Payment",
+    "paymentHint": "Amount paid for the empty slab in the game. Use 0 if you got it for free. The Steam store balance drops by this amount.",
+    "noSteamStore": "To pay for the empty slab, choose your Steam store on the Stores page.",
+    "sealedAt": "Sealing date",
+    "earliestHint": "Earliest accepted: {date}",
+    "tradeLock": "Trade lock end",
+    "note": "Note",
+    "summary": "The sticker becomes the Sticker Slab. Its cost ({cost}) goes up by the price of the empty slab, the Steam store balance drops by the amount paid and real profit does not change.",
+    "submit": "Seal in Sticker Slab",
+    "success": "{name} was sealed in a Sticker Slab.",
+    "hangHint": "To hang it on a weapon, use \"Apply from stock\" on the weapon."
   }
 }

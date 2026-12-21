@@ -319,7 +319,8 @@
     "COMPONENT_NOT_DETACHABLE": "Od broni można oddzielić tylko brelok i Sticker Slab. Odśwież listę.",
     "SPLIT_SHARE_REQUIRED": "Wpisz udział kosztu przypadający na brelok/slab, bo brakuje cen referencyjnych.",
     "CONVERTED_FIELD_LOCKED": "Ta broń została zamieniona w Souvenir. Cofnij zamianę, aby zmienić to pole.",
-    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Tego przedmiotu nie można zamienić w Souvenir."
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Tego przedmiotu nie można zamienić w Souvenir.",
+    "SLAB_SEAL_NOT_ALLOWED": "Tego przedmiotu nie można zapieczętować w Sticker Slab."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Data nie może być w przyszłości.",
@@ -359,7 +360,13 @@
     "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "Data nie może być wcześniejsza niż ostatnia operacja na tym przedmiocie ({date}).",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "Koniec trade lock nie może być wcześniejszy niż zamiana.",
     "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "Jedna z naklejek ma niedozwolone pole. Wyślij tylko przedmiot z katalogu i pozycję.",
-    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "Zamiana przyjmuje tylko naklejki."
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "Zamiana przyjmuje tylko naklejki.",
+    "SLAB_SEAL_NOT_ALLOWED_CATEGORY": "W Sticker Slab można zapieczętować tylko naklejki.",
+    "SLAB_SEAL_NOT_ALLOWED_CATALOG_REQUIRED": "Edytuj przedmiot i wybierz naklejkę z katalogu, zanim zapieczętujesz ją w Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Tej naklejki nie można zapieczętować: jej nazwa w katalogu nie pasuje do Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "W Sticker Slab można zapieczętować tylko przedmioty z magazynu.",
+    "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Ta sztuka została zużyta. Najpierw cofnij operację.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Koniec trade lock nie może być wcześniejszy niż zapieczętowanie."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Sklep nie ma ustawionej prowizji od sprzedaży.",
@@ -459,7 +466,10 @@
       "noSellableUnit": "Żadnej sztuki nie można teraz sprzedać: wszystkie mają trade lock.",
       "components": "Komponenty",
       "convertSouvenirNeedsVariant": "Edytuj przedmiot i ustaw wariant Normal, zanim zamienisz go w Souvenir.",
-      "convertSouvenir": "Zamień w Souvenir"
+      "convertSouvenir": "Zamień w Souvenir",
+      "sealSlab": "Zapieczętuj w Sticker Slab",
+      "sealSlabNeedsCatalog": "Edytuj przedmiot i wybierz naklejkę z katalogu, zanim zapieczętujesz ją w Sticker Slab.",
+      "sealSlabNameNotSupported": "Tej naklejki nie można zapieczętować: jej nazwa w katalogu nie pasuje do Sticker Slab."
     },
     "itemGone": "Ten przedmiot już nie istnieje. Mógł zostać usunięty w innej karcie. Lista została odświeżona.",
     "inTradeLock": "W trade lock · {time}",
@@ -864,7 +874,9 @@
       "OPEN_CASE": "Otwarto skrzynię",
       "OPEN_TERMINAL": "Otwarto terminal",
       "TRADE_UP": "Kontrakt wymiany",
-      "SOUVENIR_CONVERSION": "Zamieniona w Souvenir"
+      "SOUVENIR_CONVERSION": "Zamieniona w Souvenir",
+      "SEAL_SLAB": "Zapieczętowano w Sticker Slab",
+      "UNSEAL_SLAB": "Wyjęto ze Sticker Slab"
     },
     "role": {
       "CONSUMED": "zużyty",
@@ -912,7 +924,8 @@
       "CASE_KEY": "otwarto z: {container} kluczem {key}",
       "CAPSULE": "otwarto z: {container}",
       "PACKAGE": "otwarto z: {container}",
-      "TERMINAL": "kupiono w terminalu: {container}"
+      "TERMINAL": "kupiono w terminalu: {container}",
+      "SEAL_SLAB": "zapieczętowano z: {container}"
     },
     "convertedToSouvenir": "zamieniona w Souvenir {date}",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -924,7 +937,15 @@
     "undoSouvenir": "Cofnij zamianę",
     "undoSouvenirTitle": "Cofnąć zamianę w Souvenir?",
     "undoSouvenirMessage": "Broń wróci do wersji Normal, dawne naklejki wrócą, płatność za tokeny zostanie usunięta, a saldo sklepu Steam odzyska tę kwotę. Używaj tego tylko do poprawienia błędnego wpisu.",
-    "undoSouvenirDone": "Zamiana cofnięta. Broń znów jest w wersji Normal."
+    "undoSouvenirDone": "Zamiana cofnięta. Broń znów jest w wersji Normal.",
+    "consumedInSeal": "Zużyto {date}: zapieczętowano w {target}",
+    "emptySlab": "Sticker Slab (pusty)",
+    "slabPaid": "zapłacono {value} za pusty slab",
+    "slabPaymentReturned": "zwrócono płatność {value}",
+    "undoSeal": "Cofnij zapieczętowanie",
+    "undoSealTitle": "Cofnąć zapieczętowanie w Sticker Slab?",
+    "undoSealMessage": "Sticker Slab i płatność za pusty slab zostaną usunięte, naklejka wróci do magazynu taka, jaka była, a saldo sklepu Steam odzyska tę kwotę. Używaj tego tylko do poprawienia błędnego wpisu.",
+    "undoSealDone": "Zapieczętowanie cofnięte. Naklejka wróciła do magazynu."
   },
   "sellForm": {
     "title": "Sprzedaj przedmiot",
@@ -2753,5 +2774,20 @@
     "summary": "Broń zmieni się w Souvenir. Jej koszt ({cost}) wzrośnie o cenę tokenów, saldo sklepu Steam spadnie o zapłaconą kwotę, rotacja zacznie się od nowa {date}, a rzeczywisty zysk się nie zmieni.",
     "submit": "Zamień w Souvenir",
     "success": "{name} została zamieniona w Souvenir."
+  },
+  "slabSealForm": {
+    "title": "Zapieczętuj {name} w Sticker Slab",
+    "intro": "Zapieczętowanie wkłada naklejkę do pustego Sticker Slab kupionego w grze. Naklejka zostaje zużyta, a do Twojego magazynu trafia Sticker Slab z nią. Jego koszt to koszt naklejki plus pustego slaba.",
+    "paymentTitle": "Płatność",
+    "paymentHint": "Kwota zapłacona w grze za pusty slab. Wpisz 0, jeśli dostałeś go za darmo. Saldo sklepu Steam spadnie o tę kwotę.",
+    "noSteamStore": "Aby zapłacić za pusty slab, wybierz swój sklep Steam na stronie Sklepy.",
+    "sealedAt": "Data zapieczętowania",
+    "earliestHint": "Najwcześniejsza dozwolona: {date}",
+    "tradeLock": "Koniec blokady wymiany",
+    "note": "Notatka",
+    "summary": "Naklejka zmieni się w Sticker Slab. Jego koszt ({cost}) wzrośnie o cenę pustego slaba, saldo sklepu Steam spadnie o zapłaconą kwotę, a rzeczywisty zysk się nie zmieni.",
+    "submit": "Zapieczętuj w Sticker Slab",
+    "success": "{name} została zapieczętowana w Sticker Slab.",
+    "hangHint": "Aby powiesić go na broni, użyj przy broni opcji „Zastosuj z magazynu”."
   }
 }

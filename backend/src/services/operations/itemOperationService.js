@@ -14,6 +14,7 @@ const operationContext = require('./operationContext');
 const openingService = require('./openingService');
 const detachService = require('./detachService');
 const souvenirConversionService = require('./souvenirConversionService');
+const slabSealService = require('./slabSealService');
 
 const componentRowsOf = (itemId) => ItemComponent.listByItemIds([itemId]).get(itemId) ?? [];
 
@@ -77,6 +78,16 @@ function convertToSouvenir(itemId, body, ctx = {}) {
   return { operation: operationView(operation), item: itemService.getItem(itemId, ctx), tokenItemId };
 }
 
+// Selar no Sticker Slab (D406): prévia (só leitura) e a operação.
+function slabSealOptions(itemId, ctx = {}) {
+  return slabSealService.getOptions(itemId, ctx);
+}
+
+function sealSlab(itemId, body, ctx = {}) {
+  const { operation, slab, stickerItemId, emptySlabItemId } = slabSealService.seal({ ...body, itemId }, ctx);
+  return { operation: operationView(operation), slabItem: itemService.getItem(slab.id, ctx), stickerItemId, emptySlabItemId };
+}
+
 function candidates(targetId, ctx = {}) {
   return applicationService.listCandidates(targetId, ctx);
 }
@@ -119,6 +130,21 @@ function souvenirView(detail, itemsById) {
 }
 const isNilId = (v) => v === null || v === undefined;
 
+// Detalhe da selagem para o histórico: valor pago pelo slab vazio (da unidade, ou do `undonePayment` depois do desfazer) e os ids (D406).
+function sealView(detail, itemsById) {
+  const empty = isNilId(detail.emptySlabItemId) ? null : itemsById.get(detail.emptySlabItemId) ?? null;
+  const payment = empty
+    ? { priceCents: empty.purchasePriceCents, currency: empty.purchaseCurrency, fxRate: empty.fxRateAtPurchase ?? null, storeId: empty.purchaseStoreId ?? null }
+    : detail.undonePayment ?? null;
+  return {
+    stickerItemId: detail.stickerItemId ?? null,
+    slabItemId: detail.slabItemId ?? null,
+    stickerName: detail.stickerName ?? null,
+    payment,
+    paymentUndone: !empty && Boolean(detail.undonePayment),
+  };
+}
+
 // Histórico das operações do item (D362 item 10): da mais nova para a mais antiga, as desfeitas inclusive.
 function listForItem(itemId) {
   if (!Item.findById(itemId)) throw new NotFoundError('Item não encontrado.', 'ITEM_NOT_FOUND');
@@ -154,6 +180,7 @@ function listForItem(itemId) {
         container: detail.container ?? null, decision: detail.decision ?? null, undoneGenerated: detail.undoneGenerated ?? null,
         detach: operation.kind === 'DETACH_COMPONENT' ? detachView(detail) : null,
         souvenir: operation.kind === 'SOUVENIR_CONVERSION' ? souvenirView(detail, itemsById) : null,
+        seal: operation.kind === 'SEAL_SLAB' ? sealView(detail, itemsById) : null,
       },
       role: own ? own.role : null,
       counterparts: (linksByOperation.get(operation.id) ?? [])
@@ -169,5 +196,5 @@ function listForItem(itemId) {
 }
 
 module.exports = {
-  operationView, applyComponent, scrapeComponent, undo, openContainer, openOptions, souvenirOptions, convertToSouvenir, candidates, listForItem, detachPreview, detachComponent,
+  operationView, applyComponent, scrapeComponent, undo, openContainer, openOptions, souvenirOptions, convertToSouvenir, slabSealOptions, sealSlab, candidates, listForItem, detachPreview, detachComponent,
 };

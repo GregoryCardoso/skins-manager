@@ -313,7 +313,8 @@
     "COMPONENT_NOT_DETACHABLE": "只有挂件和 Sticker Slab 可以从武器上拆下。请刷新列表。",
     "SPLIT_SHARE_REQUIRED": "由于缺少参考价，请输入分给挂件/slab 的成本比例。",
     "CONVERTED_FIELD_LOCKED": "这把武器已转换为 Souvenir。要修改这个字段，请先撤销转换。",
-    "SOUVENIR_CONVERSION_NOT_ALLOWED": "这件物品不能转换为 Souvenir。"
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "这件物品不能转换为 Souvenir。",
+    "SLAB_SEAL_NOT_ALLOWED": "这件物品不能封入 Sticker Slab。"
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "日期不能在未来。",
@@ -353,7 +354,13 @@
     "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "日期不能早于这件物品的最近一次操作（{date}）。",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "Trade lock 的结束时间不能早于转换时间。",
     "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "其中一个印花含有不允许的字段。只需发送目录物品和位置。",
-    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "转换只接受印花。"
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "转换只接受印花。",
+    "SLAB_SEAL_NOT_ALLOWED_CATEGORY": "只有印花可以封入 Sticker Slab。",
+    "SLAB_SEAL_NOT_ALLOWED_CATALOG_REQUIRED": "请先编辑物品并从目录中选择印花，再封入 Sticker Slab。",
+    "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "这枚印花无法封入：它在目录中的名称与任何 Sticker Slab 都对不上。",
+    "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "只有库存中的物品可以封入 Sticker Slab。",
+    "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "这个单位已被消耗。请先撤销该操作。",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Trade lock 的结束时间不能早于封入时间。"
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "这个商店没有设置卖出手续费。",
@@ -445,7 +452,10 @@
       "noSellableUnit": "目前没有可出售的物品：全部处于 Trade lock 中。",
       "components": "组件",
       "convertSouvenirNeedsVariant": "请先编辑物品并把版本设为 Normal，再转换为 Souvenir。",
-      "convertSouvenir": "转换为 Souvenir"
+      "convertSouvenir": "转换为 Souvenir",
+      "sealSlab": "封入 Sticker Slab",
+      "sealSlabNeedsCatalog": "请先编辑物品并从目录中选择印花，再封入 Sticker Slab。",
+      "sealSlabNameNotSupported": "这枚印花无法封入：它在目录中的名称与任何 Sticker Slab 都对不上。"
     },
     "itemGone": "这件物品已不存在，可能已在另一个标签页中删除。列表已刷新。",
     "inTradeLock": "Trade lock 中 · {time}",
@@ -844,7 +854,9 @@
       "OPEN_CASE": "已开启武器箱",
       "OPEN_TERMINAL": "已开启终端机",
       "TRADE_UP": "汰换合同",
-      "SOUVENIR_CONVERSION": "已转换为 Souvenir"
+      "SOUVENIR_CONVERSION": "已转换为 Souvenir",
+      "SEAL_SLAB": "已封入 Sticker Slab",
+      "UNSEAL_SLAB": "已从 Sticker Slab 取出"
     },
     "role": {
       "CONSUMED": "已消耗",
@@ -892,7 +904,8 @@
       "CASE_KEY": "用 {key} 开启自 {container}",
       "CAPSULE": "开启自 {container}",
       "PACKAGE": "开启自 {container}",
-      "TERMINAL": "在终端机 {container} 购买"
+      "TERMINAL": "在终端机 {container} 购买",
+      "SEAL_SLAB": "封入自 {container}"
     },
     "convertedToSouvenir": "于 {date} 转换为 Souvenir",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -904,7 +917,15 @@
     "undoSouvenir": "撤销转换",
     "undoSouvenirTitle": "要撤销转换为 Souvenir 吗？",
     "undoSouvenirMessage": "武器会恢复为 Normal，原来的印花会回来，代币付款记录会被删除，Steam 商店余额也会收回这笔金额。仅用于纠正录入错误。",
-    "undoSouvenirDone": "转换已撤销。武器已恢复为 Normal。"
+    "undoSouvenirDone": "转换已撤销。武器已恢复为 Normal。",
+    "consumedInSeal": "{date}已消耗：已封入 {target}",
+    "emptySlab": "Sticker Slab（空）",
+    "slabPaid": "已为空 slab 支付 {value}",
+    "slabPaymentReturned": "已退回 {value} 的付款",
+    "undoSeal": "撤销封入",
+    "undoSealTitle": "要撤销封入 Sticker Slab 吗？",
+    "undoSealMessage": "Sticker Slab 和空 slab 的付款记录会被删除，印花会按原样回到库存，Steam 商店余额也会收回这笔金额。仅用于纠正录入错误。",
+    "undoSealDone": "封入已撤销。印花已回到库存。"
   },
   "sellForm": {
     "title": "出售物品",
@@ -2548,5 +2569,20 @@
     "summary": "武器将变为 Souvenir。它的成本（{cost}）会增加代币的价格，Steam 商店余额会减少已付金额，周转从 {date} 重新开始，实际利润不变。",
     "submit": "转换为 Souvenir",
     "success": "{name} 已转换为 Souvenir。"
+  },
+  "slabSealForm": {
+    "title": "将 {name} 封入 Sticker Slab",
+    "intro": "封入会把印花放进在游戏中购买的空 Sticker Slab。印花会被消耗，装有它的 Sticker Slab 会进入你的库存。成本为印花成本加上空 slab 的成本。",
+    "paymentTitle": "付款",
+    "paymentHint": "在游戏中为空 slab 支付的金额。如果是免费获得的，请填 0。Steam 商店余额会减少这笔金额。",
+    "noSteamStore": "要支付空 slab，请在“商店”页面选择你的 Steam 商店。",
+    "sealedAt": "封入日期",
+    "earliestHint": "最早可选：{date}",
+    "tradeLock": "交易锁定结束时间",
+    "note": "备注",
+    "summary": "印花会变成 Sticker Slab。它的成本（{cost}）会增加空 slab 的价格，Steam 商店余额会减少已付金额，实际利润不变。",
+    "submit": "封入 Sticker Slab",
+    "success": "{name} 已封入 Sticker Slab。",
+    "hangHint": "要把它挂到武器上，请在武器上使用“从库存中应用”。"
   }
 }

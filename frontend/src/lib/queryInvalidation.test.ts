@@ -44,6 +44,8 @@ const EXPECTED: Record<string, string[]> = {
   'item.open': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
   // Converter em lembrança (15.2): os mesmos alvos da abertura (a loja Steam paga, o custo da arma e o lucro real).
   'item.convertSouvenir': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
+  // Selar no Sticker Slab (15.3): os mesmos alvos (a loja Steam paga o slab vazio, o custo do slab e o lucro real).
+  'item.sealSlab': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
   'settings.steamStore': ['settings', 'stores', 'items', 'marketValues'],
   // Importação (9.2, D318): o card, os lotes e as pendências, mais tudo o que muda com itens.
   'import.run': ['integrations', 'imports', ...MONEY],

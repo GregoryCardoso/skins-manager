@@ -313,7 +313,8 @@
     "COMPONENT_NOT_DETACHABLE": "Nur der Anhänger und das Sticker Slab können von der Waffe getrennt werden. Aktualisiere die Liste.",
     "SPLIT_SHARE_REQUIRED": "Gib den Kostenanteil für den Anhänger bzw. das Slab ein, weil Referenzpreise fehlen.",
     "CONVERTED_FIELD_LOCKED": "Diese Waffe wurde in ein Souvenir umgewandelt. Mach die Umwandlung rückgängig, um dieses Feld zu ändern.",
-    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Dieses Item kann nicht in ein Souvenir umgewandelt werden."
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Dieses Item kann nicht in ein Souvenir umgewandelt werden.",
+    "SLAB_SEAL_NOT_ALLOWED": "Dieses Item kann nicht in einen Sticker Slab versiegelt werden."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Das Datum darf nicht in der Zukunft liegen.",
@@ -353,7 +354,13 @@
     "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "Das Datum darf nicht vor dem letzten Vorgang dieses Items liegen ({date}).",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "Das Ende des Trade lock darf nicht vor der Umwandlung liegen.",
     "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "Einer der Sticker hat ein nicht erlaubtes Feld. Sende nur das Katalog-Item und die Position.",
-    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "Die Umwandlung akzeptiert nur Sticker."
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "Die Umwandlung akzeptiert nur Sticker.",
+    "SLAB_SEAL_NOT_ALLOWED_CATEGORY": "Nur Sticker können in einen Sticker Slab versiegelt werden.",
+    "SLAB_SEAL_NOT_ALLOWED_CATALOG_REQUIRED": "Bearbeite das Item und wähle den Sticker aus dem Katalog, bevor du ihn in einen Sticker Slab versiegelst.",
+    "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Dieser Sticker kann nicht versiegelt werden: Sein Katalogname passt zu keinem Sticker Slab.",
+    "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Nur Items im Bestand können in einen Sticker Slab versiegelt werden.",
+    "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Diese Einheit wurde verbraucht. Mach zuerst den Vorgang rückgängig.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Das Ende des Trade lock darf nicht vor der Versiegelung liegen."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Für den Shop ist keine Verkaufsgebühr festgelegt.",
@@ -445,7 +452,10 @@
       "noSellableUnit": "Derzeit kann keine Einheit verkauft werden: alle sind im Trade lock.",
       "components": "Komponenten",
       "convertSouvenirNeedsVariant": "Bearbeite das Item und setze die Variante auf Normal, bevor du es in ein Souvenir umwandelst.",
-      "convertSouvenir": "In Souvenir umwandeln"
+      "convertSouvenir": "In Souvenir umwandeln",
+      "sealSlab": "In Sticker Slab versiegeln",
+      "sealSlabNeedsCatalog": "Bearbeite das Item und wähle den Sticker aus dem Katalog, bevor du ihn in einen Sticker Slab versiegelst.",
+      "sealSlabNameNotSupported": "Dieser Sticker kann nicht versiegelt werden: Sein Katalogname passt zu keinem Sticker Slab."
     },
     "itemGone": "Dieses Item gibt es nicht mehr. Es wurde vielleicht in einem anderen Tab gelöscht. Die Liste wurde aktualisiert.",
     "inTradeLock": "Im Trade lock · {time}",
@@ -844,7 +854,9 @@
       "OPEN_CASE": "Kiste geöffnet",
       "OPEN_TERMINAL": "Terminal geöffnet",
       "TRADE_UP": "Eintauschvertrag",
-      "SOUVENIR_CONVERSION": "In Souvenir umgewandelt"
+      "SOUVENIR_CONVERSION": "In Souvenir umgewandelt",
+      "SEAL_SLAB": "In Sticker Slab versiegelt",
+      "UNSEAL_SLAB": "Aus Sticker Slab entnommen"
     },
     "role": {
       "CONSUMED": "verbraucht",
@@ -892,7 +904,8 @@
       "CASE_KEY": "geöffnet aus {container} mit {key}",
       "CAPSULE": "geöffnet aus {container}",
       "PACKAGE": "geöffnet aus {container}",
-      "TERMINAL": "am Terminal {container} gekauft"
+      "TERMINAL": "am Terminal {container} gekauft",
+      "SEAL_SLAB": "versiegelt aus {container}"
     },
     "convertedToSouvenir": "am {date} in Souvenir umgewandelt",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -904,7 +917,15 @@
     "undoSouvenir": "Umwandlung rückgängig machen",
     "undoSouvenirTitle": "Umwandlung in Souvenir rückgängig machen?",
     "undoSouvenirMessage": "Die Waffe wird wieder Normal, die alten Sticker kommen zurück, die Token-Zahlung wird gelöscht und das Guthaben des Steam-Shops bekommt den Betrag zurück. Nutze das nur, um einen falschen Eintrag zu korrigieren.",
-    "undoSouvenirDone": "Umwandlung rückgängig gemacht. Die Waffe ist wieder Normal."
+    "undoSouvenirDone": "Umwandlung rückgängig gemacht. Die Waffe ist wieder Normal.",
+    "consumedInSeal": "Verbraucht am {date}: versiegelt in {target}",
+    "emptySlab": "Sticker Slab (leer)",
+    "slabPaid": "{value} für den leeren Slab bezahlt",
+    "slabPaymentReturned": "Zahlung von {value} zurückerstattet",
+    "undoSeal": "Versiegelung rückgängig machen",
+    "undoSealTitle": "Versiegelung im Sticker Slab rückgängig machen?",
+    "undoSealMessage": "Der Sticker Slab und die Zahlung für den leeren Slab werden gelöscht, der Sticker kommt wie zuvor in den Bestand zurück und das Guthaben des Steam-Shops bekommt den Betrag zurück. Nutze das nur, um einen falschen Eintrag zu korrigieren.",
+    "undoSealDone": "Versiegelung rückgängig gemacht. Der Sticker ist wieder im Bestand."
   },
   "sellForm": {
     "title": "Item verkaufen",
@@ -2567,5 +2588,20 @@
     "summary": "Die Waffe wird zum Souvenir. Ihre Kosten ({cost}) steigen um den Preis der Tokens, das Guthaben des Steam-Shops sinkt um den gezahlten Betrag, der Umschlag beginnt am {date} neu und der reale Gewinn ändert sich nicht.",
     "submit": "In Souvenir umwandeln",
     "success": "{name} wurde in Souvenir umgewandelt."
+  },
+  "slabSealForm": {
+    "title": "{name} in einen Sticker Slab versiegeln",
+    "intro": "Beim Versiegeln kommt der Sticker in einen leeren Sticker Slab, den du im Spiel gekauft hast. Der Sticker wird verbraucht und ein Sticker Slab mit ihm kommt in deinen Bestand. Die Kosten sind die des Stickers plus die des leeren Slabs.",
+    "paymentTitle": "Zahlung",
+    "paymentHint": "Im Spiel für den leeren Slab gezahlter Betrag. Gib 0 ein, wenn du ihn geschenkt bekommen hast. Das Guthaben des Steam-Shops sinkt um diesen Betrag.",
+    "noSteamStore": "Um den leeren Slab zu bezahlen, wähle auf der Seite Shops deinen Steam-Shop.",
+    "sealedAt": "Datum der Versiegelung",
+    "earliestHint": "Frühestens zulässig: {date}",
+    "tradeLock": "Ende der Handelssperre",
+    "note": "Notiz",
+    "summary": "Der Sticker wird zum Sticker Slab. Seine Kosten ({cost}) steigen um den Preis des leeren Slabs, das Guthaben des Steam-Shops sinkt um den gezahlten Betrag und der reale Gewinn ändert sich nicht.",
+    "submit": "In Sticker Slab versiegeln",
+    "success": "{name} wurde in einen Sticker Slab versiegelt.",
+    "hangHint": "Um ihn an eine Waffe zu hängen, nutze bei der Waffe „Aus dem Bestand anbringen“."
   }
 }
