@@ -12,8 +12,8 @@ const { runInTransaction } = require('../../models/modelHelpers');
 const { AppError, NotFoundError, ConflictError } = require('../../errors/AppError');
 const catalogService = require('../catalogService');
 const settingsService = require('../settingsService');
+const { steamStoreView, steamDefaultFxRate } = require('./steamPurchase');
 const itemService = require('../itemService');
-const { isValidFxRate, fxFromSettings, rateOf } = require('../currencyService');
 const { parseDate } = require('../dateUtils');
 const { isInTradeLock, isOffSale } = require('../inventoryAgingService');
 const { assertDate, invalidDate } = require('./operationDates');
@@ -61,18 +61,6 @@ function containerLabel(container, kind) {
 
 function stockKeysFor(container) {
   return Item.findInStockByCategories(['OUTRO']).filter((unit) => unit.id !== container.id && openingRules.isKey(unit));
-}
-
-function steamStoreView() {
-  const store = settingsService.getSteamStore();
-  return store ? { id: store.id, name: store.name, currency: store.currency } : null;
-}
-
-function steamDefaultFxRate(settings) {
-  const store = settingsService.getSteamStore();
-  if (!store || store.currency === 'USD') return null;
-  const rate = rateOf(fxFromSettings(settings), store.currency);
-  return isValidFxRate(rate) ? rate : null;
 }
 
 // Prévia da abertura: chaves compatíveis, loja Steam e cotação padrão (D363 item 9). Só leitura.

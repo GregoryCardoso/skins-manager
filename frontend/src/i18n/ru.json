@@ -317,7 +317,9 @@
     "GENERATED_FIELD_LOCKED": "Этот предмет получен при открытии или разделении. Отмените операцию, чтобы изменить это поле.",
     "STEAM_STORE_REQUIRED": "Чтобы купить предмет из терминала, выберите свой магазин Steam в разделе «Магазины» с помощью «Использовать как мой магазин Steam».",
     "COMPONENT_NOT_DETACHABLE": "От оружия можно отделить только брелок и Sticker Slab. Обновите список.",
-    "SPLIT_SHARE_REQUIRED": "Укажите долю стоимости, которая приходится на брелок/slab, потому что нет справочных цен."
+    "SPLIT_SHARE_REQUIRED": "Укажите долю стоимости, которая приходится на брелок/slab, потому что нет справочных цен.",
+    "CONVERTED_FIELD_LOCKED": "Это оружие превращено в Souvenir. Отмените преобразование, чтобы изменить это поле.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Этот предмет нельзя превратить в Souvenir."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Дата не может быть в будущем.",
@@ -347,7 +349,17 @@
     "OPERATION_UNDO_BLOCKED_HANGING_OCCUPIED": "На оружии уже есть другой брелок или slab. Снимите его, прежде чем отменять разделение.",
     "OPERATION_UNDO_BLOCKED_COMPONENT_LIMIT": "На оружии уже максимум компонентов этого типа, поэтому для возврата нет места. Сначала снимите другой компонент.",
     "OPERATION_UNDO_BLOCKED_COMPONENTS_NOT_ALLOWED": "Этот предмет больше не принимает компоненты этого типа, потому что категория изменилась. Отменить нельзя.",
-    "OPERATION_UNDO_BLOCKED_DETACHED": "Этот брелок/slab был отделён от оружия. Отмените разделение, прежде чем отменять применение."
+    "OPERATION_UNDO_BLOCKED_DETACHED": "Этот брелок/slab был отделён от оружия. Отмените разделение, прежде чем отменять применение.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CATEGORY": "В Souvenir можно превратить только скины оружия (не ножи, перчатки и другие предметы).",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_STATTRAK": "Оружие StatTrak нельзя превратить в Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_ALREADY_SOUVENIR": "Это оружие уже Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Измените предмет и укажите вариант Normal, прежде чем превращать его в Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_NOT_IN_STOCK": "В Souvenir можно превратить только предметы из запаса.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CONSUMED": "Эта единица использована. Сначала отмените операцию.",
+    "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "Дата не может быть раньше последней операции с этим предметом ({date}).",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "Окончание trade lock не может быть раньше преобразования.",
+    "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "У одного из стикеров есть недопустимое поле. Отправьте только предмет из каталога и позицию.",
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "Преобразование принимает только стикеры."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Для магазина не задана комиссия за продажу.",
@@ -1008,7 +1020,8 @@
     "INVALID_COMPONENT_FIELD": "Компонент {n}: неверная позиция, износ или pattern.",
     "CASE_KEY_REQUIRED": "Для этого кейса нужен ключ из запаса ({keyName}).",
     "CASE_KEY_INCOMPATIBLE": "Ключ «{keyName}» не открывает кейс «{caseName}».",
-    "GENERATED_FIELD_LOCKED": "Этот предмет получен при открытии или разделении. Отмените операцию, чтобы изменить «{field}»."
+    "GENERATED_FIELD_LOCKED": "Этот предмет получен при открытии или разделении. Отмените операцию, чтобы изменить «{field}».",
+    "CONVERTED_FIELD_LOCKED": "Это оружие превращено в Souvenir. Отмените преобразование, чтобы изменить «{field}»."
   },
   "sales": {
     "title": "Продажи",

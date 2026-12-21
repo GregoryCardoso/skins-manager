@@ -109,6 +109,25 @@ function deleteCreatedLink(operationId, itemId) {
   return getDb().prepare("DELETE FROM item_operation_links WHERE operation_id = ? AND item_id = ? AND role = 'CREATED'").run(operationId, itemId).changes;
 }
 
+// Apaga o vínculo (qualquer papel) da unidade na operação (o desfazer da conversão em lembrança apaga o vínculo CONSUMED dos tokens antes de
+// excluí-los: o vínculo é RESTRICT).
+function deleteLink(operationId, itemId) {
+  return getDb().prepare('DELETE FROM item_operation_links WHERE operation_id = ? AND item_id = ?').run(operationId, itemId).changes;
+}
+
+// Conversão em lembrança ativa que tem a unidade como alvo (vínculo TARGET), ou null (D396: trava da variante).
+function findActiveConversion(itemId) {
+  return mapRow(
+    getDb()
+      .prepare(
+        `SELECT o.* FROM item_operations o JOIN item_operation_links l ON l.operation_id = o.id
+          WHERE l.item_id = ? AND l.role = 'TARGET' AND o.kind = 'SOUVENIR_CONVERSION' AND o.undone_at IS NULL AND o.ended_by_operation_id IS NULL
+          ORDER BY o.id DESC LIMIT 1`
+      )
+      .get(itemId)
+  );
+}
+
 // Troca o detalhe da operação (JSON em texto).
 function updateDetail(id, detailJson) {
   return getDb().prepare('UPDATE item_operations SET detail_json = ? WHERE id = ?').run(detailJson, id).changes > 0;
@@ -124,7 +143,7 @@ function clearEnded(id) {
 }
 
 module.exports = {
-  markEnded, clearEnded, findActiveCreatingOperation, deleteCreatedLink, updateDetail,
+  markEnded, clearEnded, findActiveCreatingOperation, deleteCreatedLink, deleteLink, findActiveConversion, updateDetail,
   findById, createOperation, createLink, markUndone, listActive, listLinksByOperationIds, listByItem, hasActiveLink, itemIdsWithActiveLink,
   deleteUndoneForItem,
 };

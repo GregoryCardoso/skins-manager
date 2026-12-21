@@ -317,7 +317,9 @@
     "GENERATED_FIELD_LOCKED": "Ten przedmiot został zdobyty z otwarcia lub oddzielenia. Cofnij operację, aby zmienić to pole.",
     "STEAM_STORE_REQUIRED": "Aby kupić przedmiot z terminala, wybierz swój sklep Steam w Sklepach przyciskiem „Użyj jako mojego sklepu Steam”.",
     "COMPONENT_NOT_DETACHABLE": "Od broni można oddzielić tylko brelok i Sticker Slab. Odśwież listę.",
-    "SPLIT_SHARE_REQUIRED": "Wpisz udział kosztu przypadający na brelok/slab, bo brakuje cen referencyjnych."
+    "SPLIT_SHARE_REQUIRED": "Wpisz udział kosztu przypadający na brelok/slab, bo brakuje cen referencyjnych.",
+    "CONVERTED_FIELD_LOCKED": "Ta broń została zamieniona w Souvenir. Cofnij zamianę, aby zmienić to pole.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Tego przedmiotu nie można zamienić w Souvenir."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Data nie może być w przyszłości.",
@@ -347,7 +349,17 @@
     "OPERATION_UNDO_BLOCKED_HANGING_OCCUPIED": "Broń ma już inny brelok lub slab. Zdejmij go, zanim cofniesz oddzielenie.",
     "OPERATION_UNDO_BLOCKED_COMPONENT_LIMIT": "Broń ma już maksimum elementów tego typu, więc nie ma miejsca na jego powrót. Najpierw usuń inny element.",
     "OPERATION_UNDO_BLOCKED_COMPONENTS_NOT_ALLOWED": "Ten przedmiot nie przyjmuje już elementów tego typu, bo zmieniła się kategoria. Nie można tego cofnąć.",
-    "OPERATION_UNDO_BLOCKED_DETACHED": "Ten brelok/slab został oddzielony od broni. Cofnij oddzielenie, zanim cofniesz zastosowanie."
+    "OPERATION_UNDO_BLOCKED_DETACHED": "Ten brelok/slab został oddzielony od broni. Cofnij oddzielenie, zanim cofniesz zastosowanie.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CATEGORY": "W Souvenir można zamienić tylko skiny broni (nie noże, rękawice ani inne przedmioty).",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_STATTRAK": "Broni StatTrak nie można zamienić w Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_ALREADY_SOUVENIR": "Ta broń jest już Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Edytuj przedmiot i ustaw wariant Normal, zanim zamienisz go w Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_NOT_IN_STOCK": "W Souvenir można zamienić tylko przedmioty z magazynu.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CONSUMED": "Ta sztuka została zużyta. Najpierw cofnij operację.",
+    "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "Data nie może być wcześniejsza niż ostatnia operacja na tym przedmiocie ({date}).",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "Koniec trade lock nie może być wcześniejszy niż zamiana.",
+    "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "Jedna z naklejek ma niedozwolone pole. Wyślij tylko przedmiot z katalogu i pozycję.",
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "Zamiana przyjmuje tylko naklejki."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Sklep nie ma ustawionej prowizji od sprzedaży.",
@@ -1008,7 +1020,8 @@
     "INVALID_COMPONENT_FIELD": "Element {n}: nieprawidłowa pozycja, zużycie lub pattern.",
     "CASE_KEY_REQUIRED": "Ta skrzynia potrzebuje klucza z magazynu ({keyName}).",
     "CASE_KEY_INCOMPATIBLE": "Klucz „{keyName}” nie otwiera skrzyni „{caseName}”.",
-    "GENERATED_FIELD_LOCKED": "Ten przedmiot został zdobyty z otwarcia lub oddzielenia. Cofnij operację, aby zmienić pole „{field}”."
+    "GENERATED_FIELD_LOCKED": "Ten przedmiot został zdobyty z otwarcia lub oddzielenia. Cofnij operację, aby zmienić pole „{field}”.",
+    "CONVERTED_FIELD_LOCKED": "Ta broń została zamieniona w Souvenir. Cofnij zamianę, aby zmienić pole „{field}”."
   },
   "sales": {
     "title": "Sprzedaże",

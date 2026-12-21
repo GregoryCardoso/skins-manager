@@ -311,7 +311,9 @@
     "GENERATED_FIELD_LOCKED": "这件物品来自一次开启或拆下操作。要修改这个字段，请先撤销该操作。",
     "STEAM_STORE_REQUIRED": "要购买终端机的物品，请在“商店”中用“设为我的 Steam 商店”选择你的 Steam 商店。",
     "COMPONENT_NOT_DETACHABLE": "只有挂件和 Sticker Slab 可以从武器上拆下。请刷新列表。",
-    "SPLIT_SHARE_REQUIRED": "由于缺少参考价，请输入分给挂件/slab 的成本比例。"
+    "SPLIT_SHARE_REQUIRED": "由于缺少参考价，请输入分给挂件/slab 的成本比例。",
+    "CONVERTED_FIELD_LOCKED": "这把武器已转换为 Souvenir。要修改这个字段，请先撤销转换。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "这件物品不能转换为 Souvenir。"
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "日期不能在未来。",
@@ -341,7 +343,17 @@
     "OPERATION_UNDO_BLOCKED_HANGING_OCCUPIED": "这把武器上已经有另一个挂件或 slab。请先移除它，再撤销拆下。",
     "OPERATION_UNDO_BLOCKED_COMPONENT_LIMIT": "这把武器上这类组件已达上限，没有位置让它回来。请先移除另一个组件。",
     "OPERATION_UNDO_BLOCKED_COMPONENTS_NOT_ALLOWED": "由于类别已更改，这件物品不再支持这类组件，无法撤销。",
-    "OPERATION_UNDO_BLOCKED_DETACHED": "这个挂件/slab 已从武器上拆下。请先撤销拆下，再撤销应用。"
+    "OPERATION_UNDO_BLOCKED_DETACHED": "这个挂件/slab 已从武器上拆下。请先撤销拆下，再撤销应用。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CATEGORY": "只有武器皮肤可以转换为 Souvenir（刀、手套和其他物品不行）。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_STATTRAK": "StatTrak 武器不能转换为 Souvenir。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_ALREADY_SOUVENIR": "这把武器已经是 Souvenir。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_VARIANT_NOT_INFORMED": "请先编辑物品并把版本设为 Normal，再转换为 Souvenir。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_NOT_IN_STOCK": "只有库存中的物品可以转换为 Souvenir。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CONSUMED": "这个单位已被消耗。请先撤销该操作。",
+    "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "日期不能早于这件物品的最近一次操作（{date}）。",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "Trade lock 的结束时间不能早于转换时间。",
+    "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "其中一个印花含有不允许的字段。只需发送目录物品和位置。",
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "转换只接受印花。"
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "这个商店没有设置卖出手续费。",
@@ -988,7 +1000,8 @@
     "INVALID_COMPONENT_FIELD": "组件 {n}：位置、磨损或 pattern 无效。",
     "CASE_KEY_REQUIRED": "这个武器箱需要库存中的一把钥匙（{keyName}）。",
     "CASE_KEY_INCOMPATIBLE": "钥匙“{keyName}”打不开武器箱“{caseName}”。",
-    "GENERATED_FIELD_LOCKED": "这件物品来自一次开启或拆下操作。要修改“{field}”，请先撤销该操作。"
+    "GENERATED_FIELD_LOCKED": "这件物品来自一次开启或拆下操作。要修改“{field}”，请先撤销该操作。",
+    "CONVERTED_FIELD_LOCKED": "这把武器已转换为 Souvenir。要修改“{field}”，请先撤销转换。"
   },
   "sales": {
     "title": "销售",

@@ -39,6 +39,7 @@ const itemComponentService = require('./itemComponentService');
 const { buildValuationIndex, groupValuation } = require('./valuation/valuationIndex');
 const operationContextService = require('./operations/operationContext');
 const openingRules = require('./operations/openingRules');
+const { souvenirConversionView } = require('./operations/souvenirRules');
 
 // `GERADO` só nasce de uma transformação (2.1, D363): o cadastro e a edição não o aceitam (a edição só mantém uma unidade que já é `GERADO`).
 const ACQUISITION_TYPES = ['GANHEI', 'COMPRA'];
@@ -426,6 +427,12 @@ function generatedFromOf(item, opCtx) {
   };
 }
 
+// Conversão em lembrança ativa da arma: { operationId, occurredAt } ou null (D397).
+function convertedToSouvenirOf(item, opCtx) {
+  const operation = opCtx.conversionByItem.get(item.id);
+  return operation ? { operationId: operation.id, occurredAt: operation.occurredAt } : null;
+}
+
 // De onde a unidade veio (separação ativa mais recente da unidade): { operationId, occurredAt, mode, weaponItemId, weaponName, pattern } ou null (D366).
 function detachedFromOf(item, opCtx) {
   const found = opCtx.detachByItem.get(item.id);
@@ -487,6 +494,9 @@ function toItemView(
     consumedIn: consumedInOf(item, opCtx),
     generatedFrom: generatedFromOf(item, opCtx),
     detachedFrom: detachedFromOf(item, opCtx),
+    // Converter em lembrança (Revisão 38, D397): `souvenirConversion` nulo fora de SKIN em estoque, StatTrak e Souvenir.
+    souvenirConversion: souvenirConversionView(item),
+    convertedToSouvenir: convertedToSouvenirOf(item, opCtx),
     openable: inStock ? openableOf(item, isNil(item.catalogId) ? null : catalogById.get(item.catalogId) ?? null, stockKeys) : null,
     canReceiveComponents: inStock && itemComponentService.allowedKindsFor(item.category).length > 0,
     // Origem da importação (D318): 'CSFLOAT' se o item tem vínculo de compra ou venda com a loja externa; senão null.
@@ -617,6 +627,13 @@ function assertGeneratedFieldsUnlocked(existing, partial) {
       throw new ConflictError('Esta unidade foi gerada por uma operação (abertura ou separação): desfaça a operação para mudar este campo.', 'GENERATED_FIELD_LOCKED', { field, params: { field } });
     }
   }
+}
+
+// Arma com conversão em lembrança ativa: a variante não muda na edição (D396); para trocar, desfaz-se a conversão.
+function assertConvertedFieldsUnlocked(existing, partial) {
+  if (!hasKey(partial, 'variant') || partial.variant === existing.variant) return;
+  if (!ItemOperation.findActiveConversion(existing.id)) return;
+  throw new ConflictError('Esta arma foi convertida em lembrança: desfaça a conversão para mudar a variante.', 'CONVERTED_FIELD_LOCKED', { field: 'variant', params: { field: 'variant' } });
 }
 
 function findOrFail(id) {
@@ -893,6 +910,7 @@ function updateItem(id, partial, ctx = {}) {
   const existing = findOrFail(id);
   assertNotConsumed(existing);
   assertGeneratedFieldsUnlocked(existing, partial);
+  assertConvertedFieldsUnlocked(existing, partial);
   const catalogEntry = loadCatalogEntry(partial, existing);
   const identity = resolveItemIdentity({
     body: partial, existing, catalogEntry, freeNameCatalogMatch: lookupFreeNameMatch(partial, existing),

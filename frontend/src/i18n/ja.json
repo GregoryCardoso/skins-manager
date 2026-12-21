@@ -308,7 +308,9 @@
     "GENERATED_FIELD_LOCKED": "このアイテムは開封または分離で取得したものです。この項目を変更するには、操作を取り消してください。",
     "STEAM_STORE_REQUIRED": "ターミナルのアイテムを購入するには、ストアで自分のSteamストアに「自分のSteamストアとして使う」を設定してください。",
     "COMPONENT_NOT_DETACHABLE": "武器から分離できるのは、チャームとSticker Slabだけです。一覧を更新してください。",
-    "SPLIT_SHARE_REQUIRED": "参考価格がないため、チャーム／slabに割り当てる原価の割合を入力してください。"
+    "SPLIT_SHARE_REQUIRED": "参考価格がないため、チャーム／slabに割り当てる原価の割合を入力してください。",
+    "CONVERTED_FIELD_LOCKED": "この武器はSouvenirに変換済みです。この項目を変更するには、変換を取り消してください。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "このアイテムはSouvenirに変換できません。"
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "日付は未来にできません。",
@@ -338,7 +340,17 @@
     "OPERATION_UNDO_BLOCKED_HANGING_OCCUPIED": "この武器にはすでに別のチャームまたはslabが付いています。分離を取り消す前に、それを外してください。",
     "OPERATION_UNDO_BLOCKED_COMPONENT_LIMIT": "この武器にはこの種類のコンポーネントがすでに上限まで付いているため、戻す余地がありません。先に別のコンポーネントを外してください。",
     "OPERATION_UNDO_BLOCKED_COMPONENTS_NOT_ALLOWED": "カテゴリが変わったため、このアイテムはこの種類のコンポーネントを受け付けなくなりました。取り消せません。",
-    "OPERATION_UNDO_BLOCKED_DETACHED": "このチャーム／slabは武器から分離されています。適用を取り消す前に、分離を取り消してください。"
+    "OPERATION_UNDO_BLOCKED_DETACHED": "このチャーム／slabは武器から分離されています。適用を取り消す前に、分離を取り消してください。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CATEGORY": "Souvenirに変換できるのは武器スキンだけです（ナイフ、グローブ、その他のアイテムは不可）。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_STATTRAK": "StatTrak武器はSouvenirに変換できません。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_ALREADY_SOUVENIR": "この武器はすでにSouvenirです。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Souvenirに変換する前に、アイテムを編集してバリエーションをNormalにしてください。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_NOT_IN_STOCK": "Souvenirに変換できるのは在庫のアイテムだけです。",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CONSUMED": "このユニットは消費済みです。先に操作を取り消してください。",
+    "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "日付は、このアイテムの直近の操作（{date}）より前にできません。",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "trade lockの終了日は、変換日より前にできません。",
+    "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "ステッカーの1つに許可されていない項目があります。カタログのアイテムと位置だけを送ってください。",
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "変換できるのはステッカーだけです。"
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "このストアには販売手数料が設定されていません。",
@@ -978,7 +990,8 @@
     "INVALID_COMPONENT_FIELD": "コンポーネント{n}：位置、摩耗、patternのいずれかが無効です。",
     "CASE_KEY_REQUIRED": "このケースには、在庫のキー（{keyName}）が必要です。",
     "CASE_KEY_INCOMPATIBLE": "キー「{keyName}」では、ケース「{caseName}」は開けられません。",
-    "GENERATED_FIELD_LOCKED": "このアイテムは開封または分離で取得したものです。「{field}」を変更するには、操作を取り消してください。"
+    "GENERATED_FIELD_LOCKED": "このアイテムは開封または分離で取得したものです。「{field}」を変更するには、操作を取り消してください。",
+    "CONVERTED_FIELD_LOCKED": "この武器はSouvenirに変換済みです。「{field}」を変更するには、変換を取り消してください。"
   },
   "sales": {
     "title": "販売",

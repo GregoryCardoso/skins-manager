@@ -311,7 +311,9 @@
     "GENERATED_FIELD_LOCKED": "Bu eşya bir açılıştan veya ayırmadan elde edildi. Bu alanı değiştirmek için işlemi geri alın.",
     "STEAM_STORE_REQUIRED": "Terminal eşyasını satın almak için Mağazalar'da Steam mağazanızı \"Steam mağazam olarak kullan\" ile seçin.",
     "COMPONENT_NOT_DETACHABLE": "Yalnızca anahtarlık ve Sticker Slab silahtan ayrılabilir. Listeyi yenileyin.",
-    "SPLIT_SHARE_REQUIRED": "Referans fiyatlar eksik olduğundan maliyetin anahtarlığa/slab'a giden payını girin."
+    "SPLIT_SHARE_REQUIRED": "Referans fiyatlar eksik olduğundan maliyetin anahtarlığa/slab'a giden payını girin.",
+    "CONVERTED_FIELD_LOCKED": "Bu silah Souvenir'e dönüştürüldü. Bu alanı değiştirmek için dönüştürmeyi geri alın.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Bu eşya Souvenir'e dönüştürülemez."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Tarih gelecekte olamaz.",
@@ -341,7 +343,17 @@
     "OPERATION_UNDO_BLOCKED_HANGING_OCCUPIED": "Silahta zaten başka bir anahtarlık veya slab var. Ayırmayı geri almadan önce onu kaldırın.",
     "OPERATION_UNDO_BLOCKED_COMPONENT_LIMIT": "Silahta bu bileşen türünden zaten en fazla sayıda var, geri dönmesi için yer yok. Önce başka bir bileşeni kaldırın.",
     "OPERATION_UNDO_BLOCKED_COMPONENTS_NOT_ALLOWED": "Kategori değiştiği için bu eşya artık bu bileşen türünü kabul etmiyor. Geri alınamaz.",
-    "OPERATION_UNDO_BLOCKED_DETACHED": "Bu anahtarlık/slab silahtan ayrıldı. Uygulamayı geri almadan önce ayırmayı geri alın."
+    "OPERATION_UNDO_BLOCKED_DETACHED": "Bu anahtarlık/slab silahtan ayrıldı. Uygulamayı geri almadan önce ayırmayı geri alın.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CATEGORY": "Yalnızca silah kaplamaları Souvenir'e dönüştürülebilir (bıçaklar, eldivenler ve diğer eşyalar dönüştürülemez).",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_STATTRAK": "StatTrak silahlar Souvenir'e dönüştürülemez.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_ALREADY_SOUVENIR": "Bu silah zaten bir Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Eşyayı düzenleyin ve Souvenir'e dönüştürmeden önce varyantı Normal olarak belirtin.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_NOT_IN_STOCK": "Yalnızca envanterdeki eşyalar Souvenir'e dönüştürülebilir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CONSUMED": "Bu birim tüketildi. Önce işlemi geri alın.",
+    "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "Tarih, bu eşyanın son işleminden ({date}) önce olamaz.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "Trade lock bitişi dönüştürmeden önce olamaz.",
+    "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "Sticker'lardan birinde izin verilmeyen bir alan var. Yalnızca katalog eşyasını ve konumu gönderin.",
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "Dönüştürme yalnızca sticker kabul eder."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Mağazada satış ücreti tanımlı değil.",
@@ -988,7 +1000,8 @@
     "INVALID_COMPONENT_FIELD": "{n}. bileşen: geçersiz konum, aşınma veya pattern.",
     "CASE_KEY_REQUIRED": "Bu kasa için stoktan bir anahtar gerekir ({keyName}).",
     "CASE_KEY_INCOMPATIBLE": "\"{keyName}\" anahtarı \"{caseName}\" kasasını açmaz.",
-    "GENERATED_FIELD_LOCKED": "Bu eşya bir açılıştan veya ayırmadan elde edildi. \"{field}\" alanını değiştirmek için işlemi geri alın."
+    "GENERATED_FIELD_LOCKED": "Bu eşya bir açılıştan veya ayırmadan elde edildi. \"{field}\" alanını değiştirmek için işlemi geri alın.",
+    "CONVERTED_FIELD_LOCKED": "Bu silah Souvenir'e dönüştürüldü. \"{field}\" alanını değiştirmek için dönüştürmeyi geri alın."
   },
   "sales": {
     "title": "Satışlar",

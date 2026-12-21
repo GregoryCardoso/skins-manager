@@ -13,6 +13,7 @@ const undoService = require('./operationUndoService');
 const operationContext = require('./operationContext');
 const openingService = require('./openingService');
 const detachService = require('./detachService');
+const souvenirConversionService = require('./souvenirConversionService');
 
 const componentRowsOf = (itemId) => ItemComponent.listByItemIds([itemId]).get(itemId) ?? [];
 
@@ -66,6 +67,16 @@ function detachComponent(itemId, componentId, body, ctx = {}) {
   return { operation: operationView(operation), item: itemService.getItem(itemId, ctx), detachedItem: itemService.getItem(detachedItem.id, ctx) };
 }
 
+// Converter em lembrança (D397): prévia (só leitura) e a operação.
+function souvenirOptions(itemId, ctx = {}) {
+  return souvenirConversionService.getOptions(itemId, ctx);
+}
+
+function convertToSouvenir(itemId, body, ctx = {}) {
+  const { operation, tokenItemId } = souvenirConversionService.convert({ ...body, itemId }, ctx);
+  return { operation: operationView(operation), item: itemService.getItem(itemId, ctx), tokenItemId };
+}
+
 function candidates(targetId, ctx = {}) {
   return applicationService.listCandidates(targetId, ctx);
 }
@@ -88,6 +99,25 @@ function detachView(detail) {
     returnedItemId: detail.returnedItemId ?? null,
   };
 }
+
+// Detalhe da conversão em lembrança para o histórico: valor pago (da unidade de tokens, ou do `undonePayment` depois do desfazer),
+// stickers removidos e adicionados (sem valores convertidos).
+function souvenirView(detail, itemsById) {
+  const tokens = isNilId(detail.tokenItemId) ? null : itemsById.get(detail.tokenItemId) ?? null;
+  const payment = tokens
+    ? { priceCents: tokens.purchasePriceCents, currency: tokens.purchaseCurrency, fxRate: tokens.fxRateAtPurchase ?? null, storeId: tokens.purchaseStoreId ?? null }
+    : detail.undonePayment ?? null;
+  const removed = detail.removedComponents ?? [];
+  return {
+    previousVariant: detail.previous ? detail.previous.variant ?? null : null,
+    payment,
+    paymentUndone: !tokens && Boolean(detail.undonePayment),
+    removedStickers: removed.map((c) => ({ catalogId: c.catalogId ?? null, name: c.name, slot: c.slot ?? null, origin: c.origin ?? null })),
+    addedStickers: (detail.addedStickers ?? []).map((c) => ({ catalogId: c.catalogId ?? null, name: c.name, slot: c.slot ?? null })),
+    tokenItemId: detail.tokenItemId ?? null,
+  };
+}
+const isNilId = (v) => v === null || v === undefined;
 
 // Histórico das operações do item (D362 item 10): da mais nova para a mais antiga, as desfeitas inclusive.
 function listForItem(itemId) {
@@ -123,6 +153,7 @@ function listForItem(itemId) {
       detail: operation.kind === 'APPLY_COMPONENT' || operation.kind === 'SCRAPE_OFF' ? null : {
         container: detail.container ?? null, decision: detail.decision ?? null, undoneGenerated: detail.undoneGenerated ?? null,
         detach: operation.kind === 'DETACH_COMPONENT' ? detachView(detail) : null,
+        souvenir: operation.kind === 'SOUVENIR_CONVERSION' ? souvenirView(detail, itemsById) : null,
       },
       role: own ? own.role : null,
       counterparts: (linksByOperation.get(operation.id) ?? [])
@@ -138,5 +169,5 @@ function listForItem(itemId) {
 }
 
 module.exports = {
-  operationView, applyComponent, scrapeComponent, undo, openContainer, openOptions, candidates, listForItem, detachPreview, detachComponent,
+  operationView, applyComponent, scrapeComponent, undo, openContainer, openOptions, souvenirOptions, convertToSouvenir, candidates, listForItem, detachPreview, detachComponent,
 };

@@ -31,6 +31,14 @@ function open(req, res) {
   ok(res, itemOperationService.openContainer(req.params.id, req.body, ctx(req)), 201);
 }
 
+function souvenirOptions(req, res) {
+  ok(res, itemOperationService.souvenirOptions(req.params.id, ctx(req)));
+}
+
+function convertSouvenir(req, res) {
+  ok(res, itemOperationService.convertToSouvenir(req.params.id, req.body, ctx(req)), 201);
+}
+
 function listForItem(req, res) {
   ok(res, itemOperationService.listForItem(req.params.id));
 }
@@ -39,4 +47,4 @@ function undo(req, res) {
   ok(res, itemOperationService.undo(req.params.id, ctx(req)));
 }
 
-module.exports = { detachPreview, detach, openOptions, open, candidates, apply, scrapeOff, listForItem, undo };
+module.exports = { detachPreview, detach, souvenirOptions, convertSouvenir, openOptions, open, candidates, apply, scrapeOff, listForItem, undo };

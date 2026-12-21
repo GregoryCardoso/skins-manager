@@ -31,6 +31,9 @@ router.get('/:id/apply-candidates', validateIdParam, operationController.candida
 router.get('/:id/operations', validateIdParam, operationController.listForItem);
 router.get('/:id/open-options', validateIdParam, operationController.openOptions);
 router.post('/:id/open', validateIdParam, operationValidators.validateOpenBody, operationController.open);
+// Converter em lembrança (Etapa 15, D397).
+router.get('/:id/souvenir-options', validateIdParam, operationController.souvenirOptions);
+router.post('/:id/convert-souvenir', validateIdParam, operationValidators.validateConvertSouvenirBody, operationController.convertSouvenir);
 router.post('/:id/apply-component', validateIdParam, operationValidators.validateApplyBody, operationController.apply);
 router.post(
   '/:id/components/:componentId/scrape-off', validateIdParam, operationValidators.validateComponentIdParam,

@@ -60,6 +60,35 @@ function undoOperation(operationId, { now = new Date() } = {}) {
       ItemOperation.updateDetail(operation.id, JSON.stringify({ ...detail, undoneGenerated: snapshot }));
       for (const link of links) if (link.role === 'CONSUMED') Item.update(link.itemId, { status: 'EM_ESTOQUE', consumedAt: null }, { now });
       itemIds = itemIds.filter((id) => !removedItemIds.includes(id));
+    } else if (operation.kind === 'SOUVENIR_CONVERSION') {
+      // Conversão em lembrança (D396): a arma volta a ser Normal com os stickers de antes; os tokens pagos são excluídos (o saldo da Steam volta).
+      const detail = operation.detailJson ? JSON.parse(operation.detailJson) : {};
+      const target = operationContext.weaponLinkOf(links, detail);
+      const previous = detail.previous ?? {};
+      for (const row of componentRowsOf(target.itemId)) {
+        if (row.kind === 'STICKER' && row.origin === 'CAME_WITH') ItemComponent.remove(row.id); // os dourados, mesmo editados depois
+      }
+      for (const component of detail.removedComponents ?? []) ItemComponent.insertOne(target.itemId, component, { now });
+      Item.update(target.itemId, {
+        variant: previous.variant ?? null, forSaleSince: previous.forSaleSince ?? null, tradeUnlockAt: previous.tradeUnlockAt ?? null,
+        componentsImportedAt: previous.componentsImportedAt ?? null,
+      }, { now });
+      const consumed = links.find((link) => link.role === 'CONSUMED');
+      const tokens = consumed ? Item.findById(consumed.itemId) : null;
+      let undonePayment = null;
+      if (tokens) {
+        undonePayment = {
+          priceCents: tokens.purchasePriceCents, currency: tokens.purchaseCurrency, fxRate: tokens.fxRateAtPurchase ?? null, storeId: tokens.purchaseStoreId ?? null,
+        };
+        ItemOperation.deleteLink(operation.id, tokens.id); // o vínculo é RESTRICT
+        ItemOperation.deleteUndoneForItem(tokens.id);
+        externalLinkService.detachOnRemove('ITEM_PURCHASE', tokens.id, { now });
+        externalLinkService.detachOnRemove('ITEM_SALE', tokens.id, { now });
+        Item.remove(tokens.id);
+        removedItemIds.push(tokens.id);
+      }
+      ItemOperation.updateDetail(operation.id, JSON.stringify({ ...detail, undonePayment }));
+      itemIds = itemIds.filter((id) => !removedItemIds.includes(id));
     } else if (operation.kind === 'DETACH_COMPONENT') {
       // Separação (D366 item 6): o pendurado volta para a arma, que não pode ter outro (colocado à mão depois).
       const detail = operation.detailJson ? JSON.parse(operation.detailJson) : {};

@@ -19,7 +19,7 @@ const dbIn = (name) => path.join(tmpRoot, name, 'inventory.sqlite');
 
 describe('migração v27', () => {
   test('é a migração 27 (inventory_density), sem reconstruir a tabela', () => {
-    const last = MIGRATIONS[MIGRATIONS.length - 1];
+    const last = MIGRATIONS.find((m) => m.version === 28);
     expect(last).toMatchObject({ version: 28, name: 'store_sells_here' });
     expect(last.disableForeignKeys).toBeUndefined();
   });
@@ -33,7 +33,7 @@ describe('migração v27', () => {
     old.close();
     const db = openDatabase(dbPath, { now: new Date('2026-11-27T12:00:00.000Z') });
     try {
-      expect(db.pragma('user_version', { simple: true })).toBe(28);
+      expect(db.pragma('user_version', { simple: true })).toBe(29);
       const { inventory_density: density, ...rest } = db.prepare('SELECT * FROM settings').get();
       expect(density).toBe('COMPACT');
       expect(rest).toEqual(before);
@@ -58,7 +58,7 @@ describe('migração v27', () => {
     }
     const third = openDatabase(dbPath);
     try {
-      expect(third.pragma('user_version', { simple: true })).toBe(28);
+      expect(third.pragma('user_version', { simple: true })).toBe(29);
       expect(third.prepare('SELECT inventory_density AS d FROM settings').get().d).toBe('COMFORTABLE');
     } finally {
       third.close();

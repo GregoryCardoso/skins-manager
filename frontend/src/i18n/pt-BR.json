@@ -311,7 +311,9 @@
     "GENERATED_FIELD_LOCKED": "Este item foi obtido por uma abertura ou separação. Desfaça a operação para mudar este campo.",
     "STEAM_STORE_REQUIRED": "Para comprar o item do terminal, escolha a sua loja Steam em Lojas, com \"Usar como minha loja Steam\".",
     "COMPONENT_NOT_DETACHABLE": "Só o chaveiro e o Sticker Slab podem ser separados da arma. Atualize a lista.",
-    "SPLIT_SHARE_REQUIRED": "Informe a porcentagem do custo que vai para o chaveiro/slab, porque faltam preços de referência."
+    "SPLIT_SHARE_REQUIRED": "Informe a porcentagem do custo que vai para o chaveiro/slab, porque faltam preços de referência.",
+    "CONVERTED_FIELD_LOCKED": "Esta arma foi convertida em lembrança. Desfaça a conversão para mudar este campo.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Este item não pode ser convertido em lembrança."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "A data não pode estar no futuro.",
@@ -341,7 +343,17 @@
     "OPERATION_UNDO_BLOCKED_HANGING_OCCUPIED": "A arma já tem outro chaveiro ou slab. Remova-o antes de desfazer a separação.",
     "OPERATION_UNDO_BLOCKED_COMPONENT_LIMIT": "A arma já tem o máximo deste tipo de componente, então não há lugar para ele voltar. Remova outro componente antes de desfazer.",
     "OPERATION_UNDO_BLOCKED_COMPONENTS_NOT_ALLOWED": "Este item não aceita mais este tipo de componente, porque a categoria mudou. Não dá para desfazer.",
-    "OPERATION_UNDO_BLOCKED_DETACHED": "Este chaveiro/slab foi separado da arma. Desfaça a separação antes de desfazer a aplicação."
+    "OPERATION_UNDO_BLOCKED_DETACHED": "Este chaveiro/slab foi separado da arma. Desfaça a separação antes de desfazer a aplicação.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CATEGORY": "Só skins de armas podem ser convertidas em lembrança (não facas, luvas nem outros itens).",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_STATTRAK": "Armas StatTrak não podem ser convertidas em lembrança.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_ALREADY_SOUVENIR": "Esta arma já é Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Edite o item e informe a variante Normal antes de convertê-lo em lembrança.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_NOT_IN_STOCK": "Só itens em estoque podem ser convertidos em lembrança.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CONSUMED": "Esta unidade foi consumida. Desfaça a operação antes.",
+    "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "A data não pode ser antes da última operação deste item ({date}).",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "O fim do trade lock não pode ser antes da conversão.",
+    "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "Um dos stickers tem um campo não permitido. Envie só o item do catálogo e a posição.",
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "A conversão só aceita stickers."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "A loja não tem taxa de venda cadastrada.",
@@ -988,7 +1000,8 @@
     "INVALID_COMPONENT_FIELD": "Componente {n}: posição, desgaste ou pattern inválido.",
     "CASE_KEY_REQUIRED": "Esta caixa precisa de uma chave do estoque ({keyName}).",
     "CASE_KEY_INCOMPATIBLE": "A chave \"{keyName}\" não abre a caixa \"{caseName}\".",
-    "GENERATED_FIELD_LOCKED": "Este item foi obtido por uma abertura ou separação. Desfaça a operação para mudar \"{field}\"."
+    "GENERATED_FIELD_LOCKED": "Este item foi obtido por uma abertura ou separação. Desfaça a operação para mudar \"{field}\".",
+    "CONVERTED_FIELD_LOCKED": "Esta arma foi convertida em lembrança. Desfaça a conversão para mudar \"{field}\"."
   },
   "sales": {
     "title": "Vendas",

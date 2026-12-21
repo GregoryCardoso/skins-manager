@@ -33,6 +33,7 @@ function loadActiveOperations() {
   const consumedByItem = new Map(); // unidade consumida -> vínculo CONSUMED da operação ativa
   const createdByItem = new Map(); // unidade gerada -> vínculo CREATED da operação ativa (D363)
   const opsById = new Map(operations.map((op) => [op.id, op]));
+  const conversionByItem = new Map(); // arma -> conversão em lembrança ativa (operação), D396
   const detachByItem = new Map(); // unidade separada (gerada ou devolvida) -> { operation, role, detail } da separação ativa mais recente (D366)
   for (const link of links) {
     if (link.role === 'CONSUMED') consumedByItem.set(link.itemId, link);
@@ -43,6 +44,10 @@ function loadActiveOperations() {
     if (current === undefined || link.operationId > current) latestOpIdByItem.set(link.itemId, link.operationId);
   }
   for (const operation of operations) {
+    if (operation.kind === 'SOUVENIR_CONVERSION') {
+      for (const link of linksByOperation.get(operation.id) ?? []) if (link.role === 'TARGET') conversionByItem.set(link.itemId, operation);
+      continue;
+    }
     if (operation.kind !== 'DETACH_COMPONENT') continue;
     let detail = {};
     try {
@@ -56,7 +61,7 @@ function loadActiveOperations() {
       if (isGenerated || isReturned) detachByItem.set(link.itemId, { operation, role: isGenerated ? 'GENERATED' : 'RETURNED', detail });
     }
   }
-  return { operations, links, linksByOperation, latestOpIdByItem, consumedByItem, createdByItem, detachByItem, opsById };
+  return { operations, links, linksByOperation, latestOpIdByItem, consumedByItem, createdByItem, detachByItem, conversionByItem, opsById };
 }
 
 // Itens (os informados mais as unidades ligadas a operações ativas) por id.
@@ -111,6 +116,22 @@ function assessUndo(operation, ctx) {
       // Separação (D366 item 6): o pendurado precisa de lugar na arma para voltar.
       const weapon = weaponLinkOf(links, parseDetail(operation));
       if (weapon && isHangingOccupied(ctx.componentRowsOf(weapon.itemId))) return { undoable: false, reason: 'HANGING_OCCUPIED', params: { itemId: weapon.itemId } };
+    } else if (operation.kind === 'SOUVENIR_CONVERSION') {
+      // Conversão em lembrança (D396): a arma precisa ainda aceitar stickers e ter lugar para os antigos voltarem.
+      const target = links.find((link) => link.role === 'TARGET');
+      const item = target ? ctx.itemsById.get(target.itemId) : null;
+      if (target && item) {
+        if (!itemComponentService.allowedKindsFor(item.category).includes('STICKER')) {
+          return { undoable: false, reason: 'COMPONENTS_NOT_ALLOWED', params: { itemId: item.id, category: item.category } };
+        }
+        const { removedComponents = [] } = parseDetail(operation);
+        const kept = ctx.componentRowsOf(target.itemId).filter((row) => !(row.kind === 'STICKER' && row.origin === 'CAME_WITH'));
+        try {
+          itemComponentService.assertLimits([...kept, ...removedComponents]);
+        } catch (err) {
+          return { undoable: false, reason: 'COMPONENT_LIMIT', params: { itemId: item.id, kind: 'STICKER' } };
+        }
+      }
     } else if (operation.kind === 'SCRAPE_OFF') {
       // Raspagem: o componente volta para a arma, que precisa ainda aceitá-lo e ter lugar (M5).
       const { component } = parseDetail(operation);
@@ -133,7 +154,7 @@ function assessUndo(operation, ctx) {
 
 // Contexto sem nenhuma operação (as funções de visão que não recebem o contexto usam este).
 const EMPTY_OPERATION_CONTEXT = Object.freeze({
-  operations: [], links: [], linksByOperation: new Map(), latestOpIdByItem: new Map(), consumedByItem: new Map(), createdByItem: new Map(), detachByItem: new Map(), opsById: new Map(),
+  operations: [], links: [], linksByOperation: new Map(), latestOpIdByItem: new Map(), consumedByItem: new Map(), createdByItem: new Map(), detachByItem: new Map(), conversionByItem: new Map(), opsById: new Map(),
   itemsById: new Map(), costIndex: EMPTY_COST_INDEX,
 });
 

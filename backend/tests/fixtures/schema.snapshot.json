@@ -1,5 +1,5 @@
 {
-  "userVersion": 28,
+  "userVersion": 29,
   "objects": [
     {
       "type": "index",
@@ -233,7 +233,7 @@
       "type": "table",
       "name": "item_operations",
       "tblName": "item_operations",
-      "sql": "CREATE TABLE item_operations (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  kind TEXT NOT NULL CHECK (kind IN ('APPLY_COMPONENT','DETACH_COMPONENT','SCRAPE_OFF','OPEN_CASE','OPEN_TERMINAL','TRADE_UP')),\n  outcome TEXT NOT NULL CHECK (outcome IN ('TRANSFERRED','LOST')),\n  occurred_at TEXT NOT NULL,\n  note TEXT NULL,\n  undone_at TEXT NULL,\n  created_at TEXT NOT NULL\n, detail_json TEXT NULL, ended_by_operation_id INTEGER NULL REFERENCES item_operations(id)) STRICT"
+      "sql": "CREATE TABLE \"item_operations\" (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  kind TEXT NOT NULL CHECK (kind IN ('APPLY_COMPONENT','DETACH_COMPONENT','SCRAPE_OFF','OPEN_CASE','OPEN_TERMINAL','TRADE_UP','SOUVENIR_CONVERSION')),\n  outcome TEXT NOT NULL CHECK (outcome IN ('TRANSFERRED','LOST')),\n  occurred_at TEXT NOT NULL,\n  note TEXT NULL,\n  undone_at TEXT NULL,\n  created_at TEXT NOT NULL,\n  detail_json TEXT NULL,\n  ended_by_operation_id INTEGER NULL REFERENCES item_operations(id)\n) STRICT"
     },
     {
       "type": "table",
@@ -300,6 +300,7 @@
     "v025_store_currencies.js": "293e8903bf965197fb72841a7aad47b588a2f61670a4067c4779fe6898962d49",
     "v026_catalog_item_names.js": "ee5ccb60b5db459d3199cb80cfec3851d78213121f7b97386b2f0200a286a566",
     "v027_inventory_density.js": "12a1529ce4d8f632af3da8cf123c976d57c01c4f28f8d9101443911d94b0984c",
-    "v028_store_sells_here.js": "bf68266672ac544dd518a01babd4b7edab31cae7dc6efaaa7b7bd4611bcf9bbd"
+    "v028_store_sells_here.js": "bf68266672ac544dd518a01babd4b7edab31cae7dc6efaaa7b7bd4611bcf9bbd",
+    "v029_souvenir_conversion.js": "eb2b19d7053240e4622cd622e023c2b60b638c6d952b79c6a2c150fbd3e07266"
   }
 }

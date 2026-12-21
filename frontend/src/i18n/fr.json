@@ -311,7 +311,9 @@
     "GENERATED_FIELD_LOCKED": "Cet objet a été obtenu par une ouverture ou une séparation. Annulez l'opération pour modifier ce champ.",
     "STEAM_STORE_REQUIRED": "Pour acheter l'objet du terminal, choisissez votre boutique Steam dans Boutiques avec « Utiliser comme ma boutique Steam ».",
     "COMPONENT_NOT_DETACHABLE": "Seuls la breloque et le Sticker Slab peuvent être séparés de l'arme. Actualisez la liste.",
-    "SPLIT_SHARE_REQUIRED": "Saisissez la part du coût qui revient à la breloque ou au slab, car les prix de référence sont manquants."
+    "SPLIT_SHARE_REQUIRED": "Saisissez la part du coût qui revient à la breloque ou au slab, car les prix de référence sont manquants.",
+    "CONVERTED_FIELD_LOCKED": "Cette arme a été convertie en Souvenir. Annulez la conversion pour modifier ce champ.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Cet objet ne peut pas être converti en Souvenir."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "La date ne peut pas être dans le futur.",
@@ -341,7 +343,17 @@
     "OPERATION_UNDO_BLOCKED_HANGING_OCCUPIED": "L'arme a déjà une autre breloque ou un autre slab. Retirez-le avant d'annuler la séparation.",
     "OPERATION_UNDO_BLOCKED_COMPONENT_LIMIT": "L'arme a déjà le maximum de ce type de composant : il n'y a plus de place pour qu'il revienne. Retirez d'abord un autre composant.",
     "OPERATION_UNDO_BLOCKED_COMPONENTS_NOT_ALLOWED": "Cet objet n'accepte plus ce type de composant, car la catégorie a changé. L'annulation est impossible.",
-    "OPERATION_UNDO_BLOCKED_DETACHED": "Cette breloque ou ce slab a été séparé de l'arme. Annulez la séparation avant d'annuler l'application."
+    "OPERATION_UNDO_BLOCKED_DETACHED": "Cette breloque ou ce slab a été séparé de l'arme. Annulez la séparation avant d'annuler l'application.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CATEGORY": "Seuls les skins d'armes peuvent être convertis en Souvenir (pas les couteaux, gants ni autres objets).",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_STATTRAK": "Les armes StatTrak ne peuvent pas être converties en Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_ALREADY_SOUVENIR": "Cette arme est déjà un Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Modifiez l'objet et indiquez la variante Normal avant de le convertir en Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_NOT_IN_STOCK": "Seuls les objets en stock peuvent être convertis en Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CONSUMED": "Cette unité a été consommée. Annulez d'abord l'opération.",
+    "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "La date ne peut pas être antérieure à la dernière opération de cet objet ({date}).",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "La fin du trade lock ne peut pas être antérieure à la conversion.",
+    "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "L'un des stickers contient un champ non autorisé. Envoyez uniquement l'objet du catalogue et la position.",
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "La conversion n'accepte que des stickers."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "La boutique n'a pas de frais de vente définis.",
@@ -988,7 +1000,8 @@
     "INVALID_COMPONENT_FIELD": "Composant {n} : position, usure ou pattern invalide.",
     "CASE_KEY_REQUIRED": "Cette caisse a besoin d'une clé du stock ({keyName}).",
     "CASE_KEY_INCOMPATIBLE": "La clé « {keyName} » n'ouvre pas la caisse « {caseName} ».",
-    "GENERATED_FIELD_LOCKED": "Cet objet a été obtenu par une ouverture ou une séparation. Annulez l'opération pour modifier « {field} »."
+    "GENERATED_FIELD_LOCKED": "Cet objet a été obtenu par une ouverture ou une séparation. Annulez l'opération pour modifier « {field} ».",
+    "CONVERTED_FIELD_LOCKED": "Cette arme a été convertie en Souvenir. Annulez la conversion pour modifier « {field} »."
   },
   "sales": {
     "title": "Ventes",

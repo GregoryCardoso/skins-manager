@@ -106,7 +106,8 @@ export function errorDetailParams(
       return typeof p.keyName === 'string' ? { keyName: p.keyName } : null;
     case 'CASE_KEY_INCOMPATIBLE':
       return typeof p.keyName === 'string' && typeof p.caseName === 'string' ? { keyName: p.keyName, caseName: p.caseName } : null;
-    case 'GENERATED_FIELD_LOCKED': {
+    case 'GENERATED_FIELD_LOCKED':
+    case 'CONVERTED_FIELD_LOCKED': {
       if (!error.field) return null;
       const label = t(`fields.${error.field}`);
       return { field: label !== `fields.${error.field}` ? label : error.field };
@@ -124,7 +125,7 @@ export function errorDetailParams(
 // Código conhecido -> texto traduzido (com detalhes quando vierem `params`/`field`); senão a mensagem do backend;
 // senão "erro desconhecido".
 // Erros com vários motivos (10.3, D362): o texto sai de `errors.<CÓDIGO>_<MOTIVO>`, com a data do limite quando vier.
-const REASON_CODES = ['OPERATION_DATE_INVALID', 'OPERATION_UNDO_BLOCKED', 'INVALID_OPERATION_INPUT'];
+const REASON_CODES = ['OPERATION_DATE_INVALID', 'OPERATION_UNDO_BLOCKED', 'INVALID_OPERATION_INPUT', 'SOUVENIR_CONVERSION_NOT_ALLOWED'];
 
 function reasonMessage(error: ApiRequestError, t: LooseT, locale: string): string | null {
   const p = error.params ?? {};

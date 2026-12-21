@@ -311,7 +311,9 @@
     "GENERATED_FIELD_LOCKED": "This item was obtained from an opening or separation. Undo the operation to change this field.",
     "STEAM_STORE_REQUIRED": "To buy the terminal item, choose your Steam store in Stores with \"Use as my Steam store\".",
     "COMPONENT_NOT_DETACHABLE": "Only the charm and the Sticker Slab can be separated from the weapon. Refresh the list.",
-    "SPLIT_SHARE_REQUIRED": "Enter the share of the cost that goes to the charm/slab, because reference prices are missing."
+    "SPLIT_SHARE_REQUIRED": "Enter the share of the cost that goes to the charm/slab, because reference prices are missing.",
+    "CONVERTED_FIELD_LOCKED": "This weapon was converted to a Souvenir. Undo the conversion to change this field.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "This item cannot be converted to a Souvenir."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "The date cannot be in the future.",
@@ -341,7 +343,17 @@
     "OPERATION_UNDO_BLOCKED_HANGING_OCCUPIED": "The weapon already has another charm or slab. Remove it before undoing the separation.",
     "OPERATION_UNDO_BLOCKED_COMPONENT_LIMIT": "The weapon already has the maximum of this component type, so there is no room for it to come back. Remove another component first.",
     "OPERATION_UNDO_BLOCKED_COMPONENTS_NOT_ALLOWED": "This item no longer accepts this component type because the category changed. It cannot be undone.",
-    "OPERATION_UNDO_BLOCKED_DETACHED": "This charm/slab was separated from the weapon. Undo the separation before undoing the application."
+    "OPERATION_UNDO_BLOCKED_DETACHED": "This charm/slab was separated from the weapon. Undo the separation before undoing the application.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CATEGORY": "Only weapon skins can be converted to a Souvenir (not knives, gloves or other items).",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_STATTRAK": "StatTrak weapons cannot be converted to a Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_ALREADY_SOUVENIR": "This weapon is already a Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Edit the item and set the variant to Normal before converting it to a Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_NOT_IN_STOCK": "Only items in stock can be converted to a Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CONSUMED": "This unit was consumed. Undo the operation first.",
+    "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "The date cannot be before the latest operation on this item ({date}).",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "The trade lock end cannot be before the conversion.",
+    "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "One of the stickers has a field that is not allowed. Send only the catalog item and the position.",
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "The conversion only accepts stickers."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "The store has no sale fee set.",
@@ -988,7 +1000,8 @@
     "INVALID_COMPONENT_FIELD": "Component {n}: invalid position, wear or pattern.",
     "CASE_KEY_REQUIRED": "This case needs a key from the stock ({keyName}).",
     "CASE_KEY_INCOMPATIBLE": "The key \"{keyName}\" does not open the case \"{caseName}\".",
-    "GENERATED_FIELD_LOCKED": "This item was obtained from an opening or separation. Undo the operation to change \"{field}\"."
+    "GENERATED_FIELD_LOCKED": "This item was obtained from an opening or separation. Undo the operation to change \"{field}\".",
+    "CONVERTED_FIELD_LOCKED": "This weapon was converted to a Souvenir. Undo the conversion to change \"{field}\"."
   },
   "sales": {
     "title": "Sales",

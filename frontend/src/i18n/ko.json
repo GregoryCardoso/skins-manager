@@ -308,7 +308,9 @@
     "GENERATED_FIELD_LOCKED": "이 아이템은 개봉 또는 분리로 획득했어요. 이 입력란을 바꾸려면 작업을 취소해 주세요.",
     "STEAM_STORE_REQUIRED": "터미널 아이템을 구매하려면 상점 화면에서 \"내 Steam 상점으로 사용\"으로 Steam 상점을 선택해 주세요.",
     "COMPONENT_NOT_DETACHABLE": "무기에서 분리할 수 있는 것은 키체인과 Sticker Slab뿐이에요. 목록을 새로고침해 주세요.",
-    "SPLIT_SHARE_REQUIRED": "기준 가격이 없어서 키체인/slab에 배분할 비용 비율을 입력해 주세요."
+    "SPLIT_SHARE_REQUIRED": "기준 가격이 없어서 키체인/slab에 배분할 비용 비율을 입력해 주세요.",
+    "CONVERTED_FIELD_LOCKED": "이 무기는 Souvenir로 변환됐어요. 이 입력란을 바꾸려면 변환을 취소해 주세요.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "이 아이템은 Souvenir로 변환할 수 없어요."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "날짜는 미래일 수 없어요.",
@@ -338,7 +340,17 @@
     "OPERATION_UNDO_BLOCKED_HANGING_OCCUPIED": "무기에 이미 다른 키체인이나 slab이 있어요. 분리를 취소하기 전에 먼저 제거해 주세요.",
     "OPERATION_UNDO_BLOCKED_COMPONENT_LIMIT": "무기에 이 부품 종류가 이미 최대치로 붙어 있어서 되돌릴 자리가 없어요. 먼저 다른 부품을 제거해 주세요.",
     "OPERATION_UNDO_BLOCKED_COMPONENTS_NOT_ALLOWED": "카테고리가 바뀌어서 이 아이템은 더 이상 이 부품 종류를 사용할 수 없어요. 취소할 수 없어요.",
-    "OPERATION_UNDO_BLOCKED_DETACHED": "이 키체인/slab은 무기에서 분리되었어요. 적용을 취소하기 전에 분리를 취소해 주세요."
+    "OPERATION_UNDO_BLOCKED_DETACHED": "이 키체인/slab은 무기에서 분리되었어요. 적용을 취소하기 전에 분리를 취소해 주세요.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CATEGORY": "무기 스킨만 Souvenir로 변환할 수 있어요(칼, 장갑, 기타 아이템은 불가).",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_STATTRAK": "StatTrak 무기는 Souvenir로 변환할 수 없어요.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_ALREADY_SOUVENIR": "이 무기는 이미 Souvenir예요.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Souvenir로 변환하기 전에 아이템을 수정해 변형을 Normal로 지정해 주세요.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_NOT_IN_STOCK": "재고에 있는 아이템만 Souvenir로 변환할 수 있어요.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CONSUMED": "이 유닛은 이미 소모됐어요. 먼저 작업을 취소해 주세요.",
+    "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "날짜는 이 아이템의 마지막 작업({date})보다 앞설 수 없어요.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "trade lock 종료일은 변환일보다 앞설 수 없어요.",
+    "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "스티커 중 하나에 허용되지 않는 항목이 있어요. 카탈로그 아이템과 위치만 보내 주세요.",
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "변환에는 스티커만 사용할 수 있어요."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "이 상점에는 판매 수수료가 설정되어 있지 않아요.",
@@ -978,7 +990,8 @@
     "INVALID_COMPONENT_FIELD": "부품 {n}: 위치, 마모도 또는 pattern이 올바르지 않아요.",
     "CASE_KEY_REQUIRED": "이 케이스에는 재고에 있는 열쇠({keyName})가 필요해요.",
     "CASE_KEY_INCOMPATIBLE": "\"{keyName}\" 열쇠로는 \"{caseName}\" 케이스를 열 수 없어요.",
-    "GENERATED_FIELD_LOCKED": "이 아이템은 개봉 또는 분리로 획득했어요. \"{field}\" 항목을 바꾸려면 작업을 취소해 주세요."
+    "GENERATED_FIELD_LOCKED": "이 아이템은 개봉 또는 분리로 획득했어요. \"{field}\" 항목을 바꾸려면 작업을 취소해 주세요.",
+    "CONVERTED_FIELD_LOCKED": "이 무기는 Souvenir로 변환됐어요. \"{field}\" 항목을 바꾸려면 변환을 취소해 주세요."
   },
   "sales": {
     "title": "판매",

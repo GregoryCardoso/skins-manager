@@ -311,7 +311,9 @@
     "GENERATED_FIELD_LOCKED": "Questo oggetto è stato ottenuto da un'apertura o da una separazione. Annulla l'operazione per cambiare questo campo.",
     "STEAM_STORE_REQUIRED": "Per comprare l'oggetto del terminale, scegli il tuo negozio Steam in Negozi con \"Usa come mio negozio Steam\".",
     "COMPONENT_NOT_DETACHABLE": "Solo il ciondolo e lo Sticker Slab si possono separare dall'arma. Aggiorna l'elenco.",
-    "SPLIT_SHARE_REQUIRED": "Inserisci la quota del costo che va al ciondolo/slab, perché mancano i prezzi di riferimento."
+    "SPLIT_SHARE_REQUIRED": "Inserisci la quota del costo che va al ciondolo/slab, perché mancano i prezzi di riferimento.",
+    "CONVERTED_FIELD_LOCKED": "Quest'arma è stata convertita in Souvenir. Annulla la conversione per cambiare questo campo.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED": "Questo oggetto non può essere convertito in Souvenir."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "La data non può essere nel futuro.",
@@ -341,7 +343,17 @@
     "OPERATION_UNDO_BLOCKED_HANGING_OCCUPIED": "L'arma ha già un altro ciondolo o slab. Rimuovilo prima di annullare la separazione.",
     "OPERATION_UNDO_BLOCKED_COMPONENT_LIMIT": "L'arma ha già il massimo di questo tipo di componente, quindi non c'è posto perché torni. Rimuovi prima un altro componente.",
     "OPERATION_UNDO_BLOCKED_COMPONENTS_NOT_ALLOWED": "Questo oggetto non accetta più questo tipo di componente perché la categoria è cambiata. Non si può annullare.",
-    "OPERATION_UNDO_BLOCKED_DETACHED": "Questo ciondolo/slab è stato separato dall'arma. Annulla la separazione prima di annullare l'applicazione."
+    "OPERATION_UNDO_BLOCKED_DETACHED": "Questo ciondolo/slab è stato separato dall'arma. Annulla la separazione prima di annullare l'applicazione.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CATEGORY": "Solo le skin di armi possono essere convertite in Souvenir (non coltelli, guanti o altri oggetti).",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_STATTRAK": "Le armi StatTrak non possono essere convertite in Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_ALREADY_SOUVENIR": "Quest'arma è già un Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Modifica l'oggetto e indica la variante Normal prima di convertirlo in Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_NOT_IN_STOCK": "Solo gli oggetti in magazzino possono essere convertiti in Souvenir.",
+    "SOUVENIR_CONVERSION_NOT_ALLOWED_CONSUMED": "Questa unità è stata consumata. Annulla prima l'operazione.",
+    "OPERATION_DATE_INVALID_BEFORE_LAST_OPERATION": "La data non può essere precedente all'ultima operazione di questo oggetto ({date}).",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_CONVERTED": "La fine del trade lock non può essere precedente alla conversione.",
+    "INVALID_OPERATION_INPUT_FIELD_NOT_ALLOWED": "Uno degli sticker ha un campo non consentito. Invia solo l'oggetto del catalogo e la posizione.",
+    "INVALID_OPERATION_INPUT_COMPONENT_KIND_NOT_ALLOWED": "La conversione accetta solo sticker."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Il negozio non ha una commissione di vendita impostata.",
@@ -988,7 +1000,8 @@
     "INVALID_COMPONENT_FIELD": "Componente {n}: posizione, usura o pattern non validi.",
     "CASE_KEY_REQUIRED": "Questa cassa ha bisogno di una chiave dal magazzino ({keyName}).",
     "CASE_KEY_INCOMPATIBLE": "La chiave \"{keyName}\" non apre la cassa \"{caseName}\".",
-    "GENERATED_FIELD_LOCKED": "Questo oggetto è stato ottenuto da un'apertura o da una separazione. Annulla l'operazione per cambiare \"{field}\"."
+    "GENERATED_FIELD_LOCKED": "Questo oggetto è stato ottenuto da un'apertura o da una separazione. Annulla l'operazione per cambiare \"{field}\".",
+    "CONVERTED_FIELD_LOCKED": "Quest'arma è stata convertita in Souvenir. Annulla la conversione per cambiare \"{field}\"."
   },
   "sales": {
     "title": "Vendite",
