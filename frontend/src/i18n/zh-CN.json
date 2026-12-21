@@ -2537,7 +2537,8 @@
     "stickersTitle": "金色印花（{count}/{max}）",
     "stickersHint": "可选。选择武器获得的印花：战队、签名和地图。找不到时请更新目录；也可以之后在“组件”中添加。",
     "sticker": {
-      "team": "战队印花",
+      "team1": "战队 1 印花",
+      "team2": "战队 2 印花",
       "autograph": "签名印花",
       "map": "地图印花",
       "extra": "印花 {n}"

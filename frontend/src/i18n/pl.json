@@ -2742,7 +2742,8 @@
     "stickersTitle": "Złote naklejki ({count} z {max})",
     "stickersHint": "Opcjonalne. Wybierz naklejki, które dostała broń: drużyna, autograf i mapa. Jeśli nie możesz którejś znaleźć, zaktualizuj katalog; możesz ją też dodać później w Komponentach.",
     "sticker": {
-      "team": "Naklejka drużyny",
+      "team1": "Naklejka drużyny 1",
+      "team2": "Naklejka drużyny 2",
       "autograph": "Naklejka z autografem",
       "map": "Naklejka mapy",
       "extra": "Naklejka {n}"

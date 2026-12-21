@@ -2556,7 +2556,8 @@
     "stickersTitle": "Goldene Sticker ({count} von {max})",
     "stickersHint": "Optional. Wähle die Sticker, die die Waffe bekommen hat: Team, Autogramm und Karte. Findest du einen nicht, aktualisiere den Katalog; du kannst ihn auch später unter Komponenten hinzufügen.",
     "sticker": {
-      "team": "Team-Sticker",
+      "team1": "Team-1-Sticker",
+      "team2": "Team-2-Sticker",
       "autograph": "Autogramm-Sticker",
       "map": "Karten-Sticker",
       "extra": "Sticker {n}"

@@ -2556,7 +2556,8 @@
     "stickersTitle": "Stickers dorés ({count} sur {max})",
     "stickersHint": "Facultatif. Choisissez les stickers reçus par l'arme : équipe, autographe et carte. Si vous n'en trouvez pas un, mettez à jour le catalogue ; vous pouvez aussi l'ajouter plus tard dans Composants.",
     "sticker": {
-      "team": "Sticker d'équipe",
+      "team1": "Sticker de l'équipe 1",
+      "team2": "Sticker de l'équipe 2",
       "autograph": "Sticker d'autographe",
       "map": "Sticker de carte",
       "extra": "Sticker {n}"

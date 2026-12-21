@@ -2556,7 +2556,8 @@
     "stickersTitle": "Stickers dorados ({count} de {max})",
     "stickersHint": "Opcional. Elige los stickers que recibió el arma: equipo, autógrafo y mapa. Si no encuentras alguno, actualiza el catálogo; también puedes añadirlo después en Componentes.",
     "sticker": {
-      "team": "Sticker de equipo",
+      "team1": "Sticker del equipo 1",
+      "team2": "Sticker del equipo 2",
       "autograph": "Sticker de autógrafo",
       "map": "Sticker de mapa",
       "extra": "Sticker {n}"

@@ -2556,7 +2556,8 @@
     "stickersTitle": "Golden stickers ({count} of {max})",
     "stickersHint": "Optional. Pick the stickers the weapon got: team, autograph and map. If you cannot find one, update the catalog; you can also add it later in Components.",
     "sticker": {
-      "team": "Team sticker",
+      "team1": "Team 1 sticker",
+      "team2": "Team 2 sticker",
       "autograph": "Autograph sticker",
       "map": "Map sticker",
       "extra": "Sticker {n}"

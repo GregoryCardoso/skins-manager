@@ -10,7 +10,7 @@ import { formatDecimalInput } from '@/lib/numberInput';
 import { itemDisplayName } from '@/lib/itemName';
 import { queryKeys } from '@/lib/queryKeys';
 import {
-  MAX_SOUVENIR_STICKERS, buildConvertSouvenirBody, initialSouvenirStickers, stickerLabelKey, type SouvenirFormError, type SouvenirStickerChoice,
+  MAX_SOUVENIR_STICKERS, SUGGESTED_STICKER_LABELS, buildConvertSouvenirBody, initialSouvenirStickers, stickerLabelKey, type SouvenirFormError, type SouvenirStickerChoice,
 } from '@/lib/souvenir';
 import { useInvalidate } from '@/lib/useInvalidate';
 import { ApiRequestError, convertToSouvenir, getSouvenirOptions } from '@/services/api';
@@ -279,7 +279,7 @@ export default function ConvertSouvenirModal({ item, onClose, onDone, onGone }: 
                         <CatalogCombobox label={text} fixedCategory="STICKER" hideRefresh onSelect={(picked) => pickSticker(index, picked)} />
                       </div>
                     )}
-                    {index >= 3 && (
+                    {index >= SUGGESTED_STICKER_LABELS.length && (
                       <Button size="sm" variant="ghost" aria-label={t('itemForm.components.removeSticker', { n: index + 1 })} disabled={saving} onClick={() => setStickers((list) => list.filter((_, i) => i !== index))}>
                         {t('itemForm.components.remove')}
                       </Button>

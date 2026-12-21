@@ -24,7 +24,7 @@ const api = vi.hoisted(() => ({
 }));
 vi.mock('@/services/api', async (importOriginal) => ({ ...(await importOriginal<typeof import('@/services/api')>()), ...api }));
 vi.mock('@/components/PreferencesProvider', () => ({ usePreferences: () => ({ usdBrlRate: 5, fxRates: [{ currency: 'BRL', rate: 5 }] }) }));
-// O seletor de sticker do catálogo vira um botão: cada campo (Team sticker, Sticker 4...) escolhe um sticker com id `cat-<rótulo>`.
+// O seletor de sticker do catálogo vira um botão: cada campo (Autograph sticker, Sticker 5...) escolhe um sticker com id `cat-<rótulo>`.
 vi.mock('@/components/item/CatalogCombobox', () => ({
   default: ({ label, onSelect }: { label: string; onSelect: (item: unknown) => void }) => (
     <button type="button" onClick={() => onSelect({ id: `cat-${label}`, name: `Gold ${label}`, localizedName: null, imageUrl: null })}>{`pick ${label}`}</button>
@@ -330,27 +330,30 @@ describe('modal: stickers dourados, trade lock e observação', () => {
     expect(lastBody()).not.toHaveProperty('stickers');
   });
 
-  test('3 sugeridos (time, autógrafo, mapa) escolhidos: vão na ordem, só o catalogId', async () => {
+  test('4 sugeridos (autógrafo, time 1, time 2, mapa) escolhidos: vão na ordem, só o catalogId', async () => {
     await readyWithPrice();
-    await pick('Team sticker');
     await pick('Autograph sticker');
+    await pick('Team 1 sticker');
+    await pick('Team 2 sticker');
     await pick('Map sticker');
-    expect(screen.getByText('Golden stickers (3 of 5)')).toBeInTheDocument();
+    expect(screen.getByText('Golden stickers (4 of 5)')).toBeInTheDocument();
     await userEvent.click(await submitButton());
     await waitFor(() => expect(api.convertToSouvenir).toHaveBeenCalled());
-    expect(lastBody().stickers).toEqual([{ catalogId: 'cat-Team sticker' }, { catalogId: 'cat-Autograph sticker' }, { catalogId: 'cat-Map sticker' }]);
+    expect(lastBody().stickers).toEqual([
+      { catalogId: 'cat-Autograph sticker' }, { catalogId: 'cat-Team 1 sticker' }, { catalogId: 'cat-Team 2 sticker' }, { catalogId: 'cat-Map sticker' },
+    ]);
   });
 
   test('pular um campo do meio não deixa buraco; trocar (Change) devolve o seletor', async () => {
     await readyWithPrice();
-    await pick('Team sticker');
+    await pick('Team 1 sticker');
     await pick('Map sticker');
     await userEvent.click(screen.getAllByRole('button', { name: 'Change' })[0]);
-    expect(await screen.findByRole('button', { name: 'pick Team sticker' })).toBeInTheDocument();
-    await pick('Team sticker');
+    expect(await screen.findByRole('button', { name: 'pick Team 1 sticker' })).toBeInTheDocument();
+    await pick('Team 1 sticker');
     await userEvent.click(await submitButton());
     await waitFor(() => expect(api.convertToSouvenir).toHaveBeenCalled());
-    expect(lastBody().stickers).toEqual([{ catalogId: 'cat-Team sticker' }, { catalogId: 'cat-Map sticker' }]);
+    expect(lastBody().stickers).toEqual([{ catalogId: 'cat-Team 1 sticker' }, { catalogId: 'cat-Map sticker' }]);
   });
 
   test('limite de 5: depois do quinto "Add sticker" desabilita e aparece o aviso; os 5 vão no corpo, na ordem', async () => {
@@ -358,21 +361,19 @@ describe('modal: stickers dourados, trade lock e observação', () => {
     const add = screen.getByRole('button', { name: 'Add sticker' });
     expect(add).toBeEnabled();
     await userEvent.click(add);
-    await userEvent.click(add);
     expect(add).toBeDisabled();
     expect(screen.getByText('Maximum of 5 stickers.')).toBeInTheDocument();
-    for (const label of ['Team sticker', 'Autograph sticker', 'Map sticker', 'Sticker 4', 'Sticker 5']) await pick(label);
+    for (const label of ['Autograph sticker', 'Team 1 sticker', 'Team 2 sticker', 'Map sticker', 'Sticker 5']) await pick(label);
     expect(screen.getByText('Golden stickers (5 of 5)')).toBeInTheDocument();
     await userEvent.click(await submitButton());
     await waitFor(() => expect(api.convertToSouvenir).toHaveBeenCalled());
     expect((lastBody().stickers as { catalogId: string }[]).map((s) => s.catalogId)).toEqual([
-      'cat-Team sticker', 'cat-Autograph sticker', 'cat-Map sticker', 'cat-Sticker 4', 'cat-Sticker 5',
+      'cat-Autograph sticker', 'cat-Team 1 sticker', 'cat-Team 2 sticker', 'cat-Map sticker', 'cat-Sticker 5',
     ]);
   });
 
   test('remover um extra libera o "Add sticker" e baixa o contador', async () => {
     await readyWithPrice();
-    await userEvent.click(screen.getByRole('button', { name: 'Add sticker' }));
     await userEvent.click(screen.getByRole('button', { name: 'Add sticker' }));
     await pick('Sticker 5');
     expect(screen.getByText('Golden stickers (1 of 5)')).toBeInTheDocument();
@@ -382,11 +383,11 @@ describe('modal: stickers dourados, trade lock e observação', () => {
     expect(screen.getByText('Golden stickers (0 of 5)')).toBeInTheDocument();
   });
 
-  test('os três campos sugeridos não têm botão de remover (só os extras)', async () => {
+  test('os quatro campos sugeridos não têm botão de remover (só os extras)', async () => {
     await readyWithPrice();
-    expect(screen.queryByRole('button', { name: /Remove sticker [123]$/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Remove sticker [1234]$/ })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Add sticker' }));
-    expect(screen.getByRole('button', { name: 'Remove sticker 4' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Remove sticker 5' })).toBeInTheDocument();
   });
 
   test('trade lock é opcional: vazio não vai no corpo; preenchido vai em ISO; observação aparada', async () => {

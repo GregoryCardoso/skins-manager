@@ -44,13 +44,13 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('ConvertSouvenirModal (15.2)', () => {
-  test('mostra o que sai e o que fica, os três campos de sticker e o resumo', async () => {
+  test('mostra o que sai e o que fica, os quatro campos de sticker e o resumo', async () => {
     api.getSouvenirOptions.mockResolvedValue(options());
     open();
     expect(await screen.findByText('Sticker | Old Team')).toBeInTheDocument();
     expect(screen.getByText('Kept on the weapon: Charm | Lil Ava.')).toBeInTheDocument();
     expect(screen.getByText('Normal → Souvenir')).toBeInTheDocument();
-    for (const label of ['Team sticker', 'Autograph sticker', 'Map sticker']) expect(screen.getByLabelText(label)).toBeInTheDocument();
+    for (const label of ['Autograph sticker', 'Team 1 sticker', 'Team 2 sticker', 'Map sticker']) expect(screen.getByLabelText(label)).toBeInTheDocument();
     expect(screen.getByText(/Its cost \(\$10\.00\) goes up by the price of the tokens/)).toBeInTheDocument();
     expect(screen.getByLabelText(/Price paid \(USD\)/)).toBeRequired();
   });

@@ -74,13 +74,13 @@ describe('buildConvertSouvenirBody (15.2)', () => {
 });
 
 describe('ajudantes de exibição (15.2)', () => {
-  test('três campos sugeridos (time, autógrafo e mapa), no máximo 5', () => {
-    expect(initialSouvenirStickers()).toEqual([null, null, null]);
+  test('quatro campos sugeridos (autógrafo, time 1, time 2 e mapa), no máximo 5', () => {
+    expect(initialSouvenirStickers()).toEqual([null, null, null, null]);
     expect(MAX_SOUVENIR_STICKERS).toBe(5);
     expect([0, 1, 2, 3, 4].map((i) => stickerLabelKey(i).key)).toEqual([
-      'souvenirForm.sticker.team', 'souvenirForm.sticker.autograph', 'souvenirForm.sticker.map', 'souvenirForm.sticker.extra', 'souvenirForm.sticker.extra',
+      'souvenirForm.sticker.autograph', 'souvenirForm.sticker.team1', 'souvenirForm.sticker.team2', 'souvenirForm.sticker.map', 'souvenirForm.sticker.extra',
     ]);
-    expect(stickerLabelKey(3).params.n).toBe(4);
+    expect(stickerLabelKey(4).params.n).toBe(5);
   });
 
   test('nome da unidade de tokens', () => {

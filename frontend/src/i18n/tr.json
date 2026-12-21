@@ -2556,7 +2556,8 @@
     "stickersTitle": "Altın stickerlar ({count} / {max})",
     "stickersHint": "İsteğe bağlı. Silahın aldığı stickerları seçin: takım, imza ve harita. Birini bulamazsanız kataloğu güncelleyin; sonradan Bileşenler bölümünden de ekleyebilirsiniz.",
     "sticker": {
-      "team": "Takım stickerı",
+      "team1": "1. takım stickerı",
+      "team2": "2. takım stickerı",
       "autograph": "İmza stickerı",
       "map": "Harita stickerı",
       "extra": "Sticker {n}"

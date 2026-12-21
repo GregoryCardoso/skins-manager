@@ -10,14 +10,14 @@ import type { ConvertSouvenirBody, ItemView } from '@/types/api';
 export const SOUVENIR_TOKENS_NAME = 'Souvenir-O-Matic Tokens';
 export const isSouvenirTokensName = (name: string | null | undefined): boolean => name === SOUVENIR_TOKENS_NAME;
 
-// Stickers dourados: a tela sugere três campos (time, autógrafo e mapa) e aceita até 5 no total.
+// Stickers dourados: a tela sugere quatro campos, na ordem do jogo (autógrafo, time 1, time 2 e mapa), e aceita até 5 no total.
 export const MAX_SOUVENIR_STICKERS = 5;
-export const SUGGESTED_STICKER_LABELS = ['team', 'autograph', 'map'] as const;
+export const SUGGESTED_STICKER_LABELS = ['autograph', 'team1', 'team2', 'map'] as const;
 export type SouvenirStickerChoice = ComponentCatalogChoice | null;
 
 export const initialSouvenirStickers = (): SouvenirStickerChoice[] => SUGGESTED_STICKER_LABELS.map(() => null);
 
-// Chave do rótulo do campo de sticker: os três primeiros são sugestões nomeadas; os extras são "Sticker N".
+// Chave do rótulo do campo de sticker: os quatro primeiros são sugestões nomeadas; os extras são "Sticker N".
 export const stickerLabelKey = (index: number): { key: string; params: { n: number } } =>
   index < SUGGESTED_STICKER_LABELS.length
     ? { key: `souvenirForm.sticker.${SUGGESTED_STICKER_LABELS[index]}`, params: { n: index + 1 } }
