@@ -1,22 +1,34 @@
 'use client';
 
-import { useT, useTLoose } from '@/i18n/I18nProvider';
+import { useLocale, useT, useTLoose } from '@/i18n/I18nProvider';
+import { formatDate } from '@/lib/format';
 import type { ItemView } from '@/types/api';
 import styles from './inventory/inventory.module.css';
 
-// "aberto de <caixa>" / "comprado no terminal <x>" sob o nome da unidade gerada por uma abertura (10.4, D363). O `originDetail` do
-// usuário continua separado; este texto vem da operação e é traduzido aqui.
+// "aberto de <caixa>" / "comprado no terminal <x>" sob o nome da unidade gerada por uma abertura (10.4, D363) e, na arma convertida,
+// "convertida em lembrança em <data>" (15.2, D398). O `originDetail` do usuário continua separado; estes textos vêm das operações e
+// são traduzidos aqui.
 export default function GeneratedFromNote({ item }: { item: ItemView }) {
   const t = useT();
   const tLoose = useTLoose();
+  const locale = useLocale();
+  const title = t('operations.title');
+
+  let origin: string | null = null;
   const detached = item.detachedFrom;
-  if (detached && detached.weaponName) {
-    const text = tLoose(`operations.detachedFrom.${detached.mode ?? 'SPLIT'}`, { weapon: detached.weaponName, pattern: detached.pattern ?? '' });
-    return <span className={styles.details} title={t('operations.title')}>{text}</span>;
-  }
   const from = item.generatedFrom;
-  if (!from || !from.containerName) return null;
-  const variant = from.container === 'CASE' && from.keyName ? 'CASE_KEY' : from.container ?? 'CASE';
-  const text = tLoose(`operations.generatedFrom.${variant}`, { container: from.containerName, key: from.keyName ?? '' });
-  return <span className={styles.details} title={t('operations.title')}>{text}</span>;
+  if (detached && detached.weaponName) {
+    origin = tLoose(`operations.detachedFrom.${detached.mode ?? 'SPLIT'}`, { weapon: detached.weaponName, pattern: detached.pattern ?? '' });
+  } else if (from && from.containerName) {
+    const variant = from.container === 'CASE' && from.keyName ? 'CASE_KEY' : from.container ?? 'CASE';
+    origin = tLoose(`operations.generatedFrom.${variant}`, { container: from.containerName, key: from.keyName ?? '' });
+  }
+  const converted = item.convertedToSouvenir ? t('operations.convertedToSouvenir', { date: formatDate(item.convertedToSouvenir.occurredAt, locale) }) : null;
+  if (!origin && !converted) return null;
+  return (
+    <>
+      {origin && <span className={styles.details} title={title}>{origin}</span>}
+      {converted && <span className={styles.details} title={title}>{converted}</span>}
+    </>
+  );
 }

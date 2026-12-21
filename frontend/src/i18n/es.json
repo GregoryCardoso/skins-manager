@@ -443,7 +443,9 @@
       "viewUnits": "Ver unidades",
       "moreFor": "Más acciones para {name}",
       "noSellableUnit": "Ninguna unidad se puede vender ahora: todas están en trade lock.",
-      "components": "Componentes"
+      "components": "Componentes",
+      "convertSouvenirNeedsVariant": "Edita el ítem e indica la variante Normal antes de convertirlo en Souvenir.",
+      "convertSouvenir": "Convertir en Souvenir"
     },
     "itemGone": "Este ítem ya no existe. Puede que se haya eliminado en otra pestaña. La lista se actualizó.",
     "inTradeLock": "En trade lock · {time}",
@@ -841,7 +843,8 @@
       "SCRAPE_OFF": "Quitado definitivamente",
       "OPEN_CASE": "Caja abierta",
       "OPEN_TERMINAL": "Terminal abierta",
-      "TRADE_UP": "Contrato de intercambio"
+      "TRADE_UP": "Contrato de intercambio",
+      "SOUVENIR_CONVERSION": "Convertida en Souvenir"
     },
     "role": {
       "CONSUMED": "consumido",
@@ -890,7 +893,18 @@
       "CAPSULE": "abierto de {container}",
       "PACKAGE": "abierto de {container}",
       "TERMINAL": "comprado en la terminal {container}"
-    }
+    },
+    "convertedToSouvenir": "convertida en Souvenir el {date}",
+    "souvenirTokens": "Souvenir-O-Matic Tokens",
+    "consumedInSouvenir": "Consumido el {date}: pagado para convertir {target} en Souvenir",
+    "souvenirPaid": "pagados {value} en tokens",
+    "souvenirPaymentReturned": "pago de {value} devuelto",
+    "souvenirRemoved": "stickers quitados: {count}",
+    "souvenirAdded": "stickers dorados añadidos: {count}",
+    "undoSouvenir": "Deshacer conversión",
+    "undoSouvenirTitle": "¿Deshacer la conversión en Souvenir?",
+    "undoSouvenirMessage": "El arma vuelve a ser Normal, los stickers antiguos regresan, se borra el pago de los tokens y el saldo de la tienda Steam recupera el importe. Úsalo solo para corregir un registro equivocado.",
+    "undoSouvenirDone": "Conversión deshecha. El arma vuelve a ser Normal."
   },
   "sellForm": {
     "title": "Vender ítem",
@@ -2525,5 +2539,32 @@
   },
   "forms": {
     "moreDetailsInformative": "Solo de referencia, no se usa en los cálculos."
+  },
+  "souvenirForm": {
+    "title": "Convertir {name} en Souvenir",
+    "intro": "El Souvenir-O-Matic convierte un arma común en Souvenir. Se quitan los stickers que tiene y se añaden stickers dorados (equipo, autógrafo y mapa). La conversión se paga con tokens comprados en la tienda Steam.",
+    "variantChange": "{from} → {to}",
+    "removedTitle": "Stickers que se quitarán ({count})",
+    "removedNone": "Esta arma no tiene stickers que quitar.",
+    "removedNote": "El coste de los stickers aplicados desde el inventario se queda en el ítem.",
+    "keptHanging": "Se mantiene en el arma: {name}.",
+    "paymentTitle": "Pago",
+    "paymentHint": "Total pagado por los tokens de la conversión. Usa 0 si los conseguiste gratis. El saldo de la tienda Steam baja ese importe.",
+    "noSteamStore": "Para pagar los tokens, elige tu tienda Steam en la página Tiendas.",
+    "convertedAt": "Fecha de la conversión",
+    "earliestHint": "La más antigua aceptada: {date}",
+    "stickersTitle": "Stickers dorados ({count} de {max})",
+    "stickersHint": "Opcional. Elige los stickers que recibió el arma: equipo, autógrafo y mapa. Si no encuentras alguno, actualiza el catálogo; también puedes añadirlo después en Componentes.",
+    "sticker": {
+      "team": "Sticker de equipo",
+      "autograph": "Sticker de autógrafo",
+      "map": "Sticker de mapa",
+      "extra": "Sticker {n}"
+    },
+    "tradeLock": "Fin del bloqueo de intercambio",
+    "note": "Nota",
+    "summary": "El arma pasa a ser Souvenir. Su coste ({cost}) sube el precio de los tokens, el saldo de la tienda Steam baja el importe pagado, la rotación se reinicia el {date} y el beneficio real no cambia.",
+    "submit": "Convertir en Souvenir",
+    "success": "{name} se convirtió en Souvenir."
   }
 }

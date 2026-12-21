@@ -52,7 +52,7 @@ const toChoice = (item: CatalogItem): ComponentCatalogChoice => ({
 });
 
 // Escolhido no catálogo: imagem, nome e botão para trocar.
-function Chosen({ choice, kind, onClear, disabled }: { choice: ComponentCatalogChoice; kind: 'STICKER' | 'PINGENTE' | 'PATCH'; onClear: () => void; disabled: boolean }) {
+export function Chosen({ choice, kind, onClear, disabled }: { choice: ComponentCatalogChoice; kind: 'STICKER' | 'PINGENTE' | 'PATCH'; onClear: () => void; disabled: boolean }) {
   const t = useT();
   return (
     <div className={styles.chosen}>

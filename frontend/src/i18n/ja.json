@@ -436,7 +436,9 @@
       "viewUnits": "個別を表示",
       "moreFor": "{name} のその他の操作",
       "noSellableUnit": "今は売却できるアイテムがありません。すべて Trade lock 中です。",
-      "components": "コンポーネント"
+      "components": "コンポーネント",
+      "convertSouvenirNeedsVariant": "Souvenirに変換する前に、アイテムを編集してバリエーションをNormalにしてください。",
+      "convertSouvenir": "Souvenirに変換"
     },
     "itemGone": "このアイテムはもう存在しません。別のタブで削除された可能性があります。一覧を更新しました。",
     "inTradeLock": "trade lock中 · {time}",
@@ -831,7 +833,8 @@
       "SCRAPE_OFF": "完全に取り外し",
       "OPEN_CASE": "ケースを開封",
       "OPEN_TERMINAL": "ターミナルを開封",
-      "TRADE_UP": "トレードアップ契約"
+      "TRADE_UP": "トレードアップ契約",
+      "SOUVENIR_CONVERSION": "Souvenirに変換済み"
     },
     "role": {
       "CONSUMED": "消費",
@@ -880,7 +883,18 @@
       "CAPSULE": "{container}から開封",
       "PACKAGE": "{container}から開封",
       "TERMINAL": "ターミナル{container}で購入"
-    }
+    },
+    "convertedToSouvenir": "{date}にSouvenirに変換",
+    "souvenirTokens": "Souvenir-O-Matic Tokens",
+    "consumedInSouvenir": "{date}に消費：{target}のSouvenir変換の支払いに使用",
+    "souvenirPaid": "トークンで{value}を支払い",
+    "souvenirPaymentReturned": "{value}の支払いを返金",
+    "souvenirRemoved": "取り外したステッカー：{count}",
+    "souvenirAdded": "追加したゴールドステッカー：{count}",
+    "undoSouvenir": "変換を取り消す",
+    "undoSouvenirTitle": "Souvenirへの変換を取り消しますか？",
+    "undoSouvenirMessage": "武器はNormalに戻り、元のステッカーが戻り、トークンの支払いは削除され、Steamストアの残高に金額が戻ります。入力ミスを直すときだけ使ってください。",
+    "undoSouvenirDone": "変換を取り消しました。武器はNormalに戻りました。"
   },
   "sellForm": {
     "title": "アイテムを販売",
@@ -2432,5 +2446,32 @@
   },
   "forms": {
     "moreDetailsInformative": "参考用で、計算には使われません。"
+  },
+  "souvenirForm": {
+    "title": "{name}をSouvenirに変換",
+    "intro": "Souvenir-O-Maticは、通常の武器をSouvenirに変換します。付いているステッカーは外れ、ゴールドステッカー（チーム、サイン、マップ）が付きます。変換の費用は、Steamストアで購入したトークンで支払います。",
+    "variantChange": "{from} → {to}",
+    "removedTitle": "外れるステッカー（{count}）",
+    "removedNone": "この武器には外れるステッカーがありません。",
+    "removedNote": "在庫から貼ったステッカーの原価は、アイテムに残ります。",
+    "keptHanging": "武器に残るもの：{name}。",
+    "paymentTitle": "支払い",
+    "paymentHint": "変換トークンに支払った合計額です。無料で入手した場合は0にしてください。Steamストアの残高がこの金額だけ減ります。",
+    "noSteamStore": "トークンを支払うには、ストアのページで自分のSteamストアを選んでください。",
+    "convertedAt": "変換日",
+    "earliestHint": "指定できる最も古い日時：{date}",
+    "stickersTitle": "ゴールドステッカー（{count}/{max}）",
+    "stickersHint": "任意です。武器に付いたステッカー（チーム、サイン、マップ）を選んでください。見つからないときはカタログを更新してください。あとで「コンポーネント」から追加することもできます。",
+    "sticker": {
+      "team": "チームステッカー",
+      "autograph": "サインステッカー",
+      "map": "マップステッカー",
+      "extra": "ステッカー{n}"
+    },
+    "tradeLock": "トレードロックの終了",
+    "note": "メモ",
+    "summary": "武器がSouvenirになります。原価（{cost}）はトークンの価格だけ増え、Steamストアの残高は支払った金額だけ減り、回転は{date}からやり直しになります。実質利益は変わりません。",
+    "submit": "Souvenirに変換",
+    "success": "{name}をSouvenirに変換しました。"
   }
 }

@@ -10,6 +10,7 @@ import { queryKeys } from '@/lib/queryKeys';
 import { useInvalidate } from '@/lib/useInvalidate';
 import { listItemOperations, undoOperation } from '@/services/api';
 import { localizedOrName } from '@/lib/itemName';
+import { isSouvenirTokensName } from '@/lib/souvenir';
 import type { ItemOperation, ItemView } from '@/types/api';
 import styles from './ItemHistoryBox.module.css';
 import Banner from './ui/Banner';
@@ -25,6 +26,32 @@ interface Props {
 
 // Abertura de caixa, cápsula, pacote ou terminal (10.4, D363): o desfazer e os textos mudam.
 const isOpening = (operation: { kind: string }) => operation.kind === 'OPEN_CASE' || operation.kind === 'OPEN_TERMINAL';
+// Conversão em lembrança (15.2): textos próprios de desfazer.
+const isSouvenir = (operation: { kind: string }) => operation.kind === 'SOUVENIR_CONVERSION';
+const undoTexts = (operation: { kind: string }) =>
+  isOpening(operation)
+    ? { done: 'operations.undoOpenDone', button: 'operations.undoOpen', title: 'operations.undoOpenTitle', message: 'operations.undoOpenMessage' }
+    : isSouvenir(operation)
+      ? { done: 'operations.undoSouvenirDone', button: 'operations.undoSouvenir', title: 'operations.undoSouvenirTitle', message: 'operations.undoSouvenirMessage' }
+      : { done: 'operations.undoDone', button: 'operations.undo', title: 'operations.undoTitle', message: 'operations.undoMessage' };
+
+// Conversão em lembrança no histórico (15.2): valor pago na moeda da loja Steam (devolvido, depois do desfazer) e os stickers que saíram e entraram.
+function SouvenirDetail({ souvenir }: { souvenir: NonNullable<NonNullable<ItemOperation['detail']>['souvenir']> }) {
+  const t = useT();
+  const locale = useLocale();
+  const { payment, removedStickers, addedStickers } = souvenir;
+  return (
+    <>
+      {payment && (
+        <span className={styles.sub}>
+          {' · '}{t(souvenir.paymentUndone ? 'operations.souvenirPaymentReturned' : 'operations.souvenirPaid', { value: formatMoney(payment.priceCents, payment.currency, locale) })}
+        </span>
+      )}
+      <span className={styles.sub}>{' · '}{t('operations.souvenirRemoved', { count: removedStickers.length })}</span>
+      <span className={styles.sub}>{' · '}{t('operations.souvenirAdded', { count: addedStickers.length })}</span>
+    </>
+  );
+}
 
 // Operações da unidade (10.3, D362): aplicações do estoque e remoções, da mais nova para a mais antiga, com as desfeitas. Só a
 // operação que o backend diz que pode ser desfeita mostra o botão; as demais mostram o motivo.
@@ -53,7 +80,7 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
     undoOperation(undoing.id)
       .then(() => {
         setUndoing(null);
-        setNotice(t(isOpening(undoing) ? 'operations.undoOpenDone' : 'operations.undoDone'));
+        setNotice(tLoose(undoTexts(undoing).done));
         return invalidate('operation.undo');
       })
       .catch((err: unknown) => setError(errorMessageFor(err, tLoose, locale)))
@@ -83,7 +110,9 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
         <p className={styles.note}>
           {consumed.lost
             ? t('operations.consumedInLost', { date: formatDate(consumed.occurredAt, locale) })
-            : consumed.kind === 'OPEN_CASE' || consumed.kind === 'OPEN_TERMINAL'
+            : consumed.kind === 'SOUVENIR_CONVERSION'
+              ? t('operations.consumedInSouvenir', { date: formatDate(consumed.occurredAt, locale), target: consumed.targetName ?? t('common.none') })
+              : consumed.kind === 'OPEN_CASE' || consumed.kind === 'OPEN_TERMINAL'
               ? t('operations.consumedInOpen', { date: formatDate(consumed.occurredAt, locale), target: consumed.targetName ?? t('common.none') })
               : t('operations.consumedIn', { date: formatDate(consumed.occurredAt, locale), target: consumed.targetName ?? t('common.none') })}
         </p>
@@ -96,7 +125,7 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
             <strong>{t('operations.line', { kind: kindLabel(operation), date: formatDate(operation.occurredAt, locale) })}</strong>
             {operation.counterparts.map((c) => (
               <span key={c.itemId} className={styles.sub}>
-                {' · '}{t('operations.counterpart', { role: tLoose(`operations.role.${c.role}`), name: c.name ? localizedOrName(c.name, c.localizedName) : t('common.none') })}
+                {' · '}{t('operations.counterpart', { role: tLoose(`operations.role.${c.role}`), name: c.name ? (isSouvenirTokensName(c.name) ? t('operations.souvenirTokens') : localizedOrName(c.name, c.localizedName)) : t('common.none') })}
               </span>
             ))}
             {operation.lossUsdCents !== null && operation.lossUsdCents !== undefined && (
@@ -108,13 +137,14 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
             {operation.detail?.detach && (
               <span className={styles.sub}>{' · '}{detachText(operation.detail.detach)}</span>
             )}
+            {operation.detail?.souvenir && <SouvenirDetail souvenir={operation.detail.souvenir} />}
             {operation.undoneAt && <span className={styles.sub}>{' · '}{t('operations.undone', { date: formatDate(operation.undoneAt, locale) })}</span>}
             {operation.undoneAt && operation.detail?.undoneGenerated && (
               <span className={styles.sub}>{' · '}{t('operations.undoneGenerated', { name: operation.detail.undoneGenerated.name })}</span>
             )}
             {operation.undoable && (
               <Button size="sm" disabled={disabledReason !== null} onClick={() => { setError(null); setUndoing(operation); }}>
-                {t(isOpening(operation) ? 'operations.undoOpen' : 'operations.undo')}
+                {tLoose(undoTexts(operation).button)}
               </Button>
             )}
             {blocked(operation) && <span className={styles.sub}>{' · '}{blocked(operation)}</span>}
@@ -124,8 +154,8 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
       {!query.isPending && operations.length === 0 && !consumed && <p className={styles.note}>{t('operations.empty')}</p>}
       {undoing && (
         <ConfirmDialog
-          title={t(isOpening(undoing) ? 'operations.undoOpenTitle' : 'operations.undoTitle')}
-          message={t(isOpening(undoing) ? 'operations.undoOpenMessage' : 'operations.undoMessage')}
+          title={tLoose(undoTexts(undoing).title)}
+          message={tLoose(undoTexts(undoing).message)}
           confirmLabel={t('operations.undoConfirm')}
           busy={busy}
           error={error}

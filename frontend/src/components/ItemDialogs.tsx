@@ -11,6 +11,7 @@ import ConfirmDialog from './ui/ConfirmDialog';
 import ItemFormModal from './ItemFormModal';
 import ApplyComponentModal from './ApplyComponentModal';
 import DetachComponentModal from './DetachComponentModal';
+import ConvertSouvenirModal from './ConvertSouvenirModal';
 import OpenContainerModal from './OpenContainerModal';
 import itemStyles from './item/item.module.css';
 import ItemHistoryBox from './ItemHistoryBox';
@@ -30,6 +31,7 @@ type Dialog =
   | { kind: 'offSale'; item: ItemView }
   | { kind: 'apply'; item: ItemView }
   | { kind: 'open'; item: ItemView }
+  | { kind: 'convertSouvenir'; item: ItemView }
   | { kind: 'detach'; item: ItemView; componentId?: number }
   | { kind: 'registerKey'; keyName: string }
   | { kind: 'history'; item: ItemView };
@@ -52,6 +54,8 @@ export interface ItemDialogsApi {
   // "Separar chaveiro/slab" da arma (10.7, D366).
   openDetach: (item: ItemView, componentId?: number) => void;
   openRegisterKey: (keyName: string) => void;
+  // Converter em lembrança (Souvenir-O-Matic; 15.2, D398).
+  openConvertSouvenir: (item: ItemView) => void;
   putForSale: (item: ItemView) => void;
   // Id do item cujo "Colocar à venda" está em andamento (o botão fica desabilitado).
   forSalePendingId: number | null;
@@ -204,6 +208,9 @@ export function useItemDialogs(stores: Store[], options: ItemDialogsOptions = {}
           onRegisterKey={(keyName) => setDialog({ kind: 'registerKey', keyName })}
         />
       )}
+      {dialog?.kind === 'convertSouvenir' && (
+        <ConvertSouvenirModal item={dialog.item} onClose={closeDialog} onDone={finish} onGone={itemGone} />
+      )}
       {dialog?.kind === 'detach' && (
         <DetachComponentModal item={dialog.item} componentId={dialog.componentId} onClose={closeDialog} onDone={finish} onGone={itemGone} />
       )}
@@ -264,6 +271,7 @@ export function useItemDialogs(stores: Store[], options: ItemDialogsOptions = {}
     openOpen: (item) => setDialog({ kind: 'open', item }),
     openDetach: (item, componentId) => setDialog({ kind: 'detach', item, componentId }),
     openRegisterKey: (keyName) => setDialog({ kind: 'registerKey', keyName }),
+    openConvertSouvenir: (item) => setDialog({ kind: 'convertSouvenir', item }),
     putForSale,
     forSalePendingId,
     openHistory: (item) => setDialog({ kind: 'history', item }),

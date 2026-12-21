@@ -42,6 +42,8 @@ const EXPECTED: Record<string, string[]> = {
   'item.detachComponent': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
   'operation.undo': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
   'item.open': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
+  // Converter em lembrança (15.2): os mesmos alvos da abertura (a loja Steam paga, o custo da arma e o lucro real).
+  'item.convertSouvenir': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
   'settings.steamStore': ['settings', 'stores', 'items', 'marketValues'],
   // Importação (9.2, D318): o card, os lotes e as pendências, mais tudo o que muda com itens.
   'import.run': ['integrations', 'imports', ...MONEY],

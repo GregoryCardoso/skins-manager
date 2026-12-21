@@ -443,7 +443,9 @@
       "viewUnits": "Birimleri göster",
       "moreFor": "{name} için diğer işlemler",
       "noSellableUnit": "Şu anda hiçbir birim satılamaz: hepsi trade lock altında.",
-      "components": "Bileşenler"
+      "components": "Bileşenler",
+      "convertSouvenirNeedsVariant": "Eşyayı düzenleyin ve Souvenir'e dönüştürmeden önce varyantı Normal olarak belirtin.",
+      "convertSouvenir": "Souvenir'e dönüştür"
     },
     "itemGone": "Bu eşya artık yok. Başka bir sekmede silinmiş olabilir. Liste yenilendi.",
     "inTradeLock": "Trade lock altında · {time}",
@@ -841,7 +843,8 @@
       "SCRAPE_OFF": "Kalıcı olarak kaldırıldı",
       "OPEN_CASE": "Kasa açıldı",
       "OPEN_TERMINAL": "Terminal açıldı",
-      "TRADE_UP": "Takas sözleşmesi"
+      "TRADE_UP": "Takas sözleşmesi",
+      "SOUVENIR_CONVERSION": "Souvenir'e dönüştürüldü"
     },
     "role": {
       "CONSUMED": "tüketilen",
@@ -890,7 +893,18 @@
       "CAPSULE": "açılan: {container}",
       "PACKAGE": "açılan: {container}",
       "TERMINAL": "terminalden satın alındı: {container}"
-    }
+    },
+    "convertedToSouvenir": "{date} tarihinde Souvenir'e dönüştürüldü",
+    "souvenirTokens": "Souvenir-O-Matic Tokens",
+    "consumedInSouvenir": "Tüketildi ({date}): {target} eşyasını Souvenir'e dönüştürmek için ödendi",
+    "souvenirPaid": "tokenlara {value} ödendi",
+    "souvenirPaymentReturned": "{value} tutarındaki ödeme iade edildi",
+    "souvenirRemoved": "kaldırılan sticker: {count}",
+    "souvenirAdded": "eklenen altın sticker: {count}",
+    "undoSouvenir": "Dönüştürmeyi geri al",
+    "undoSouvenirTitle": "Souvenir'e dönüştürme geri alınsın mı?",
+    "undoSouvenirMessage": "Silah yeniden Normal olur, eski stickerlar geri gelir, token ödemesi silinir ve Steam mağazası bakiyesi tutarı geri alır. Bunu yalnızca yanlış bir kaydı düzeltmek için kullanın.",
+    "undoSouvenirDone": "Dönüştürme geri alındı. Silah yeniden Normal."
   },
   "sellForm": {
     "title": "Eşyayı sat",
@@ -2525,5 +2539,32 @@
   },
   "forms": {
     "moreDetailsInformative": "Yalnızca bilgi amaçlıdır, hesaplamalarda kullanılmaz."
+  },
+  "souvenirForm": {
+    "title": "{name} eşyasını Souvenir'e dönüştür",
+    "intro": "Souvenir-O-Matic, sıradan bir silahı Souvenir'e çevirir. Üzerindeki stickerlar kaldırılır ve altın stickerlar (takım, imza ve harita) eklenir. Dönüştürme, Steam mağazasından alınan tokenlarla ödenir.",
+    "variantChange": "{from} → {to}",
+    "removedTitle": "Kaldırılacak stickerlar ({count})",
+    "removedNone": "Bu silahta kaldırılacak sticker yok.",
+    "removedNote": "Envanterden uygulanan stickerların maliyeti eşyada kalır.",
+    "keptHanging": "Silahta kalır: {name}.",
+    "paymentTitle": "Ödeme",
+    "paymentHint": "Dönüştürme tokenları için ödenen toplam tutar. Ücretsiz aldıysanız 0 yazın. Steam mağazası bakiyesi bu tutar kadar azalır.",
+    "noSteamStore": "Tokenları ödemek için Mağazalar sayfasında Steam mağazanızı seçin.",
+    "convertedAt": "Dönüştürme tarihi",
+    "earliestHint": "Kabul edilen en eski tarih: {date}",
+    "stickersTitle": "Altın stickerlar ({count} / {max})",
+    "stickersHint": "İsteğe bağlı. Silahın aldığı stickerları seçin: takım, imza ve harita. Birini bulamazsanız kataloğu güncelleyin; sonradan Bileşenler bölümünden de ekleyebilirsiniz.",
+    "sticker": {
+      "team": "Takım stickerı",
+      "autograph": "İmza stickerı",
+      "map": "Harita stickerı",
+      "extra": "Sticker {n}"
+    },
+    "tradeLock": "Takas kilidi bitişi",
+    "note": "Not",
+    "summary": "Silah Souvenir olur. Maliyeti ({cost}) tokenların fiyatı kadar artar, Steam mağazası bakiyesi ödenen tutar kadar azalır, devir {date} tarihinde yeniden başlar ve gerçek kâr değişmez.",
+    "submit": "Souvenir'e dönüştür",
+    "success": "{name} Souvenir'e dönüştürüldü."
   }
 }

@@ -443,7 +443,9 @@
       "viewUnits": "显示各件物品",
       "moreFor": "{name} 的更多操作",
       "noSellableUnit": "目前没有可出售的物品：全部处于 Trade lock 中。",
-      "components": "组件"
+      "components": "组件",
+      "convertSouvenirNeedsVariant": "请先编辑物品并把版本设为 Normal，再转换为 Souvenir。",
+      "convertSouvenir": "转换为 Souvenir"
     },
     "itemGone": "这件物品已不存在，可能已在另一个标签页中删除。列表已刷新。",
     "inTradeLock": "Trade lock 中 · {time}",
@@ -841,7 +843,8 @@
       "SCRAPE_OFF": "已永久移除",
       "OPEN_CASE": "已开启武器箱",
       "OPEN_TERMINAL": "已开启终端机",
-      "TRADE_UP": "汰换合同"
+      "TRADE_UP": "汰换合同",
+      "SOUVENIR_CONVERSION": "已转换为 Souvenir"
     },
     "role": {
       "CONSUMED": "已消耗",
@@ -890,7 +893,18 @@
       "CAPSULE": "开启自 {container}",
       "PACKAGE": "开启自 {container}",
       "TERMINAL": "在终端机 {container} 购买"
-    }
+    },
+    "convertedToSouvenir": "于 {date} 转换为 Souvenir",
+    "souvenirTokens": "Souvenir-O-Matic Tokens",
+    "consumedInSouvenir": "{date}已消耗：用于支付将 {target} 转换为 Souvenir",
+    "souvenirPaid": "已用代币支付 {value}",
+    "souvenirPaymentReturned": "已退回 {value} 的付款",
+    "souvenirRemoved": "已移除的印花：{count}",
+    "souvenirAdded": "已添加的金色印花：{count}",
+    "undoSouvenir": "撤销转换",
+    "undoSouvenirTitle": "要撤销转换为 Souvenir 吗？",
+    "undoSouvenirMessage": "武器会恢复为 Normal，原来的印花会回来，代币付款记录会被删除，Steam 商店余额也会收回这笔金额。仅用于纠正录入错误。",
+    "undoSouvenirDone": "转换已撤销。武器已恢复为 Normal。"
   },
   "sellForm": {
     "title": "出售物品",
@@ -2506,5 +2520,32 @@
   },
   "forms": {
     "moreDetailsInformative": "仅供参考，不参与计算。"
+  },
+  "souvenirForm": {
+    "title": "将 {name} 转换为 Souvenir",
+    "intro": "Souvenir-O-Matic 可以把普通武器转换为 Souvenir。武器上的印花会被移除，并加入金色印花（战队、签名和地图）。转换费用用在 Steam 商店购买的代币支付。",
+    "variantChange": "{from} → {to}",
+    "removedTitle": "将被移除的印花（{count}）",
+    "removedNone": "这把武器没有可移除的印花。",
+    "removedNote": "从库存应用的印花成本仍保留在该物品上。",
+    "keptHanging": "保留在武器上：{name}。",
+    "paymentTitle": "付款",
+    "paymentHint": "转换代币的实付总额。如果是免费获得的，请填 0。Steam 商店余额会减少这笔金额。",
+    "noSteamStore": "要支付代币，请在“商店”页面选择你的 Steam 商店。",
+    "convertedAt": "转换日期",
+    "earliestHint": "最早可选：{date}",
+    "stickersTitle": "金色印花（{count}/{max}）",
+    "stickersHint": "可选。选择武器获得的印花：战队、签名和地图。找不到时请更新目录；也可以之后在“组件”中添加。",
+    "sticker": {
+      "team": "战队印花",
+      "autograph": "签名印花",
+      "map": "地图印花",
+      "extra": "印花 {n}"
+    },
+    "tradeLock": "交易锁定结束时间",
+    "note": "备注",
+    "summary": "武器将变为 Souvenir。它的成本（{cost}）会增加代币的价格，Steam 商店余额会减少已付金额，周转从 {date} 重新开始，实际利润不变。",
+    "submit": "转换为 Souvenir",
+    "success": "{name} 已转换为 Souvenir。"
   }
 }

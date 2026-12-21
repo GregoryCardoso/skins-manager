@@ -246,6 +246,7 @@ export type ExternalSource = 'CSFLOAT';
 // Componentes aplicados (10.1, D344): stickers colados, chaveiro ou Sticker Slab pendurado (e patches, a partir da 10.3).
 export type ComponentKind = 'STICKER' | 'CHARM' | 'STICKER_SLAB' | 'PATCH';
 export type ComponentSource = 'MANUAL' | 'CSFLOAT';
+export type ComponentOrigin = 'CAME_WITH' | 'APPLIED_FROM_STOCK';
 export interface ItemComponent {
   id: number;
   kind: ComponentKind;
@@ -354,6 +355,10 @@ export interface ItemView {
   openable: ItemOpenable | null;
   // Em estoque e de uma categoria que aceita componentes: mostra "Aplicar do estoque".
   canReceiveComponents: boolean;
+  // Converter em lembrança (15.1, D397): nulo fora de SKIN em estoque, em StatTrak e em Souvenir; `allowed: false` só na variante não informada.
+  souvenirConversion?: SouvenirConversionState | null;
+  // Conversão em lembrança ativa da arma; senão nulo.
+  convertedToSouvenir?: { operationId: number; occurredAt: string } | null;
   consumedAt?: string | null;
   stats: ItemStats;
   // Valor de mercado (10.5, D364): só informativo; null para vendidas e consumidas. A tela chega na 10.6.
@@ -484,6 +489,35 @@ export interface ItemOpenable {
 }
 export type OpenDecision = 'BUY' | 'DECLINE';
 
+// Converter em lembrança (Souvenir-O-Matic; 15.1, D397).
+export type SouvenirConversionState = { allowed: true } | { allowed: false; reason: 'VARIANT_NOT_INFORMED' };
+export type SouvenirIneligibleReason = 'CATEGORY' | 'STATTRAK' | 'ALREADY_SOUVENIR' | 'VARIANT_NOT_INFORMED' | 'CONSUMED' | 'NOT_IN_STOCK';
+export interface SouvenirOptions {
+  eligible: boolean;
+  reason: SouvenirIneligibleReason | null;
+  steamStore: { id: number; name: string; currency: Currency } | null;
+  // Cotação padrão da moeda da loja Steam (nula se a Steam é em USD ou falta a cotação).
+  defaultFxRate: number | null;
+  weapon: { effectiveCostUsdCents: number; costEstimated: boolean; tradeUnlockAt: string | null; saleState: SaleState | null };
+  removedStickers: { id: number; name: string; catalogId: string | null; imageUrl: string | null; origin: ComponentOrigin | null }[];
+  keptHanging: { kind: ComponentKind; name: string } | null;
+  // Data mais antiga aceita para a conversão (aquisição da arma ou a operação mais recente dela).
+  earliestDate: string;
+}
+export interface ConvertSouvenirBody {
+  convertedAt?: string | null;
+  paidPriceCents: number;
+  fxRateAtPurchase?: number | null;
+  stickers?: { catalogId: string; slot?: number | null }[];
+  tradeUnlockAt?: string | null;
+  note?: string | null;
+}
+export interface ConvertSouvenirResult {
+  operation: OperationSummary;
+  item: ItemView;
+  tokenItemId: number;
+}
+
 // Abrir caixa, cápsula, pacote e terminal (10.4, D363).
 export interface OpenOptionKey {
   itemId: number;
@@ -547,7 +581,7 @@ export interface ApplyComponentBody {
   pattern?: number | null;
   appliedAt?: string | null;
 }
-export type OperationKind = 'APPLY_COMPONENT' | 'DETACH_COMPONENT' | 'SCRAPE_OFF' | 'OPEN_CASE' | 'OPEN_TERMINAL' | 'TRADE_UP';
+export type OperationKind = 'APPLY_COMPONENT' | 'DETACH_COMPONENT' | 'SCRAPE_OFF' | 'OPEN_CASE' | 'OPEN_TERMINAL' | 'TRADE_UP' | 'SOUVENIR_CONVERSION';
 export type OperationRole = 'CONSUMED' | 'TARGET' | 'CREATED';
 export type OperationBlockReason = 'ALREADY_UNDONE' | 'DETACHED' | 'HANGING_OCCUPIED' | 'NOT_LATEST' | 'TARGET_SOLD' | 'TARGET_NOT_IN_STOCK' | 'COMPONENT_LIMIT' | 'COMPONENTS_NOT_ALLOWED';
 export interface OperationSummary {
@@ -567,6 +601,15 @@ export interface ItemOperation extends OperationSummary {
     decision: OpenDecision | null;
     undoneGenerated: { name: string; catalogId: string | null; category: Category; acquisitionType: AcquisitionType; purchasePriceCents?: number; purchaseCurrency?: Currency } | null;
     // Separação (10.7): modo, componente e a divisão (porcentagem em pontos-base e os preços usados).
+    // Conversão em lembrança (15.1): valor pago (da unidade de tokens ou, depois do desfazer, o gravado), stickers que saíram e entraram.
+    souvenir?: {
+      previousVariant: Variant | null;
+      payment: { priceCents: number; currency: Currency; fxRate: number | null; storeId: number | null } | null;
+      paymentUndone: boolean;
+      removedStickers: { catalogId: string | null; name: string; slot: number | null; origin: ComponentOrigin | null }[];
+      addedStickers: { catalogId: string | null; name: string; slot: number | null }[];
+      tokenItemId: number | null;
+    } | null;
     detach?: {
       mode: DetachMode | null;
       weaponItemId: number | null;

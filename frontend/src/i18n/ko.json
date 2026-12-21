@@ -436,7 +436,9 @@
       "viewUnits": "개별 보기",
       "moreFor": "{name}의 다른 작업",
       "noSellableUnit": "지금은 판매할 수 있는 아이템이 없습니다. 모두 Trade lock 상태입니다.",
-      "components": "구성 요소"
+      "components": "구성 요소",
+      "convertSouvenirNeedsVariant": "Souvenir로 변환하기 전에 아이템을 수정해 변형을 Normal로 지정해 주세요.",
+      "convertSouvenir": "Souvenir로 변환"
     },
     "itemGone": "이 아이템은 더 이상 존재하지 않아요. 다른 탭에서 삭제되었을 수 있어요. 목록을 새로고침했어요.",
     "inTradeLock": "trade lock 중 · {time}",
@@ -831,7 +833,8 @@
       "SCRAPE_OFF": "영구 제거",
       "OPEN_CASE": "케이스 개봉",
       "OPEN_TERMINAL": "터미널 개봉",
-      "TRADE_UP": "트레이드업 계약"
+      "TRADE_UP": "트레이드업 계약",
+      "SOUVENIR_CONVERSION": "Souvenir로 변환됨"
     },
     "role": {
       "CONSUMED": "소진",
@@ -880,7 +883,18 @@
       "CAPSULE": "{container} 개봉으로 획득",
       "PACKAGE": "{container} 개봉으로 획득",
       "TERMINAL": "터미널 {container}에서 구매"
-    }
+    },
+    "convertedToSouvenir": "{date}에 Souvenir로 변환됨",
+    "souvenirTokens": "Souvenir-O-Matic Tokens",
+    "consumedInSouvenir": "{date}에 소진됨: {target}의 Souvenir 변환 비용으로 지불",
+    "souvenirPaid": "토큰으로 {value} 지불",
+    "souvenirPaymentReturned": "{value} 결제가 환불됨",
+    "souvenirRemoved": "제거된 스티커: {count}",
+    "souvenirAdded": "추가된 골드 스티커: {count}",
+    "undoSouvenir": "변환 취소",
+    "undoSouvenirTitle": "Souvenir 변환을 취소할까요?",
+    "undoSouvenirMessage": "무기가 Normal로 돌아가고, 이전 스티커가 복원되며, 토큰 결제가 삭제되고 Steam 상점 잔액에 금액이 되돌아와요. 잘못 입력한 내용을 고칠 때만 사용하세요.",
+    "undoSouvenirDone": "변환을 취소했어요. 무기가 다시 Normal이에요."
   },
   "sellForm": {
     "title": "아이템 판매",
@@ -2432,5 +2446,32 @@
   },
   "forms": {
     "moreDetailsInformative": "참고용이며 계산에는 사용되지 않습니다."
+  },
+  "souvenirForm": {
+    "title": "{name}을(를) Souvenir로 변환",
+    "intro": "Souvenir-O-Matic은 일반 무기를 Souvenir로 바꿔 줘요. 무기에 붙은 스티커는 제거되고 골드 스티커(팀, 사인, 맵)가 추가돼요. 변환 비용은 Steam 상점에서 구매한 토큰으로 지불해요.",
+    "variantChange": "{from} → {to}",
+    "removedTitle": "제거될 스티커 ({count})",
+    "removedNone": "이 무기에는 제거할 스티커가 없어요.",
+    "removedNote": "재고에서 부착한 스티커의 원가는 아이템에 그대로 남아요.",
+    "keptHanging": "무기에 그대로 남음: {name}.",
+    "paymentTitle": "결제",
+    "paymentHint": "변환 토큰에 지불한 총액이에요. 무료로 받았다면 0을 입력하세요. Steam 상점 잔액이 이 금액만큼 줄어요.",
+    "noSteamStore": "토큰을 결제하려면 상점 화면에서 내 Steam 상점을 선택해 주세요.",
+    "convertedAt": "변환 날짜",
+    "earliestHint": "선택 가능한 가장 이른 날짜: {date}",
+    "stickersTitle": "골드 스티커 ({count}/{max})",
+    "stickersHint": "선택 사항이에요. 무기가 받은 스티커(팀, 사인, 맵)를 고르세요. 찾을 수 없으면 카탈로그를 업데이트하세요. 나중에 구성품에서 추가할 수도 있어요.",
+    "sticker": {
+      "team": "팀 스티커",
+      "autograph": "사인 스티커",
+      "map": "맵 스티커",
+      "extra": "스티커 {n}"
+    },
+    "tradeLock": "트레이드 제한 종료",
+    "note": "메모",
+    "summary": "무기가 Souvenir가 돼요. 원가({cost})는 토큰 가격만큼 늘고, Steam 상점 잔액은 지불한 금액만큼 줄며, 회전은 {date}부터 다시 시작해요. 실제 이익은 바뀌지 않아요.",
+    "submit": "Souvenir로 변환",
+    "success": "{name}을(를) Souvenir로 변환했어요."
   }
 }

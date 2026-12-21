@@ -443,7 +443,9 @@
       "viewUnits": "Show units",
       "moreFor": "More actions for {name}",
       "noSellableUnit": "No unit can be sold right now: all of them are in trade lock.",
-      "components": "Components"
+      "components": "Components",
+      "convertSouvenirNeedsVariant": "Edit the item and set the variant to Normal before converting it to a Souvenir.",
+      "convertSouvenir": "Convert to Souvenir"
     },
     "itemGone": "This item no longer exists. It may have been deleted in another tab. The list was refreshed.",
     "inTradeLock": "In trade lock · {time}",
@@ -841,7 +843,8 @@
       "SCRAPE_OFF": "Removed for good",
       "OPEN_CASE": "Case opened",
       "OPEN_TERMINAL": "Terminal opened",
-      "TRADE_UP": "Trade-up contract"
+      "TRADE_UP": "Trade-up contract",
+      "SOUVENIR_CONVERSION": "Converted to Souvenir"
     },
     "role": {
       "CONSUMED": "consumed",
@@ -890,7 +893,18 @@
       "CAPSULE": "opened from {container}",
       "PACKAGE": "opened from {container}",
       "TERMINAL": "bought at the terminal {container}"
-    }
+    },
+    "convertedToSouvenir": "converted to Souvenir on {date}",
+    "souvenirTokens": "Souvenir-O-Matic Tokens",
+    "consumedInSouvenir": "Consumed on {date}: paid to convert {target} to Souvenir",
+    "souvenirPaid": "paid {value} in tokens",
+    "souvenirPaymentReturned": "payment of {value} returned",
+    "souvenirRemoved": "stickers removed: {count}",
+    "souvenirAdded": "golden stickers added: {count}",
+    "undoSouvenir": "Undo conversion",
+    "undoSouvenirTitle": "Undo the conversion to Souvenir?",
+    "undoSouvenirMessage": "The weapon goes back to Normal, the old stickers return, the tokens payment is deleted and the Steam store balance gets the amount back. Use this only to fix a wrong entry.",
+    "undoSouvenirDone": "Conversion undone. The weapon is Normal again."
   },
   "sellForm": {
     "title": "Sell item",
@@ -2525,5 +2539,32 @@
   },
   "forms": {
     "moreDetailsInformative": "For reference only, not used in calculations."
+  },
+  "souvenirForm": {
+    "title": "Convert {name} to Souvenir",
+    "intro": "The Souvenir-O-Matic turns a regular weapon into a Souvenir. The stickers on it are removed and golden stickers (team, autograph and map) are added. The conversion is paid with tokens bought in the Steam store.",
+    "variantChange": "{from} → {to}",
+    "removedTitle": "Stickers that will be removed ({count})",
+    "removedNone": "This weapon has no stickers to remove.",
+    "removedNote": "The cost of stickers applied from stock stays in the item.",
+    "keptHanging": "Kept on the weapon: {name}.",
+    "paymentTitle": "Payment",
+    "paymentHint": "Total paid for the conversion tokens. Use 0 if you got them for free. The Steam store balance drops by this amount.",
+    "noSteamStore": "To pay for the tokens, choose your Steam store on the Stores page.",
+    "convertedAt": "Conversion date",
+    "earliestHint": "Earliest accepted: {date}",
+    "stickersTitle": "Golden stickers ({count} of {max})",
+    "stickersHint": "Optional. Pick the stickers the weapon got: team, autograph and map. If you cannot find one, update the catalog; you can also add it later in Components.",
+    "sticker": {
+      "team": "Team sticker",
+      "autograph": "Autograph sticker",
+      "map": "Map sticker",
+      "extra": "Sticker {n}"
+    },
+    "tradeLock": "Trade lock end",
+    "note": "Note",
+    "summary": "The weapon becomes a Souvenir. Its cost ({cost}) goes up by the price of the tokens, the Steam store balance drops by the amount paid, turnover restarts on {date} and real profit does not change.",
+    "submit": "Convert to Souvenir",
+    "success": "{name} was converted to a Souvenir."
   }
 }

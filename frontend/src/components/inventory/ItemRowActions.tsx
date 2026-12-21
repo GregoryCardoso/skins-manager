@@ -26,6 +26,7 @@ export interface UnitRowHandlers {
   onOpen?: (item: ItemView) => void;
   onRegisterKey?: (keyName: string) => void;
   onDetach?: (item: ItemView) => void;
+  onConvertSouvenir?: (item: ItemView) => void;
 }
 
 interface Props {
@@ -57,6 +58,7 @@ export default function ItemRowActions({ item, handlers, forSalePendingId = null
     if (reason === 'NEEDS_KEY' || reason === 'NEEDS_KEY_OTHER') {
       return t(reason === 'NEEDS_KEY_OTHER' ? 'inventory.actions.openNeedsKeyOther' : 'inventory.actions.openNeedsKey', { keyName: item.openable?.requiredKeyName ?? '' });
     }
+    if (reason === 'VARIANT_NOT_INFORMED') return t('inventory.actions.convertSouvenirNeedsVariant');
     return undefined;
   };
 
@@ -71,6 +73,7 @@ export default function ItemRowActions({ item, handlers, forSalePendingId = null
       case 'detach': return t('inventory.actions.detach');
       case 'open': return tLoose(openLabelKey(item));
       case 'registerKey': return t('inventory.actions.registerKey');
+      case 'convertSouvenir': return t('inventory.actions.convertSouvenir');
       case 'inspect': return t('inventory.inspect');
       case 'history': return t('inventory.actions.history');
       case 'unsell': return t('inventory.actions.unsell');
@@ -90,6 +93,7 @@ export default function ItemRowActions({ item, handlers, forSalePendingId = null
       case 'detach': return handlers.onDetach?.(item);
       case 'open': return handlers.onOpen?.(item);
       case 'registerKey': return item.openable?.requiredKeyName ? handlers.onRegisterKey?.(item.openable.requiredKeyName) : undefined;
+      case 'convertSouvenir': return handlers.onConvertSouvenir?.(item);
       case 'history': return handlers.onHistory(item);
       case 'unsell': return handlers.onUnsell(item);
       case 'delete': return handlers.onDelete(item);
@@ -104,6 +108,7 @@ export default function ItemRowActions({ item, handlers, forSalePendingId = null
     if (action.id === 'detach') return handlers.onDetach !== undefined;
     if (action.id === 'open') return handlers.onOpen !== undefined;
     if (action.id === 'registerKey') return handlers.onRegisterKey !== undefined;
+    if (action.id === 'convertSouvenir') return handlers.onConvertSouvenir !== undefined;
     return true;
   };
 

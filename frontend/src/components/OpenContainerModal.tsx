@@ -28,9 +28,9 @@ import Button from './ui/Button';
 import ConfirmDialog from './ui/ConfirmDialog';
 import Dialog from './ui/Dialog';
 import FormErrorSummary, { type FormErrorItem } from './ui/FormErrorSummary';
-import NumberField from './ui/NumberField';
 import SegmentedControl from './ui/SegmentedControl';
 import Select from './ui/Select';
+import SteamPaymentFields from './SteamPaymentFields';
 import Spinner from './ui/Spinner';
 import TextField from './ui/TextField';
 
@@ -355,40 +355,24 @@ export default function OpenContainerModal({ item, stores, onClose, onDone, onGo
               </Banner>
             )}
             {buying && steamStore && (
-              <>
-                <p className={itemStyles.muted}>{t('openForm.steamStore', { store: steamStore.name, currency: steamStore.currency })}</p>
-                <div className={itemStyles.grid}>
-                  <NumberField
-                    kind="money"
-                    currency={steamStore.currency}
-                    label={t('openForm.price', { currency: steamStore.currency })}
-                    name="paidPriceCents"
-                    value={priceText}
-                    error={errors.paidPriceCents}
-                    required
-                    disabled={saving}
-                    onValueChange={(text) => {
-                      setPriceText(text);
-                      clearError('paidPriceCents');
-                    }}
-                  />
-                  {fxVisible && (
-                    <NumberField
-                      kind="decimal"
-                      label={t('openForm.fx', { currency: steamStore.currency })}
-                      name="fxRateAtPurchase"
-                      value={fxText}
-                      error={errors.fxRateAtPurchase}
-                      disabled={saving}
-                      hint={fxDefault !== null ? t('openForm.fxDefault', { rate: formatDecimalInput(fxDefault, locale) }) : null}
-                      onValueChange={(text) => {
-                        setFxTyped(text);
-                        clearError('fxRateAtPurchase');
-                      }}
-                    />
-                  )}
-                </div>
-              </>
+              <SteamPaymentFields
+                steamStore={steamStore}
+                priceText={priceText}
+                priceError={errors.paidPriceCents}
+                onPriceChange={(text) => {
+                  setPriceText(text);
+                  clearError('paidPriceCents');
+                }}
+                fxVisible={fxVisible}
+                fxText={fxText}
+                fxError={errors.fxRateAtPurchase}
+                fxDefault={fxDefault}
+                onFxChange={(text) => {
+                  setFxTyped(text);
+                  clearError('fxRateAtPurchase');
+                }}
+                disabled={saving}
+              />
             )}
           </div>
         )}

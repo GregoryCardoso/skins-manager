@@ -14,6 +14,8 @@ export const queryKeys = {
     operations: (id: number) => ['items', 'operations', id] as const,
     // Prévia da abertura de uma caixa, cápsula, pacote ou terminal (10.4).
     openOptions: (id: number) => ['items', 'openOptions', id] as const,
+    // Prévia da conversão em lembrança (15.2).
+    souvenirOptions: (id: number) => ['items', 'souvenirOptions', id] as const,
     // Unidade sugerida e arma vendida da aplicação retroativa (10.3, E-P2-Q47).
     retroSource: (id: number) => ['items', 'retroSource', id] as const,
     retroTarget: (id: number) => ['items', 'retroTarget', id] as const,

@@ -443,7 +443,9 @@
       "viewUnits": "Einheiten anzeigen",
       "moreFor": "Weitere Aktionen für {name}",
       "noSellableUnit": "Derzeit kann keine Einheit verkauft werden: alle sind im Trade lock.",
-      "components": "Komponenten"
+      "components": "Komponenten",
+      "convertSouvenirNeedsVariant": "Bearbeite das Item und setze die Variante auf Normal, bevor du es in ein Souvenir umwandelst.",
+      "convertSouvenir": "In Souvenir umwandeln"
     },
     "itemGone": "Dieses Item gibt es nicht mehr. Es wurde vielleicht in einem anderen Tab gelöscht. Die Liste wurde aktualisiert.",
     "inTradeLock": "Im Trade lock · {time}",
@@ -841,7 +843,8 @@
       "SCRAPE_OFF": "Endgültig entfernt",
       "OPEN_CASE": "Kiste geöffnet",
       "OPEN_TERMINAL": "Terminal geöffnet",
-      "TRADE_UP": "Eintauschvertrag"
+      "TRADE_UP": "Eintauschvertrag",
+      "SOUVENIR_CONVERSION": "In Souvenir umgewandelt"
     },
     "role": {
       "CONSUMED": "verbraucht",
@@ -890,7 +893,18 @@
       "CAPSULE": "geöffnet aus {container}",
       "PACKAGE": "geöffnet aus {container}",
       "TERMINAL": "am Terminal {container} gekauft"
-    }
+    },
+    "convertedToSouvenir": "am {date} in Souvenir umgewandelt",
+    "souvenirTokens": "Souvenir-O-Matic Tokens",
+    "consumedInSouvenir": "Verbraucht am {date}: bezahlt für die Umwandlung von {target} in Souvenir",
+    "souvenirPaid": "{value} in Tokens bezahlt",
+    "souvenirPaymentReturned": "Zahlung von {value} zurückerstattet",
+    "souvenirRemoved": "entfernte Sticker: {count}",
+    "souvenirAdded": "hinzugefügte goldene Sticker: {count}",
+    "undoSouvenir": "Umwandlung rückgängig machen",
+    "undoSouvenirTitle": "Umwandlung in Souvenir rückgängig machen?",
+    "undoSouvenirMessage": "Die Waffe wird wieder Normal, die alten Sticker kommen zurück, die Token-Zahlung wird gelöscht und das Guthaben des Steam-Shops bekommt den Betrag zurück. Nutze das nur, um einen falschen Eintrag zu korrigieren.",
+    "undoSouvenirDone": "Umwandlung rückgängig gemacht. Die Waffe ist wieder Normal."
   },
   "sellForm": {
     "title": "Item verkaufen",
@@ -2525,5 +2539,32 @@
   },
   "forms": {
     "moreDetailsInformative": "Nur zur Information, nicht in Berechnungen verwendet."
+  },
+  "souvenirForm": {
+    "title": "{name} in Souvenir umwandeln",
+    "intro": "Der Souvenir-O-Matic macht aus einer normalen Waffe ein Souvenir. Die Sticker darauf werden entfernt und goldene Sticker (Team, Autogramm und Karte) kommen dazu. Bezahlt wird die Umwandlung mit Tokens aus dem Steam-Shop.",
+    "variantChange": "{from} → {to}",
+    "removedTitle": "Sticker, die entfernt werden ({count})",
+    "removedNone": "Diese Waffe hat keine Sticker zum Entfernen.",
+    "removedNote": "Die Kosten der aus dem Bestand angebrachten Sticker bleiben im Item.",
+    "keptHanging": "Bleibt an der Waffe: {name}.",
+    "paymentTitle": "Zahlung",
+    "paymentHint": "Gesamtbetrag für die Umwandlungs-Tokens. Gib 0 ein, wenn du sie geschenkt bekommen hast. Das Guthaben des Steam-Shops sinkt um diesen Betrag.",
+    "noSteamStore": "Um die Tokens zu bezahlen, wähle auf der Seite Shops deinen Steam-Shop.",
+    "convertedAt": "Datum der Umwandlung",
+    "earliestHint": "Frühestens zulässig: {date}",
+    "stickersTitle": "Goldene Sticker ({count} von {max})",
+    "stickersHint": "Optional. Wähle die Sticker, die die Waffe bekommen hat: Team, Autogramm und Karte. Findest du einen nicht, aktualisiere den Katalog; du kannst ihn auch später unter Komponenten hinzufügen.",
+    "sticker": {
+      "team": "Team-Sticker",
+      "autograph": "Autogramm-Sticker",
+      "map": "Karten-Sticker",
+      "extra": "Sticker {n}"
+    },
+    "tradeLock": "Ende der Handelssperre",
+    "note": "Notiz",
+    "summary": "Die Waffe wird zum Souvenir. Ihre Kosten ({cost}) steigen um den Preis der Tokens, das Guthaben des Steam-Shops sinkt um den gezahlten Betrag, der Umschlag beginnt am {date} neu und der reale Gewinn ändert sich nicht.",
+    "submit": "In Souvenir umwandeln",
+    "success": "{name} wurde in Souvenir umgewandelt."
   }
 }

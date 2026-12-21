@@ -132,6 +132,9 @@ export default function ItemIdentityFields({ state, patch, errors, clearError, v
             name="variant"
             value={state.variant === '' ? 'NORMAL' : state.variant}
             error={errors.variant}
+            // Arma convertida em lembrança (15.2, D396): a variante só muda desfazendo a conversão.
+            disabled={Boolean(item?.convertedToSouvenir)}
+            hint={item?.convertedToSouvenir ? t('errors.CONVERTED_FIELD_LOCKED') : undefined}
             onChange={(value) => patch({ variant: value as Variant })}
             options={variantOptions(category, state.catalog, state.variant).map((v) => ({ value: v, label: tLoose(`enums.variant.${v}`) }))}
           />

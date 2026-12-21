@@ -49,6 +49,9 @@ import type {
   ItemView,
   MarketValueRefreshResponse,
   MarketValueSummary,
+  ConvertSouvenirBody,
+  ConvertSouvenirResult,
+  SouvenirOptions,
   OpenContainerBody,
   OpenContainerResult,
   OpenOptions,
@@ -401,6 +404,11 @@ export const undoOperation = (operationId: number) => request<UndoOperationResul
 export const getOpenOptions = (id: number, signal?: AbortSignal) => request<OpenOptions>('GET', `/items/${id}/open-options`, { signal });
 
 export const openContainer = (id: number, body: OpenContainerBody) => request<OpenContainerResult>('POST', `/items/${id}/open`, { body });
+
+// Converter em lembrança (Souvenir-O-Matic; 15.1, D397): prévia (elegibilidade, loja Steam, o que sai) e a conversão.
+export const getSouvenirOptions = (id: number, signal?: AbortSignal) => request<SouvenirOptions>('GET', `/items/${id}/souvenir-options`, { signal });
+
+export const convertToSouvenir = (id: number, body: ConvertSouvenirBody) => request<ConvertSouvenirResult>('POST', `/items/${id}/convert-souvenir`, { body });
 
 // Escolhe (ou limpa, com null) a loja Steam do app (10.4, D363).
 export const setSteamStore = (storeId: number | null) => request<Settings>('PUT', '/settings/steam-store', { body: { storeId } });

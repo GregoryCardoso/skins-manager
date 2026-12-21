@@ -68,3 +68,6 @@
 @container (width < 480px) {
   .componentRow { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Lista simples de itens com imagem (conversão em lembrança, 15.2): sem marcador, com respiro entre as linhas. */
+.plainList { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }

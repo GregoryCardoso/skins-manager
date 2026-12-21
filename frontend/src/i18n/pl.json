@@ -457,7 +457,9 @@
       "viewUnits": "Pokaż sztuki",
       "moreFor": "Więcej działań dla: {name}",
       "noSellableUnit": "Żadnej sztuki nie można teraz sprzedać: wszystkie mają trade lock.",
-      "components": "Komponenty"
+      "components": "Komponenty",
+      "convertSouvenirNeedsVariant": "Edytuj przedmiot i ustaw wariant Normal, zanim zamienisz go w Souvenir.",
+      "convertSouvenir": "Zamień w Souvenir"
     },
     "itemGone": "Ten przedmiot już nie istnieje. Mógł zostać usunięty w innej karcie. Lista została odświeżona.",
     "inTradeLock": "W trade lock · {time}",
@@ -861,7 +863,8 @@
       "SCRAPE_OFF": "Zdjęto na stałe",
       "OPEN_CASE": "Otwarto skrzynię",
       "OPEN_TERMINAL": "Otwarto terminal",
-      "TRADE_UP": "Kontrakt wymiany"
+      "TRADE_UP": "Kontrakt wymiany",
+      "SOUVENIR_CONVERSION": "Zamieniona w Souvenir"
     },
     "role": {
       "CONSUMED": "zużyty",
@@ -910,7 +913,18 @@
       "CAPSULE": "otwarto z: {container}",
       "PACKAGE": "otwarto z: {container}",
       "TERMINAL": "kupiono w terminalu: {container}"
-    }
+    },
+    "convertedToSouvenir": "zamieniona w Souvenir {date}",
+    "souvenirTokens": "Souvenir-O-Matic Tokens",
+    "consumedInSouvenir": "Zużyto {date}: zapłata za zamianę {target} w Souvenir",
+    "souvenirPaid": "zapłacono tokenami: {value}",
+    "souvenirPaymentReturned": "zwrócono płatność {value}",
+    "souvenirRemoved": "usunięte naklejki: {count}",
+    "souvenirAdded": "dodane złote naklejki: {count}",
+    "undoSouvenir": "Cofnij zamianę",
+    "undoSouvenirTitle": "Cofnąć zamianę w Souvenir?",
+    "undoSouvenirMessage": "Broń wróci do wersji Normal, dawne naklejki wrócą, płatność za tokeny zostanie usunięta, a saldo sklepu Steam odzyska tę kwotę. Używaj tego tylko do poprawienia błędnego wpisu.",
+    "undoSouvenirDone": "Zamiana cofnięta. Broń znów jest w wersji Normal."
   },
   "sellForm": {
     "title": "Sprzedaj przedmiot",
@@ -2711,5 +2725,32 @@
   },
   "forms": {
     "moreDetailsInformative": "Tylko informacyjnie, nie jest używane w obliczeniach."
+  },
+  "souvenirForm": {
+    "title": "Zamień {name} w Souvenir",
+    "intro": "Souvenir-O-Matic zamienia zwykłą broń w Souvenir. Naklejki na niej są usuwane, a dodawane są złote naklejki (drużyna, autograf i mapa). Zamiana jest płatna tokenami kupionymi w sklepie Steam.",
+    "variantChange": "{from} → {to}",
+    "removedTitle": "Naklejki, które zostaną usunięte ({count})",
+    "removedNone": "Ta broń nie ma naklejek do usunięcia.",
+    "removedNote": "Koszt naklejek nałożonych z magazynu zostaje w przedmiocie.",
+    "keptHanging": "Zostaje na broni: {name}.",
+    "paymentTitle": "Płatność",
+    "paymentHint": "Łączna kwota zapłacona za tokeny do zamiany. Wpisz 0, jeśli dostałeś je za darmo. Saldo sklepu Steam spadnie o tę kwotę.",
+    "noSteamStore": "Aby zapłacić za tokeny, wybierz swój sklep Steam na stronie Sklepy.",
+    "convertedAt": "Data zamiany",
+    "earliestHint": "Najwcześniejsza dozwolona: {date}",
+    "stickersTitle": "Złote naklejki ({count} z {max})",
+    "stickersHint": "Opcjonalne. Wybierz naklejki, które dostała broń: drużyna, autograf i mapa. Jeśli nie możesz którejś znaleźć, zaktualizuj katalog; możesz ją też dodać później w Komponentach.",
+    "sticker": {
+      "team": "Naklejka drużyny",
+      "autograph": "Naklejka z autografem",
+      "map": "Naklejka mapy",
+      "extra": "Naklejka {n}"
+    },
+    "tradeLock": "Koniec blokady wymiany",
+    "note": "Notatka",
+    "summary": "Broń zmieni się w Souvenir. Jej koszt ({cost}) wzrośnie o cenę tokenów, saldo sklepu Steam spadnie o zapłaconą kwotę, rotacja zacznie się od nowa {date}, a rzeczywisty zysk się nie zmieni.",
+    "submit": "Zamień w Souvenir",
+    "success": "{name} została zamieniona w Souvenir."
   }
 }

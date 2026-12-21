@@ -59,21 +59,25 @@ const IDENTICAL_EVERYWHERE = new Set([
   'Skins Manager', 'CSFloat', 'StatTrak™', 'PTAX',
   'FN', 'MW', 'FT', 'WW', 'BS', // siglas dos desgastes (Factory New... Battle-Scarred), usadas assim em todo o jogo
   'US$ 1 = {rate}',
+  'Souvenir-O-Matic Tokens', // 15.2: nome do item de pagamento da conversão, igual ao do jogo (glossário: nomes do jogo não se traduzem)
 ]);
 // Exceções por idioma: cognatos e termos do jogo que o idioma mantém em inglês.
 const IDENTICAL_BY_LANGUAGE: Record<string, readonly string[]> = {
   'pt-BR': [
+    'Sticker {n}', // 15.2: souvenirForm.sticker.extra, a palavra do jogo é a mesma
     'Item', 'Item: {value}', '{count} item', 'Skin', 'Skins', 'Patch', 'Patches', 'Normal', 'Souvenir', 'Manual', 'Individual',
     'Backup', 'Trade lock', 'Float', 'Paint seed', 'Asset ID', 'Sticker', 'Stickers', 'Pattern', 'pattern', 'pattern {n}', 'Sticker Slab',
     'Holding', 'Holding ({count})', '{count} min', '{count} h', '{count} d', 'd', 'h', 'min',
   ],
   es: [
+    'Sticker {n}', // 15.2: souvenirForm.sticker.extra, a palavra do jogo é a mesma
     'Asia', // 12.3a: nome da região igual ao inglês
     '{count} min', '{count} h', '{count} d', 'Skins', 'Stickers', 'Individual', 'Trade lock', 'Holding ({count})', 'd', 'h', 'min', 'Skin',
     'Sticker', 'Normal', 'Souvenir', 'Holding', 'Manual', 'Float', 'Paint seed', 'Asset ID', 'Sticker Slab', 'Pattern', 'pattern',
     'pattern {n}', 'No', 'Stock: {message}',
   ],
   fr: [
+    'Sticker {n}', // 15.2: souvenirForm.sticker.extra, a palavra do jogo é a mesma
     'Europe', // 12.3a: nome da região igual ao inglês
     'Notifications', // 12.3b: ui.toast.region, a palavra francesa é a mesma
     '{count} min', '{count} h', 'Skins', 'Stickers', 'Agents', 'Image', 'Trade lock', 'Actions', 'Holding ({count})', 'h', 'min', 'Skin',
@@ -82,12 +86,14 @@ const IDENTICAL_BY_LANGUAGE: Record<string, readonly string[]> = {
     'Inactive', 'minimum {value}', 'portable', 'Date', '{name} (inactive)', 'Net', '{count} transaction', '{count} transactions',
   ],
   it: [
+    'Sticker {n}', // 15.2: souvenirForm.sticker.extra, a palavra do jogo é a mesma
     'Asia', // 12.3a: nome da região igual ao inglês
     '{count} min', '{count} h', '{items} in {groups}', 'Trade lock', 'In trade lock · {time}', 'Holding ({count})',
     'h', 'min', 'Skin', 'Sticker', 'Patch', 'Souvenir', 'In trade lock', 'Holding', 'Float', 'Paint seed', 'Asset ID', 'Sticker Slab',
     'Pattern', 'pattern', 'pattern {n}', 'in trade lock', 'No', 'Backup', 'in holding',
   ],
   de: [
+    'Sticker {n}', // 15.2: souvenirForm.sticker.extra, a palavra do jogo é a mesma
     '(optional)', 'Skins', 'Patches', '{items} in {groups}', 'Status', 'Item', 'Trade lock', 'Holding ({count})', 'Item: {value}', 'Skin',
     'Sticker', 'Agent', 'Patch', 'Normal', 'Souvenir', 'Holding', 'Name', 'Float', 'Phase', 'Position', 'Sticker Slab', 'Pattern', 'Backup',
   ],
@@ -104,6 +110,7 @@ const IDENTICAL_BY_LANGUAGE: Record<string, readonly string[]> = {
     'Sticker Slab', 'Pattern', 'pattern', 'pattern {n}', 'min', '{count} min', 'GitHub Issues',
   ],
   tr: [
+    'Sticker {n}', // 15.2: souvenirForm.sticker.extra, a palavra do jogo é a mesma
     'Trade lock', 'Holding', 'Holding ({count})', 'Float', 'Paint seed', 'Pattern', 'pattern', 'pattern {n}', 'Asset ID', 'Sticker Slab',
     'Sticker', 'Souvenir', 'Skin', 'Normal', 'Net', 'CSFloat', 'GitHub Issues',
   ],

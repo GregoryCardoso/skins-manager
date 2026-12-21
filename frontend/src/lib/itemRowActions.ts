@@ -3,6 +3,7 @@
 import type { ItemGroup, ItemView, SaleState } from '@/types/api';
 import { groupBulkAction } from '@/lib/bulkSaleState';
 import { isSafeInspectLink } from '@/lib/safeUrl';
+import { souvenirMenuState } from '@/lib/souvenir';
 
 export type ItemActionId =
   | 'sell'
@@ -14,6 +15,7 @@ export type ItemActionId =
   | 'detach'
   | 'open'
   | 'registerKey'
+  | 'convertSouvenir'
   | 'inspect'
   | 'history'
   | 'unsell'
@@ -23,7 +25,7 @@ export type ItemActionId =
   | 'bulkForSale';
 
 // `TRADE_LOCK`: vender só depois da liberação. `NEEDS_KEY` / `NEEDS_KEY_OTHER`: a caixa não tem chave compatível em estoque.
-export type DisabledReason = 'TRADE_LOCK' | 'NEEDS_KEY' | 'NEEDS_KEY_OTHER' | 'NO_SELLABLE_UNIT';
+export type DisabledReason = 'TRADE_LOCK' | 'NEEDS_KEY' | 'NEEDS_KEY_OTHER' | 'NO_SELLABLE_UNIT' | 'VARIANT_NOT_INFORMED';
 
 export interface RowAction {
   id: ItemActionId;
@@ -66,6 +68,11 @@ export function rowActions(item: ItemView): RowActions {
       needsKey ? act('open', { disabled: true, disabledReason: item.openable.otherKeysInStock > 0 ? 'NEEDS_KEY_OTHER' : 'NEEDS_KEY' }) : act('open'),
     );
     if (needsKey && item.openable.requiredKeyName) common.push(act('registerKey'));
+  }
+  // Converter em lembrança (15.2): só onde a API traz `souvenirConversion`; sem a variante informada fica desabilitada com o motivo.
+  const souvenir = souvenirMenuState(item);
+  if (souvenir.visible) {
+    common.push(act('convertSouvenir', souvenir.disabled ? { disabled: true, disabledReason: 'VARIANT_NOT_INFORMED' } : {}));
   }
 
   const tail: RowAction[] = [];
