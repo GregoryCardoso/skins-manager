@@ -5,7 +5,6 @@ import { useQuery } from '@tanstack/react-query';
 import { errorMessageFor } from '@/i18n/errorMessage';
 import { useLocale, useT, useTLoose } from '@/i18n/I18nProvider';
 import { formatDate } from '@/lib/format';
-import { catalogDisplayName } from '@/lib/itemName';
 import {
   MAX_PATCHES, MAX_STICKERS, PATCH_SLOTS, STICKER_SLOTS, newPatchDraft, newStickerDraft,
   type AppliedDraft, type ComponentCatalogChoice, type ComponentsState, type HangingKind, type PatchDraft, type StickerDraft,
@@ -23,6 +22,7 @@ import ConfirmDialog from '../ui/ConfirmDialog';
 import NumberField from '../ui/NumberField';
 import Select from '../ui/Select';
 import CatalogCombobox from './CatalogCombobox';
+import Chosen from './ChosenCatalogItem';
 import styles from './item.module.css';
 
 interface Props {
@@ -50,20 +50,6 @@ const NO_SLOT = '__none__';
 const toChoice = (item: CatalogItem): ComponentCatalogChoice => ({
   id: item.id, name: item.name, localizedName: item.localizedName, imageUrl: item.imageUrl,
 });
-
-// Escolhido no catálogo: imagem, nome e botão para trocar.
-export function Chosen({ choice, kind, onClear, disabled }: { choice: ComponentCatalogChoice; kind: 'STICKER' | 'PINGENTE' | 'PATCH'; onClear: () => void; disabled: boolean }) {
-  const t = useT();
-  return (
-    <div className={styles.chosen}>
-      <ItemImage category={kind} url={choice.imageUrl} size={32} />
-      <strong className={`${styles.chosenText} ${styles.chosenName}`}>{catalogDisplayName(choice)}</strong>
-      <Button size="sm" disabled={disabled} onClick={onClear}>
-        {t('itemForm.components.change')}
-      </Button>
-    </div>
-  );
-}
 
 function SlotSelect({ label, slots, value, onChange, disabled }: { label: string; slots: readonly number[]; value: string; onChange: (value: string) => void; disabled: boolean }) {
   const t = useT();

@@ -4,18 +4,18 @@ import { useId, useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { errorMessageFor } from '@/i18n/errorMessage';
 import { useLocale, useT, useTLoose } from '@/i18n/I18nProvider';
-import { dateToLocalInput, localInputToIso, nowLocalInput } from '@/lib/dateInput';
+import { dateToLocalInput, isoToLocalInput, localInputToIso, nowLocalInput } from '@/lib/dateInput';
 import { formatDate, formatMoney } from '@/lib/format';
-import { formatDecimalInput } from '@/lib/numberInput';
 import { itemDisplayName } from '@/lib/itemName';
 import { queryKeys } from '@/lib/queryKeys';
 import {
   MAX_SOUVENIR_STICKERS, SUGGESTED_STICKER_LABELS, buildConvertSouvenirBody, initialSouvenirStickers, stickerLabelKey, type SouvenirFormError, type SouvenirStickerChoice,
 } from '@/lib/souvenir';
 import { useInvalidate } from '@/lib/useInvalidate';
+import { useSteamPaymentForm } from '@/lib/useSteamPaymentForm';
 import { ApiRequestError, convertToSouvenir, getSouvenirOptions } from '@/services/api';
 import type { CatalogItem, ItemView } from '@/types/api';
-import { Chosen } from './item/ComponentsPanel';
+import Chosen from './item/ChosenCatalogItem';
 import CatalogCombobox from './item/CatalogCombobox';
 import itemStyles from './item/item.module.css';
 import ItemImage from './ItemImage';
@@ -55,9 +55,8 @@ export default function ConvertSouvenirModal({ item, onClose, onDone, onGone }: 
   });
   const options = optionsQuery.data ?? null;
   const steamStore = options?.steamStore ?? null;
+  const payment = useSteamPaymentForm(steamStore, options?.defaultFxRate ?? null);
 
-  const [priceText, setPriceText] = useState('');
-  const [fxTyped, setFxTyped] = useState<string | null>(null);
   const [typedAt, setTypedAt] = useState<string | null>(null);
   const convertedAtText = typedAt ?? nowLocalInput();
   const [tradeUnlockText, setTradeUnlockText] = useState('');
@@ -74,9 +73,6 @@ export default function ConvertSouvenirModal({ item, onClose, onDone, onGone }: 
     setAttempt((n) => n + 1);
   };
 
-  const fxDefault = options?.defaultFxRate ?? null;
-  const fxText = fxTyped ?? (fxDefault !== null ? formatDecimalInput(fxDefault, locale) : '');
-  const fxVisible = steamStore !== null && steamStore.currency !== 'USD';
   const usd = (cents: number) => formatMoney(cents, 'USD', locale);
 
   const translate = (error: SouvenirFormError) => tLoose(error.key, error.params);
@@ -104,7 +100,7 @@ export default function ConvertSouvenirModal({ item, onClose, onDone, onGone }: 
   const perform = () => {
     if (!options || !steamStore) return;
     const built = buildConvertSouvenirBody({
-      priceText, fxText, fxVisible, steamCurrency: steamStore.currency, convertedAtText, tradeUnlockText, note, stickers, locale,
+      priceText: payment.priceText, fxText: payment.fxText, fxVisible: payment.fxVisible, steamCurrency: steamStore.currency, convertedAtText, tradeUnlockText, note, stickers, locale,
     });
     if (!built.ok) {
       const next: Partial<Record<FieldName, string>> = {};
@@ -218,24 +214,7 @@ export default function ConvertSouvenirModal({ item, onClose, onDone, onGone }: 
               <h3 className={itemStyles.sectionTitle}>{t('souvenirForm.paymentTitle')}</h3>
               {steamStore ? (
                 <>
-                  <SteamPaymentFields
-                    steamStore={steamStore}
-                    priceText={priceText}
-                    priceError={errors.paidPriceCents}
-                    onPriceChange={(text) => {
-                      setPriceText(text);
-                      clearError('paidPriceCents');
-                    }}
-                    fxVisible={fxVisible}
-                    fxText={fxText}
-                    fxError={errors.fxRateAtPurchase}
-                    fxDefault={fxDefault}
-                    onFxChange={(text) => {
-                      setFxTyped(text);
-                      clearError('fxRateAtPurchase');
-                    }}
-                    disabled={saving}
-                  />
+                  <SteamPaymentFields {...payment.fieldProps(errors, clearError, saving)} />
                   <p className={itemStyles.muted}>{t('souvenirForm.paymentHint')}</p>
                 </>
               ) : (
@@ -250,6 +229,7 @@ export default function ConvertSouvenirModal({ item, onClose, onDone, onGone }: 
               name="convertedAt"
               type="datetime-local"
               max={dateToLocalInput(new Date())}
+              min={isoToLocalInput(options.earliestDate)}
               value={convertedAtText}
               error={errors.convertedAt}
               disabled={saving}
@@ -323,7 +303,7 @@ export default function ConvertSouvenirModal({ item, onClose, onDone, onGone }: 
             />
 
             <Banner tone="info" announce={false}>
-              {t('souvenirForm.summary', { cost: usd(options.weapon.effectiveCostUsdCents), date: startsOn })}
+              {t('souvenirForm.summary', { cost: options.weapon.effectiveCostUsdCents === null ? t('common.none') : usd(options.weapon.effectiveCostUsdCents), date: startsOn })}
             </Banner>
           </>
         )}

@@ -15,13 +15,13 @@ const itemComponentService = require('../itemComponentService');
 const settingsService = require('../settingsService');
 const { parseDate } = require('../dateUtils');
 const { isOffSale } = require('../inventoryAgingService');
-const { assertDate, invalidDate } = require('./operationDates');
+const { assertDate } = require('./operationDates');
+const { normalizeNote, parseTradeUnlock, lowerBoundsWithLastOperation, earliestDateOf, MAX_NOTE_LENGTH } = require('./operationInput');
 const operationContext = require('./operationContext');
-const { steamStoreView, steamDefaultFxRate } = require('./steamPurchase');
+const { steamStoreView, steamDefaultFxRate, createConsumedSteamPayment } = require('./steamPurchase');
 const { EMPTY_SLAB_NAME, slabNameFor, sealEligibility, slabSealView } = require('./slabSealRules');
 
 const isNil = (v) => v === null || v === undefined;
-const MAX_NOTE_LENGTH = 500;
 
 const unprocessable = (code, message, extra) => new AppError(422, code, message, extra);
 
@@ -54,29 +54,6 @@ function notAllowed(reason, sticker) {
   return unprocessable('SLAB_SEAL_NOT_ALLOWED', message, { params: { reason, itemId: sticker.id } });
 }
 
-// Data mais antiga possível: a aquisição do sticker ou a operação ativa mais recente dele (a ordem por id do custo e do desfazer tem de
-// coincidir com a ordem das datas).
-function lowerBoundsOf(sticker, context) {
-  const bounds = [{ reason: 'BEFORE_SOURCE_ACQUIRED', at: sticker.acquiredAt }];
-  const latestId = context.latestOpIdByItem.get(sticker.id);
-  const latest = latestId === undefined ? null : context.opsById.get(latestId);
-  if (latest) bounds.push({ reason: 'BEFORE_LAST_OPERATION', at: latest.occurredAt });
-  return bounds;
-}
-
-function earliestDateOf(bounds) {
-  return new Date(Math.max(...bounds.map((b) => Date.parse(b.at)))).toISOString();
-}
-
-function normalizeNote(note) {
-  if (isNil(note)) return null;
-  const text = String(note).trim();
-  if (text.length > MAX_NOTE_LENGTH) {
-    throw unprocessable('FIELD_TOO_LONG', `A observação deve ter no máximo ${MAX_NOTE_LENGTH} caracteres.`, { field: 'note', params: { maxLength: MAX_NOTE_LENGTH } });
-  }
-  return text === '' ? null : text;
-}
-
 // Prévia (só leitura): elegibilidade, loja Steam, cotação padrão, custo do sticker e o nome do slab (D406).
 function getOptions(itemId, { now = new Date() } = {}) {
   const sticker = findOrFail(itemId);
@@ -105,7 +82,7 @@ function getOptions(itemId, { now = new Date() } = {}) {
     slab: slabName
       ? { name: slabName, localizedName: catalogEntry.localizedName ? itemComponentService.localizedSlabName(catalogEntry.localizedName) : null }
       : null,
-    earliestDate: earliestDateOf(lowerBoundsOf(sticker, context)),
+    earliestDate: earliestDateOf(lowerBoundsWithLastOperation(sticker, context, 'BEFORE_SOURCE_ACQUIRED')),
   };
 }
 
@@ -122,33 +99,21 @@ function seal(input, { now = new Date() } = {}) {
     // Data, trade lock e observação.
     const context = operationContext.loadOperationContext([sticker]);
     const sealedAt = isNil(input.sealedAt) ? now : parseDate(input.sealedAt, 'Data da selagem', { field: 'sealedAt' });
-    assertDate(sealedAt, { now, lowerBounds: lowerBoundsOf(sticker, context), field: 'sealedAt', errorField: 'sealedAt' });
+    assertDate(sealedAt, { now, lowerBounds: lowerBoundsWithLastOperation(sticker, context, 'BEFORE_SOURCE_ACQUIRED'), field: 'sealedAt', errorField: 'sealedAt' });
     const stamp = sealedAt.toISOString();
-    let tradeUnlockAt = null;
-    if (!isNil(input.tradeUnlockAt)) {
-      tradeUnlockAt = parseDate(input.tradeUnlockAt, 'Data de liberação da troca', { field: 'tradeUnlockAt' });
-      if (tradeUnlockAt.getTime() < sealedAt.getTime()) {
-        throw invalidDate('A liberação da troca não pode ser anterior à selagem.', 'TRADE_UNLOCK_BEFORE_SEALED', { tradeUnlockAt: tradeUnlockAt.toISOString() }, 'tradeUnlockAt');
-      }
-    }
+    const tradeUnlockAt = parseTradeUnlock(input.tradeUnlockAt, {
+      operatedAt: sealedAt, reason: 'TRADE_UNLOCK_BEFORE_SEALED', message: 'A liberação da troca não pode ser anterior à selagem.',
+    });
     const note = normalizeNote(input.note);
 
-    // Pagamento: a unidade do slab vazio (mesma montagem e mesmas validações da compra do terminal na Steam).
-    const payment = itemService.prepareItemRecord(
-      { category: 'OUTRO', name: EMPTY_SLAB_NAME },
-      {
-        acquisition: { type: 'COMPRA', store: steamStore, priceCents: input.paidPriceCents, fxRate: isNil(input.fxRateAtPurchase) ? null : input.fxRateAtPurchase },
-        acquiredAt: sealedAt, now,
-      }
-    );
     // Slab gerado: o mesmo formato do slab separado de uma arma (D366), para aplicar, avaliar e agrupar iguais.
     const slabInput = { category: 'OUTRO', name: slabNameFor(catalogEntry) };
     if (tradeUnlockAt) slabInput.tradeUnlockAt = tradeUnlockAt.toISOString();
     const generated = itemService.prepareItemRecord(slabInput, { acquisition: { type: 'GERADO' }, acquiredAt: sealedAt, now });
 
     // Efeito.
-    const emptySlab = Item.create(payment.record, { now });
-    Item.update(emptySlab.id, { status: 'CONSUMIDO', consumedAt: stamp }, { now });
+    // Pagamento: a unidade do slab vazio (mesma montagem e mesmas validações da compra do terminal na Steam).
+    const emptySlab = createConsumedSteamPayment(EMPTY_SLAB_NAME, { steamStore, paidPriceCents: input.paidPriceCents, fxRateAtPurchase: input.fxRateAtPurchase, at: sealedAt, now });
     const slab = Item.create(generated.record, { now });
     Item.update(sticker.id, { status: 'CONSUMIDO', consumedAt: stamp }, { now });
     const detail = {

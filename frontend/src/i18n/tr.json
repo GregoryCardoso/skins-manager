@@ -693,6 +693,7 @@
     "catalogSearching": "Aranıyor...",
     "changeItem": "Eşyayı değiştir",
     "freeName": "Katalogda olmayan eşya",
+    "slabRenameWarning": "Bu birim bir Sticker Slab. Ad artık \"Sticker Slab | \" ile başlamazsa uygulama onu slab olarak tanımaz ve bir silaha uygulanamaz.",
     "backToCatalog": "Katalogda ara",
     "name": "Ad",
     "category": "Kategori",
@@ -2585,7 +2586,7 @@
     },
     "tradeLock": "Takas kilidi bitişi",
     "note": "Not",
-    "summary": "Silah Souvenir olur. Maliyeti ({cost}) tokenların fiyatı kadar artar, Steam mağazası bakiyesi ödenen tutar kadar azalır, devir {date} tarihinde yeniden başlar ve gerçek kâr değişmez.",
+    "summary": "Silah Souvenir olur. Maliyeti ({cost}) tokenların fiyatı kadar artar, Steam mağazası bakiyesi ödenen tutar kadar azalır, devir {date} tarihinde yeniden başlar ve gerçek kâr bu işlem yüzünden değişmez (Steam mağazası dolar dışında bir para birimindeyse yalnızca kur onu oynatabilir).",
     "submit": "Souvenir'e dönüştür",
     "success": "{name} Souvenir'e dönüştürüldü."
   },
@@ -2599,7 +2600,7 @@
     "earliestHint": "Kabul edilen en eski tarih: {date}",
     "tradeLock": "Takas kilidi bitişi",
     "note": "Not",
-    "summary": "Sticker, Sticker Slab olur. Maliyeti ({cost}) boş slabın fiyatı kadar artar, Steam mağazası bakiyesi ödenen tutar kadar azalır ve gerçek kâr değişmez.",
+    "summary": "Sticker, Sticker Slab olur. Maliyeti ({cost}) boş slabın fiyatı kadar artar, Steam mağazası bakiyesi ödenen tutar kadar azalır ve gerçek kâr bu işlem yüzünden değişmez (Steam mağazası dolar dışında bir para birimindeyse yalnızca kur onu oynatabilir).",
     "submit": "Sticker Slab'e mühürle",
     "success": "{name} bir Sticker Slab'e mühürlendi.",
     "hangHint": "Bir silaha takmak için silahta \"Stoktan uygula\" seçeneğini kullanın."

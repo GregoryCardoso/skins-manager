@@ -23,6 +23,8 @@ export interface TextFieldProps {
   maxLength?: number;
   // Limite superior de campos de data (datetime-local), por exemplo "agora" ou a data da venda.
   max?: string;
+  // Limite inferior de campos de data (datetime-local), por exemplo a data mais antiga que o backend aceita.
+  min?: string;
   // Campos secretos (chave da API): sem autocompletar, correção nem checagem ortográfica.
   autoComplete?: string;
   autoCorrect?: 'on' | 'off';
@@ -56,6 +58,7 @@ export default function TextField({
   name,
   maxLength,
   max,
+  min,
   autoComplete,
   autoCorrect,
   autoCapitalize,
@@ -88,6 +91,7 @@ export default function TextField({
             autoFocus={autoFocus}
             maxLength={maxLength}
             max={max}
+            min={min}
             // Nenhum campo do app é de login: sem isto o navegador oferece entradas antigas (nomes de itens, valores) por cima do formulário.
             autoComplete={autoComplete ?? 'off'}
             autoCorrect={autoCorrect}

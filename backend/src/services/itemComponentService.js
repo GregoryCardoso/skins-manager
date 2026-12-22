@@ -30,6 +30,9 @@ function allowedKindsFor(category) {
   return KINDS.filter((kind) => HOST_CATEGORY[kind] === category);
 }
 
+// Prefixo do nome gravado do Sticker Slab (D366): "Sticker Slab | <sticker>".
+const SLAB_PREFIX = 'Sticker Slab | ';
+
 function componentError(code, message, index, extra = {}) {
   return new ValidationError(message, code, { field: 'components', params: { index, ...extra } });
 }
@@ -41,12 +44,12 @@ function stripPrefix(name, prefix) {
 // Nome traduzido do slab: o prefixo do sticker traduzido ("Adesivo | ", "印花 | ") é trocado por "Sticker Slab | ".
 function localizedSlabName(localizedStickerName) {
   const at = localizedStickerName.indexOf(' | ');
-  return `Sticker Slab | ${at >= 0 ? localizedStickerName.slice(at + 3) : localizedStickerName}`;
+  return `${SLAB_PREFIX}${at >= 0 ? localizedStickerName.slice(at + 3) : localizedStickerName}`;
 }
 
 // Nome canônico gravado: o do catálogo; no slab, "Sticker Slab | <sticker>".
 function buildName(kind, catalogName) {
-  const name = kind === 'STICKER_SLAB' ? `Sticker Slab | ${stripPrefix(catalogName, 'Sticker | ')}` : catalogName;
+  const name = kind === 'STICKER_SLAB' ? `${SLAB_PREFIX}${stripPrefix(catalogName, 'Sticker | ')}` : catalogName;
   return name.length > MAX_NAME ? name.slice(0, MAX_NAME) : name;
 }
 
@@ -193,6 +196,6 @@ function toSummary(rows = []) {
 }
 
 module.exports = {
-  KINDS, CATALOG_CATEGORY, SLOT_MAX, MAX_STICKERS, MAX_HANGING, MAX_PATCHES, isDetachable, allowedKindsFor, normalizeComponents, assertExistingAllowed,
+  SLAB_PREFIX, KINDS, CATALOG_CATEGORY, SLOT_MAX, MAX_STICKERS, MAX_HANGING, MAX_PATCHES, isDetachable, allowedKindsFor, normalizeComponents, assertExistingAllowed,
   assertLimits, remainingFor, checkNumbers, buildName, stripPrefix, localizedSlabName, summarize, toView, toSummary,
 };

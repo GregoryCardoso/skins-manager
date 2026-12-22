@@ -4,8 +4,7 @@ import type { ReactNode } from 'react';
 import { useLocale, useT, useTLoose, useTPlural } from '@/i18n/I18nProvider';
 import { formatFloat } from '@/lib/format';
 import { itemDisplayName } from '@/lib/itemName';
-import { isEmptySlabName } from '@/lib/slabSeal';
-import { isSouvenirTokensName } from '@/lib/souvenir';
+import { paymentUnitKind, paymentUnitLabelKey } from '@/lib/paymentUnits';
 import type { ItemGroup, ItemView } from '@/types/api';
 import Badge from '../ui/Badge';
 import ComponentThumbs from '../ComponentThumbs';
@@ -34,6 +33,7 @@ export function ItemNameCell({ item, hideSoldBadge = false }: { item: ItemView; 
   const t = useT();
   const tLoose = useTLoose();
   const locale = useLocale();
+  const payment = paymentUnitKind(item.name, item.consumedIn?.kind);
   const details = baseDetails(item, tLoose);
   if (item.floatValue !== null) details.push(`float ${formatFloat(item.floatValue, locale)}`);
   if (item.phase) details.push(item.phase);
@@ -41,7 +41,7 @@ export function ItemNameCell({ item, hideSoldBadge = false }: { item: ItemView; 
 
   return (
     <div className={styles.itemCell}>
-      <strong className={styles.name}>{isSouvenirTokensName(item.name) ? t('operations.souvenirTokens') : isEmptySlabName(item.name) ? t('operations.emptySlab') : itemDisplayName(item)}</strong>
+      <strong className={styles.name}>{payment ? t(paymentUnitLabelKey(payment)) : itemDisplayName(item)}</strong>
       <EnglishName item={item} />
       {details.length > 0 && <span className={styles.details}>{details.join(' · ')}</span>}
       <GeneratedFromNote item={item} />

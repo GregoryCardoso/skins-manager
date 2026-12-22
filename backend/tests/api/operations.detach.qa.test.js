@@ -545,8 +545,9 @@ describe('cadeia separar, aplicar em outra arma e devolver', () => {
     const charmGen = (await detach(w1.id, hangingOf(w1).id, { hangingShareBp: 2000 })).body.data.detachedItem;
     const slabGen = (await detach(slabWeapon.id, hangingOf(slabWeapon).id, { hangingShareBp: 2500 })).body.data.detachedItem;
     expect(numbers(await profit()).stock).toBe(before.stock);
-    for (const [gen, expected] of [[charmGen, 200], [slabGen, 100]]) {
-      const applied = await post(`/api/items/${w2.id}/apply-component`, { sourceItemId: gen.id, appliedAt: '2026-11-18T12:00:00.000Z' });
+    // As datas crescem de uma volta para a outra: a aplicação não pode ser anterior à última operação da arma (BEFORE_LAST_OPERATION).
+    for (const [index, [gen, expected]] of [[charmGen, 200], [slabGen, 100]].entries()) {
+      const applied = await post(`/api/items/${w2.id}/apply-component`, { sourceItemId: gen.id, appliedAt: `2026-11-${18 + index}T12:00:00.000Z` });
       expect(applied.status).toBe(201);
       expect((await itemOf(w2.id)).cost.effectiveUsdCents).toBe(500 + expected);
       expect(numbers(await profit()).stock).toBe(before.stock);

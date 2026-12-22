@@ -162,7 +162,7 @@ describe('compra e venda em lojas de qualquer moeda', () => {
   test('os modais usam a cotação da moeda da loja, e não só o BRL', () => {
     expect(read('components/ItemFormModal.tsx')).toMatch(/defaultRateFor\(ctx, priceCurrency\)/);
     expect(read('components/SellItemModal.tsx')).toMatch(/ratesRecord\(fxRates\)/);
-    expect(read('components/OpenContainerModal.tsx')).toMatch(/steamStore\.currency !== 'USD'/);
+    expect(read('lib/useSteamPaymentForm.ts')).toMatch(/steamStore\.currency !== 'USD'/);
     expect(read('components/LaunchPurchaseModal.tsx')).toMatch(/store\.currency !== 'USD'/);
     expect(read('lib/itemForm.ts')).not.toMatch(/store?.currency === 'BRL'|next?.currency === 'BRL'|primary?.currency === 'BRL'/);
     expect(read('lib/sellForm.ts')).not.toMatch(/store?.currency === 'BRL'|primary?.currency === 'BRL'/);

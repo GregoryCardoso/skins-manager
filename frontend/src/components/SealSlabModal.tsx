@@ -4,13 +4,13 @@ import { useId, useState, type FormEvent } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { errorMessageFor } from '@/i18n/errorMessage';
 import { useLocale, useT, useTLoose } from '@/i18n/I18nProvider';
-import { dateToLocalInput, nowLocalInput } from '@/lib/dateInput';
+import { dateToLocalInput, isoToLocalInput, nowLocalInput } from '@/lib/dateInput';
 import { formatDate, formatMoney } from '@/lib/format';
-import { formatDecimalInput } from '@/lib/numberInput';
 import { itemDisplayName } from '@/lib/itemName';
 import { queryKeys } from '@/lib/queryKeys';
-import { buildSealSlabBody, formFieldFor, type SealSlabFormError } from '@/lib/slabSeal';
+import { buildSealSlabBody, type SealSlabFormError } from '@/lib/slabSeal';
 import { useInvalidate } from '@/lib/useInvalidate';
+import { useSteamPaymentForm } from '@/lib/useSteamPaymentForm';
 import { ApiRequestError, getSlabSealOptions, sealSlab } from '@/services/api';
 import type { ItemView } from '@/types/api';
 import itemStyles from './item/item.module.css';
@@ -51,9 +51,8 @@ export default function SealSlabModal({ item, onClose, onDone, onGone }: Props) 
   });
   const options = optionsQuery.data ?? null;
   const steamStore = options?.steamStore ?? null;
+  const payment = useSteamPaymentForm(steamStore, options?.defaultFxRate ?? null);
 
-  const [priceText, setPriceText] = useState('');
-  const [fxTyped, setFxTyped] = useState<string | null>(null);
   const [typedAt, setTypedAt] = useState<string | null>(null);
   const sealedAtText = typedAt ?? nowLocalInput();
   const [tradeUnlockText, setTradeUnlockText] = useState('');
@@ -69,9 +68,6 @@ export default function SealSlabModal({ item, onClose, onDone, onGone }: Props) 
     setAttempt((n) => n + 1);
   };
 
-  const fxDefault = options?.defaultFxRate ?? null;
-  const fxText = fxTyped ?? (fxDefault !== null ? formatDecimalInput(fxDefault, locale) : '');
-  const fxVisible = steamStore !== null && steamStore.currency !== 'USD';
 
   const translate = (error: SealSlabFormError) => tLoose(error.key, error.params);
 
@@ -80,8 +76,7 @@ export default function SealSlabModal({ item, onClose, onDone, onGone }: Props) 
       onGone();
       return;
     }
-    // Os erros de preço do backend usam o nome de campo da COMPRA (`purchasePriceCents`): caem no campo do valor pago.
-    const field = err instanceof ApiRequestError ? formFieldFor(err.field) : null;
+    const field = err instanceof ApiRequestError && err.field ? err.field : null;
     const message = err instanceof ApiRequestError && err.code === 'STEAM_STORE_REQUIRED' ? t('slabSealForm.noSteamStore') : errorMessageFor(err, tLoose, locale);
     if (field && (OWN_FIELDS as string[]).includes(field)) {
       showErrors({ [field]: message });
@@ -98,7 +93,7 @@ export default function SealSlabModal({ item, onClose, onDone, onGone }: Props) 
 
   const perform = () => {
     if (!options || !steamStore) return;
-    const built = buildSealSlabBody({ priceText, fxText, fxVisible, steamCurrency: steamStore.currency, sealedAtText, tradeUnlockText, note, locale });
+    const built = buildSealSlabBody({ priceText: payment.priceText, fxText: payment.fxText, fxVisible: payment.fxVisible, steamCurrency: steamStore.currency, sealedAtText, tradeUnlockText, note, locale });
     if (!built.ok) {
       const next: Partial<Record<FieldName, string>> = {};
       for (const [field, error] of Object.entries(built.errors)) if (error) next[field as FieldName] = translate(error);
@@ -185,24 +180,7 @@ export default function SealSlabModal({ item, onClose, onDone, onGone }: Props) 
               <h3 className={itemStyles.sectionTitle}>{t('slabSealForm.paymentTitle')}</h3>
               {steamStore ? (
                 <>
-                  <SteamPaymentFields
-                    steamStore={steamStore}
-                    priceText={priceText}
-                    priceError={errors.paidPriceCents}
-                    onPriceChange={(text) => {
-                      setPriceText(text);
-                      clearError('paidPriceCents');
-                    }}
-                    fxVisible={fxVisible}
-                    fxText={fxText}
-                    fxError={errors.fxRateAtPurchase}
-                    fxDefault={fxDefault}
-                    onFxChange={(text) => {
-                      setFxTyped(text);
-                      clearError('fxRateAtPurchase');
-                    }}
-                    disabled={saving}
-                  />
+                  <SteamPaymentFields {...payment.fieldProps(errors, clearError, saving)} />
                   <p className={itemStyles.muted}>{t('slabSealForm.paymentHint')}</p>
                 </>
               ) : (
@@ -217,6 +195,7 @@ export default function SealSlabModal({ item, onClose, onDone, onGone }: Props) 
               name="sealedAt"
               type="datetime-local"
               max={dateToLocalInput(new Date())}
+              min={isoToLocalInput(options.earliestDate)}
               value={sealedAtText}
               error={errors.sealedAt}
               disabled={saving}

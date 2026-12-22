@@ -214,7 +214,7 @@ describe('pagamento na loja Steam', () => {
     getDb().prepare('UPDATE settings SET steam_store_id = NULL').run();
     expectError(await convert(ak.id), 409, 'STEAM_STORE_REQUIRED');
     getDb().prepare('UPDATE settings SET steam_store_id = ?').run(storeId('Steam'));
-    expectError(await post(`/api/items/${ak.id}/convert-souvenir`, { convertedAt: CONVERTED_AT }), 400, 'PURCHASE_PRICE_REQUIRED', { field: 'purchasePriceCents' });
+    expectError(await post(`/api/items/${ak.id}/convert-souvenir`, { convertedAt: CONVERTED_AT }), 400, 'PURCHASE_PRICE_REQUIRED', { field: 'paidPriceCents' });
     expectError(await convert(ak.id, { paidPriceCents: -1 }), 400, 'INVALID_AMOUNT');
     expectError(await convert(ak.id, { paidPriceCents: 10.5 }), 400, 'INVALID_FIELD', { field: 'paidPriceCents' });
     expectError(await convert(ak.id, { paidPriceCents: 1e15 }), 400, 'INVALID_AMOUNT');
@@ -271,7 +271,7 @@ describe('datas', () => {
     const sk = await createItemViaApi(app, purchaseBody({ catalogId: CAT.STICKER_TITAN, purchasePriceCents: 50 }));
     await post(`/api/items/${ak.id}/apply-component`, { sourceItemId: sk.id, appliedAt: '2026-11-13T12:00:00.000Z' });
     expectError(await convert(ak.id, { convertedAt: '2026-11-12T12:00:00.000Z' }), 422, 'OPERATION_DATE_INVALID', {
-      field: 'convertedAt', params: { reason: 'BEFORE_LAST_OPERATION', acquiredAt: '2026-11-13T12:00:00.000Z' },
+      field: 'convertedAt', params: { reason: 'BEFORE_LAST_OPERATION', occurredAt: '2026-11-13T12:00:00.000Z' },
     });
     expect((await get(`/api/items/${ak.id}/souvenir-options`)).body.data.earliestDate).toBe('2026-11-13T12:00:00.000Z');
     expect((await convert(ak.id, { convertedAt: '2026-11-13T12:00:00.000Z' })).status).toBe(201);

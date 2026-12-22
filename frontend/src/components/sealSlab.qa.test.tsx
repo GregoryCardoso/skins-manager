@@ -117,9 +117,9 @@ describe('modal: cotação e erros de valor', () => {
     expect('fxRateAtPurchase' in lastBody()).toBe(false);
   });
 
-  test('AMOUNT_PRECISION_INVALID (campo purchasePriceCents) cai no campo do valor pago, não no topo', async () => {
+  test('AMOUNT_PRECISION_INVALID (campo paidPriceCents, remapeado pelo backend) cai no campo do valor pago, não no topo', async () => {
     api.getSlabSealOptions.mockResolvedValue(options({ steamStore: { id: 2, name: 'Steam', currency: 'JPY' }, defaultFxRate: 150 }));
-    api.sealSlab.mockRejectedValue(new ApiRequestError('AMOUNT_PRECISION_INVALID', 'x', 400, { field: 'purchasePriceCents', params: { currency: 'JPY', unitCents: 100 } }));
+    api.sealSlab.mockRejectedValue(new ApiRequestError('AMOUNT_PRECISION_INVALID', 'x', 400, { field: 'paidPriceCents', params: { currency: 'JPY', unitCents: 100 } }));
     openModal();
     await userEvent.type(await screen.findByLabelText(/Price paid \(JPY\)/), '300');
     await userEvent.click(screen.getByRole('button', { name: SUBMIT }));

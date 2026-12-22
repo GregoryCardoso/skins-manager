@@ -15,11 +15,12 @@ const itemComponentService = require('../itemComponentService');
 const { parseDate } = require('../dateUtils');
 const { isInTradeLock, isOffSale } = require('../inventoryAgingService');
 const { assertDate } = require('./operationDates');
+const { lowerBoundsWithLastOperation } = require('./operationInput');
 const operationContext = require('./operationContext');
 
 const SOURCE_CATEGORIES = Object.freeze(['STICKER', 'PINGENTE', 'PATCH', 'OUTRO']);
 const KIND_BY_CATEGORY = Object.freeze({ STICKER: 'STICKER', PINGENTE: 'CHARM', PATCH: 'PATCH' });
-const SLAB_PREFIX = 'Sticker Slab | ';
+const { SLAB_PREFIX } = itemComponentService;
 const isNil = (v) => v === null || v === undefined;
 
 const unprocessable = (code, message, extra) => new AppError(422, code, message, extra);
@@ -105,7 +106,7 @@ function applyFromStock(input, ctx = {}) {
     const appliedAt = isNil(input.appliedAt) ? now : parseDate(input.appliedAt, 'Data da aplicação', { field: 'appliedAt' });
     assertDate(appliedAt, {
       now,
-      lowerBounds: [{ reason: 'BEFORE_TARGET_ACQUIRED', at: target.acquiredAt }, { reason: 'BEFORE_SOURCE_ACQUIRED', at: source.acquiredAt }],
+      lowerBounds: lowerBoundsWithLastOperation(target, operationContext.loadOperationContext([target]), 'BEFORE_TARGET_ACQUIRED', [{ reason: 'BEFORE_SOURCE_ACQUIRED', at: source.acquiredAt }]),
       soldAt: target.status === 'VENDIDO' ? target.soldAt : null,
     });
     const stamp = appliedAt.toISOString();

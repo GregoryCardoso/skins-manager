@@ -13,20 +13,19 @@ const Setting = require('../../models/Setting');
 const { runInTransaction } = require('../../models/modelHelpers');
 const { AppError, NotFoundError, ConflictError } = require('../../errors/AppError');
 const catalogService = require('../catalogService');
-const itemService = require('../itemService');
 const itemComponentService = require('../itemComponentService');
 const settingsService = require('../settingsService');
 const { parseDate } = require('../dateUtils');
 const { isOffSale } = require('../inventoryAgingService');
-const { assertDate, invalidDate } = require('./operationDates');
+const { assertDate } = require('./operationDates');
+const { normalizeNote, parseTradeUnlock, lowerBoundsWithLastOperation, earliestDateOf, MAX_NOTE_LENGTH } = require('./operationInput');
 const operationContext = require('./operationContext');
 const { componentSnapshot } = require('./detachService');
-const { steamStoreView, steamDefaultFxRate } = require('./steamPurchase');
+const { steamStoreView, steamDefaultFxRate, createConsumedSteamPayment } = require('./steamPurchase');
 const { SOUVENIR_TOKENS_NAME, conversionEligibility, souvenirConversionView } = require('./souvenirRules');
 
 const isNil = (v) => v === null || v === undefined;
 const hasKey = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
-const MAX_NOTE_LENGTH = 500;
 // Campos que cada sticker dourado aceita (`kind`, se vier, só pode ser STICKER).
 const STICKER_INPUT_FIELDS = Object.freeze(['catalogId', 'slot', 'kind']);
 
@@ -54,29 +53,6 @@ function notAllowed(reason, weapon) {
   return unprocessable('SOUVENIR_CONVERSION_NOT_ALLOWED', message, { params: { reason, itemId: weapon.id } });
 }
 
-// Data mais antiga possível: a aquisição da arma ou a operação ativa mais recente dela (a ordem por id do custo e do desfazer tem de
-// coincidir com a ordem das datas).
-function lowerBoundsOf(weapon, context) {
-  const bounds = [{ reason: 'BEFORE_TARGET_ACQUIRED', at: weapon.acquiredAt }];
-  const latestId = context.latestOpIdByItem.get(weapon.id);
-  const latest = latestId === undefined ? null : context.opsById.get(latestId);
-  if (latest) bounds.push({ reason: 'BEFORE_LAST_OPERATION', at: latest.occurredAt });
-  return bounds;
-}
-
-function earliestDateOf(bounds) {
-  return new Date(Math.max(...bounds.map((b) => Date.parse(b.at)))).toISOString();
-}
-
-function normalizeNote(note) {
-  if (isNil(note)) return null;
-  const text = String(note).trim();
-  if (text.length > MAX_NOTE_LENGTH) {
-    throw unprocessable('FIELD_TOO_LONG', `A observação deve ter no máximo ${MAX_NOTE_LENGTH} caracteres.`, { field: 'note', params: { maxLength: MAX_NOTE_LENGTH } });
-  }
-  return text === '' ? null : text;
-}
-
 // Stickers dourados: lista de `{ catalogId, slot? }`, só stickers do catálogo, gravados como `CAME_WITH` / `MANUAL`. `keptRows`: os
 // componentes que continuam na arma (contam nos limites).
 function normalizeStickers(stickers, keptRows) {
@@ -92,9 +68,15 @@ function normalizeStickers(stickers, keptRows) {
     }
     return { kind: 'STICKER', catalogId: entry.catalogId, slot: hasKey(entry, 'slot') ? entry.slot : null };
   });
-  return itemComponentService.normalizeComponents(entries, {
-    category: 'SKIN', source: 'MANUAL', existingRows: keptRows, findCatalogById: (id) => catalogService.getCatalogItem(id),
-  });
+  try {
+    return itemComponentService.normalizeComponents(entries, {
+      category: 'SKIN', source: 'MANUAL', existingRows: keptRows, findCatalogById: (id) => catalogService.getCatalogItem(id),
+    });
+  } catch (err) {
+    // Os erros de componente usam o campo `components`; na conversão a lista chama-se `stickers`.
+    if (err instanceof AppError && err.field === 'components') err.field = 'stickers';
+    throw err;
+  }
 }
 
 // Prévia (só leitura): elegibilidade, loja Steam, cotação padrão, custo da arma, o que sai e o que fica (D397).
@@ -126,7 +108,7 @@ function getOptions(itemId, { now = new Date() } = {}) {
       return { id: row.id, name: row.name, catalogId: row.catalogId ?? null, imageUrl: entry ? entry.imageUrl ?? null : null, origin: row.origin };
     }),
     keptHanging: hanging ? { kind: hanging.kind, name: hanging.name } : null,
-    earliestDate: earliestDateOf(lowerBoundsOf(weapon, context)),
+    earliestDate: earliestDateOf(lowerBoundsWithLastOperation(weapon, context, 'BEFORE_TARGET_ACQUIRED')),
   };
 }
 
@@ -143,15 +125,11 @@ function convert(input, { now = new Date() } = {}) {
     // Data, trade lock e observação.
     const context = operationContext.loadOperationContext([weapon]);
     const convertedAt = isNil(input.convertedAt) ? now : parseDate(input.convertedAt, 'Data da conversão', { field: 'convertedAt' });
-    assertDate(convertedAt, { now, lowerBounds: lowerBoundsOf(weapon, context), field: 'convertedAt', errorField: 'convertedAt' });
+    assertDate(convertedAt, { now, lowerBounds: lowerBoundsWithLastOperation(weapon, context, 'BEFORE_TARGET_ACQUIRED'), field: 'convertedAt', errorField: 'convertedAt' });
     const stamp = convertedAt.toISOString();
-    let tradeUnlockAt = null;
-    if (!isNil(input.tradeUnlockAt)) {
-      tradeUnlockAt = parseDate(input.tradeUnlockAt, 'Data de liberação da troca', { field: 'tradeUnlockAt' });
-      if (tradeUnlockAt.getTime() < convertedAt.getTime()) {
-        throw invalidDate('A liberação da troca não pode ser anterior à conversão.', 'TRADE_UNLOCK_BEFORE_CONVERTED', { tradeUnlockAt: tradeUnlockAt.toISOString() }, 'tradeUnlockAt');
-      }
-    }
+    const tradeUnlockAt = parseTradeUnlock(input.tradeUnlockAt, {
+      operatedAt: convertedAt, reason: 'TRADE_UNLOCK_BEFORE_CONVERTED', message: 'A liberação da troca não pode ser anterior à conversão.',
+    });
     const note = normalizeNote(input.note);
 
     // Componentes: todos os stickers saem; o pendurado fica; os dourados entram.
@@ -160,23 +138,18 @@ function convert(input, { now = new Date() } = {}) {
     const kept = rows.filter((row) => row.kind !== 'STICKER');
     const added = normalizeStickers(input.stickers, kept);
 
-    // Pagamento: a unidade de tokens (mesma montagem e mesmas validações da compra do terminal na Steam).
-    const prepared = itemService.prepareItemRecord(
-      { category: 'OUTRO', name: SOUVENIR_TOKENS_NAME },
-      {
-        acquisition: { type: 'COMPRA', store: steamStore, priceCents: input.paidPriceCents, fxRate: isNil(input.fxRateAtPurchase) ? null : input.fxRateAtPurchase },
-        acquiredAt: convertedAt, now,
-      }
-    );
-
     // Efeito.
-    const tokens = Item.create(prepared.record, { now });
-    Item.update(tokens.id, { status: 'CONSUMIDO', consumedAt: stamp }, { now });
+    const patch = { variant: 'SOUVENIR', forSaleSince: stamp };
+    if (tradeUnlockAt && (isNil(weapon.tradeUnlockAt) || tradeUnlockAt.getTime() > Date.parse(weapon.tradeUnlockAt))) patch.tradeUnlockAt = tradeUnlockAt.toISOString();
+    // Pagamento: a unidade de tokens (mesma montagem e mesmas validações da compra do terminal na Steam).
+    const tokens = createConsumedSteamPayment(SOUVENIR_TOKENS_NAME, { steamStore, paidPriceCents: input.paidPriceCents, fxRateAtPurchase: input.fxRateAtPurchase, at: convertedAt, now });
     const detail = {
       previous: {
         variant: weapon.variant, forSaleSince: weapon.forSaleSince ?? null, tradeUnlockAt: weapon.tradeUnlockAt ?? null,
         componentsImportedAt: weapon.componentsImportedAt ?? null,
       },
+      // O que a conversão gravou: o desfazer só restaura o giro e o trade lock se o usuário não os editou depois (D396).
+      applied: { forSaleSince: stamp, tradeUnlockAt: patch.tradeUnlockAt ?? weapon.tradeUnlockAt ?? null },
       removedComponents: removed.map(componentSnapshot),
       addedStickers: added.map((row) => ({ catalogId: row.catalogId, name: row.name, slot: row.slot })),
       tokenItemId: tokens.id,
@@ -190,8 +163,6 @@ function convert(input, { now = new Date() } = {}) {
     if (added.length > 0) ItemComponent.insertMany(weapon.id, added, { now });
     // A "Varredura completa" do CSFloat não pode recolocar os stickers antigos vindos do trade da compra (D394).
     Item.markComponentsImported(weapon.id, stamp);
-    const patch = { variant: 'SOUVENIR', forSaleSince: stamp };
-    if (tradeUnlockAt && (isNil(weapon.tradeUnlockAt) || tradeUnlockAt.getTime() > Date.parse(weapon.tradeUnlockAt))) patch.tradeUnlockAt = tradeUnlockAt.toISOString();
     Item.update(weapon.id, patch, { now });
     return { operation, weapon: Item.findById(weapon.id), tokenItemId: tokens.id };
   });

@@ -6,6 +6,7 @@ import {
 } from '@/lib/itemForm';
 import { catalogDisplayName } from '@/lib/itemName';
 import { formatFloat } from '@/lib/format';
+import { SLAB_NAME_PREFIX } from '@/lib/slabSeal';
 import type { CatalogItem, Category, Exterior, ItemView, Variant } from '@/types/api';
 import ItemImage from './ItemImage';
 import CatalogCombobox from './item/CatalogCombobox';
@@ -116,6 +117,11 @@ export default function ItemIdentityFields({ state, patch, errors, clearError, v
               clearError('name');
             }}
           />
+          {item?.name.startsWith(SLAB_NAME_PREFIX) && !state.name.trim().startsWith(SLAB_NAME_PREFIX) && (
+            <div className={itemStyles.full}>
+              <Banner tone="warning" announce={false}>{t('itemForm.slabRenameWarning')}</Banner>
+            </div>
+          )}
           <div className={itemStyles.full}>
             <Button size="sm" variant="ghost" onClick={() => patch({ freeMode: false })}>
               {t('itemForm.backToCatalog')}

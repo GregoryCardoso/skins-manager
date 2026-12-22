@@ -683,6 +683,7 @@
     "catalogSearching": "検索中...",
     "changeItem": "アイテムを変更",
     "freeName": "カタログにないアイテム",
+    "slabRenameWarning": "このユニットはSticker Slabです。名前が「Sticker Slab | 」で始まらなくなると、アプリはslabとして認識できなくなり、武器に適用できなくなります。",
     "backToCatalog": "カタログを検索",
     "name": "名前",
     "category": "カテゴリ",
@@ -2492,7 +2493,7 @@
     },
     "tradeLock": "トレードロックの終了",
     "note": "メモ",
-    "summary": "武器がSouvenirになります。原価（{cost}）はトークンの価格だけ増え、Steamストアの残高は支払った金額だけ減り、回転は{date}からやり直しになります。実質利益は変わりません。",
+    "summary": "武器がSouvenirになります。原価（{cost}）はトークンの価格だけ増え、Steamストアの残高は支払った金額だけ減り、回転は{date}からやり直しになります。この操作で実質利益は変わりません（Steamストアがドル以外の通貨の場合は、為替レートだけが影響します）。",
     "submit": "Souvenirに変換",
     "success": "{name}をSouvenirに変換しました。"
   },
@@ -2506,7 +2507,7 @@
     "earliestHint": "指定できる最も古い日時：{date}",
     "tradeLock": "トレードロックの終了",
     "note": "メモ",
-    "summary": "ステッカーがSticker Slabになります。原価（{cost}）は空のslabの価格だけ増え、Steamストアの残高は支払った金額だけ減ります。実質利益は変わりません。",
+    "summary": "ステッカーがSticker Slabになります。原価（{cost}）は空のslabの価格だけ増え、Steamストアの残高は支払った金額だけ減ります。この操作で実質利益は変わりません（Steamストアがドル以外の通貨の場合は、為替レートだけが影響します）。",
     "submit": "Sticker Slabに封入",
     "success": "{name}をSticker Slabに封入しました。",
     "hangHint": "武器に付けるには、武器の「在庫から適用」を使ってください。"

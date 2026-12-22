@@ -21,12 +21,12 @@ const { parseDate } = require('../dateUtils');
 const valuationService = require('../valuation/valuationService');
 const valuationIndex = require('../valuation/valuationIndex');
 const { buildPriceTarget } = require('../valuation/marketHashName');
-const { assertDate, invalidDate } = require('./operationDates');
+const { assertDate } = require('./operationDates');
+const { normalizeNote, parseTradeUnlock, lowerBoundsWithLastOperation, MAX_NOTE_LENGTH } = require('./operationInput');
 const operationContext = require('./operationContext');
 const { splitPool, BP_TOTAL } = require('./costService');
 
 const isNil = (v) => v === null || v === undefined;
-const MAX_NOTE_LENGTH = 500;
 // Id fictício da unidade que será criada, só para a prévia: ela terá id maior que o da arma, então o empate vai para a arma.
 const FUTURE_ID = Number.MAX_SAFE_INTEGER;
 
@@ -160,15 +160,6 @@ function componentSnapshot(component) {
   };
 }
 
-function normalizeNote(note) {
-  if (isNil(note)) return null;
-  const text = String(note).trim();
-  if (text.length > MAX_NOTE_LENGTH) {
-    throw unprocessable('FIELD_TOO_LONG', `A observação deve ter no máximo ${MAX_NOTE_LENGTH} caracteres.`, { field: 'note', params: { maxLength: MAX_NOTE_LENGTH } });
-  }
-  return text === '' ? null : text;
-}
-
 // `input`: { itemId, componentId, detachedAt?, hangingShareBp?, tradeUnlockAt?, note? }. Devolve { operation, weapon, detachedItem }.
 function detachComponent(input, { now = new Date() } = {}) {
   return runInTransaction(() => {
@@ -178,17 +169,15 @@ function detachComponent(input, { now = new Date() } = {}) {
       throw invalidInput('SHARE_NOT_ALLOWED', 'A porcentagem só vale para o pendurado que veio junto com a arma.', 'hangingShareBp');
     }
     const detachedAt = isNil(input.detachedAt) ? now : parseDate(input.detachedAt, 'Data da separação', { field: 'detachedAt' });
-    const lowerBounds = [{ reason: 'BEFORE_TARGET_ACQUIRED', at: weapon.acquiredAt }];
-    if (mode === 'RETURN') lowerBounds.push({ reason: 'BEFORE_APPLIED', at: subject.applyOperation.occurredAt });
+    const lowerBounds = lowerBoundsWithLastOperation(
+      weapon, operationContext.loadOperationContext([weapon]), 'BEFORE_TARGET_ACQUIRED',
+      mode === 'RETURN' ? [{ reason: 'BEFORE_APPLIED', at: subject.applyOperation.occurredAt }] : []
+    );
     assertDate(detachedAt, { now, lowerBounds, field: 'detachedAt', errorField: 'detachedAt' });
     const stamp = detachedAt.toISOString();
-    let tradeUnlockAt = null;
-    if (!isNil(input.tradeUnlockAt)) {
-      tradeUnlockAt = parseDate(input.tradeUnlockAt, 'Data de liberação da troca', { field: 'tradeUnlockAt' });
-      if (tradeUnlockAt.getTime() < detachedAt.getTime()) {
-        throw invalidDate('A liberação da troca não pode ser anterior à separação.', 'TRADE_UNLOCK_BEFORE_DETACHED', { tradeUnlockAt: tradeUnlockAt.toISOString() }, 'tradeUnlockAt');
-      }
-    }
+    const tradeUnlockAt = parseTradeUnlock(input.tradeUnlockAt, {
+      operatedAt: detachedAt, reason: 'TRADE_UNLOCK_BEFORE_DETACHED', message: 'A liberação da troca não pode ser anterior à separação.',
+    });
     const note = normalizeNote(input.note);
     const baseDetail = { mode, weaponItemId: weapon.id, component: componentSnapshot(component) };
 

@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { makeItem } from '@/lib/testFixtures';
 import { rowActions } from '@/lib/itemRowActions';
-import { EMPTY_SLAB_NAME, buildSealSlabBody, formFieldFor, isEmptySlabName, slabSealMenuState, type SealSlabFormInput } from '@/lib/slabSeal';
+import { EMPTY_SLAB_NAME, buildSealSlabBody, isEmptySlabName, slabSealMenuState, type SealSlabFormInput } from '@/lib/slabSeal';
 
 const base = (extra: Partial<SealSlabFormInput> = {}): SealSlabFormInput => ({
   priceText: '12.50', fxText: '', fxVisible: false, steamCurrency: 'USD', sealedAtText: '2026-12-20T10:00', tradeUnlockText: '', note: '', locale: 'en', ...extra,
@@ -74,14 +74,6 @@ describe('ajudantes (15.3)', () => {
     expect(isEmptySlabName(EMPTY_SLAB_NAME)).toBe(true);
     expect(isEmptySlabName('Sticker Slab | Titan | Katowice 2014')).toBe(false);
     expect(isEmptySlabName(null)).toBe(false);
-  });
-
-  test('erro de preço do backend (campo da COMPRA) cai no campo do valor pago', () => {
-    expect(formFieldFor('purchasePriceCents')).toBe('paidPriceCents');
-    expect(formFieldFor('fxRateAtPurchase')).toBe('fxRateAtPurchase');
-    expect(formFieldFor('sealedAt')).toBe('sealedAt');
-    expect(formFieldFor(null)).toBeNull();
-    expect(formFieldFor(undefined)).toBeNull();
   });
 
   test('menu: oculto sem `slabSeal`, habilitado com allowed, desabilitado com o motivo', () => {

@@ -38,6 +38,7 @@ import ConvertSouvenirModal from './ConvertSouvenirModal';
 import ItemFormModal from './ItemFormModal';
 import ItemOperationsList from './ItemOperationsList';
 import OpenContainerModal from './OpenContainerModal';
+import { ItemNameCell } from './inventory/ItemNameCell';
 import ItemRowActions, { type UnitRowHandlers } from './inventory/ItemRowActions';
 
 const client = () => new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -110,6 +111,15 @@ describe('regressão do OpenContainerModal depois da extração do SteamPaymentF
     await userEvent.click(screen.getByRole('button', { name: 'Open' }));
     await waitFor(() => expect(api.openContainer).toHaveBeenCalledTimes(1));
     expect(api.openContainer.mock.calls[0][1]).toMatchObject({ paidPriceCents: 1000, fxRateAtPurchase: 5.4 });
+  });
+
+  test('terminal comprado: erro de preço do backend (field=paidPriceCents, remapeado de purchasePriceCents) cai no campo do preço, não no aviso do topo', async () => {
+    await buy({ steamStore: { id: 2, name: 'Steam', currency: 'USD' }, defaultFxRate: null });
+    api.openContainer.mockRejectedValue(new ApiRequestError('INVALID_AMOUNT', 'x', 400, { field: 'paidPriceCents', params: { maxCents: 10000000000, currency: 'USD' } }));
+    await userEvent.type(screen.getByLabelText(PRICE), '5');
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }));
+    await waitFor(() => expect(api.openContainer).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(screen.getByLabelText(PRICE)).toHaveAttribute('aria-invalid', 'true'));
   });
 
   test('JPY: preço inteiro em ienes (x100 nos centavos) e decimal recusado no campo', async () => {
@@ -435,7 +445,7 @@ describe('modal: erros do backend mapeados por campo', () => {
   });
 
   test('antes da última operação: a data do limite vem em `acquiredAt` (como o backend manda) e entra na mensagem', async () => {
-    await failWith(new ApiRequestError('OPERATION_DATE_INVALID', 'x', 422, { field: 'convertedAt', params: { reason: 'BEFORE_LAST_OPERATION', acquiredAt: '2026-11-12T12:00:00.000Z' } }));
+    await failWith(new ApiRequestError('OPERATION_DATE_INVALID', 'x', 422, { field: 'convertedAt', params: { reason: 'BEFORE_LAST_OPERATION', occurredAt: '2026-11-12T12:00:00.000Z' } }));
     await waitFor(() => expect(screen.getAllByText(/The date cannot be before the latest operation on this item \(.*\)\./).length).toBeGreaterThan(0));
     expect(screen.queryByText(/\(\)/)).toBeNull();
   });
@@ -480,21 +490,22 @@ describe('modal: erros do backend mapeados por campo', () => {
     expect((await screen.findAllByRole('alert')).some((a) => a.textContent === 'StatTrak weapons cannot be converted to a Souvenir.')).toBe(true);
   });
 
-  test('erro de stickers (campo `components`, como o backend manda) aparece em algum lugar visível e o envio fica liberado', async () => {
-    await failWith(new ApiRequestError('COMPONENT_LIMIT_EXCEEDED', 'x', 400, { field: 'components', params: { max: 5 } }));
-    expect((await screen.findAllByRole('alert')).some((a) => /Too many components/.test(a.textContent ?? ''))).toBe(true);
+  test('erro de stickers (campo `stickers`, remapeado pelo backend) aparece na seção dos stickers, não no aviso do topo, e o envio fica liberado', async () => {
+    await failWith(new ApiRequestError('COMPONENT_LIMIT_EXCEEDED', 'x', 400, { field: 'stickers', params: { max: 5 } }));
+    const alerts = await screen.findAllByRole('alert');
+    expect(alerts.some((a) => /Too many components/.test(a.textContent ?? ''))).toBe(true);
+    expect(screen.getByRole('heading', { name: /Golden stickers/ }).closest('section')?.textContent).toMatch(/Too many components/);
     expect(screen.getByRole('button', { name: 'Convert to Souvenir' })).toBeEnabled();
   });
 
   test('erro de sticker específico com índice (COMPONENT_CATALOG_MISMATCH): mostra a mensagem com o número', async () => {
-    await failWith(new ApiRequestError('COMPONENT_CATALOG_MISMATCH', 'x', 400, { field: 'components', params: { index: 1, kind: 'STICKER' } }));
+    await failWith(new ApiRequestError('COMPONENT_CATALOG_MISMATCH', 'x', 400, { field: 'stickers', params: { index: 1, kind: 'STICKER' } }));
     expect((await screen.findAllByRole('alert')).some((a) => /Component 2: the chosen catalog item is not the right type\./.test(a.textContent ?? ''))).toBe(true);
   });
 
-  // BUG (baixa gravidade): o backend usa o nome de campo da COMPRA (`purchasePriceCents`) nos erros do preço; o modal só reconhece
-  // `paidPriceCents` em OWN_FIELDS, então o erro vai para o aviso do topo e o campo do preço não é marcado.
-  test.fails('preço acima do teto (INVALID_AMOUNT, field=purchasePriceCents): o erro deve cair no campo do preço', async () => {
-    await failWith(new ApiRequestError('INVALID_AMOUNT', 'x', 400, { field: 'purchasePriceCents', params: { maxCents: 10000000000, currency: 'USD' } }));
+  // O backend remapeia o campo do erro de preço (`purchasePriceCents`) para o do corpo (`paidPriceCents`): cai no campo do preço.
+  test('preço acima do teto (INVALID_AMOUNT, field=paidPriceCents): o erro cai no campo do preço', async () => {
+    await failWith(new ApiRequestError('INVALID_AMOUNT', 'x', 400, { field: 'paidPriceCents', params: { maxCents: 10000000000, currency: 'USD' } }));
     await waitFor(() => expect(screen.getByLabelText(/Price paid \(/)).toHaveAttribute('aria-invalid', 'true'));
   });
 });
@@ -804,5 +815,33 @@ describe('textos nos 13 idiomas', () => {
     const text = document.body.textContent ?? '';
     expect(text).not.toMatch(/\{\w+\}/);
     expect(text).not.toMatch(/\b(souvenirForm|openForm|operations|itemForm)\.\w+/);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------------------------------------
+describe('correções da revisão (15.4)', () => {
+  test('slab vazio e tokens só pelo nome E pela operação: um OUTRO "Sticker Slab" cadastrado à mão não é confundido', () => {
+    const consumedIn = (kind: 'SEAL_SLAB' | 'SOUVENIR_CONVERSION') => ({ operationId: 1, occurredAt: '2026-11-15T12:00:00.000Z', kind, lost: false, targetItemId: 2, targetName: 'x' });
+    const { unmount } = renderUi(<ItemNameCell item={makeItem({ name: 'Sticker Slab', category: 'OUTRO', status: 'CONSUMIDO', consumedIn: consumedIn('SEAL_SLAB') })} />, { client: client() });
+    expect(screen.getByText('Sticker Slab (empty)')).toBeInTheDocument();
+    unmount();
+    renderUi(<ItemNameCell item={makeItem({ name: 'Sticker Slab', category: 'OUTRO' })} />, { client: client() });
+    expect(screen.getByText('Sticker Slab')).toBeInTheDocument();
+    expect(screen.queryByText('Sticker Slab (empty)')).toBeNull();
+  });
+
+  test('resumo com custo efetivo nulo: mostra "—" em vez de quebrar, e o texto não promete "lucro real não muda" de forma absoluta', async () => {
+    api.getSouvenirOptions.mockResolvedValue(options({ weapon: { effectiveCostUsdCents: null, costEstimated: true, tradeUnlockAt: null, saleState: 'FOR_SALE' } }));
+    openModal();
+    const summary = await screen.findByText(/The weapon becomes a Souvenir\./);
+    expect(summary.textContent).toMatch(/Its cost \(—\)/);
+    expect(summary.textContent).toMatch(/because of this operation/);
+  });
+
+  test('a data da conversão tem o limite inferior da prévia (min = data mais antiga aceita)', async () => {
+    api.getSouvenirOptions.mockResolvedValue(options({ earliestDate: '2026-11-13T12:00:00.000Z' }));
+    openModal();
+    const input = await screen.findByLabelText('Conversion date');
+    expect((input as HTMLInputElement).min).toMatch(/^2026-11-13T\d\d:\d\d$/);
   });
 });

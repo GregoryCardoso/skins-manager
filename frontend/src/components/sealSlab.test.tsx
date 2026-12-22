@@ -104,10 +104,10 @@ describe('SealSlabModal (15.3)', () => {
     ));
   });
 
-  test('erro de preço do backend (campo purchasePriceCents) cai no campo do valor pago', async () => {
+  test('erro de preço do backend (campo paidPriceCents, remapeado pelo backend) cai no campo do valor pago', async () => {
     const { ApiRequestError } = await import('@/services/api');
     api.getSlabSealOptions.mockResolvedValue(options());
-    api.sealSlab.mockRejectedValue(new ApiRequestError('INVALID_AMOUNT', 'x', 400, { field: 'purchasePriceCents', params: { maxCents: 10000000000, currency: 'USD' } }));
+    api.sealSlab.mockRejectedValue(new ApiRequestError('INVALID_AMOUNT', 'x', 400, { field: 'paidPriceCents', params: { maxCents: 10000000000, currency: 'USD' } }));
     open();
     await userEvent.type(await screen.findByLabelText(/Price paid \(USD\)/), '99999999');
     await userEvent.click(screen.getByRole('button', { name: 'Seal in Sticker Slab' }));

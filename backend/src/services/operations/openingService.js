@@ -12,7 +12,8 @@ const { runInTransaction } = require('../../models/modelHelpers');
 const { AppError, NotFoundError, ConflictError } = require('../../errors/AppError');
 const catalogService = require('../catalogService');
 const settingsService = require('../settingsService');
-const { steamStoreView, steamDefaultFxRate } = require('./steamPurchase');
+const { steamStoreView, steamDefaultFxRate, checkSteamPaymentShape, prepareSteamPayment } = require('./steamPurchase');
+const { normalizeNote, MAX_NOTE_LENGTH } = require('./operationInput');
 const itemService = require('../itemService');
 const { parseDate } = require('../dateUtils');
 const { isInTradeLock, isOffSale } = require('../inventoryAgingService');
@@ -23,7 +24,6 @@ const openingRules = require('./openingRules');
 const isNil = (v) => v === null || v === undefined;
 const hasKey = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
 const DECISIONS = Object.freeze(['BUY', 'DECLINE']);
-const MAX_NOTE_LENGTH = 500;
 // Campos de aquisição que o item obtido nunca aceita: ele herda tudo da operação (D363 item 4).
 const { GENERATED_FORBIDDEN_FIELDS } = require('../../config/constants');
 
@@ -151,8 +151,8 @@ function openContainer(input, ctx = {}) {
     // Preço pago e item obtido.
     const buying = kind === 'TERMINAL' && decision === 'BUY';
     const generates = kind !== 'TERMINAL' || buying;
-    const hasPrice = !isNil(input.paidPriceCents) || !isNil(input.fxRateAtPurchase);
-    if (hasPrice && !buying) throw invalidInput('PRICE_NOT_ALLOWED', 'Preço e cotação só valem ao comprar o item do terminal.', isNil(input.paidPriceCents) ? 'fxRateAtPurchase' : 'paidPriceCents');
+    const stray = checkSteamPaymentShape(input, { allowed: buying });
+    if (stray) throw invalidInput('PRICE_NOT_ALLOWED', 'Preço e cotação só valem ao comprar o item do terminal.', stray.field);
     let steamStore = null;
     if (buying) {
       steamStore = settingsService.getSteamStore();
@@ -172,23 +172,15 @@ function openContainer(input, ctx = {}) {
     // Item obtido: a mesma montagem do cadastro, sem gravar ainda.
     let prepared = null;
     if (generates) {
-      const acquisition = buying
-        ? { type: 'COMPRA', store: steamStore, priceCents: input.paidPriceCents, fxRate: isNil(input.fxRateAtPurchase) ? null : input.fxRateAtPurchase }
-        : { type: 'GERADO' };
-      prepared = itemService.prepareItemRecord(input.generated, { acquisition, acquiredAt: openedAt, now });
+      prepared = buying
+        ? prepareSteamPayment(input.generated, { steamStore, paidPriceCents: input.paidPriceCents, fxRateAtPurchase: input.fxRateAtPurchase, acquiredAt: openedAt, now })
+        : itemService.prepareItemRecord(input.generated, { acquisition: { type: 'GERADO' }, acquiredAt: openedAt, now });
       if (!isNil(prepared.record.tradeUnlockAt) && Date.parse(prepared.record.tradeUnlockAt) < openedAt.getTime()) {
         throw invalidDate('A liberação da troca não pode ser anterior à abertura.', 'TRADE_UNLOCK_BEFORE_OPENED', { tradeUnlockAt: prepared.record.tradeUnlockAt }, 'tradeUnlockAt');
       }
     }
 
-    let note = null;
-    if (!isNil(input.note)) {
-      note = String(input.note).trim();
-      if (note.length > MAX_NOTE_LENGTH) {
-        throw unprocessable('FIELD_TOO_LONG', `A observação deve ter no máximo ${MAX_NOTE_LENGTH} caracteres.`, { field: 'note', params: { maxLength: MAX_NOTE_LENGTH } });
-      }
-      if (note === '') note = null;
-    }
+    const note = normalizeNote(input.note);
 
     // Efeito.
     const detail = { container: containerLabel(container, kind) };

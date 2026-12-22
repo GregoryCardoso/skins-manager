@@ -693,6 +693,7 @@
     "catalogSearching": "搜索中…",
     "changeItem": "更换物品",
     "freeName": "物品不在目录中",
+    "slabRenameWarning": "这是一个 Sticker Slab。如果名称不再以 \"Sticker Slab | \" 开头，应用将不再把它识别为 slab，也就无法再应用到武器上。",
     "backToCatalog": "搜索目录",
     "name": "名称",
     "category": "类别",
@@ -2566,7 +2567,7 @@
     },
     "tradeLock": "交易锁定结束时间",
     "note": "备注",
-    "summary": "武器将变为 Souvenir。它的成本（{cost}）会增加代币的价格，Steam 商店余额会减少已付金额，周转从 {date} 重新开始，实际利润不变。",
+    "summary": "武器将变为 Souvenir。它的成本（{cost}）会增加代币的价格，Steam 商店余额会减少已付金额，周转从 {date} 重新开始，实际利润不会因这次操作而变化（若 Steam 商店不是美元，只有汇率会影响它）。",
     "submit": "转换为 Souvenir",
     "success": "{name} 已转换为 Souvenir。"
   },
@@ -2580,7 +2581,7 @@
     "earliestHint": "最早可选：{date}",
     "tradeLock": "交易锁定结束时间",
     "note": "备注",
-    "summary": "印花会变成 Sticker Slab。它的成本（{cost}）会增加空 slab 的价格，Steam 商店余额会减少已付金额，实际利润不变。",
+    "summary": "印花会变成 Sticker Slab。它的成本（{cost}）会增加空 slab 的价格，Steam 商店余额会减少已付金额，实际利润不会因这次操作而变化（若 Steam 商店不是美元，只有汇率会影响它）。",
     "submit": "封入 Sticker Slab",
     "success": "{name} 已封入 Sticker Slab。",
     "hangHint": "要把它挂到武器上，请在武器上使用“从库存中应用”。"

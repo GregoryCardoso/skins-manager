@@ -13,6 +13,32 @@ const operationContext = require('./operationContext');
 
 const componentRowsOf = (itemId) => ItemComponent.listByItemIds([itemId]).get(itemId) ?? [];
 
+// Exclui a unidade criada pela operação (o vínculo CREATED é RESTRICT; operações já desfeitas em que ela participou também a prendem e saem como
+// na exclusão comum de item) e os vínculos externos dela. Devolve o id removido.
+function removeGeneratedUnit(operation, unit, { now }) {
+  ItemOperation.deleteCreatedLink(operation.id, unit.id);
+  return purgeUnit(unit, { now });
+}
+
+// Exclui a unidade paga e consumida pela operação (tokens, slab vazio): o vínculo CONSUMED dela é RESTRICT. O saldo da loja Steam volta.
+function removePaymentUnit(operation, unit, { now }) {
+  ItemOperation.deleteLink(operation.id, unit.id);
+  return purgeUnit(unit, { now });
+}
+
+function purgeUnit(unit, { now }) {
+  ItemOperation.deleteUndoneForItem(unit.id);
+  externalLinkService.detachOnRemove('ITEM_PURCHASE', unit.id, { now });
+  externalLinkService.detachOnRemove('ITEM_SALE', unit.id, { now });
+  Item.remove(unit.id);
+  return unit.id;
+}
+
+// Retrato do pagamento desfeito, para o histórico.
+const paymentOf = (unit) => ({
+  priceCents: unit.purchasePriceCents, currency: unit.purchaseCurrency, fxRate: unit.fxRateAtPurchase ?? null, storeId: unit.purchaseStoreId ?? null,
+});
+
 function undoOperation(operationId, { now = new Date() } = {}) {
   return runInTransaction(() => {
     const operation = ItemOperation.findById(operationId);
@@ -46,14 +72,7 @@ function undoOperation(operationId, { now = new Date() } = {}) {
             name: generated.name, catalogId: generated.catalogId, category: generated.category, acquisitionType: generated.acquisitionType,
             purchasePriceCents: generated.purchasePriceCents, purchaseCurrency: generated.purchaseCurrency,
           };
-          ItemOperation.deleteCreatedLink(operation.id, generated.id); // o vínculo é RESTRICT
-          // Operações já desfeitas em que a gerada participou (ex.: aplicada e desfeita, ou aberta e desfeita) também a prendem pelo RESTRICT;
-          // saem como na exclusão comum de item (itemService). A operação atual não entra: o vínculo CREATED dela já saiu acima.
-          ItemOperation.deleteUndoneForItem(generated.id);
-          externalLinkService.detachOnRemove('ITEM_PURCHASE', generated.id, { now });
-          externalLinkService.detachOnRemove('ITEM_SALE', generated.id, { now });
-          Item.remove(generated.id);
-          removedItemIds.push(generated.id);
+          removedItemIds.push(removeGeneratedUnit(operation, generated, { now }));
         }
       }
       const detail = operation.detailJson ? JSON.parse(operation.detailJson) : {};
@@ -69,23 +88,20 @@ function undoOperation(operationId, { now = new Date() } = {}) {
         if (row.kind === 'STICKER' && row.origin === 'CAME_WITH') ItemComponent.remove(row.id); // os dourados, mesmo editados depois
       }
       for (const component of detail.removedComponents ?? []) ItemComponent.insertOne(target.itemId, component, { now });
-      Item.update(target.itemId, {
-        variant: previous.variant ?? null, forSaleSince: previous.forSaleSince ?? null, tradeUnlockAt: previous.tradeUnlockAt ?? null,
-        componentsImportedAt: previous.componentsImportedAt ?? null,
-      }, { now });
+      // O giro e o trade lock voltam como estavam só se o usuário não os mudou depois da conversão (o valor atual ainda é o que ela gravou).
+      const current = Item.findById(target.itemId);
+      const applied = detail.applied ?? null;
+      const untouched = (key) => applied === null || (current[key] ?? null) === (applied[key] ?? null);
+      const restore = { variant: previous.variant ?? null, componentsImportedAt: previous.componentsImportedAt ?? null };
+      if (untouched('forSaleSince')) restore.forSaleSince = previous.forSaleSince ?? null;
+      if (untouched('tradeUnlockAt')) restore.tradeUnlockAt = previous.tradeUnlockAt ?? null;
+      Item.update(target.itemId, restore, { now });
       const consumed = links.find((link) => link.role === 'CONSUMED');
       const tokens = consumed ? Item.findById(consumed.itemId) : null;
       let undonePayment = null;
       if (tokens) {
-        undonePayment = {
-          priceCents: tokens.purchasePriceCents, currency: tokens.purchaseCurrency, fxRate: tokens.fxRateAtPurchase ?? null, storeId: tokens.purchaseStoreId ?? null,
-        };
-        ItemOperation.deleteLink(operation.id, tokens.id); // o vínculo é RESTRICT
-        ItemOperation.deleteUndoneForItem(tokens.id);
-        externalLinkService.detachOnRemove('ITEM_PURCHASE', tokens.id, { now });
-        externalLinkService.detachOnRemove('ITEM_SALE', tokens.id, { now });
-        Item.remove(tokens.id);
-        removedItemIds.push(tokens.id);
+        undonePayment = paymentOf(tokens);
+        removedItemIds.push(removePaymentUnit(operation, tokens, { now }));
       }
       ItemOperation.updateDetail(operation.id, JSON.stringify({ ...detail, undonePayment }));
       itemIds = itemIds.filter((id) => !removedItemIds.includes(id));
@@ -101,26 +117,14 @@ function undoOperation(operationId, { now = new Date() } = {}) {
           name: slab.name, catalogId: slab.catalogId, category: slab.category, acquisitionType: slab.acquisitionType,
           tradeUnlockAt: slab.tradeUnlockAt, acquiredAt: slab.acquiredAt,
         };
-        ItemOperation.deleteCreatedLink(operation.id, slab.id); // o vínculo é RESTRICT
-        ItemOperation.deleteUndoneForItem(slab.id);
-        externalLinkService.detachOnRemove('ITEM_PURCHASE', slab.id, { now });
-        externalLinkService.detachOnRemove('ITEM_SALE', slab.id, { now });
-        Item.remove(slab.id);
-        removedItemIds.push(slab.id);
+        removedItemIds.push(removeGeneratedUnit(operation, slab, { now }));
       }
       const emptyLink = links.find((link) => link.role === 'CONSUMED' && link.itemId === detail.emptySlabItemId);
       const empty = emptyLink ? Item.findById(emptyLink.itemId) : null;
       let undonePayment = null;
       if (empty) {
-        undonePayment = {
-          priceCents: empty.purchasePriceCents, currency: empty.purchaseCurrency, fxRate: empty.fxRateAtPurchase ?? null, storeId: empty.purchaseStoreId ?? null,
-        };
-        ItemOperation.deleteLink(operation.id, empty.id); // o vínculo é RESTRICT
-        ItemOperation.deleteUndoneForItem(empty.id);
-        externalLinkService.detachOnRemove('ITEM_PURCHASE', empty.id, { now });
-        externalLinkService.detachOnRemove('ITEM_SALE', empty.id, { now });
-        Item.remove(empty.id);
-        removedItemIds.push(empty.id);
+        undonePayment = paymentOf(empty);
+        removedItemIds.push(removePaymentUnit(operation, empty, { now }));
       }
       ItemOperation.updateDetail(operation.id, JSON.stringify({ ...detail, undoneGenerated, undonePayment }));
       for (const link of links) if (link.role === 'CONSUMED' && link.itemId !== detail.emptySlabItemId) Item.update(link.itemId, { status: 'EM_ESTOQUE', consumedAt: null }, { now });
@@ -146,12 +150,7 @@ function undoOperation(operationId, { now = new Date() } = {}) {
             name: generated.name, catalogId: generated.catalogId, category: generated.category, acquisitionType: generated.acquisitionType,
             tradeUnlockAt: generated.tradeUnlockAt, acquiredAt: generated.acquiredAt,
           };
-          ItemOperation.deleteCreatedLink(operation.id, generated.id); // o vínculo é RESTRICT
-          ItemOperation.deleteUndoneForItem(generated.id);
-          externalLinkService.detachOnRemove('ITEM_PURCHASE', generated.id, { now });
-          externalLinkService.detachOnRemove('ITEM_SALE', generated.id, { now });
-          Item.remove(generated.id);
-          removedItemIds.push(generated.id);
+          removedItemIds.push(removeGeneratedUnit(operation, generated, { now }));
         }
         ItemOperation.updateDetail(operation.id, JSON.stringify({ ...detail, undoneGenerated: snapshot }));
         itemIds = itemIds.filter((id) => !removedItemIds.includes(id));

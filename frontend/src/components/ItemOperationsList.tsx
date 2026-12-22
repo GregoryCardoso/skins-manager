@@ -10,8 +10,7 @@ import { queryKeys } from '@/lib/queryKeys';
 import { useInvalidate } from '@/lib/useInvalidate';
 import { listItemOperations, undoOperation } from '@/services/api';
 import { localizedOrName } from '@/lib/itemName';
-import { isEmptySlabName } from '@/lib/slabSeal';
-import { isSouvenirTokensName } from '@/lib/souvenir';
+import { paymentUnitKind, paymentUnitLabelKey } from '@/lib/paymentUnits';
 import type { ItemOperation, ItemView } from '@/types/api';
 import styles from './ItemHistoryBox.module.css';
 import Banner from './ui/Banner';
@@ -25,20 +24,22 @@ interface Props {
   disabledReason?: string | null;
 }
 
-// Abertura de caixa, cápsula, pacote ou terminal (10.4, D363): o desfazer e os textos mudam.
-const isOpening = (operation: { kind: string }) => operation.kind === 'OPEN_CASE' || operation.kind === 'OPEN_TERMINAL';
-// Conversão em lembrança (15.2): textos próprios de desfazer.
-const isSouvenir = (operation: { kind: string }) => operation.kind === 'SOUVENIR_CONVERSION';
-// Selagem no Sticker Slab (15.3): textos próprios de desfazer.
-const isSeal = (operation: { kind: string }) => operation.kind === 'SEAL_SLAB';
-const undoTexts = (operation: { kind: string }) =>
-  isOpening(operation)
-    ? { done: 'operations.undoOpenDone', button: 'operations.undoOpen', title: 'operations.undoOpenTitle', message: 'operations.undoOpenMessage' }
-    : isSeal(operation)
-      ? { done: 'operations.undoSealDone', button: 'operations.undoSeal', title: 'operations.undoSealTitle', message: 'operations.undoSealMessage' }
-    : isSouvenir(operation)
-      ? { done: 'operations.undoSouvenirDone', button: 'operations.undoSouvenir', title: 'operations.undoSouvenirTitle', message: 'operations.undoSouvenirMessage' }
-      : { done: 'operations.undoDone', button: 'operations.undo', title: 'operations.undoTitle', message: 'operations.undoMessage' };
+// Textos próprios do desfazer por tipo de operação (abertura, 10.4; conversão em lembrança, 15.2; selagem no slab, 15.3).
+const UNDO_TEXTS: Record<string, { done: string; button: string; title: string; message: string }> = {
+  OPEN_CASE: { done: 'operations.undoOpenDone', button: 'operations.undoOpen', title: 'operations.undoOpenTitle', message: 'operations.undoOpenMessage' },
+  OPEN_TERMINAL: { done: 'operations.undoOpenDone', button: 'operations.undoOpen', title: 'operations.undoOpenTitle', message: 'operations.undoOpenMessage' },
+  SEAL_SLAB: { done: 'operations.undoSealDone', button: 'operations.undoSeal', title: 'operations.undoSealTitle', message: 'operations.undoSealMessage' },
+  SOUVENIR_CONVERSION: { done: 'operations.undoSouvenirDone', button: 'operations.undoSouvenir', title: 'operations.undoSouvenirTitle', message: 'operations.undoSouvenirMessage' },
+};
+// Nota "consumida em" por tipo da operação que consumiu a unidade (o resto usa `operations.consumedIn`).
+const CONSUMED_IN_KEYS: Record<string, string> = {
+  SEAL_SLAB: 'operations.consumedInSeal',
+  SOUVENIR_CONVERSION: 'operations.consumedInSouvenir',
+  OPEN_CASE: 'operations.consumedInOpen',
+  OPEN_TERMINAL: 'operations.consumedInOpen',
+};
+const DEFAULT_UNDO_TEXTS = { done: 'operations.undoDone', button: 'operations.undo', title: 'operations.undoTitle', message: 'operations.undoMessage' };
+const undoTexts = (operation: { kind: string }) => UNDO_TEXTS[operation.kind] ?? DEFAULT_UNDO_TEXTS;
 
 // Conversão em lembrança no histórico (15.2): valor pago na moeda da loja Steam (devolvido, depois do desfazer) e os stickers que saíram e entraram.
 function SouvenirDetail({ souvenir }: { souvenir: NonNullable<NonNullable<ItemOperation['detail']>['souvenir']> }) {
@@ -112,6 +113,12 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
       name: detach.component.name ?? '', share: formatCentsInput(detach.share.hangingShareBp, locale),
     });
   };
+  // Nome do outro item da operação: as unidades de pagamento (tokens, slab vazio) têm rótulo próprio, só se consumidas por essa operação.
+  const counterpartName = (operationKind: string, c: ItemOperation['counterparts'][number]) => {
+    if (!c.name) return t('common.none');
+    const payment = c.role === 'CONSUMED' ? paymentUnitKind(c.name, operationKind) : null;
+    return payment ? t(paymentUnitLabelKey(payment)) : localizedOrName(c.name, c.localizedName);
+  };
   const kindLabel = (operation: ItemOperation) => tLoose(`operations.kind.${operation.kind}`);
   const blocked = (operation: ItemOperation) => {
     if (operation.undoneAt || operation.undoable || !operation.undoBlockedReason) return null;
@@ -126,15 +133,9 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
       {notice && <Banner tone="success" announce={false}>{notice}</Banner>}
       {consumed && (
         <p className={styles.note}>
-          {consumed.lost
-            ? t('operations.consumedInLost', { date: formatDate(consumed.occurredAt, locale) })
-            : consumed.kind === 'SEAL_SLAB'
-              ? t('operations.consumedInSeal', { date: formatDate(consumed.occurredAt, locale), target: consumed.targetName ?? t('common.none') })
-            : consumed.kind === 'SOUVENIR_CONVERSION'
-              ? t('operations.consumedInSouvenir', { date: formatDate(consumed.occurredAt, locale), target: consumed.targetName ?? t('common.none') })
-              : consumed.kind === 'OPEN_CASE' || consumed.kind === 'OPEN_TERMINAL'
-              ? t('operations.consumedInOpen', { date: formatDate(consumed.occurredAt, locale), target: consumed.targetName ?? t('common.none') })
-              : t('operations.consumedIn', { date: formatDate(consumed.occurredAt, locale), target: consumed.targetName ?? t('common.none') })}
+          {tLoose(consumed.lost ? 'operations.consumedInLost' : CONSUMED_IN_KEYS[consumed.kind ?? ''] ?? 'operations.consumedIn', {
+            date: formatDate(consumed.occurredAt, locale), target: consumed.targetName ?? t('common.none'),
+          })}
         </p>
       )}
       {query.isPending && <Spinner size="sm" />}
@@ -145,7 +146,7 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
             <strong>{t('operations.line', { kind: kindLabel(operation), date: formatDate(operation.occurredAt, locale) })}</strong>
             {operation.counterparts.map((c) => (
               <span key={c.itemId} className={styles.sub}>
-                {' · '}{t('operations.counterpart', { role: tLoose(`operations.role.${c.role}`), name: c.name ? (isSouvenirTokensName(c.name) ? t('operations.souvenirTokens') : isEmptySlabName(c.name) ? t('operations.emptySlab') : localizedOrName(c.name, c.localizedName)) : t('common.none') })}
+                {' · '}{t('operations.counterpart', { role: tLoose(`operations.role.${c.role}`), name: counterpartName(operation.kind, c) })}
               </span>
             ))}
             {operation.lossUsdCents !== null && operation.lossUsdCents !== undefined && (

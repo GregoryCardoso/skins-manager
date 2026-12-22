@@ -693,6 +693,7 @@
     "catalogSearching": "Sucht ...",
     "changeItem": "Item ändern",
     "freeName": "Item nicht im Katalog",
+    "slabRenameWarning": "Diese Einheit ist ein Sticker Slab. Beginnt der Name nicht mehr mit \"Sticker Slab | \", erkennt die App sie nicht mehr als Slab und sie kann nicht mehr auf eine Waffe angewendet werden.",
     "backToCatalog": "Im Katalog suchen",
     "name": "Name",
     "category": "Kategorie",
@@ -2585,7 +2586,7 @@
     },
     "tradeLock": "Ende der Handelssperre",
     "note": "Notiz",
-    "summary": "Die Waffe wird zum Souvenir. Ihre Kosten ({cost}) steigen um den Preis der Tokens, das Guthaben des Steam-Shops sinkt um den gezahlten Betrag, der Umschlag beginnt am {date} neu und der reale Gewinn ändert sich nicht.",
+    "summary": "Die Waffe wird zum Souvenir. Ihre Kosten ({cost}) steigen um den Preis der Tokens, das Guthaben des Steam-Shops sinkt um den gezahlten Betrag, der Umschlag beginnt am {date} neu und der reale Gewinn ändert sich durch diese Operation nicht (bei einem Steam-Shop in einer anderen Währung als Dollar kann nur der Wechselkurs ihn verschieben).",
     "submit": "In Souvenir umwandeln",
     "success": "{name} wurde in Souvenir umgewandelt."
   },
@@ -2599,7 +2600,7 @@
     "earliestHint": "Frühestens zulässig: {date}",
     "tradeLock": "Ende der Handelssperre",
     "note": "Notiz",
-    "summary": "Der Sticker wird zum Sticker Slab. Seine Kosten ({cost}) steigen um den Preis des leeren Slabs, das Guthaben des Steam-Shops sinkt um den gezahlten Betrag und der reale Gewinn ändert sich nicht.",
+    "summary": "Der Sticker wird zum Sticker Slab. Seine Kosten ({cost}) steigen um den Preis des leeren Slabs, das Guthaben des Steam-Shops sinkt um den gezahlten Betrag und der reale Gewinn ändert sich durch diese Operation nicht (bei einem Steam-Shop in einer anderen Währung als Dollar kann nur der Wechselkurs ihn verschieben).",
     "submit": "In Sticker Slab versiegeln",
     "success": "{name} wurde in einen Sticker Slab versiegelt.",
     "hangHint": "Um ihn an eine Waffe zu hängen, nutze bei der Waffe „Aus dem Bestand anbringen“."

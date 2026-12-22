@@ -70,10 +70,9 @@ describe('pendurado aplicado do estoque, convertida e depois separado', () => {
 });
 
 describe('data da separação posterior à conversão', () => {
-  // ACHADO (pré-existente da 10.7, exposto pela conversão): detachService só confere a aquisição da arma (e a aplicação, no RETURN), não a
-  // operação mais recente. Separar com data ANTERIOR à conversão é aceito: o histórico mostra a separação antes da conversão que a precede
-  // pelo id. Esperado: 422 OPERATION_DATE_INVALID (BEFORE_LAST_OPERATION), como a conversão faz. Teste marcado como falha esperada.
-  test.failing('separar o pendurado com data anterior à conversão é recusado', async () => {
+  // Separar com data ANTERIOR à conversão (a operação mais recente da arma) é recusado: 422 OPERATION_DATE_INVALID (BEFORE_LAST_OPERATION),
+  // como a conversão faz (limite compartilhado `lowerBoundsWithLastOperation`).
+  test('separar o pendurado com data anterior à conversão é recusado', async () => {
     await setRate(5.5);
     const ak = await createItemViaApi(app, akBody());
     const charm = await charmUnit();
@@ -94,7 +93,7 @@ describe('sticker aplicado do estoque e raspado antes da conversão', () => {
     const scraped = await post(`/api/items/${ak.id}/components/${comp.id}/scrape-off`, { occurredAt: '2026-11-13T12:00:00.000Z' });
     expect(scraped.status).toBe(200);
     expect((await get(`/api/items/${ak.id}/souvenir-options`)).body.data).toMatchObject({ removedStickers: [], earliestDate: '2026-11-13T12:00:00.000Z' });
-    expectError(await convert(ak.id, { convertedAt: '2026-11-12T18:00:00.000Z' }), 422, 'OPERATION_DATE_INVALID', { params: { reason: 'BEFORE_LAST_OPERATION', acquiredAt: '2026-11-13T12:00:00.000Z' } });
+    expectError(await convert(ak.id, { convertedAt: '2026-11-12T18:00:00.000Z' }), 422, 'OPERATION_DATE_INVALID', { params: { reason: 'BEFORE_LAST_OPERATION', occurredAt: '2026-11-13T12:00:00.000Z' } });
     const done = await convert(ak.id, { convertedAt: '2026-11-13T12:00:00.000Z' }); // igual à última operação
     expect(done.status).toBe(201);
     expect(done.body.data.item.components).toEqual([]);

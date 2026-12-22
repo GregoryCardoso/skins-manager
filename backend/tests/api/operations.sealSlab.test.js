@@ -315,7 +315,7 @@ describe('seal: datas', () => {
     ItemOperation.createLink({ operationId: op.id, itemId: sticker.id, role: 'TARGET', costShareBp: null });
     expect((await get(`/api/items/${sticker.id}/slab-seal-options`)).body.data.earliestDate).toBe('2026-11-14T12:00:00.000Z');
     expectError(await seal(sticker.id, { sealedAt: '2026-11-12T12:00:00.000Z' }), 422, 'OPERATION_DATE_INVALID', {
-      field: 'sealedAt', params: { reason: 'BEFORE_LAST_OPERATION', acquiredAt: '2026-11-14T12:00:00.000Z' },
+      field: 'sealedAt', params: { reason: 'BEFORE_LAST_OPERATION', occurredAt: '2026-11-14T12:00:00.000Z' },
     });
     expect((await seal(sticker.id, { sealedAt: '2026-11-14T12:00:00.000Z' })).status).toBe(201);
   });

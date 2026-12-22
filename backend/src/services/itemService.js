@@ -19,6 +19,7 @@ const {
   CATEGORIES, CATALOG_CATEGORIES, isWeaponCategory, normalizeAttributes, assertFloatInCatalogRange,
 } = require('./itemAttributesService');
 const catalogService = require('./catalogService');
+const { normalizeSearchText } = require('./catalog/csgoApiAdapter');
 const { getTradeLockStatus } = require('./tradeLockService');
 const { computeSaleRelease } = require('./saleHoldService');
 const {
@@ -473,6 +474,18 @@ function openableOf(item, entry, stockKeys) {
   };
 }
 
+// Reconhecimento em lote do nome do slab (o mesmo de "Aplicar do estoque"): uma consulta por catalogById, só dos stickers dele.
+const slabBackCache = new WeakMap();
+function slabMatchFinder(catalogById) {
+  let byName = slabBackCache.get(catalogById);
+  if (!byName) {
+    const names = [...catalogById.values()].filter((c) => c.category === 'STICKER' && typeof c.name === 'string').map((c) => c.name);
+    byName = names.length ? catalogService.findExactMatches(names, 'STICKER') : new Map();
+    slabBackCache.set(catalogById, byName);
+  }
+  return ({ name }) => byName.get(normalizeSearchText(name)) ?? null;
+}
+
 function toItemView(
   item,
   {
@@ -507,7 +520,7 @@ function toItemView(
     souvenirConversion: souvenirConversionView(item),
     convertedToSouvenir: convertedToSouvenirOf(item, opCtx),
     // Selar no Sticker Slab (Revisão 39, D406): nulo fora de STICKER em estoque.
-    slabSeal: slabSealView(item, isNil(item.catalogId) ? null : catalogById.get(item.catalogId) ?? null),
+    slabSeal: slabSealView(item, isNil(item.catalogId) ? null : catalogById.get(item.catalogId) ?? null, { findExactMatch: slabMatchFinder(catalogById) }),
     openable: inStock ? openableOf(item, isNil(item.catalogId) ? null : catalogById.get(item.catalogId) ?? null, stockKeys) : null,
     canReceiveComponents: inStock && itemComponentService.allowedKindsFor(item.category).length > 0,
     // Origem da importação (D318): 'CSFLOAT' se o item tem vínculo de compra ou venda com a loja externa; senão null.

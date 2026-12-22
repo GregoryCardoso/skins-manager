@@ -1,9 +1,8 @@
 // Lógica pura da conversão em lembrança (Souvenir-O-Matic; 15.2, D398): montagem do corpo do POST e pequenos ajudantes de exibição.
 // Nenhuma regra de negócio: elegibilidade, datas, limites e custo são do backend; aqui só se lê o que a API devolve e se valida o formato.
-import { invalidMoneyKey, moneyErrorParams } from '@/lib/currencies';
 import { localInputToIso } from '@/lib/dateInput';
 import type { ComponentCatalogChoice } from '@/lib/itemComponents';
-import { isAmbiguousDecimal, parseDecimalInput, parseMoneyToCents } from '@/lib/numberInput';
+import { buildSteamPaymentPart, type SteamPaymentError } from '@/lib/steamPayment';
 import type { ConvertSouvenirBody, ItemView } from '@/types/api';
 
 // Nome fixo da unidade de tokens criada pelo backend (D393); a tela mostra o nome traduzido.
@@ -43,10 +42,7 @@ export interface SouvenirFormInput {
   locale: string;
 }
 
-export interface SouvenirFormError {
-  key: string;
-  params?: Record<string, string | number>;
-}
+export type SouvenirFormError = SteamPaymentError;
 
 export type SouvenirBuild =
   | { ok: true; body: ConvertSouvenirBody }
@@ -55,8 +51,8 @@ export type SouvenirBuild =
 export function buildConvertSouvenirBody(input: SouvenirFormInput): SouvenirBuild {
   const errors: Partial<Record<'paidPriceCents' | 'fxRateAtPurchase' | 'convertedAt' | 'tradeUnlockAt', SouvenirFormError>> = {};
   const { locale, steamCurrency } = input;
-  const cents = parseMoneyToCents(input.priceText, locale, steamCurrency);
-  if (cents === null) errors.paidPriceCents = { key: invalidMoneyKey(steamCurrency), params: moneyErrorParams(locale, steamCurrency) };
+  const payment = buildSteamPaymentPart({ priceText: input.priceText, fxText: input.fxText, fxVisible: input.fxVisible, steamCurrency, locale });
+  Object.assign(errors, payment.errors);
 
   const convertedAt = localInputToIso(input.convertedAtText);
   if (convertedAt === null) errors.convertedAt = { key: 'errors.INVALID_DATE' };
@@ -67,19 +63,10 @@ export function buildConvertSouvenirBody(input: SouvenirFormInput): SouvenirBuil
     if (tradeUnlockAt === null) errors.tradeUnlockAt = { key: 'errors.INVALID_DATE' };
   }
 
-  let fx: number | null = null;
-  if (input.fxVisible && input.fxText.trim() !== '') {
-    fx = parseDecimalInput(input.fxText, locale);
-    if (fx === null) {
-      errors.fxRateAtPurchase = isAmbiguousDecimal(input.fxText, locale)
-        ? { key: 'fx.ambiguousInput', params: moneyErrorParams(locale, undefined) }
-        : { key: 'itemForm.invalidNumber' };
-    }
-  }
-  if (Object.keys(errors).length > 0 || cents === null || convertedAt === null) return { ok: false, errors };
+  if (Object.keys(errors).length > 0 || payment.paidPriceCents === undefined || convertedAt === null) return { ok: false, errors };
 
-  const body: ConvertSouvenirBody = { convertedAt, paidPriceCents: cents };
-  if (fx !== null) body.fxRateAtPurchase = fx;
+  const body: ConvertSouvenirBody = { convertedAt, paidPriceCents: payment.paidPriceCents };
+  if (payment.fxRateAtPurchase !== undefined) body.fxRateAtPurchase = payment.fxRateAtPurchase;
   if (tradeUnlockAt !== null) body.tradeUnlockAt = tradeUnlockAt;
   const stickers = input.stickers.filter((s): s is ComponentCatalogChoice => s !== null).map((s) => ({ catalogId: s.id }));
   if (stickers.length > 0) body.stickers = stickers;

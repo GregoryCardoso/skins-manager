@@ -11,8 +11,8 @@ import {
   applyCatalogChoice, buildCreateBody, effectiveCategory, fieldVisibility, initialCreateState, setTradeUnlockAt, visibleItemFields,
   type CatalogChoice, type FormErrors, type ItemFormState,
 } from '@/lib/itemForm';
-import { invalidMoneyKey, moneyErrorParams } from '@/lib/currencies';
-import { formatDecimalInput, isAmbiguousDecimal, parseDecimalInput, parseMoneyToCents } from '@/lib/numberInput';
+import { buildSteamPaymentPart } from '@/lib/steamPayment';
+import { useSteamPaymentForm } from '@/lib/useSteamPaymentForm';
 import { queryKeys } from '@/lib/queryKeys';
 import { useInvalidate } from '@/lib/useInvalidate';
 import { ApiRequestError, getCatalogStatus, getOpenOptions, openContainer } from '@/services/api';
@@ -84,8 +84,6 @@ export default function OpenContainerModal({ item, stores, onClose, onDone, onGo
   const [chosenKey, setChosenKey] = useState<number | null>(null);
   const keyId = options && chosenKey !== null && options.keys.some((k) => k.itemId === chosenKey) ? chosenKey : options?.keys[0]?.itemId ?? null;
   const [decision, setDecision] = useState<OpenDecision | null>(null);
-  const [priceText, setPriceText] = useState('');
-  const [fxTyped, setFxTyped] = useState<string | null>(null);
   const [typedAt, setTypedAt] = useState<string | null>(null);
   const openedAtText = typedAt ?? nowLocalInput();
   const [state, setState] = useState<ItemFormState>(() => initialGeneratedState(stores, usdBrlRate, locale));
@@ -110,9 +108,7 @@ export default function OpenContainerModal({ item, stores, onClose, onDone, onGo
   const allowComponents = componentsAllowedFor(category, (catalogStatus.data?.countsBySource.PATCHES ?? 0) > 0);
 
   // Cotação padrão: a da moeda da loja Steam (calculada pelo backend, 11.4); nula se a Steam é em USD ou falta a cotação.
-  const fxDefault = options?.defaultFxRate ?? null;
-  const fxText = fxTyped ?? (fxDefault !== null ? formatDecimalInput(fxDefault, locale) : '');
-  const fxVisible = buying && steamStore !== null && steamStore.currency !== 'USD';
+  const payment = useSteamPaymentForm(steamStore, options?.defaultFxRate ?? null, { active: buying });
 
   const containerCost = item.cost.effectiveUsdCents;
   const keyCost = isCase && options ? options.keys.find((k) => k.itemId === keyId)?.effectiveCostUsdCents ?? 0 : 0;
@@ -179,14 +175,10 @@ export default function OpenContainerModal({ item, stores, onClose, onDone, onGo
     }
     if (isTerminal) body.decision = decision;
     if (buying) {
-      const cents = parseMoneyToCents(priceText, locale, steamStore?.currency);
-      if (cents === null) next.paidPriceCents = tLoose(invalidMoneyKey(steamStore?.currency), moneyErrorParams(locale, steamStore?.currency));
-      else body.paidPriceCents = cents;
-      if (fxVisible) {
-        const rate = parseDecimalInput(fxText, locale);
-        if (fxText.trim() !== '' && rate === null) next.fxRateAtPurchase = isAmbiguousDecimal(fxText, locale) ? tLoose('fx.ambiguousInput', moneyErrorParams(locale, undefined)) : t('itemForm.invalidNumber');
-        else if (rate !== null) body.fxRateAtPurchase = rate;
-      }
+      const part = buildSteamPaymentPart({ priceText: payment.priceText, fxText: payment.fxText, fxVisible: payment.fxVisible, steamCurrency: steamStore?.currency, locale });
+      for (const [field, error] of Object.entries(part.errors)) if (error) next[field] = tLoose(error.key, error.params);
+      if (part.paidPriceCents !== undefined) body.paidPriceCents = part.paidPriceCents;
+      if (part.fxRateAtPurchase !== undefined) body.fxRateAtPurchase = part.fxRateAtPurchase;
     }
     if (generates) {
       if (!state.catalog && !state.freeMode) next.catalogId = t('openForm.chooseItem');
@@ -355,24 +347,7 @@ export default function OpenContainerModal({ item, stores, onClose, onDone, onGo
               </Banner>
             )}
             {buying && steamStore && (
-              <SteamPaymentFields
-                steamStore={steamStore}
-                priceText={priceText}
-                priceError={errors.paidPriceCents}
-                onPriceChange={(text) => {
-                  setPriceText(text);
-                  clearError('paidPriceCents');
-                }}
-                fxVisible={fxVisible}
-                fxText={fxText}
-                fxError={errors.fxRateAtPurchase}
-                fxDefault={fxDefault}
-                onFxChange={(text) => {
-                  setFxTyped(text);
-                  clearError('fxRateAtPurchase');
-                }}
-                disabled={saving}
-              />
+              <SteamPaymentFields {...payment.fieldProps(errors, clearError, saving)} />
             )}
           </div>
         )}

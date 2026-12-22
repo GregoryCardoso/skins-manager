@@ -683,6 +683,7 @@
     "catalogSearching": "검색하는 중...",
     "changeItem": "아이템 변경",
     "freeName": "카탈로그에 없는 아이템",
+    "slabRenameWarning": "이 유닛은 Sticker Slab이에요. 이름이 \"Sticker Slab | \"로 시작하지 않으면 앱이 slab으로 인식하지 못해서 무기에 적용할 수 없어요.",
     "backToCatalog": "카탈로그에서 검색",
     "name": "이름",
     "category": "카테고리",
@@ -2492,7 +2493,7 @@
     },
     "tradeLock": "트레이드 제한 종료",
     "note": "메모",
-    "summary": "무기가 Souvenir가 돼요. 원가({cost})는 토큰 가격만큼 늘고, Steam 상점 잔액은 지불한 금액만큼 줄며, 회전은 {date}부터 다시 시작해요. 실제 이익은 바뀌지 않아요.",
+    "summary": "무기가 Souvenir가 돼요. 원가({cost})는 토큰 가격만큼 늘고, Steam 상점 잔액은 지불한 금액만큼 줄며, 회전은 {date}부터 다시 시작해요. 이 작업으로 실제 이익은 바뀌지 않아요(Steam 상점이 달러가 아닌 통화라면 환율만 영향을 줘요).",
     "submit": "Souvenir로 변환",
     "success": "{name}을(를) Souvenir로 변환했어요."
   },
@@ -2506,7 +2507,7 @@
     "earliestHint": "선택 가능한 가장 이른 날짜: {date}",
     "tradeLock": "트레이드 제한 종료",
     "note": "메모",
-    "summary": "스티커가 Sticker Slab이 돼요. 원가({cost})는 빈 slab 가격만큼 늘고, Steam 상점 잔액은 지불한 금액만큼 줄어요. 실제 이익은 바뀌지 않아요.",
+    "summary": "스티커가 Sticker Slab이 돼요. 원가({cost})는 빈 slab 가격만큼 늘고, Steam 상점 잔액은 지불한 금액만큼 줄어요. 이 작업으로 실제 이익은 바뀌지 않아요(Steam 상점이 달러가 아닌 통화라면 환율만 영향을 줘요).",
     "submit": "Sticker Slab에 봉인",
     "success": "{name}을(를) Sticker Slab에 봉인했어요.",
     "hangHint": "무기에 달려면 무기에서 \"재고에서 적용\"을 사용하세요."

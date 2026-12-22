@@ -17,7 +17,10 @@ function assertDate(date, { now, lowerBounds = [], soldAt = null, field = 'appli
     throw err;
   }
   for (const { reason, at } of lowerBounds) {
-    if (date.getTime() < Date.parse(at)) throw invalidDate('A data não pode ser anterior à aquisição das unidades.', reason, { acquiredAt: at }, errorField);
+    if (date.getTime() >= Date.parse(at)) continue;
+    // Operação ativa mais recente da unidade: o limite vem como `occurredAt`; os demais são datas de aquisição (`acquiredAt`).
+    if (reason === 'BEFORE_LAST_OPERATION') throw invalidDate('A data não pode ser anterior à última operação da unidade.', reason, { occurredAt: at }, errorField);
+    throw invalidDate('A data não pode ser anterior à aquisição das unidades.', reason, { acquiredAt: at }, errorField);
   }
   if (soldAt !== null && date.getTime() > Date.parse(soldAt)) {
     throw invalidDate('A data não pode ser posterior à venda da arma.', 'AFTER_SALE', { soldAt }, errorField);

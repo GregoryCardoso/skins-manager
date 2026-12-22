@@ -1,12 +1,13 @@
 // Lógica pura de "Selar no Sticker Slab" (15.3, D407): estado do menu, montagem do corpo do POST e ajudantes de exibição.
 // Nenhuma regra de negócio: elegibilidade, datas e custo são do backend; aqui só se lê o que a API devolve e se valida o formato.
-import { invalidMoneyKey, moneyErrorParams } from '@/lib/currencies';
 import { localInputToIso } from '@/lib/dateInput';
-import { isAmbiguousDecimal, parseDecimalInput, parseMoneyToCents } from '@/lib/numberInput';
+import { buildSteamPaymentPart, type SteamPaymentError } from '@/lib/steamPayment';
 import type { ItemView, SealSlabBody } from '@/types/api';
 
 // Nome fixo da unidade do slab vazio criada pelo backend (D402); a tela mostra o nome traduzido.
 export const EMPTY_SLAB_NAME = 'Sticker Slab';
+// Prefixo do nome do slab selado/separado ("Sticker Slab | X"): fora dele a unidade deixa de ser reconhecida pelo "Aplicar do estoque" (D405).
+export const SLAB_NAME_PREFIX = 'Sticker Slab | ';
 export const isEmptySlabName = (name: string | null | undefined): boolean => name === EMPTY_SLAB_NAME;
 
 // Ação "Selar no Sticker Slab" do menu: `visible` quando a view traz `slabSeal`; com `reason` fica desabilitada e a tela explica.
@@ -32,10 +33,7 @@ export interface SealSlabFormInput {
   locale: string;
 }
 
-export interface SealSlabFormError {
-  key: string;
-  params?: Record<string, string | number>;
-}
+export type SealSlabFormError = SteamPaymentError;
 
 type SealField = 'paidPriceCents' | 'fxRateAtPurchase' | 'sealedAt' | 'tradeUnlockAt';
 export type SealSlabBuild = { ok: true; body: SealSlabBody } | { ok: false; errors: Partial<Record<SealField, SealSlabFormError>> };
@@ -43,8 +41,8 @@ export type SealSlabBuild = { ok: true; body: SealSlabBody } | { ok: false; erro
 export function buildSealSlabBody(input: SealSlabFormInput): SealSlabBuild {
   const errors: Partial<Record<SealField, SealSlabFormError>> = {};
   const { locale, steamCurrency } = input;
-  const cents = parseMoneyToCents(input.priceText, locale, steamCurrency);
-  if (cents === null) errors.paidPriceCents = { key: invalidMoneyKey(steamCurrency), params: moneyErrorParams(locale, steamCurrency) };
+  const payment = buildSteamPaymentPart({ priceText: input.priceText, fxText: input.fxText, fxVisible: input.fxVisible, steamCurrency, locale });
+  Object.assign(errors, payment.errors);
 
   const sealedAt = localInputToIso(input.sealedAtText);
   if (sealedAt === null) errors.sealedAt = { key: 'errors.INVALID_DATE' };
@@ -55,28 +53,13 @@ export function buildSealSlabBody(input: SealSlabFormInput): SealSlabBuild {
     if (tradeUnlockAt === null) errors.tradeUnlockAt = { key: 'errors.INVALID_DATE' };
   }
 
-  let fx: number | null = null;
-  if (input.fxVisible && input.fxText.trim() !== '') {
-    fx = parseDecimalInput(input.fxText, locale);
-    if (fx === null) {
-      errors.fxRateAtPurchase = isAmbiguousDecimal(input.fxText, locale)
-        ? { key: 'fx.ambiguousInput', params: moneyErrorParams(locale, undefined) }
-        : { key: 'itemForm.invalidNumber' };
-    }
-  }
-  if (Object.keys(errors).length > 0 || cents === null || sealedAt === null) return { ok: false, errors };
+  if (Object.keys(errors).length > 0 || payment.paidPriceCents === undefined || sealedAt === null) return { ok: false, errors };
 
-  const body: SealSlabBody = { sealedAt, paidPriceCents: cents };
-  if (fx !== null) body.fxRateAtPurchase = fx;
+  const body: SealSlabBody = { sealedAt, paidPriceCents: payment.paidPriceCents };
+  if (payment.fxRateAtPurchase !== undefined) body.fxRateAtPurchase = payment.fxRateAtPurchase;
   if (tradeUnlockAt !== null) body.tradeUnlockAt = tradeUnlockAt;
   const note = input.note.trim();
   if (note !== '') body.note = note;
   return { ok: true, body };
 }
 
-// Campo do backend -> campo do formulário. Os erros de preço (teto, unidade mínima) vêm com o nome de campo da COMPRA
-// (`purchasePriceCents`, `fxRateAtPurchase`); no modal o valor pago é `paidPriceCents`.
-export function formFieldFor(field: string | null | undefined): string | null {
-  if (!field) return null;
-  return field === 'purchasePriceCents' ? 'paidPriceCents' : field;
-}

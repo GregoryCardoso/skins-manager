@@ -693,6 +693,7 @@
     "catalogSearching": "Recherche...",
     "changeItem": "Changer d'objet",
     "freeName": "Objet absent du catalogue",
+    "slabRenameWarning": "Cette unité est un Sticker Slab. Si le nom ne commence plus par \"Sticker Slab | \", l'app ne la reconnaît plus comme slab et elle ne pourra plus être appliquée à une arme.",
     "backToCatalog": "Chercher dans le catalogue",
     "name": "Nom",
     "category": "Catégorie",
@@ -2585,7 +2586,7 @@
     },
     "tradeLock": "Fin du blocage d'échange",
     "note": "Note",
-    "summary": "L'arme devient un Souvenir. Son coût ({cost}) augmente du prix des tokens, le solde de la boutique Steam baisse du montant payé, la rotation repart le {date} et le profit réel ne change pas.",
+    "summary": "L'arme devient un Souvenir. Son coût ({cost}) augmente du prix des tokens, le solde de la boutique Steam baisse du montant payé, la rotation repart le {date} et le profit réel ne change pas à cause de cette opération (avec une boutique Steam dans une autre devise que le dollar, seul le taux de change peut le faire bouger).",
     "submit": "Convertir en Souvenir",
     "success": "{name} a été convertie en Souvenir."
   },
@@ -2599,7 +2600,7 @@
     "earliestHint": "La plus ancienne acceptée : {date}",
     "tradeLock": "Fin du blocage d'échange",
     "note": "Note",
-    "summary": "Le sticker devient le Sticker Slab. Son coût ({cost}) augmente du prix du slab vide, le solde de la boutique Steam baisse du montant payé et le profit réel ne change pas.",
+    "summary": "Le sticker devient le Sticker Slab. Son coût ({cost}) augmente du prix du slab vide, le solde de la boutique Steam baisse du montant payé et le profit réel ne change pas à cause de cette opération (avec une boutique Steam dans une autre devise que le dollar, seul le taux de change peut le faire bouger).",
     "submit": "Sceller dans un Sticker Slab",
     "success": "{name} a été scellé dans un Sticker Slab.",
     "hangHint": "Pour l'accrocher à une arme, utilisez « Appliquer depuis le stock » sur l'arme."

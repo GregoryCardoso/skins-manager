@@ -500,7 +500,7 @@ export interface SouvenirOptions {
   steamStore: { id: number; name: string; currency: Currency } | null;
   // Cotação padrão da moeda da loja Steam (nula se a Steam é em USD ou falta a cotação).
   defaultFxRate: number | null;
-  weapon: { effectiveCostUsdCents: number; costEstimated: boolean; tradeUnlockAt: string | null; saleState: SaleState | null };
+  weapon: { effectiveCostUsdCents: number | null; costEstimated: boolean; tradeUnlockAt: string | null; saleState: SaleState | null };
   removedStickers: { id: number; name: string; catalogId: string | null; imageUrl: string | null; origin: ComponentOrigin | null }[];
   keptHanging: { kind: ComponentKind; name: string } | null;
   // Data mais antiga aceita para a conversão (aquisição da arma ou a operação mais recente dela).

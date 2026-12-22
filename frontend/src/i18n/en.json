@@ -693,6 +693,7 @@
     "catalogSearching": "Searching...",
     "changeItem": "Change item",
     "freeName": "Item not in the catalog",
+    "slabRenameWarning": "This is a Sticker Slab. If the name no longer starts with \"Sticker Slab | \", the app stops recognizing it as a slab and it can no longer be applied to a weapon.",
     "backToCatalog": "Search the catalog",
     "name": "Name",
     "category": "Category",
@@ -2585,7 +2586,7 @@
     },
     "tradeLock": "Trade lock end",
     "note": "Note",
-    "summary": "The weapon becomes a Souvenir. Its cost ({cost}) goes up by the price of the tokens, the Steam store balance drops by the amount paid, turnover restarts on {date} and real profit does not change.",
+    "summary": "The weapon becomes a Souvenir. Its cost ({cost}) goes up by the price of the tokens, the Steam store balance drops by the amount paid, turnover restarts on {date} and real profit does not change because of this operation (with a Steam store in a currency other than USD, only the exchange rate can move it).",
     "submit": "Convert to Souvenir",
     "success": "{name} was converted to a Souvenir."
   },
@@ -2599,7 +2600,7 @@
     "earliestHint": "Earliest accepted: {date}",
     "tradeLock": "Trade lock end",
     "note": "Note",
-    "summary": "The sticker becomes the Sticker Slab. Its cost ({cost}) goes up by the price of the empty slab, the Steam store balance drops by the amount paid and real profit does not change.",
+    "summary": "The sticker becomes the Sticker Slab. Its cost ({cost}) goes up by the price of the empty slab, the Steam store balance drops by the amount paid and real profit does not change because of this operation (with a Steam store in a currency other than USD, only the exchange rate can move it).",
     "submit": "Seal in Sticker Slab",
     "success": "{name} was sealed in a Sticker Slab.",
     "hangHint": "To hang it on a weapon, use \"Apply from stock\" on the weapon."

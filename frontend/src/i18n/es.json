@@ -693,6 +693,7 @@
     "catalogSearching": "Buscando...",
     "changeItem": "Cambiar ítem",
     "freeName": "Ítem que no está en el catálogo",
+    "slabRenameWarning": "Esta unidad es un Sticker Slab. Si el nombre deja de empezar por \"Sticker Slab | \", la app deja de reconocerla como slab y ya no se podrá aplicar a un arma.",
     "backToCatalog": "Buscar en el catálogo",
     "name": "Nombre",
     "category": "Categoría",
@@ -2585,7 +2586,7 @@
     },
     "tradeLock": "Fin del bloqueo de intercambio",
     "note": "Nota",
-    "summary": "El arma pasa a ser Souvenir. Su coste ({cost}) sube el precio de los tokens, el saldo de la tienda Steam baja el importe pagado, la rotación se reinicia el {date} y el beneficio real no cambia.",
+    "summary": "El arma pasa a ser Souvenir. Su coste ({cost}) sube el precio de los tokens, el saldo de la tienda Steam baja el importe pagado, la rotación se reinicia el {date} y el beneficio real no cambia por esta operación (con una tienda Steam en una moneda distinta del dólar, solo la cotización puede moverlo).",
     "submit": "Convertir en Souvenir",
     "success": "{name} se convirtió en Souvenir."
   },
@@ -2599,7 +2600,7 @@
     "earliestHint": "La más antigua aceptada: {date}",
     "tradeLock": "Fin del bloqueo de intercambio",
     "note": "Nota",
-    "summary": "El sticker pasa a ser el Sticker Slab. Su coste ({cost}) sube el precio del slab vacío, el saldo de la tienda Steam baja el importe pagado y el beneficio real no cambia.",
+    "summary": "El sticker pasa a ser el Sticker Slab. Su coste ({cost}) sube el precio del slab vacío, el saldo de la tienda Steam baja el importe pagado y el beneficio real no cambia por esta operación (con una tienda Steam en una moneda distinta del dólar, solo la cotización puede moverlo).",
     "submit": "Sellar en Sticker Slab",
     "success": "{name} se selló en un Sticker Slab.",
     "hangHint": "Para colgarlo en un arma, usa \"Aplicar desde el stock\" en el arma."

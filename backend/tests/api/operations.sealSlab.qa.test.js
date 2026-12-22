@@ -123,7 +123,7 @@ describe('pagamento do slab vazio: moedas e cotações', () => {
     await setSteam(jpy.id);
     const sticker = await createItemViaApi(app, stickerBody());
     expectError(await seal(sticker.id, { paidPriceCents: 300000, fxRateAtPurchase: undefined }), 400, 'FX_RATE_REQUIRED');
-    expectError(await seal(sticker.id, { paidPriceCents: 3050, fxRateAtPurchase: 150 }), 400, 'AMOUNT_PRECISION_INVALID', { field: 'purchasePriceCents' });
+    expectError(await seal(sticker.id, { paidPriceCents: 3050, fxRateAtPurchase: 150 }), 400, 'AMOUNT_PRECISION_INVALID', { field: 'paidPriceCents' });
     // Em JPY o valor é gravado em "centavos" múltiplos de 100: ¥3.000 = 300000.
     const res = await seal(sticker.id, { paidPriceCents: 300000, fxRateAtPurchase: 150 });
     expect(res.status).toBe(201);

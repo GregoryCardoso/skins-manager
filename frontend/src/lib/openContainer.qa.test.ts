@@ -95,7 +95,7 @@ describe('modal de abertura', () => {
 
   test('a caixa exige a chave escolhida; a cotação só aparece em loja Steam fora de USD', () => {
     expect(modal).toMatch(/\(!isCase \|\| keyId !== null\)/);
-    expect(modal).toMatch(/steamStore\.currency !== 'USD'/);
+    expect(read('lib', 'useSteamPaymentForm.ts')).toMatch(/steamStore\.currency !== 'USD'/);
   });
 
   test('o modal chama openContainer e invalida item.open; o seletor da loja Steam invalida settings.steamStore', () => {

@@ -713,6 +713,7 @@
     "catalogSearching": "Szukanie...",
     "changeItem": "Zmień przedmiot",
     "freeName": "Przedmiot spoza katalogu",
+    "slabRenameWarning": "Ta jednostka to Sticker Slab. Jeśli nazwa nie zaczyna się już od \"Sticker Slab | \", aplikacja przestanie rozpoznawać ją jako slab i nie będzie można jej zastosować na broni.",
     "backToCatalog": "Szukaj w katalogu",
     "name": "Nazwa",
     "category": "Kategoria",
@@ -2771,7 +2772,7 @@
     },
     "tradeLock": "Koniec blokady wymiany",
     "note": "Notatka",
-    "summary": "Broń zmieni się w Souvenir. Jej koszt ({cost}) wzrośnie o cenę tokenów, saldo sklepu Steam spadnie o zapłaconą kwotę, rotacja zacznie się od nowa {date}, a rzeczywisty zysk się nie zmieni.",
+    "summary": "Broń zmieni się w Souvenir. Jej koszt ({cost}) wzrośnie o cenę tokenów, saldo sklepu Steam spadnie o zapłaconą kwotę, rotacja zacznie się od nowa {date}, a rzeczywisty zysk nie zmieni się przez tę operację (przy sklepie Steam w walucie innej niż dolar może go przesunąć tylko kurs wymiany).",
     "submit": "Zamień w Souvenir",
     "success": "{name} została zamieniona w Souvenir."
   },
@@ -2785,7 +2786,7 @@
     "earliestHint": "Najwcześniejsza dozwolona: {date}",
     "tradeLock": "Koniec blokady wymiany",
     "note": "Notatka",
-    "summary": "Naklejka zmieni się w Sticker Slab. Jego koszt ({cost}) wzrośnie o cenę pustego slaba, saldo sklepu Steam spadnie o zapłaconą kwotę, a rzeczywisty zysk się nie zmieni.",
+    "summary": "Naklejka zmieni się w Sticker Slab. Jego koszt ({cost}) wzrośnie o cenę pustego slaba, saldo sklepu Steam spadnie o zapłaconą kwotę, a rzeczywisty zysk nie zmieni się przez tę operację (przy sklepie Steam w walucie innej niż dolar może go przesunąć tylko kurs wymiany).",
     "submit": "Zapieczętuj w Sticker Slab",
     "success": "{name} została zapieczętowana w Sticker Slab.",
     "hangHint": "Aby powiesić go na broni, użyj przy broni opcji „Zastosuj z magazynu”."

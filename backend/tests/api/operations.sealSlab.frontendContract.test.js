@@ -172,9 +172,9 @@ describe('contrato: tipos do frontend x respostas da API (selar no Sticker Slab)
     const sticker = await setupSticker();
     const got = async (body) => { const r = await post(`/api/items/${sticker.id}/seal-slab`, body); return [r.status, r.body.error.code, r.body.error.field ?? null]; };
     const ok = { paidPriceCents: 100, fxRateAtPurchase: 5 };
-    // O preço usa o nome de campo da COMPRA (`purchasePriceCents`), não o do corpo (`paidPriceCents`): o modal mapeia para o valor pago.
-    expect(await got({ fxRateAtPurchase: 5 })).toEqual([400, 'PURCHASE_PRICE_REQUIRED', 'purchasePriceCents']);
-    expect(await got({ ...ok, paidPriceCents: 99999999999 })).toEqual([400, 'INVALID_AMOUNT', 'purchasePriceCents']);
+    // O erro de preço sai com o nome de campo do corpo (`paidPriceCents`), remapeado pelo prepareSteamPayment.
+    expect(await got({ fxRateAtPurchase: 5 })).toEqual([400, 'PURCHASE_PRICE_REQUIRED', 'paidPriceCents']);
+    expect(await got({ ...ok, paidPriceCents: 99999999999 })).toEqual([400, 'INVALID_AMOUNT', 'paidPriceCents']);
     expect(await got({ paidPriceCents: 100 })).toEqual([400, 'FX_RATE_REQUIRED', 'fxRateAtPurchase']);
     expect(await got({ ...ok, sealedAt: '2999-01-01T00:00:00.000Z' })).toEqual([422, 'OPERATION_DATE_INVALID', 'sealedAt']);
     expect(await got({ ...ok, sealedAt: '2026-11-15T12:00:00.000Z', tradeUnlockAt: '2026-11-14T12:00:00.000Z' })).toEqual([422, 'OPERATION_DATE_INVALID', 'tradeUnlockAt']);
