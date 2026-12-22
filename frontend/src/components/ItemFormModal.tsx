@@ -41,7 +41,7 @@ export const ITEM_FORM_FIELDS = [
 interface Props {
   // Sem `item` = cadastro; com `item` = edição.
   item?: ItemView;
-  // Cadastro de uma chave pelo atalho da caixa sem chave (10.4): nome livre em OUTRO já preenchido.
+  // Cadastro de uma chave pelo atalho da caixa sem chave (10.4): nome livre em OUTRO já preenchido (e a loja Steam do app, 16.4).
   preset?: { name: string };
   stores: Store[];
   onClose: () => void;
@@ -73,7 +73,11 @@ export default function ItemFormModal({ item, preset, stores, onClose, onSaved, 
   const [state, setState] = useState<ItemFormState>(() => {
     if (item) return stateFromItem(item, locale);
     const base = initialCreateState(ctx);
-    return preset ? { ...base, freeMode: true, category: 'OUTRO', name: preset.name } : base;
+    if (!preset) return base;
+    // Atalho "Cadastrar chave" (16.4, E16-Q16): o nome da chave e, se o usuário já escolheu a loja Steam, ela como loja da compra.
+    const named: ItemFormState = { ...base, freeMode: true, category: 'OUTRO', name: preset.name };
+    const steam = stores.find((candidate) => candidate.isSteamStore === true);
+    return steam ? applyPurchaseStore(named, steam.id, ctx) : named;
   });
   // Componentes aplicados (10.1): só SKIN (e agente com patches); ficam fora do ItemFormState e entram no corpo no envio.
   const [components, setComponents] = useState<ComponentsState>(() => (item ? componentsStateFromItem(item, locale) : emptyComponentsState()));

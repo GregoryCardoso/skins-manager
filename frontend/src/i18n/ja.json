@@ -39,7 +39,9 @@
       "other": "要確認{count}件"
     },
     "countMax": "{count}+",
-    "stats": "統計"
+    "stats": "統計",
+    "tradeUps": "トレードアップ契約",
+    "openings": "ケースの開封"
   },
   "layout": {
     "skipToContent": "コンテンツへスキップ",
@@ -374,7 +376,8 @@
     "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "アイテムを編集してバリアント（ノーマル、StatTrak、Souvenir）を設定してから、トレードアップ契約に使ってください。",
     "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Souvenirスキンはコバート5個の契約に使えません。",
     "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "同じユニットを契約に2回使うことはできません。",
-    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "このスキンは{date}までtrade lock中です。trade lock中のスキンは契約に使えません。"
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "このスキンは{date}までtrade lock中です。trade lock中のスキンは契約に使えません。",
+    "OPERATION_DATE_INVALID_BEFORE_INPUT_ACQUIRED": "日付は、契約に使うスキンのいずれかを入手した日（{date}）より前にできません。"
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "このストアには販売手数料が設定されていません。",
@@ -913,7 +916,8 @@
       "CAPSULE": "{container}から開封",
       "PACKAGE": "{container}から開封",
       "TERMINAL": "ターミナル{container}で購入",
-      "SEAL_SLAB": "{container}から封入"
+      "SEAL_SLAB": "{container}から封入",
+      "TRADE_UP": "{date} のトレードアップ契約から"
     },
     "convertedToSouvenir": "{date}にSouvenirに変換",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -933,7 +937,15 @@
     "undoSeal": "封入を取り消す",
     "undoSealTitle": "Sticker Slabへの封入を取り消しますか？",
     "undoSealMessage": "Sticker Slabと空のslabの支払いは削除され、ステッカーは元の状態で在庫に戻り、Steamストアの残高に金額が戻ります。入力ミスを直すときだけ使ってください。",
-    "undoSealDone": "封入を取り消しました。ステッカーは在庫に戻りました。"
+    "undoSealDone": "封入を取り消しました。ステッカーは在庫に戻りました。",
+    "consumedInTradeUp": "{date} に消費: トレードアップ契約に使われ、{target} になりました",
+    "tradeUp": {
+      "inputs": "契約のスキン {count} 個",
+      "result": "結果: {name}",
+      "chance": "確率 {value}",
+      "unexpected": "シミュレーション結果の外",
+      "floatCompare": "float: 予測 {predicted}、実際 {real}（{difference}）"
+    }
   },
   "sellForm": {
     "title": "アイテムを販売",
@@ -2380,7 +2392,9 @@
     "submitDecline": "損失を記録",
     "chooseItem": "カタログから、取得したアイテムを選んでください。",
     "success": "{name}を開けました。{generated}を在庫に追加しました。",
-    "successLost": "{name}は購入されませんでした：原価は損失になりました。"
+    "successLost": "{name}は購入されませんでした：原価は損失になりました。",
+    "contentsShortcut": "出る可能性のあるものから選ぶ",
+    "outsideContents": "このアイテムは、このコンテナから出る可能性のあるアイテムの一覧にありません。そのまま保持できます。カタログが古い可能性があります。"
   },
   "prices": {
     "status": {
@@ -2528,5 +2542,241 @@
     "submit": "Sticker Slabに封入",
     "success": "{name}をSticker Slabに封入しました。",
     "hangHint": "武器に付けるには、武器の「在庫から適用」を使ってください。"
+  },
+  "tradeUps": {
+    "title": "トレードアップ契約",
+    "subtitle": "在庫からスキンを選び、起こりうる結果と確率を確認して、実際に出たものを記録します。",
+    "loadError": "トレードアップ契約を読み込めませんでした（{reason}）。もう一度お試しください。",
+    "picker": {
+      "title": "在庫のスキン",
+      "hint": "契約に入れられるのは在庫のスキンだけです。trade lock 中のスキンは使えません。",
+      "search": "名前で検索",
+      "rarity": "レアリティ",
+      "allRarities": "すべてのレアリティ",
+      "variant": "バリアント",
+      "allVariants": "すべてのバリアント",
+      "eligibleOnly": "契約に入れられるスキンだけ表示",
+      "emptyTitle": "在庫にスキンがありません",
+      "empty": "契約に使うには、インベントリにスキンを登録してください。",
+      "noMatchTitle": "該当するスキンがありません",
+      "noMatch": "フィルターを変更またはクリアしてください。",
+      "clearFilters": "フィルターをクリア",
+      "listLabel": "在庫のスキン",
+      "add": "追加",
+      "remove": "外す",
+      "addNamed": "{name} を契約に追加",
+      "removeNamed": "{name} を契約から外す",
+      "tradeLockUntil": "{date} まで trade lock",
+      "holding": "Holding",
+      "groupMore": "{name}（ほか {count} 件）",
+      "truncated": "{total} 個中 {shown} 個を表示しています。フィルターで絞り込んでください。",
+      "catalogMissing": "カタログにコレクションのデータがまだないため、使えるスキンがありません。設定でカタログを更新してください。"
+    },
+    "hanging": {
+      "charm": "チャーム: {name}",
+      "slab": "{name}"
+    },
+    "slots": {
+      "counter": "{total} 中 {count}",
+      "partial": "部分プレビュー",
+      "complete": "完了",
+      "label": "契約の枠",
+      "removeNamed": "{name} を外す",
+      "empty": "空き枠"
+    },
+    "contract": {
+      "title": "契約",
+      "clear": "クリア",
+      "register": "結果を記録"
+    },
+    "simulation": {
+      "pickFirst": "リストからスキンを選ぶと、起こりうる結果が表示されます。",
+      "loading": "シミュレーション中...",
+      "loadError": "契約をシミュレーションできませんでした（{reason}）。",
+      "blockedTitle": "この契約は行えません",
+      "itemError": "{name}: {reason}",
+      "partial": "{total} 個中 {count} 個を選択: 部分プレビュー。確率は選択済みのスキンだけで計算され、追加するたびに変わります。",
+      "kindStandard": "10 個のスキンの契約: {from} → {to}",
+      "kindGold": "5 個のスキン（{from}）の契約: 結果はナイフまたはグローブ",
+      "totalCost": "スキンの合計原価: {value}",
+      "groupsTitle": "コレクション",
+      "cratesTitle": "ケース",
+      "groupLine": "{name} · 契約内 {inputs} 個",
+      "outcomesTitle": "起こりうる結果",
+      "predicted": "予測 float {float}（{exterior}）",
+      "predictedUnavailable": "予測 float は利用できません",
+      "chanceLabel": "確率 {value}"
+    },
+    "warnings": {
+      "AMBIGUOUS_GROUP": "一部のスキンは複数のコレクションに属しています。確率の取り分はすべてのコレクションの結果に分けられるため、ゲームと少し異なる場合があります。",
+      "FLOAT_UNAVAILABLE": "一部のスキンに float がない（またはカタログに float の範囲がない）ため、予測 float を出せません。該当スキンを編集して float を入力してください。",
+      "HANGING_COMPONENT_LOST": {
+        "title": "チャームと Sticker Slab は失われます",
+        "message": "ゲームはこれらの武器を受け付け、付いているチャームや Sticker Slab は何の警告もなく永久に失われます。契約の前にゲーム内で外し、ここで「分離」を使って、アプリ内で独立したアイテムとして残してください。",
+        "entry": "{weapon}（{kind}）",
+        "detach": "分離"
+      }
+    },
+    "register": {
+      "title": "契約の結果を記録",
+      "intro": "契約で何が出たかを入力してください。選んだスキンは在庫から外れ、新しいスキンはそれらの原価の合計で入ります。残高と実利益は変わりません。",
+      "result": "出たスキン",
+      "resultHint": "起こりうる結果から選ぶか、カタログから別のスキンを探してください。",
+      "otherSkin": "カタログの別のスキン",
+      "searchCatalog": "カタログを検索",
+      "phase": "フェーズ",
+      "variantN": "バリアント {n}",
+      "chooseResult": "出たスキンを選んでください。",
+      "predictedLine": "予測 float {float}",
+      "float": "実際の float",
+      "floatRequired": "出たスキンの float を入力してください。",
+      "floatRange": "float は {min} から {max} の間にしてください。",
+      "predictedHint": "予測: {float}",
+      "difference": "予測 {predicted}、実際 − 予測: {difference}",
+      "paintSeed": "Paint seed",
+      "seedRange": "Paint seed は 0 から 1000 の整数にしてください。",
+      "inspectLink": "検査リンク",
+      "note": "メモ",
+      "noteTooLong": "メモは最大 {max} 文字です。",
+      "contractAt": "契約日",
+      "tradable": "新しいスキンには trade lock がありません。すぐに取引や販売ができます。",
+      "summary": "{count} 個のスキンが在庫から外れ、新しいスキンは原価 {cost}（それらの合計）で入ります。残高と実利益は変わりません。",
+      "outsideWarning": "このスキンはシミュレーション結果にありません。確認が求められます。",
+      "unexpectedTitle": "シミュレーション外のスキン",
+      "unexpectedMessage": "このスキンはこの契約で起こりうる結果にありません。カタログが古い可能性があります。本当にこのスキンが出たことを確認してください。",
+      "unexpectedConfirm": "はい、記録する",
+      "submit": "契約を記録",
+      "success": "契約を記録しました。{name} が出ました。"
+    },
+    "undo": "契約を取り消す",
+    "undoTitle": "トレードアップ契約を取り消しますか？",
+    "undoMessage": "出たスキンは削除され、使ったスキンは元の状態で在庫に戻ります。記録の誤りを直すときにだけ使ってください。",
+    "undoConfirm": "契約を取り消す",
+    "undoDone": "契約を取り消しました。スキンは在庫に戻りました。",
+    "list": {
+      "title": "記録した契約",
+      "hint": "記録した契約を新しい順に表示します。",
+      "label": "記録した契約",
+      "showUndone": "取り消した契約も表示",
+      "loadError": "契約を読み込めませんでした（{reason}）。",
+      "emptyTitle": "契約はまだありません",
+      "empty": "記録した契約がここに表示されます。",
+      "kindStandard": "{count} 個のスキンの契約",
+      "kindGold": "ナイフまたはグローブ用の {count} 個のスキンの契約",
+      "undone": "{date} に取り消し",
+      "unexpected": "シミュレーション外",
+      "gotLabel": "結果:",
+      "floatReal": "float {float}",
+      "floatPredicted": "予測 {float}",
+      "chance": "確率 {value}",
+      "cost": "原価 {value}",
+      "inputs": "使用したスキン（{count}）"
+    },
+    "rarity": {
+      "consumer": "コンシューマー級",
+      "industrial": "インダストリアル級",
+      "milSpec": "ミルスペック級",
+      "restricted": "リストリクテッド",
+      "classified": "クラシファイド",
+      "covert": "コバート",
+      "contraband": "コントラバンド",
+      "extraordinary": "エクストラオーディナリー"
+    }
+  },
+  "openings": {
+    "title": "ケースの開封",
+    "subtitle": "在庫のケース、ターミナル、カプセル、パッケージ: 出る可能性のあるものを確認し、開封して、開けた内容を見直せます。",
+    "loadError": "開封記録を読み込めませんでした（{reason}）。",
+    "summary": {
+      "label": "開封のまとめ",
+      "count": "開封回数",
+      "spent": "支出の合計",
+      "spentHelp": "開封したケース、キー、ターミナルの原価に、ターミナルのアイテムに支払った価格を加えたものです。取り消した開封は含みません。",
+      "obtained": "入手したアイテム",
+      "losses": "損失",
+      "lossesHelp": "アイテムを購入しなかったターミナルの原価です。実利益にはすでに含まれています。",
+      "lossesNote": "購入しなかったターミナル: {count}",
+      "market": "入手したものの市場価値",
+      "marketHelp": "入手して在庫に残っているアイテムの保存済みの市場価値です。参考情報のみで、実利益は変わらず、ここで価格を取得することはありません。",
+      "noMarketValue": "保存済みの価格なし",
+      "marketMissing": "保存済みの価格なし: {count}"
+    },
+    "containers": {
+      "title": "在庫",
+      "hint": "お持ちのケース、ターミナル、カプセル、パッケージ（trade lock や holding 中のものを含む）。",
+      "search": "名前で検索",
+      "type": "種類",
+      "emptyTitle": "開封できるものはありません",
+      "empty": "在庫のケース、ターミナル、カプセル、パッケージがここに表示されます。",
+      "noMatchTitle": "該当するものがありません",
+      "noMatch": "フィルターを変更またはクリアしてください。",
+      "clearFilters": "フィルターをクリア",
+      "listLabel": "在庫のコンテナ",
+      "quantity": "在庫: {count}",
+      "cost": "原価 {value}",
+      "costOldest": "最も古い1個の原価は {value}",
+      "keysInStock": "在庫のキー: {count}",
+      "noKey": "在庫にキーがありません",
+      "needsKey": "{keyName}が必要",
+      "tradeLockUntil": "{date} まで trade lock",
+      "tradeLockCount": "trade lock 中: {count}",
+      "holding": "Holding",
+      "holdingCount": "holding 中: {count}",
+      "showContents": "出る可能性のあるもの",
+      "showContentsNamed": "{name}から出る可能性のあるものを表示",
+      "open": "開ける",
+      "openNamed": "{name}を開ける"
+    },
+    "filter": {
+      "ALL": "すべて",
+      "CASE": "ケース",
+      "CAPSULE": "カプセル",
+      "PACKAGE": "パッケージ",
+      "TERMINAL": "ターミナル"
+    },
+    "kind": {
+      "CASE": "ケース",
+      "CAPSULE": "カプセル",
+      "PACKAGE": "パッケージ",
+      "TERMINAL": "ターミナル"
+    },
+    "contents": {
+      "title": "出る可能性のあるもの",
+      "hint": "カタログに基づきます。アイテムの並び順は確率とは関係ありません。",
+      "pick": "一覧からケース、パッケージ、ターミナルを選ぶと、出る可能性のあるものを確認できます。",
+      "loadError": "内容を読み込めませんでした（{reason}）。",
+      "forName": "{name}の内容",
+      "unavailable": {
+        "NO_CONTENTS": "このアイテムから何が出るかはカタログに載っていません。",
+        "CATALOG_WITHOUT_COLLECTIONS": "カタログにコレクションのデータがまだありません。設定でカタログを更新すると、出る可能性のあるものを確認できます。"
+      },
+      "oddsNote": "Valve が公表しているレア度ごとの確率です。個々のアイテムの確率は公表されていません。",
+      "oddsValue": "確率 {value}",
+      "rareSpecial": "レア特別アイテム ★",
+      "otherRarity": "その他のレア度",
+      "noItemsOfRarity": "このコンテナには、このレア度のアイテムがカタログにありません。",
+      "showItems": "アイテムを表示（{count}）"
+    },
+    "history": {
+      "title": "登録済みの開封",
+      "hint": "開封した内容を新しい順に表示します。",
+      "showUndone": "取り消した開封も表示",
+      "loadError": "開封記録を読み込めませんでした（{reason}）。",
+      "emptyTitle": "開封はまだありません",
+      "empty": "開封した内容がここに表示されます。",
+      "label": "登録済みの開封",
+      "undone": "{date} に取り消し",
+      "notBought": "アイテム未購入: 損失 {value}",
+      "notBoughtUndone": "アイテム未購入",
+      "got": "結果:",
+      "float": "float {float}",
+      "cost": "原価 {value}",
+      "paid": "支払額 {value}"
+    },
+    "undo": "取り消す",
+    "undoTitle": "この開封を取り消しますか？",
+    "undoMessage": "入手したアイテムは在庫から外れ、開封したアイテムは元の状態で在庫に戻ります。ターミナルに支払った価格は Steam ストアの残高に戻ります。",
+    "undoConfirm": "開封を取り消す",
+    "undoDone": "開封を取り消しました。"
   }
 }

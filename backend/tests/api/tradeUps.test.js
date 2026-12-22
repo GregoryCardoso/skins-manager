@@ -437,7 +437,7 @@ describe('registro: regras de composição e estado das entradas', () => {
     expectError(await dated('2026-11-25T12:00:00.000Z'), 422, 'OPERATION_DATE_INVALID', { field: 'contractAt', params: { reason: 'FUTURE' } });
     const early = await dated('2026-11-09T12:00:00.000Z');
     expectError(early, 422, 'OPERATION_DATE_INVALID', { field: 'contractAt' });
-    expect(early.body.error.params).toMatchObject({ reason: 'BEFORE_SOURCE_ACQUIRED', acquiredAt: '2026-11-10T12:00:00.000Z' });
+    expect(early.body.error.params).toMatchObject({ reason: 'BEFORE_INPUT_ACQUIRED', acquiredAt: '2026-11-10T12:00:00.000Z' });
     expectError(await dated('hoje'), 400, 'INVALID_DATE');
     const sticker = await createItemViaApi(app, purchaseBody({ catalogId: CAT.STICKER_TITAN, purchasePriceCents: 50 }));
     await post(`/api/items/${ten[3].id}/apply-component`, { sourceItemId: sticker.id, appliedAt: '2026-11-15T12:00:00.000Z' });

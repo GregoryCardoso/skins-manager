@@ -41,7 +41,9 @@
       "other": "{count} incelenecek"
     },
     "countMax": "{count}+",
-    "stats": "İstatistikler"
+    "stats": "İstatistikler",
+    "tradeUps": "Takas sözleşmeleri",
+    "openings": "Kasa açılışları"
   },
   "layout": {
     "skipToContent": "İçeriğe geç",
@@ -377,7 +379,8 @@
     "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Eşyayı düzenleyin ve takas sözleşmesinde kullanmadan önce varyantını (Normal, StatTrak veya Souvenir) belirtin.",
     "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Souvenir kaplamalar 5 Gizli kaplamalı sözleşmeye giremez.",
     "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "Aynı birim sözleşmede iki kez kullanılamaz.",
-    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Bu kaplama {date} tarihine kadar trade lock'ta. Trade lock'taki kaplama sözleşmeye giremez."
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Bu kaplama {date} tarihine kadar trade lock'ta. Trade lock'taki kaplama sözleşmeye giremez.",
+    "OPERATION_DATE_INVALID_BEFORE_INPUT_ACQUIRED": "Tarih, sözleşmedeki kaplamalardan birini edindiğiniz tarihten ({date}) önce olamaz."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Mağazada satış ücreti tanımlı değil.",
@@ -923,7 +926,8 @@
       "CAPSULE": "açılan: {container}",
       "PACKAGE": "açılan: {container}",
       "TERMINAL": "terminalden satın alındı: {container}",
-      "SEAL_SLAB": "mühürlenen: {container}"
+      "SEAL_SLAB": "mühürlenen: {container}",
+      "TRADE_UP": "{date} tarihli takas sözleşmesinden"
     },
     "convertedToSouvenir": "{date} tarihinde Souvenir'e dönüştürüldü",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -943,7 +947,15 @@
     "undoSeal": "Mühürlemeyi geri al",
     "undoSealTitle": "Sticker Slab'e mühürleme geri alınsın mı?",
     "undoSealMessage": "Sticker Slab ve boş slab ödemesi silinir, sticker envantere olduğu gibi geri döner ve Steam mağazası bakiyesi tutarı geri alır. Bunu yalnızca yanlış bir kaydı düzeltmek için kullanın.",
-    "undoSealDone": "Mühürleme geri alındı. Sticker envantere döndü."
+    "undoSealDone": "Mühürleme geri alındı. Sticker envantere döndü.",
+    "consumedInTradeUp": "{date} tarihinde tüketildi: {target} veren bir takas sözleşmesinde kullanıldı",
+    "tradeUp": {
+      "inputs": "Sözleşmede {count} kaplama",
+      "result": "çıkan: {name}",
+      "chance": "şans {value}",
+      "unexpected": "simüle edilen sonuçlar arasında yok",
+      "floatCompare": "float: tahmin {predicted}, gerçek {real} ({difference})"
+    }
   },
   "sellForm": {
     "title": "Eşyayı sat",
@@ -2465,7 +2477,9 @@
     "submitDecline": "Kaybı kaydet",
     "chooseItem": "Elde edilen eşyayı katalogdan seçin.",
     "success": "{name} açıldı. {generated} stoğa eklendi.",
-    "successLost": "{name} satın alınmadı: maliyet kayba dönüştü."
+    "successLost": "{name} satın alınmadı: maliyet kayba dönüştü.",
+    "contentsShortcut": "Çıkabilecekler arasından seç",
+    "outsideContents": "Bu eşya, bu kapsayıcıdan çıkabilecekler listesinde yok. Yine de tutabilirsiniz: katalog güncel olmayabilir."
   },
   "prices": {
     "status": {
@@ -2621,5 +2635,241 @@
     "submit": "Sticker Slab'e mühürle",
     "success": "{name} bir Sticker Slab'e mühürlendi.",
     "hangHint": "Bir silaha takmak için silahta \"Stoktan uygula\" seçeneğini kullanın."
+  },
+  "tradeUps": {
+    "title": "Takas sözleşmeleri",
+    "subtitle": "Stokunuzdan kaplamalar seçin, olası sonuçları ve şanslarını görün, sonra çıkanı kaydedin.",
+    "loadError": "Takas sözleşmeleri yüklenemedi ({reason}). Tekrar deneyin.",
+    "picker": {
+      "title": "Stoktaki kaplamalar",
+      "hint": "Sözleşmeye yalnızca stoktaki kaplamalar girebilir. Trade lock altındaki kaplama kullanılamaz.",
+      "search": "Ada göre ara",
+      "rarity": "Nadirlik",
+      "allRarities": "Tüm nadirlikler",
+      "variant": "Varyant",
+      "allVariants": "Tüm varyantlar",
+      "eligibleOnly": "Yalnızca sözleşmeye girebilen kaplamaları göster",
+      "emptyTitle": "Stokta kaplama yok",
+      "empty": "Sözleşmede kullanmak için envantere kaplama ekleyin.",
+      "noMatchTitle": "Eşleşen kaplama yok",
+      "noMatch": "Filtreleri değiştirin veya temizleyin.",
+      "clearFilters": "Filtreleri temizle",
+      "listLabel": "Stoktaki kaplamalar",
+      "add": "Ekle",
+      "remove": "Çıkar",
+      "addNamed": "{name} kaplamasını sözleşmeye ekle",
+      "removeNamed": "{name} kaplamasını sözleşmeden çıkar",
+      "tradeLockUntil": "{date} tarihine kadar trade lock",
+      "holding": "Holding",
+      "groupMore": "{name} (+{count})",
+      "truncated": "{total} kaplamadan {shown} tanesi gösteriliyor. Listeyi daraltmak için filtreleri kullanın.",
+      "catalogMissing": "Katalogda henüz koleksiyon verisi yok, bu yüzden hiçbir kaplama kullanılamaz. Kataloğu Ayarlar’dan güncelleyin."
+    },
+    "hanging": {
+      "charm": "Anahtarlık: {name}",
+      "slab": "{name}"
+    },
+    "slots": {
+      "counter": "{total} içinden {count}",
+      "partial": "Kısmi önizleme",
+      "complete": "Tamam",
+      "label": "Sözleşme yuvaları",
+      "removeNamed": "{name} kaplamasını çıkar",
+      "empty": "Boş yuva"
+    },
+    "contract": {
+      "title": "Sözleşme",
+      "clear": "Temizle",
+      "register": "Sonucu kaydet"
+    },
+    "simulation": {
+      "pickFirst": "Olası sonuçları görmek için listeden kaplamalar seçin.",
+      "loading": "Simüle ediliyor...",
+      "loadError": "Sözleşme simüle edilemedi ({reason}).",
+      "blockedTitle": "Bu sözleşme yapılamaz",
+      "itemError": "{name}: {reason}",
+      "partial": "{total} içinden {count} seçildi: kısmi önizleme. Şanslar yalnızca seçilmiş kaplamalara göre hesaplanır ve siz ekledikçe değişir.",
+      "kindStandard": "10 kaplamalı sözleşme: {from} → {to}",
+      "kindGold": "5 kaplamalı sözleşme ({from}): sonuç bir bıçak veya eldiven olur",
+      "totalCost": "Kaplamaların toplam maliyeti: {value}",
+      "groupsTitle": "Koleksiyonlar",
+      "cratesTitle": "Kasalar",
+      "groupLine": "{name} · sözleşmede {inputs}",
+      "outcomesTitle": "Olası sonuçlar",
+      "predicted": "Tahmini float {float} ({exterior})",
+      "predictedUnavailable": "Tahmini float yok",
+      "chanceLabel": "Şans {value}"
+    },
+    "warnings": {
+      "AMBIGUOUS_GROUP": "Bazı kaplamalar birden fazla koleksiyona aittir. Şans paylarını hepsinin sonuçları arasında bölünür, bu yüzden şanslar oyundan biraz farklı olabilir.",
+      "FLOAT_UNAVAILABLE": "Bazı kaplamaların float değeri yok (veya katalogda float aralıkları yok), bu yüzden tahmini float hesaplanamıyor. Bu kaplamaları düzenleyip float girin.",
+      "HANGING_COMPONENT_LOST": {
+        "title": "Anahtarlıklar ve Sticker Slab’ler kaybolacak",
+        "message": "Oyun bu silahları kabul eder ve üzerlerindeki anahtarlık veya Sticker Slab hiçbir uyarı olmadan sonsuza dek kaybolur. Sözleşmeden önce oyunda çıkarın ve uygulamada ayrı bir eşya olarak saklamak için burada Ayır’ı kullanın.",
+        "entry": "{weapon} ({kind})",
+        "detach": "Ayır"
+      }
+    },
+    "register": {
+      "title": "Sözleşme sonucunu kaydet",
+      "intro": "Sözleşmeden ne çıktığını belirtin. Seçtiğiniz kaplamalar stoktan çıkar, yeni kaplama onların toplam maliyetiyle girer. Bakiyeler ve gerçek kâr değişmez.",
+      "result": "Çıkan kaplama",
+      "resultHint": "Olası sonuçlardan seçin veya katalogdan başka bir kaplama bulun.",
+      "otherSkin": "Katalogdan başka bir kaplama",
+      "searchCatalog": "Katalogda ara",
+      "phase": "Faz",
+      "variantN": "Varyant {n}",
+      "chooseResult": "Çıkan kaplamayı seçin.",
+      "predictedLine": "Tahmini float {float}",
+      "float": "Gerçek float",
+      "floatRequired": "Çıkan kaplamanın float değerini girin.",
+      "floatRange": "Float {min} ile {max} arasında olmalı.",
+      "predictedHint": "Tahmin: {float}",
+      "difference": "Tahmin {predicted}; gerçek eksi tahmin: {difference}",
+      "paintSeed": "Paint seed",
+      "seedRange": "Paint seed 0 ile 1000 arasında bir tam sayı olmalı.",
+      "inspectLink": "İnceleme bağlantısı",
+      "note": "Not",
+      "noteTooLong": "Not en fazla {max} karakter olabilir.",
+      "contractAt": "Sözleşme tarihi",
+      "tradable": "Yeni kaplamada trade lock yok: hemen takas edebilir veya satabilirsiniz.",
+      "summary": "{count} kaplama stoktan çıkar, yeni kaplama {cost} maliyetle girer (onların maliyetlerinin toplamı). Bakiyeler ve gerçek kâr değişmez.",
+      "outsideWarning": "Bu kaplama simüle edilen sonuçlar arasında yok. Onay istenecek.",
+      "unexpectedTitle": "Simülasyon dışı kaplama",
+      "unexpectedMessage": "Bu kaplama bu sözleşmenin olası sonuçları arasında yok. Katalog güncel olmayabilir. Gerçekten bunun çıktığını onaylayın.",
+      "unexpectedConfirm": "Evet, kaydet",
+      "submit": "Sözleşmeyi kaydet",
+      "success": "Sözleşme kaydedildi. Çıkan: {name}."
+    },
+    "undo": "Sözleşmeyi geri al",
+    "undoTitle": "Takas sözleşmesi geri alınsın mı?",
+    "undoMessage": "Çıkan kaplama silinir ve kullanılan kaplamalar stoka tam olarak eskisi gibi döner. Bunu yalnızca yanlış bir kaydı düzeltmek için kullanın.",
+    "undoConfirm": "Sözleşmeyi geri al",
+    "undoDone": "Sözleşme geri alındı. Kaplamalar stoka döndü.",
+    "list": {
+      "title": "Kayıtlı sözleşmeler",
+      "hint": "Kaydettiğiniz sözleşmeler, en yenisi başta.",
+      "label": "Kayıtlı sözleşmeler",
+      "showUndone": "Geri alınan sözleşmeleri göster",
+      "loadError": "Sözleşmeler yüklenemedi ({reason}).",
+      "emptyTitle": "Henüz sözleşme yok",
+      "empty": "Kaydettiğiniz sözleşmeler burada görünecek.",
+      "kindStandard": "{count} kaplamalı sözleşme",
+      "kindGold": "Bıçak veya eldiven için {count} kaplamalı sözleşme",
+      "undone": "{date} tarihinde geri alındı",
+      "unexpected": "Simülasyonda yok",
+      "gotLabel": "Çıkan:",
+      "floatReal": "float {float}",
+      "floatPredicted": "tahmin {float}",
+      "chance": "şans {value}",
+      "cost": "maliyet {value}",
+      "inputs": "Kullanılan kaplamalar ({count})"
+    },
+    "rarity": {
+      "consumer": "Tüketici Sınıfı",
+      "industrial": "Endüstriyel Sınıf",
+      "milSpec": "Askeri Sınıf",
+      "restricted": "Kısıtlı",
+      "classified": "Sınıflandırılmış",
+      "covert": "Gizli",
+      "contraband": "Kaçak",
+      "extraordinary": "Olağanüstü"
+    }
+  },
+  "openings": {
+    "title": "Kasa açılışları",
+    "subtitle": "Stoktaki kasalar, terminaller, kapsüller ve paketler: nelerin çıkabileceğine bakın, açın ve açtıklarınızı inceleyin.",
+    "loadError": "Açılışlar yüklenemedi ({reason}).",
+    "summary": {
+      "label": "Açılış özeti",
+      "count": "Açılışlar",
+      "spent": "Toplam harcama",
+      "spentHelp": "Açtığınız kasaların, anahtarların ve terminallerin maliyeti ile terminal eşyaları için ödenen fiyat. Geri alınan açılışlar sayılmaz.",
+      "obtained": "Elde edilen eşyalar",
+      "losses": "Kayıplar",
+      "lossesHelp": "Eşyasını almamayı seçtiğiniz terminallerin maliyeti. Gerçek kârda zaten sayılmıştır.",
+      "lossesNote": "Satın alınmayan terminaller: {count}",
+      "market": "Çıkanların piyasa değeri",
+      "marketHelp": "Çıkan ve hâlâ stokta olan eşyaların kayıtlı piyasa değeri. Yalnızca bilgi içindir: gerçek kârı değiştirmez ve burada fiyat sorgulanmaz.",
+      "noMarketValue": "Kayıtlı fiyat yok",
+      "marketMissing": "Kayıtlı fiyatı olmayan: {count}"
+    },
+    "containers": {
+      "title": "Stokta",
+      "hint": "Sahip olduğunuz kasalar, terminaller, kapsüller ve paketler; trade lock veya holding içindekiler dahil.",
+      "search": "Ada göre ara",
+      "type": "Tür",
+      "emptyTitle": "Açılacak bir şey yok",
+      "empty": "Stoktaki kasalar, terminaller, kapsüller ve paketler burada görünür.",
+      "noMatchTitle": "Eşleşen yok",
+      "noMatch": "Filtreleri değiştirin veya temizleyin.",
+      "clearFilters": "Filtreleri temizle",
+      "listLabel": "Stoktaki kapsayıcılar",
+      "quantity": "Stokta: {count}",
+      "cost": "Maliyet {value}",
+      "costOldest": "En eski birimin maliyeti {value}",
+      "keysInStock": "Stoktaki anahtar: {count}",
+      "noKey": "Stokta anahtar yok",
+      "needsKey": "{keyName} gerekli",
+      "tradeLockUntil": "{date} tarihine kadar trade lock",
+      "tradeLockCount": "Trade lock içinde: {count}",
+      "holding": "Holding",
+      "holdingCount": "Holding içinde: {count}",
+      "showContents": "Neler çıkabilir",
+      "showContentsNamed": "{name} içinden neler çıkabileceğini göster",
+      "open": "Aç",
+      "openNamed": "{name} aç"
+    },
+    "filter": {
+      "ALL": "Tümü",
+      "CASE": "Kasalar",
+      "CAPSULE": "Kapsüller",
+      "PACKAGE": "Paketler",
+      "TERMINAL": "Terminaller"
+    },
+    "kind": {
+      "CASE": "Kasa",
+      "CAPSULE": "Kapsül",
+      "PACKAGE": "Paket",
+      "TERMINAL": "Terminal"
+    },
+    "contents": {
+      "title": "Neler çıkabilir",
+      "hint": "Katalogdan. Eşyaların sırası şans hakkında hiçbir şey söylemez.",
+      "pick": "Nelerin çıkabileceğini görmek için listeden bir kasa, paket veya terminal seçin.",
+      "loadError": "İçerik yüklenemedi ({reason}).",
+      "forName": "{name} içeriği",
+      "unavailable": {
+        "NO_CONTENTS": "Katalog bu eşyadan neler çıktığını listelemiyor.",
+        "CATALOG_WITHOUT_COLLECTIONS": "Katalogda henüz koleksiyon verisi yok. Nelerin çıkabileceğini görmek için kataloğu Ayarlar'dan güncelleyin."
+      },
+      "oddsNote": "Valve'in nadirliğe göre açıkladığı şanslar. Her eşyanın şansı açıklanmaz.",
+      "oddsValue": "Şans {value}",
+      "rareSpecial": "Nadir özel eşya ★",
+      "otherRarity": "Diğer nadirlik",
+      "noItemsOfRarity": "Katalogda bu kapsayıcı için bu nadirlikte eşya yok.",
+      "showItems": "Eşyaları göster ({count})"
+    },
+    "history": {
+      "title": "Kayıtlı açılışlar",
+      "hint": "Açtıklarınız, en yeniden en eskiye.",
+      "showUndone": "Geri alınan açılışları göster",
+      "loadError": "Açılışlar yüklenemedi ({reason}).",
+      "emptyTitle": "Henüz açılış yok",
+      "empty": "Açtıklarınız burada görünür.",
+      "label": "Kayıtlı açılışlar",
+      "undone": "{date} tarihinde geri alındı",
+      "notBought": "Eşya satın alınmadı: {value} kayıp",
+      "notBoughtUndone": "Eşya satın alınmadı",
+      "got": "Çıkan:",
+      "float": "float {float}",
+      "cost": "Maliyet {value}",
+      "paid": "Ödenen {value}"
+    },
+    "undo": "Geri al",
+    "undoTitle": "Bu açılış geri alınsın mı?",
+    "undoMessage": "Çıkan eşya stoktan çıkar ve açılan eşyalar stoka eskisi gibi döner. Terminal için ödediğiniz fiyat Steam mağazası bakiyesine geri döner.",
+    "undoConfirm": "Açılışı geri al",
+    "undoDone": "Açılış geri alındı."
   }
 }

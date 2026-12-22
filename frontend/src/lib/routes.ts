@@ -2,7 +2,7 @@ import type { IconName } from '@/components/ui/Icon';
 import type { MessageKey } from '@/i18n/translate';
 
 // Itens do menu lateral (D370, 12.4). Só dados: quem desenha é o SideNav.
-export type NavId = 'inventory' | 'sales' | 'stats' | 'profit' | 'stores' | 'imports' | 'settings';
+export type NavId = 'inventory' | 'sales' | 'stats' | 'tradeUps' | 'openings' | 'profit' | 'stores' | 'imports' | 'settings';
 
 export interface NavItem {
   id: NavId;
@@ -15,6 +15,8 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { id: 'inventory', href: '/', icon: 'inventory', labelKey: 'nav.inventory' },
   { id: 'sales', href: '/sales/', icon: 'sales', labelKey: 'nav.sales' },
   { id: 'stats', href: '/stats/', icon: 'stats', labelKey: 'nav.stats' },
+  { id: 'tradeUps', href: '/trade-ups/', icon: 'tradeUp', labelKey: 'nav.tradeUps' },
+  { id: 'openings', href: '/openings/', icon: 'openings', labelKey: 'nav.openings' },
   { id: 'profit', href: '/profit/', icon: 'profit', labelKey: 'nav.profit' },
   { id: 'stores', href: '/stores/', icon: 'stores', labelKey: 'nav.stores' },
   { id: 'imports', href: '/imports/', icon: 'imports', labelKey: 'nav.imports' },

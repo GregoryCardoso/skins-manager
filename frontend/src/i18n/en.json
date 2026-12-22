@@ -41,7 +41,9 @@
       "other": "{count} to review"
     },
     "countMax": "{count}+",
-    "stats": "Statistics"
+    "stats": "Statistics",
+    "tradeUps": "Trade-up contracts",
+    "openings": "Case openings"
   },
   "layout": {
     "skipToContent": "Skip to content",
@@ -377,7 +379,8 @@
     "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Edit the item and set its variant (Normal, StatTrak or Souvenir) before using it in a trade-up contract.",
     "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Souvenir skins cannot go into the contract of 5 Covert skins.",
     "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "The same unit cannot be used twice in the contract.",
-    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "This skin is in trade lock until {date}. A skin in trade lock cannot go into the contract."
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "This skin is in trade lock until {date}. A skin in trade lock cannot go into the contract.",
+    "OPERATION_DATE_INVALID_BEFORE_INPUT_ACQUIRED": "The date cannot be before you got one of the skins in the contract ({date})."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "The store has no sale fee set.",
@@ -923,7 +926,8 @@
       "CAPSULE": "opened from {container}",
       "PACKAGE": "opened from {container}",
       "TERMINAL": "bought at the terminal {container}",
-      "SEAL_SLAB": "sealed from {container}"
+      "SEAL_SLAB": "sealed from {container}",
+      "TRADE_UP": "from the trade-up contract of {date}"
     },
     "convertedToSouvenir": "converted to Souvenir on {date}",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -943,7 +947,15 @@
     "undoSeal": "Undo sealing",
     "undoSealTitle": "Undo the sealing in the Sticker Slab?",
     "undoSealMessage": "The Sticker Slab and the payment for the empty slab are deleted, the sticker goes back to stock as it was and the Steam store balance gets the amount back. Use this only to fix a wrong entry.",
-    "undoSealDone": "Sealing undone. The sticker is back in stock."
+    "undoSealDone": "Sealing undone. The sticker is back in stock.",
+    "consumedInTradeUp": "Consumed on {date}: used in a trade-up contract that gave {target}",
+    "tradeUp": {
+      "inputs": "{count} skins in the contract",
+      "result": "got {name}",
+      "chance": "chance {value}",
+      "unexpected": "not among the simulated results",
+      "floatCompare": "float: predicted {predicted}, real {real} ({difference})"
+    }
   },
   "sellForm": {
     "title": "Sell item",
@@ -2465,7 +2477,9 @@
     "submitDecline": "Record the loss",
     "chooseItem": "Pick the item obtained from the catalog.",
     "success": "{name} was opened. {generated} was added to the stock.",
-    "successLost": "{name} was not bought: the cost became a loss."
+    "successLost": "{name} was not bought: the cost became a loss.",
+    "contentsShortcut": "Pick from what can come out",
+    "outsideContents": "This item is not in the list of what can come out of this container. You can keep it: the catalog may be outdated."
   },
   "prices": {
     "status": {
@@ -2621,5 +2635,241 @@
     "submit": "Seal in Sticker Slab",
     "success": "{name} was sealed in a Sticker Slab.",
     "hangHint": "To hang it on a weapon, use \"Apply from stock\" on the weapon."
+  },
+  "tradeUps": {
+    "title": "Trade-up contracts",
+    "subtitle": "Pick skins from your stock, see the possible results and their chances, then record what you got.",
+    "loadError": "Could not load the trade-up contracts ({reason}). Try again.",
+    "picker": {
+      "title": "Skins from stock",
+      "hint": "Only skins in stock can go into a contract. A skin in trade lock cannot be used.",
+      "search": "Search by name",
+      "rarity": "Rarity",
+      "allRarities": "All rarities",
+      "variant": "Variant",
+      "allVariants": "All variants",
+      "eligibleOnly": "Show only skins that can go into a contract",
+      "emptyTitle": "No skins in stock",
+      "empty": "Register skins in the inventory to use them in a contract.",
+      "noMatchTitle": "No skins match",
+      "noMatch": "Change or clear the filters.",
+      "clearFilters": "Clear filters",
+      "listLabel": "Skins from stock",
+      "add": "Add",
+      "remove": "Remove",
+      "addNamed": "Add {name} to the contract",
+      "removeNamed": "Remove {name} from the contract",
+      "tradeLockUntil": "Trade lock until {date}",
+      "holding": "Holding",
+      "groupMore": "{name} (+{count} more)",
+      "truncated": "Showing {shown} of {total} skins. Use the filters to narrow the list.",
+      "catalogMissing": "The catalog has no collection data yet, so no skin can be used. Update the catalog in Settings."
+    },
+    "hanging": {
+      "charm": "Charm: {name}",
+      "slab": "{name}"
+    },
+    "slots": {
+      "counter": "{count} of {total}",
+      "partial": "Partial preview",
+      "complete": "Complete",
+      "label": "Contract slots",
+      "removeNamed": "Remove {name}",
+      "empty": "Empty slot"
+    },
+    "contract": {
+      "title": "Contract",
+      "clear": "Clear",
+      "register": "Register result"
+    },
+    "simulation": {
+      "pickFirst": "Pick skins from the list to see the possible results.",
+      "loading": "Simulating...",
+      "loadError": "Could not simulate the contract ({reason}).",
+      "blockedTitle": "This contract cannot be made",
+      "itemError": "{name}: {reason}",
+      "partial": "{count} of {total} chosen: partial preview. The chances are calculated only on the skins already chosen and change as you add more.",
+      "kindStandard": "Contract of 10 skins: {from} → {to}",
+      "kindGold": "Contract of 5 skins ({from}): the result is a knife or gloves",
+      "totalCost": "Total cost of the skins: {value}",
+      "groupsTitle": "Collections",
+      "cratesTitle": "Cases",
+      "groupLine": "{name} · {inputs} in the contract",
+      "outcomesTitle": "Possible results",
+      "predicted": "Predicted float {float} ({exterior})",
+      "predictedUnavailable": "Predicted float unavailable",
+      "chanceLabel": "Chance {value}"
+    },
+    "warnings": {
+      "AMBIGUOUS_GROUP": "Some skins belong to more than one collection. Their share of the chance is split among the results of all of them, so the chances may differ a little from the game.",
+      "FLOAT_UNAVAILABLE": "Some skins have no float (or the catalog has no float range for them), so the predicted float is unavailable. Edit those skins and enter the float.",
+      "HANGING_COMPONENT_LOST": {
+        "title": "Charms and Sticker Slabs will be lost",
+        "message": "The game accepts these weapons and the charm or Sticker Slab attached to them is lost forever, without any warning. Take it off in the game before making the contract and use Separate here to keep it in the app as its own item.",
+        "entry": "{weapon} ({kind})",
+        "detach": "Separate"
+      }
+    },
+    "register": {
+      "title": "Register the contract result",
+      "intro": "Tell us what came out of the contract. The skins you chose leave the stock and the new skin enters with their combined cost. Balances and real profit do not change.",
+      "result": "Skin you got",
+      "resultHint": "Pick it from the possible results, or choose another skin from the catalog.",
+      "otherSkin": "Another skin from the catalog",
+      "searchCatalog": "Search the catalog",
+      "phase": "Phase",
+      "variantN": "Variant {n}",
+      "chooseResult": "Choose the skin you got.",
+      "predictedLine": "Predicted float {float}",
+      "float": "Real float",
+      "floatRequired": "Enter the float of the skin you got.",
+      "floatRange": "The float must be between {min} and {max}.",
+      "predictedHint": "Predicted: {float}",
+      "difference": "Predicted {predicted}; real minus predicted: {difference}",
+      "paintSeed": "Paint seed",
+      "seedRange": "The paint seed must be a whole number from 0 to 1000.",
+      "inspectLink": "Inspect link",
+      "note": "Note",
+      "noteTooLong": "The note can have at most {max} characters.",
+      "contractAt": "Contract date",
+      "tradable": "The new skin has no trade lock: you can trade or sell it right away.",
+      "summary": "{count} skins leave the stock and the new skin enters with a cost of {cost} (the sum of theirs). Balances and real profit do not change.",
+      "outsideWarning": "This skin is not among the simulated results. You will be asked to confirm.",
+      "unexpectedTitle": "Skin outside the simulation",
+      "unexpectedMessage": "This skin is not among the possible results of this contract. The catalog may be out of date. Confirm that it is really the one you got.",
+      "unexpectedConfirm": "Yes, register it",
+      "submit": "Register contract",
+      "success": "Contract registered. You got {name}."
+    },
+    "undo": "Undo contract",
+    "undoTitle": "Undo the trade-up contract?",
+    "undoMessage": "The skin you got is removed and the skins you used go back to stock exactly as they were. Use this only to fix a wrong record.",
+    "undoConfirm": "Undo contract",
+    "undoDone": "Contract undone. The skins are back in stock.",
+    "list": {
+      "title": "Registered contracts",
+      "hint": "The contracts you recorded, newest first.",
+      "label": "Registered contracts",
+      "showUndone": "Show undone contracts",
+      "loadError": "Could not load the contracts ({reason}).",
+      "emptyTitle": "No contracts yet",
+      "empty": "The contracts you register will appear here.",
+      "kindStandard": "Contract of {count} skins",
+      "kindGold": "Contract of {count} skins for a knife or gloves",
+      "undone": "Undone on {date}",
+      "unexpected": "Not in the simulation",
+      "gotLabel": "Got:",
+      "floatReal": "float {float}",
+      "floatPredicted": "predicted {float}",
+      "chance": "chance {value}",
+      "cost": "cost {value}",
+      "inputs": "Skins used ({count})"
+    },
+    "rarity": {
+      "consumer": "Consumer Grade",
+      "industrial": "Industrial Grade",
+      "milSpec": "Mil-Spec Grade",
+      "restricted": "Restricted",
+      "classified": "Classified",
+      "covert": "Covert",
+      "contraband": "Contraband",
+      "extraordinary": "Extraordinary"
+    }
+  },
+  "openings": {
+    "title": "Case openings",
+    "subtitle": "Cases, terminals, capsules and packages in stock: see what can come out, open them and review what you opened.",
+    "loadError": "Could not load the openings ({reason}).",
+    "summary": {
+      "label": "Openings summary",
+      "count": "Openings",
+      "spent": "Total spent",
+      "spentHelp": "Cost of the cases, keys and terminals you opened, plus the price paid for terminal items. Undone openings are not counted.",
+      "obtained": "Items obtained",
+      "losses": "Losses",
+      "lossesHelp": "Cost of the terminals whose item you chose not to buy. It is already counted in the real profit.",
+      "lossesNote": "Terminals not bought: {count}",
+      "market": "Market value of what you got",
+      "marketHelp": "Saved market value of the items you got that are still in stock. Informational only: it does not change the real profit, and no prices are fetched here.",
+      "noMarketValue": "No saved price",
+      "marketMissing": "Without a saved price: {count}"
+    },
+    "containers": {
+      "title": "In stock",
+      "hint": "Cases, terminals, capsules and packages you own, including the ones in trade lock or in holding.",
+      "search": "Search by name",
+      "type": "Type",
+      "emptyTitle": "Nothing to open",
+      "empty": "Cases, terminals, capsules and packages in stock appear here.",
+      "noMatchTitle": "Nothing matches",
+      "noMatch": "Change or clear the filters.",
+      "clearFilters": "Clear filters",
+      "listLabel": "Containers in stock",
+      "quantity": "In stock: {count}",
+      "cost": "Cost {value}",
+      "costOldest": "Oldest unit costs {value}",
+      "keysInStock": "Keys in stock: {count}",
+      "noKey": "No key in stock",
+      "needsKey": "Needs {keyName}",
+      "tradeLockUntil": "Trade lock until {date}",
+      "tradeLockCount": "In trade lock: {count}",
+      "holding": "Holding",
+      "holdingCount": "In holding: {count}",
+      "showContents": "What can come out",
+      "showContentsNamed": "Show what can come out of {name}",
+      "open": "Open",
+      "openNamed": "Open {name}"
+    },
+    "filter": {
+      "ALL": "All",
+      "CASE": "Cases",
+      "CAPSULE": "Capsules",
+      "PACKAGE": "Packages",
+      "TERMINAL": "Terminals"
+    },
+    "kind": {
+      "CASE": "Case",
+      "CAPSULE": "Capsule",
+      "PACKAGE": "Package",
+      "TERMINAL": "Terminal"
+    },
+    "contents": {
+      "title": "What can come out",
+      "hint": "From the catalog. The order of the items says nothing about the chance.",
+      "pick": "Pick a case, package or terminal in the list to see what can come out of it.",
+      "loadError": "Could not load the contents ({reason}).",
+      "forName": "Contents of {name}",
+      "unavailable": {
+        "NO_CONTENTS": "The catalog does not list what comes out of this item.",
+        "CATALOG_WITHOUT_COLLECTIONS": "The catalog has no collection data yet. Update the catalog in Settings to see what can come out."
+      },
+      "oddsNote": "Chances announced by Valve, by rarity. The chance of each item is not announced.",
+      "oddsValue": "Chance {value}",
+      "rareSpecial": "Rare special item ★",
+      "otherRarity": "Other rarity",
+      "noItemsOfRarity": "The catalog has no item of this rarity for this container.",
+      "showItems": "Show items ({count})"
+    },
+    "history": {
+      "title": "Openings registered",
+      "hint": "What you opened, newest first.",
+      "showUndone": "Show undone openings",
+      "loadError": "Could not load the openings ({reason}).",
+      "emptyTitle": "No openings yet",
+      "empty": "What you open will appear here.",
+      "label": "Openings registered",
+      "undone": "Undone on {date}",
+      "notBought": "Item not bought: loss of {value}",
+      "notBoughtUndone": "Item not bought",
+      "got": "Got:",
+      "float": "float {float}",
+      "cost": "Cost {value}",
+      "paid": "Paid {value}"
+    },
+    "undo": "Undo",
+    "undoTitle": "Undo this opening?",
+    "undoMessage": "The item you got leaves the stock and the opened items go back to the stock as they were. A terminal price you paid is returned to the Steam store balance.",
+    "undoConfirm": "Undo opening",
+    "undoDone": "Opening undone."
   }
 }

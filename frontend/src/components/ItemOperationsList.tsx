@@ -6,6 +6,7 @@ import { errorMessageFor } from '@/i18n/errorMessage';
 import { useLocale, useT, useTLoose } from '@/i18n/I18nProvider';
 import { formatDate, formatMoney } from '@/lib/format';
 import { formatCentsInput } from '@/lib/numberInput';
+import { floatDifference, formatChance, formatFloatShort } from '@/lib/tradeUp';
 import { queryKeys } from '@/lib/queryKeys';
 import { useInvalidate } from '@/lib/useInvalidate';
 import { listItemOperations, undoOperation } from '@/services/api';
@@ -29,6 +30,7 @@ const UNDO_TEXTS: Record<string, { done: string; button: string; title: string; 
   OPEN_CASE: { done: 'operations.undoOpenDone', button: 'operations.undoOpen', title: 'operations.undoOpenTitle', message: 'operations.undoOpenMessage' },
   OPEN_TERMINAL: { done: 'operations.undoOpenDone', button: 'operations.undoOpen', title: 'operations.undoOpenTitle', message: 'operations.undoOpenMessage' },
   SEAL_SLAB: { done: 'operations.undoSealDone', button: 'operations.undoSeal', title: 'operations.undoSealTitle', message: 'operations.undoSealMessage' },
+  TRADE_UP: { done: 'tradeUps.undoDone', button: 'tradeUps.undo', title: 'tradeUps.undoTitle', message: 'tradeUps.undoMessage' },
   SOUVENIR_CONVERSION: { done: 'operations.undoSouvenirDone', button: 'operations.undoSouvenir', title: 'operations.undoSouvenirTitle', message: 'operations.undoSouvenirMessage' },
 };
 // Nota "consumida em" por tipo da operação que consumiu a unidade (o resto usa `operations.consumedIn`).
@@ -37,6 +39,7 @@ const CONSUMED_IN_KEYS: Record<string, string> = {
   SOUVENIR_CONVERSION: 'operations.consumedInSouvenir',
   OPEN_CASE: 'operations.consumedInOpen',
   OPEN_TERMINAL: 'operations.consumedInOpen',
+  TRADE_UP: 'operations.consumedInTradeUp',
 };
 const DEFAULT_UNDO_TEXTS = { done: 'operations.undoDone', button: 'operations.undo', title: 'operations.undoTitle', message: 'operations.undoMessage' };
 const undoTexts = (operation: { kind: string }) => UNDO_TEXTS[operation.kind] ?? DEFAULT_UNDO_TEXTS;
@@ -69,6 +72,27 @@ function SealDetail({ seal }: { seal: NonNullable<NonNullable<ItemOperation['det
     <span className={styles.sub}>
       {' · '}{t(seal.paymentUndone ? 'operations.slabPaymentReturned' : 'operations.slabPaid', { value: formatMoney(payment.priceCents, payment.currency, locale) })}
     </span>
+  );
+}
+
+// Contrato de troca no histórico (16.3, D419): a skin que veio, a chance que tinha e o float previsto × real.
+function TradeUpDetail({ tradeUp, undone }: { tradeUp: NonNullable<NonNullable<ItemOperation['detail']>['tradeUp']>; undone: boolean }) {
+  const t = useT();
+  const locale = useLocale();
+  const { result, predictedFloat, resultProbability, resultExpected } = tradeUp;
+  const difference = floatDifference(result.floatValue, predictedFloat, locale);
+  return (
+    <>
+      <span className={styles.sub}>{' · '}{t('operations.tradeUp.inputs', { count: tradeUp.inputCount })}</span>
+      {result.name && <span className={styles.sub}>{' · '}{t('operations.tradeUp.result', { name: result.name })}</span>}
+      {resultProbability !== null && <span className={styles.sub}>{' · '}{t('operations.tradeUp.chance', { value: formatChance(resultProbability, locale) })}</span>}
+      {resultExpected === false && <span className={styles.sub}>{' · '}{t('operations.tradeUp.unexpected')}</span>}
+      {!undone && result.floatValue !== null && predictedFloat !== null && (
+        <span className={styles.sub}>
+          {' · '}{t('operations.tradeUp.floatCompare', { predicted: formatFloatShort(predictedFloat, locale), real: formatFloatShort(result.floatValue, locale), difference: difference ?? '' })}
+        </span>
+      )}
+    </>
   );
 }
 
@@ -144,7 +168,7 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
         {operations.map((operation) => (
           <li key={operation.id} className={`${styles.operation} ${operation.undoneAt ? styles.undone : ''}`}>
             <strong>{t('operations.line', { kind: kindLabel(operation), date: formatDate(operation.occurredAt, locale) })}</strong>
-            {operation.counterparts.map((c) => (
+            {operation.kind !== 'TRADE_UP' && operation.counterparts.map((c) => (
               <span key={c.itemId} className={styles.sub}>
                 {' · '}{t('operations.counterpart', { role: tLoose(`operations.role.${c.role}`), name: counterpartName(operation.kind, c) })}
               </span>
@@ -160,6 +184,7 @@ export default function ItemOperationsList({ item, disabledReason = null }: Prop
             )}
             {operation.detail?.souvenir && <SouvenirDetail souvenir={operation.detail.souvenir} />}
             {operation.detail?.seal && <SealDetail seal={operation.detail.seal} />}
+            {operation.detail?.tradeUp && <TradeUpDetail tradeUp={operation.detail.tradeUp} undone={Boolean(operation.undoneAt)} />}
             {operation.undoneAt && <span className={styles.sub}>{' · '}{t('operations.undone', { date: formatDate(operation.undoneAt, locale) })}</span>}
             {operation.undoneAt && operation.detail?.undoneGenerated && (
               <span className={styles.sub}>{' · '}{t('operations.undoneGenerated', { name: operation.detail.undoneGenerated.name })}</span>

@@ -45,7 +45,9 @@
       "other": "{count} do sprawdzenia"
     },
     "countMax": "{count}+",
-    "stats": "Statystyki"
+    "stats": "Statystyki",
+    "tradeUps": "Kontrakty wymiany",
+    "openings": "Otwieranie skrzyń"
   },
   "layout": {
     "skipToContent": "Przejdź do treści",
@@ -383,7 +385,8 @@
     "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Edytuj przedmiot i podaj wariant (Zwykły, StatTrak lub Souvenir), zanim użyjesz go w kontrakcie wymiany.",
     "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Skiny Souvenir nie wchodzą do kontraktu z 5 skinów Tajne.",
     "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "Tej samej sztuki nie można użyć w kontrakcie dwa razy.",
-    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Ten skin ma trade lock do {date}. Skin z trade lock nie może wejść do kontraktu."
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Ten skin ma trade lock do {date}. Skin z trade lock nie może wejść do kontraktu.",
+    "OPERATION_DATE_INVALID_BEFORE_INPUT_ACQUIRED": "Data nie może być wcześniejsza niż moment zdobycia jednego ze skinów kontraktu ({date})."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Sklep nie ma ustawionej prowizji od sprzedaży.",
@@ -943,7 +946,8 @@
       "CAPSULE": "otwarto z: {container}",
       "PACKAGE": "otwarto z: {container}",
       "TERMINAL": "kupiono w terminalu: {container}",
-      "SEAL_SLAB": "zapieczętowano z: {container}"
+      "SEAL_SLAB": "zapieczętowano z: {container}",
+      "TRADE_UP": "z kontraktu wymiany z {date}"
     },
     "convertedToSouvenir": "zamieniona w Souvenir {date}",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -963,7 +967,15 @@
     "undoSeal": "Cofnij zapieczętowanie",
     "undoSealTitle": "Cofnąć zapieczętowanie w Sticker Slab?",
     "undoSealMessage": "Sticker Slab i płatność za pusty slab zostaną usunięte, naklejka wróci do magazynu taka, jaka była, a saldo sklepu Steam odzyska tę kwotę. Używaj tego tylko do poprawienia błędnego wpisu.",
-    "undoSealDone": "Zapieczętowanie cofnięte. Naklejka wróciła do magazynu."
+    "undoSealDone": "Zapieczętowanie cofnięte. Naklejka wróciła do magazynu.",
+    "consumedInTradeUp": "Zużyty {date}: w kontrakcie wymiany, który dał {target}",
+    "tradeUp": {
+      "inputs": "{count} skinów w kontrakcie",
+      "result": "wypadł {name}",
+      "chance": "szansa {value}",
+      "unexpected": "poza symulowanymi wynikami",
+      "floatCompare": "float: przewidywany {predicted}, rzeczywisty {real} ({difference})"
+    }
   },
   "sellForm": {
     "title": "Sprzedaj przedmiot",
@@ -2635,7 +2647,9 @@
     "submitDecline": "Zapisz stratę",
     "chooseItem": "Wybierz z katalogu zdobyty przedmiot.",
     "success": "{name} otwarto. {generated} dodano do magazynu.",
-    "successLost": "{name} nie zostało kupione: koszt stał się stratą."
+    "successLost": "{name} nie zostało kupione: koszt stał się stratą.",
+    "contentsShortcut": "Wybierz spośród tego, co może wypaść",
+    "outsideContents": "Tego przedmiotu nie ma na liście tego, co może wypaść z tego pojemnika. Możesz go zostawić: katalog może być nieaktualny."
   },
   "prices": {
     "status": {
@@ -2807,5 +2821,241 @@
     "submit": "Zapieczętuj w Sticker Slab",
     "success": "{name} została zapieczętowana w Sticker Slab.",
     "hangHint": "Aby powiesić go na broni, użyj przy broni opcji „Zastosuj z magazynu”."
+  },
+  "tradeUps": {
+    "title": "Kontrakty wymiany",
+    "subtitle": "Wybierz skiny z magazynu, zobacz możliwe wyniki i ich szanse, a potem zapisz, co wypadło.",
+    "loadError": "Nie udało się wczytać kontraktów wymiany ({reason}). Spróbuj ponownie.",
+    "picker": {
+      "title": "Skiny z magazynu",
+      "hint": "Do kontraktu trafiają tylko skiny z magazynu. Skina w trade lock nie można użyć.",
+      "search": "Szukaj po nazwie",
+      "rarity": "Rzadkość",
+      "allRarities": "Wszystkie rzadkości",
+      "variant": "Wariant",
+      "allVariants": "Wszystkie warianty",
+      "eligibleOnly": "Pokaż tylko skiny, które mogą wejść do kontraktu",
+      "emptyTitle": "Brak skinów w magazynie",
+      "empty": "Dodaj skiny w ekwipunku, aby użyć ich w kontrakcie.",
+      "noMatchTitle": "Brak pasujących skinów",
+      "noMatch": "Zmień lub wyczyść filtry.",
+      "clearFilters": "Wyczyść filtry",
+      "listLabel": "Skiny z magazynu",
+      "add": "Dodaj",
+      "remove": "Usuń",
+      "addNamed": "Dodaj {name} do kontraktu",
+      "removeNamed": "Usuń {name} z kontraktu",
+      "tradeLockUntil": "Trade lock do {date}",
+      "holding": "Holding",
+      "groupMore": "{name} (+{count})",
+      "truncated": "Pokazano {shown} z {total} skinów. Zawęź listę filtrami.",
+      "catalogMissing": "Katalog nie ma jeszcze danych o kolekcjach, więc żadnego skina nie można użyć. Zaktualizuj katalog w ustawieniach."
+    },
+    "hanging": {
+      "charm": "Brelok: {name}",
+      "slab": "{name}"
+    },
+    "slots": {
+      "counter": "{count} z {total}",
+      "partial": "Podgląd częściowy",
+      "complete": "Komplet",
+      "label": "Miejsca w kontrakcie",
+      "removeNamed": "Usuń {name}",
+      "empty": "Wolne miejsce"
+    },
+    "contract": {
+      "title": "Kontrakt",
+      "clear": "Wyczyść",
+      "register": "Zapisz wynik"
+    },
+    "simulation": {
+      "pickFirst": "Wybierz skiny z listy, aby zobaczyć możliwe wyniki.",
+      "loading": "Symulacja...",
+      "loadError": "Nie udało się zasymulować kontraktu ({reason}).",
+      "blockedTitle": "Tego kontraktu nie można zawrzeć",
+      "itemError": "{name}: {reason}",
+      "partial": "Wybrano {count} z {total}: podgląd częściowy. Szanse liczone są tylko dla już wybranych skinów i zmieniają się po dodaniu kolejnych.",
+      "kindStandard": "Kontrakt z 10 skinów: {from} → {to}",
+      "kindGold": "Kontrakt z 5 skinów ({from}): wynikiem jest nóż lub rękawice",
+      "totalCost": "Łączny koszt skinów: {value}",
+      "groupsTitle": "Kolekcje",
+      "cratesTitle": "Skrzynie",
+      "groupLine": "{name} · {inputs} w kontrakcie",
+      "outcomesTitle": "Możliwe wyniki",
+      "predicted": "Przewidywany float {float} ({exterior})",
+      "predictedUnavailable": "Przewidywany float niedostępny",
+      "chanceLabel": "Szansa {value}"
+    },
+    "warnings": {
+      "AMBIGUOUS_GROUP": "Niektóre skiny należą do więcej niż jednej kolekcji. Ich część szansy jest dzielona między wyniki wszystkich kolekcji, więc szanse mogą się nieco różnić od gry.",
+      "FLOAT_UNAVAILABLE": "Niektóre skiny nie mają floata (albo katalog nie ma ich zakresu floata), więc przewidywany float jest niedostępny. Edytuj te skiny i podaj floata.",
+      "HANGING_COMPONENT_LOST": {
+        "title": "Breloki i Sticker Slaby przepadną",
+        "message": "Gra przyjmuje tę broń, a brelok lub Sticker Slab na niej zawieszony przepada na zawsze, bez żadnego ostrzeżenia. Zdejmij go w grze przed kontraktem i użyj tutaj „Oddziel”, aby zachować go w aplikacji jako osobny przedmiot.",
+        "entry": "{weapon} ({kind})",
+        "detach": "Oddziel"
+      }
+    },
+    "register": {
+      "title": "Zapisz wynik kontraktu",
+      "intro": "Podaj, co wypadło z kontraktu. Wybrane skiny opuszczają magazyn, a nowy skin wchodzi z ich łącznym kosztem. Salda i rzeczywisty zysk się nie zmieniają.",
+      "result": "Skin, który wypadł",
+      "resultHint": "Wybierz go spośród możliwych wyników albo znajdź inny skin w katalogu.",
+      "otherSkin": "Inny skin z katalogu",
+      "searchCatalog": "Szukaj w katalogu",
+      "phase": "Faza",
+      "variantN": "Wariant {n}",
+      "chooseResult": "Wybierz skina, który wypadł.",
+      "predictedLine": "Przewidywany float {float}",
+      "float": "Rzeczywisty float",
+      "floatRequired": "Podaj floata skina, który wypadł.",
+      "floatRange": "Float musi być między {min} a {max}.",
+      "predictedHint": "Przewidywany: {float}",
+      "difference": "Przewidywany {predicted}; rzeczywisty minus przewidywany: {difference}",
+      "paintSeed": "Paint seed",
+      "seedRange": "Paint seed musi być liczbą całkowitą od 0 do 1000.",
+      "inspectLink": "Link do inspekcji",
+      "note": "Notatka",
+      "noteTooLong": "Notatka może mieć najwyżej {max} znaków.",
+      "contractAt": "Data kontraktu",
+      "tradable": "Nowy skin nie ma trade lock: możesz go od razu wymienić lub sprzedać.",
+      "summary": "{count} skinów opuszcza magazyn, a nowy skin wchodzi z kosztem {cost} (suma ich kosztów). Salda i rzeczywisty zysk się nie zmieniają.",
+      "outsideWarning": "Tego skina nie ma wśród symulowanych wyników. Zostaniesz poproszony o potwierdzenie.",
+      "unexpectedTitle": "Skin poza symulacją",
+      "unexpectedMessage": "Tego skina nie ma wśród możliwych wyników tego kontraktu. Katalog może być nieaktualny. Potwierdź, że to naprawdę on wypadł.",
+      "unexpectedConfirm": "Tak, zapisz",
+      "submit": "Zapisz kontrakt",
+      "success": "Kontrakt zapisany. Wypadł {name}."
+    },
+    "undo": "Cofnij kontrakt",
+    "undoTitle": "Cofnąć kontrakt wymiany?",
+    "undoMessage": "Skin, który wypadł, zostaje usunięty, a użyte skiny wracają do magazynu dokładnie takie, jakie były. Używaj tego tylko do poprawienia błędnego zapisu.",
+    "undoConfirm": "Cofnij kontrakt",
+    "undoDone": "Kontrakt cofnięty. Skiny wróciły do magazynu.",
+    "list": {
+      "title": "Zapisane kontrakty",
+      "hint": "Kontrakty, które zapisałeś, od najnowszych.",
+      "label": "Zapisane kontrakty",
+      "showUndone": "Pokaż cofnięte kontrakty",
+      "loadError": "Nie udało się wczytać kontraktów ({reason}).",
+      "emptyTitle": "Brak kontraktów",
+      "empty": "Zapisane przez ciebie kontrakty pojawią się tutaj.",
+      "kindStandard": "Kontrakt z {count} skinów",
+      "kindGold": "Kontrakt z {count} skinów na nóż lub rękawice",
+      "undone": "Cofnięty {date}",
+      "unexpected": "Poza symulacją",
+      "gotLabel": "Wypadło:",
+      "floatReal": "float {float}",
+      "floatPredicted": "przewidywany {float}",
+      "chance": "szansa {value}",
+      "cost": "koszt {value}",
+      "inputs": "Użyte skiny ({count})"
+    },
+    "rarity": {
+      "consumer": "Klasa konsumencka",
+      "industrial": "Klasa przemysłowa",
+      "milSpec": "Klasa wojskowa",
+      "restricted": "Ograniczone",
+      "classified": "Niejawne",
+      "covert": "Tajne",
+      "contraband": "Kontrabanda",
+      "extraordinary": "Niezwykłe"
+    }
+  },
+  "openings": {
+    "title": "Otwieranie skrzyń",
+    "subtitle": "Skrzynie, terminale, kapsuły i paczki w magazynie: zobacz, co może wypaść, otwórz je i sprawdź, co otworzyłeś.",
+    "loadError": "Nie udało się wczytać otwarć ({reason}).",
+    "summary": {
+      "label": "Podsumowanie otwarć",
+      "count": "Otwarcia",
+      "spent": "Wydano łącznie",
+      "spentHelp": "Koszt otwartych skrzyń, kluczy i terminali oraz cena zapłacona za przedmioty z terminali. Cofnięte otwarcia nie są liczone.",
+      "obtained": "Zdobyte przedmioty",
+      "losses": "Straty",
+      "lossesHelp": "Koszt terminali, których przedmiotu postanowiłeś nie kupować. Jest już wliczony w realny zysk.",
+      "lossesNote": "Niekupione terminale: {count}",
+      "market": "Wartość rynkowa zdobytych rzeczy",
+      "marketHelp": "Zapisana wartość rynkowa zdobytych przedmiotów, które nadal są w magazynie. Tylko informacyjnie: nie zmienia realnego zysku, a ceny nie są tu pobierane.",
+      "noMarketValue": "Brak zapisanej ceny",
+      "marketMissing": "Bez zapisanej ceny: {count}"
+    },
+    "containers": {
+      "title": "W magazynie",
+      "hint": "Skrzynie, terminale, kapsuły i paczki, które masz, także te w trade lock lub w holding.",
+      "search": "Szukaj po nazwie",
+      "type": "Typ",
+      "emptyTitle": "Nie ma czego otwierać",
+      "empty": "Skrzynie, terminale, kapsuły i paczki z magazynu pojawią się tutaj.",
+      "noMatchTitle": "Brak wyników",
+      "noMatch": "Zmień lub wyczyść filtry.",
+      "clearFilters": "Wyczyść filtry",
+      "listLabel": "Pojemniki w magazynie",
+      "quantity": "W magazynie: {count}",
+      "cost": "Koszt {value}",
+      "costOldest": "Najstarsza sztuka kosztuje {value}",
+      "keysInStock": "Klucze w magazynie: {count}",
+      "noKey": "Brak klucza w magazynie",
+      "needsKey": "Potrzebny: {keyName}",
+      "tradeLockUntil": "Trade lock do {date}",
+      "tradeLockCount": "W trade lock: {count}",
+      "holding": "Holding",
+      "holdingCount": "W holding: {count}",
+      "showContents": "Co może wypaść",
+      "showContentsNamed": "Pokaż, co może wypaść z: {name}",
+      "open": "Otwórz",
+      "openNamed": "Otwórz: {name}"
+    },
+    "filter": {
+      "ALL": "Wszystkie",
+      "CASE": "Skrzynie",
+      "CAPSULE": "Kapsuły",
+      "PACKAGE": "Paczki",
+      "TERMINAL": "Terminale"
+    },
+    "kind": {
+      "CASE": "Skrzynia",
+      "CAPSULE": "Kapsuła",
+      "PACKAGE": "Paczka",
+      "TERMINAL": "Terminal"
+    },
+    "contents": {
+      "title": "Co może wypaść",
+      "hint": "Z katalogu. Kolejność przedmiotów nic nie mówi o szansie.",
+      "pick": "Wybierz z listy skrzynię, paczkę lub terminal, aby zobaczyć, co z niej może wypaść.",
+      "loadError": "Nie udało się wczytać zawartości ({reason}).",
+      "forName": "Zawartość: {name}",
+      "unavailable": {
+        "NO_CONTENTS": "Katalog nie podaje, co wypada z tego przedmiotu.",
+        "CATALOG_WITHOUT_COLLECTIONS": "Katalog nie ma jeszcze danych o kolekcjach. Zaktualizuj katalog w Ustawieniach, aby zobaczyć, co może wypaść."
+      },
+      "oddsNote": "Szanse ogłoszone przez Valve, według rzadkości. Szansa każdego przedmiotu osobno nie jest ogłaszana.",
+      "oddsValue": "Szansa {value}",
+      "rareSpecial": "Rzadki przedmiot specjalny ★",
+      "otherRarity": "Inna rzadkość",
+      "noItemsOfRarity": "W katalogu nie ma przedmiotu tej rzadkości dla tego pojemnika.",
+      "showItems": "Pokaż przedmioty ({count})"
+    },
+    "history": {
+      "title": "Zapisane otwarcia",
+      "hint": "To, co otworzyłeś, od najnowszych.",
+      "showUndone": "Pokaż cofnięte otwarcia",
+      "loadError": "Nie udało się wczytać otwarć ({reason}).",
+      "emptyTitle": "Brak otwarć",
+      "empty": "To, co otworzysz, pojawi się tutaj.",
+      "label": "Zapisane otwarcia",
+      "undone": "Cofnięte {date}",
+      "notBought": "Przedmiot niekupiony: strata {value}",
+      "notBoughtUndone": "Przedmiot niekupiony",
+      "got": "Wypadło:",
+      "float": "float {float}",
+      "cost": "Koszt {value}",
+      "paid": "Zapłacono {value}"
+    },
+    "undo": "Cofnij",
+    "undoTitle": "Cofnąć to otwarcie?",
+    "undoMessage": "Zdobyty przedmiot znika z magazynu, a otwarte przedmioty wracają do magazynu w takim stanie, w jakim były. Cena zapłacona za terminal wraca na saldo sklepu Steam.",
+    "undoConfirm": "Cofnij otwarcie",
+    "undoDone": "Otwarcie cofnięte."
   }
 }

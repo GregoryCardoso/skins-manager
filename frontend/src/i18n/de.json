@@ -41,7 +41,9 @@
       "other": "{count} zu prüfen"
     },
     "countMax": "{count}+",
-    "stats": "Statistik"
+    "stats": "Statistik",
+    "tradeUps": "Tauschverträge",
+    "openings": "Kisten öffnen"
   },
   "layout": {
     "skipToContent": "Zum Inhalt springen",
@@ -377,7 +379,8 @@
     "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Bearbeite den Gegenstand und gib die Variante an (Normal, StatTrak oder Souvenir), bevor du ihn in einem Tauschvertrag verwendest.",
     "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Souvenir-Skins können nicht in den Vertrag mit 5 Verdeckt-Skins.",
     "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "Dieselbe Einheit kann nicht zweimal im Vertrag verwendet werden.",
-    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Dieser Skin ist bis {date} im Trade lock. Ein Skin im Trade lock kann nicht in den Vertrag."
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Dieser Skin ist bis {date} im Trade lock. Ein Skin im Trade lock kann nicht in den Vertrag.",
+    "OPERATION_DATE_INVALID_BEFORE_INPUT_ACQUIRED": "Das Datum darf nicht vor dem Erhalt eines der Skins im Vertrag liegen ({date})."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Für den Shop ist keine Verkaufsgebühr festgelegt.",
@@ -923,7 +926,8 @@
       "CAPSULE": "geöffnet aus {container}",
       "PACKAGE": "geöffnet aus {container}",
       "TERMINAL": "am Terminal {container} gekauft",
-      "SEAL_SLAB": "versiegelt aus {container}"
+      "SEAL_SLAB": "versiegelt aus {container}",
+      "TRADE_UP": "aus dem Tauschvertrag vom {date}"
     },
     "convertedToSouvenir": "am {date} in Souvenir umgewandelt",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -943,7 +947,15 @@
     "undoSeal": "Versiegelung rückgängig machen",
     "undoSealTitle": "Versiegelung im Sticker Slab rückgängig machen?",
     "undoSealMessage": "Der Sticker Slab und die Zahlung für den leeren Slab werden gelöscht, der Sticker kommt wie zuvor in den Bestand zurück und das Guthaben des Steam-Shops bekommt den Betrag zurück. Nutze das nur, um einen falschen Eintrag zu korrigieren.",
-    "undoSealDone": "Versiegelung rückgängig gemacht. Der Sticker ist wieder im Bestand."
+    "undoSealDone": "Versiegelung rückgängig gemacht. Der Sticker ist wieder im Bestand.",
+    "consumedInTradeUp": "Verbraucht am {date}: in einem Tauschvertrag verwendet, der {target} ergab",
+    "tradeUp": {
+      "inputs": "{count} Skins im Vertrag",
+      "result": "erhalten: {name}",
+      "chance": "Chance {value}",
+      "unexpected": "nicht unter den simulierten Ergebnissen",
+      "floatCompare": "Float: erwartet {predicted}, tatsächlich {real} ({difference})"
+    }
   },
   "sellForm": {
     "title": "Item verkaufen",
@@ -2465,7 +2477,9 @@
     "submitDecline": "Verlust erfassen",
     "chooseItem": "Wähle das erhaltene Item aus dem Katalog.",
     "success": "{name} wurde geöffnet. {generated} wurde dem Bestand hinzugefügt.",
-    "successLost": "{name} wurde nicht gekauft: Die Kosten sind zum Verlust geworden."
+    "successLost": "{name} wurde nicht gekauft: Die Kosten sind zum Verlust geworden.",
+    "contentsShortcut": "Aus dem wählen, was herauskommen kann",
+    "outsideContents": "Dieser Gegenstand steht nicht in der Liste dessen, was aus diesem Behälter kommen kann. Du kannst ihn trotzdem behalten: Der Katalog ist vielleicht veraltet."
   },
   "prices": {
     "status": {
@@ -2621,5 +2635,241 @@
     "submit": "In Sticker Slab versiegeln",
     "success": "{name} wurde in einen Sticker Slab versiegelt.",
     "hangHint": "Um ihn an eine Waffe zu hängen, nutze bei der Waffe „Aus dem Bestand anbringen“."
+  },
+  "tradeUps": {
+    "title": "Tauschverträge",
+    "subtitle": "Wähle Skins aus deinem Bestand, sieh die möglichen Ergebnisse mit ihren Chancen und trage ein, was du bekommen hast.",
+    "loadError": "Die Tauschverträge konnten nicht geladen werden ({reason}). Versuche es erneut.",
+    "picker": {
+      "title": "Skins aus dem Bestand",
+      "hint": "Nur Skins im Bestand können in einen Vertrag. Ein Skin im Trade lock kann nicht verwendet werden.",
+      "search": "Nach Namen suchen",
+      "rarity": "Seltenheit",
+      "allRarities": "Alle Seltenheiten",
+      "variant": "Variante",
+      "allVariants": "Alle Varianten",
+      "eligibleOnly": "Nur Skins zeigen, die in einen Vertrag können",
+      "emptyTitle": "Keine Skins im Bestand",
+      "empty": "Lege Skins im Inventar an, um sie in einem Vertrag zu verwenden.",
+      "noMatchTitle": "Keine passenden Skins",
+      "noMatch": "Ändere oder lösche die Filter.",
+      "clearFilters": "Filter löschen",
+      "listLabel": "Skins aus dem Bestand",
+      "add": "Hinzufügen",
+      "remove": "Entfernen",
+      "addNamed": "{name} zum Vertrag hinzufügen",
+      "removeNamed": "{name} aus dem Vertrag entfernen",
+      "tradeLockUntil": "Trade lock bis {date}",
+      "holding": "Holding",
+      "groupMore": "{name} (+{count})",
+      "truncated": "{shown} von {total} Skins angezeigt. Mit den Filtern grenzt du die Liste ein.",
+      "catalogMissing": "Der Katalog hat noch keine Kollektionsdaten, daher kann kein Skin verwendet werden. Aktualisiere den Katalog in den Einstellungen."
+    },
+    "hanging": {
+      "charm": "Anhänger: {name}",
+      "slab": "{name}"
+    },
+    "slots": {
+      "counter": "{count} von {total}",
+      "partial": "Teilvorschau",
+      "complete": "Vollständig",
+      "label": "Plätze im Vertrag",
+      "removeNamed": "{name} entfernen",
+      "empty": "Freier Platz"
+    },
+    "contract": {
+      "title": "Vertrag",
+      "clear": "Leeren",
+      "register": "Ergebnis eintragen"
+    },
+    "simulation": {
+      "pickFirst": "Wähle Skins aus der Liste, um die möglichen Ergebnisse zu sehen.",
+      "loading": "Simuliere...",
+      "loadError": "Der Vertrag konnte nicht simuliert werden ({reason}).",
+      "blockedTitle": "Dieser Vertrag ist nicht möglich",
+      "itemError": "{name}: {reason}",
+      "partial": "{count} von {total} gewählt: Teilvorschau. Die Chancen werden nur über die bereits gewählten Skins berechnet und ändern sich, wenn du weitere hinzufügst.",
+      "kindStandard": "Vertrag über 10 Skins: {from} → {to}",
+      "kindGold": "Vertrag über 5 Skins ({from}): Das Ergebnis ist ein Messer oder Handschuhe",
+      "totalCost": "Gesamtkosten der Skins: {value}",
+      "groupsTitle": "Kollektionen",
+      "cratesTitle": "Kisten",
+      "groupLine": "{name} · {inputs} im Vertrag",
+      "outcomesTitle": "Mögliche Ergebnisse",
+      "predicted": "Erwarteter Float {float} ({exterior})",
+      "predictedUnavailable": "Erwarteter Float nicht verfügbar",
+      "chanceLabel": "Gewinnchance {value}"
+    },
+    "warnings": {
+      "AMBIGUOUS_GROUP": "Einige Skins gehören zu mehr als einer Kollektion. Ihr Chancenanteil wird auf die Ergebnisse aller Kollektionen verteilt, daher können die Chancen etwas vom Spiel abweichen.",
+      "FLOAT_UNAVAILABLE": "Einige Skins haben keinen Float (oder der Katalog hat ihren Float-Bereich nicht), daher ist der erwartete Float nicht verfügbar. Bearbeite diese Skins und trage den Float ein.",
+      "HANGING_COMPONENT_LOST": {
+        "title": "Anhänger und Sticker Slabs gehen verloren",
+        "message": "Das Spiel akzeptiert diese Waffen, und der daran hängende Anhänger oder Sticker Slab geht ohne jede Warnung für immer verloren. Nimm ihn vor dem Vertrag im Spiel ab und nutze hier Trennen, um ihn in der App als eigenen Gegenstand zu behalten.",
+        "entry": "{weapon} ({kind})",
+        "detach": "Trennen"
+      }
+    },
+    "register": {
+      "title": "Vertragsergebnis eintragen",
+      "intro": "Gib an, was aus dem Vertrag herauskam. Die gewählten Skins verlassen den Bestand und der neue Skin kommt mit ihren zusammengerechneten Kosten hinein. Guthaben und echter Gewinn ändern sich nicht.",
+      "result": "Erhaltener Skin",
+      "resultHint": "Wähle ihn aus den möglichen Ergebnissen oder suche einen anderen Skin im Katalog.",
+      "otherSkin": "Anderer Skin aus dem Katalog",
+      "searchCatalog": "Im Katalog suchen",
+      "phase": "Phase",
+      "variantN": "Variante {n}",
+      "chooseResult": "Wähle den erhaltenen Skin.",
+      "predictedLine": "Erwarteter Float {float}",
+      "float": "Tatsächlicher Float",
+      "floatRequired": "Gib den Float des erhaltenen Skins an.",
+      "floatRange": "Der Float muss zwischen {min} und {max} liegen.",
+      "predictedHint": "Erwartet: {float}",
+      "difference": "Erwartet {predicted}; tatsächlich minus erwartet: {difference}",
+      "paintSeed": "Paint Seed",
+      "seedRange": "Der Paint Seed muss eine ganze Zahl von 0 bis 1000 sein.",
+      "inspectLink": "Inspect-Link",
+      "note": "Notiz",
+      "noteTooLong": "Die Notiz darf höchstens {max} Zeichen haben.",
+      "contractAt": "Vertragsdatum",
+      "tradable": "Der neue Skin hat keinen Trade lock: Du kannst ihn sofort tauschen oder verkaufen.",
+      "summary": "{count} Skins verlassen den Bestand und der neue Skin kommt mit Kosten von {cost} hinein (die Summe ihrer Kosten). Guthaben und echter Gewinn ändern sich nicht.",
+      "outsideWarning": "Dieser Skin gehört nicht zu den simulierten Ergebnissen. Du wirst um eine Bestätigung gebeten.",
+      "unexpectedTitle": "Skin außerhalb der Simulation",
+      "unexpectedMessage": "Dieser Skin gehört nicht zu den möglichen Ergebnissen dieses Vertrags. Der Katalog ist vielleicht veraltet. Bestätige, dass es wirklich dieser Skin war.",
+      "unexpectedConfirm": "Ja, eintragen",
+      "submit": "Vertrag eintragen",
+      "success": "Vertrag eingetragen. Du hast {name} erhalten."
+    },
+    "undo": "Vertrag rückgängig machen",
+    "undoTitle": "Tauschvertrag rückgängig machen?",
+    "undoMessage": "Der erhaltene Skin wird entfernt und die verwendeten Skins kommen genau so in den Bestand zurück, wie sie waren. Nutze das nur, um einen falschen Eintrag zu korrigieren.",
+    "undoConfirm": "Vertrag rückgängig machen",
+    "undoDone": "Vertrag rückgängig gemacht. Die Skins sind wieder im Bestand.",
+    "list": {
+      "title": "Eingetragene Verträge",
+      "hint": "Die Verträge, die du eingetragen hast, der neueste zuerst.",
+      "label": "Eingetragene Verträge",
+      "showUndone": "Rückgängig gemachte Verträge zeigen",
+      "loadError": "Die Verträge konnten nicht geladen werden ({reason}).",
+      "emptyTitle": "Noch keine Verträge",
+      "empty": "Die Verträge, die du einträgst, erscheinen hier.",
+      "kindStandard": "Vertrag über {count} Skins",
+      "kindGold": "Vertrag über {count} Skins für ein Messer oder Handschuhe",
+      "undone": "Rückgängig gemacht am {date}",
+      "unexpected": "Nicht in der Simulation",
+      "gotLabel": "Erhalten:",
+      "floatReal": "Float {float}",
+      "floatPredicted": "erwartet {float}",
+      "chance": "Chance {value}",
+      "cost": "Kosten {value}",
+      "inputs": "Verwendete Skins ({count})"
+    },
+    "rarity": {
+      "consumer": "Verbraucherqualität",
+      "industrial": "Industriequalität",
+      "milSpec": "Militärqualität",
+      "restricted": "Eingeschränkt",
+      "classified": "Geheim",
+      "covert": "Verdeckt",
+      "contraband": "Schmuggelware",
+      "extraordinary": "Außergewöhnlich"
+    }
+  },
+  "openings": {
+    "title": "Kisten öffnen",
+    "subtitle": "Kisten, Terminals, Kapseln und Pakete im Bestand: Sieh, was herauskommen kann, öffne sie und prüfe, was du geöffnet hast.",
+    "loadError": "Die Öffnungen konnten nicht geladen werden ({reason}).",
+    "summary": {
+      "label": "Übersicht der Öffnungen",
+      "count": "Öffnungen",
+      "spent": "Gesamtausgaben",
+      "spentHelp": "Kosten der geöffneten Kisten, Schlüssel und Terminals plus der Preis für die Terminal-Gegenstände. Rückgängig gemachte Öffnungen zählen nicht.",
+      "obtained": "Erhaltene Gegenstände",
+      "losses": "Verluste",
+      "lossesHelp": "Kosten der Terminals, deren Gegenstand du nicht kaufen wolltest. Bereits im echten Gewinn enthalten.",
+      "lossesNote": "Nicht gekaufte Terminals: {count}",
+      "market": "Marktwert des Erhaltenen",
+      "marketHelp": "Gespeicherter Marktwert der erhaltenen Gegenstände, die noch im Bestand sind. Nur zur Information: Der echte Gewinn ändert sich nicht, und hier werden keine Preise abgerufen.",
+      "noMarketValue": "Kein gespeicherter Preis",
+      "marketMissing": "Ohne gespeicherten Preis: {count}"
+    },
+    "containers": {
+      "title": "Im Bestand",
+      "hint": "Kisten, Terminals, Kapseln und Pakete, die du besitzt, auch die im Trade lock oder im Holding.",
+      "search": "Nach Namen suchen",
+      "type": "Typ",
+      "emptyTitle": "Nichts zu öffnen",
+      "empty": "Kisten, Terminals, Kapseln und Pakete im Bestand erscheinen hier.",
+      "noMatchTitle": "Nichts gefunden",
+      "noMatch": "Ändere oder lösche die Filter.",
+      "clearFilters": "Filter löschen",
+      "listLabel": "Behälter im Bestand",
+      "quantity": "Im Bestand: {count}",
+      "cost": "Kosten {value}",
+      "costOldest": "Die älteste Einheit kostet {value}",
+      "keysInStock": "Schlüssel im Bestand: {count}",
+      "noKey": "Kein Schlüssel im Bestand",
+      "needsKey": "Benötigt {keyName}",
+      "tradeLockUntil": "Trade lock bis {date}",
+      "tradeLockCount": "Im Trade lock: {count}",
+      "holding": "Holding",
+      "holdingCount": "Im Holding: {count}",
+      "showContents": "Was herauskommen kann",
+      "showContentsNamed": "Zeigen, was aus {name} kommen kann",
+      "open": "Öffnen",
+      "openNamed": "{name} öffnen"
+    },
+    "filter": {
+      "ALL": "Alle",
+      "CASE": "Kisten",
+      "CAPSULE": "Kapseln",
+      "PACKAGE": "Pakete",
+      "TERMINAL": "Terminals"
+    },
+    "kind": {
+      "CASE": "Kiste",
+      "CAPSULE": "Kapsel",
+      "PACKAGE": "Paket",
+      "TERMINAL": "Terminal"
+    },
+    "contents": {
+      "title": "Was herauskommen kann",
+      "hint": "Laut Katalog. Die Reihenfolge der Gegenstände sagt nichts über die Chance.",
+      "pick": "Wähle in der Liste eine Kiste, ein Paket oder ein Terminal, um zu sehen, was herauskommen kann.",
+      "loadError": "Der Inhalt konnte nicht geladen werden ({reason}).",
+      "forName": "Inhalt von {name}",
+      "unavailable": {
+        "NO_CONTENTS": "Der Katalog listet nicht auf, was aus diesem Gegenstand kommt.",
+        "CATALOG_WITHOUT_COLLECTIONS": "Der Katalog hat noch keine Kollektionsdaten. Aktualisiere den Katalog in den Einstellungen, um zu sehen, was herauskommen kann."
+      },
+      "oddsNote": "Von Valve veröffentlichte Chancen, nach Seltenheit. Die Chance je Gegenstand wird nicht veröffentlicht.",
+      "oddsValue": "Chance {value}",
+      "rareSpecial": "Besonderer seltener Gegenstand ★",
+      "otherRarity": "Andere Seltenheit",
+      "noItemsOfRarity": "Der Katalog hat keinen Gegenstand dieser Seltenheit für diesen Behälter.",
+      "showItems": "Gegenstände zeigen ({count})"
+    },
+    "history": {
+      "title": "Erfasste Öffnungen",
+      "hint": "Was du geöffnet hast, die neuesten zuerst.",
+      "showUndone": "Rückgängig gemachte Öffnungen zeigen",
+      "loadError": "Die Öffnungen konnten nicht geladen werden ({reason}).",
+      "emptyTitle": "Noch keine Öffnungen",
+      "empty": "Was du öffnest, erscheint hier.",
+      "label": "Erfasste Öffnungen",
+      "undone": "Rückgängig gemacht am {date}",
+      "notBought": "Gegenstand nicht gekauft: Verlust von {value}",
+      "notBoughtUndone": "Gegenstand nicht gekauft",
+      "got": "Erhalten:",
+      "float": "float {float}",
+      "cost": "Kosten {value}",
+      "paid": "Bezahlt {value}"
+    },
+    "undo": "Rückgängig",
+    "undoTitle": "Diese Öffnung rückgängig machen?",
+    "undoMessage": "Der erhaltene Gegenstand verlässt den Bestand, und die geöffneten Gegenstände kehren so in den Bestand zurück, wie sie waren. Ein für ein Terminal gezahlter Preis geht zurück auf das Guthaben des Steam-Shops.",
+    "undoConfirm": "Öffnung rückgängig machen",
+    "undoDone": "Öffnung rückgängig gemacht."
   }
 }

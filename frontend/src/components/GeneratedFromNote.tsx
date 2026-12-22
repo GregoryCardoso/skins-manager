@@ -20,6 +20,9 @@ export default function GeneratedFromNote({ item }: { item: ItemView }) {
   const from = item.generatedFrom;
   if (detached && detached.weaponName) {
     origin = tLoose(`operations.detachedFrom.${detached.mode ?? 'SPLIT'}`, { weapon: detached.weaponName, pattern: detached.pattern ?? '' });
+  } else if (from && from.kind === 'TRADE_UP') {
+    // Contrato de troca (16.3, D419): "do contrato de troca de <data>".
+    origin = t('operations.generatedFrom.TRADE_UP', { date: formatDate(from.occurredAt, locale) });
   } else if (from && from.containerName) {
     const variant = from.kind === 'SEAL_SLAB' ? 'SEAL_SLAB' : from.container === 'CASE' && from.keyName ? 'CASE_KEY' : from.container ?? 'CASE';
     origin = tLoose(`operations.generatedFrom.${variant}`, { container: from.containerName, key: from.keyName ?? '' });

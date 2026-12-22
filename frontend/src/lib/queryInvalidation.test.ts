@@ -46,6 +46,8 @@ const EXPECTED: Record<string, string[]> = {
   'item.convertSouvenir': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
   // Selar no Sticker Slab (15.3): os mesmos alvos (a loja Steam paga o slab vazio, o custo do slab e o lucro real).
   'item.sealSlab': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
+  // Contrato de troca (16.3): como o desfazer; as chaves `tradeUps` ficam sob o prefixo `items`.
+  'tradeUp.register': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
   'settings.steamStore': ['settings', 'stores', 'items', 'marketValues'],
   // Importação (9.2, D318): o card, os lotes e as pendências, mais tudo o que muda com itens.
   'import.run': ['integrations', 'imports', ...MONEY],

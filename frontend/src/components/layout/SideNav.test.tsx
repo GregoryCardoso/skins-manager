@@ -208,7 +208,7 @@ describe('SideNav: só pelo teclado', () => {
   test('o Tab passa por todos os itens e pelo rodapé, na ordem', async () => {
     renderNav({ mode: 'expanded' });
     const seen: string[] = [];
-    for (let i = 0; i < 12; i += 1) {
+    for (let i = 0; i < 14; i += 1) {
       await userEvent.tab();
       const active = document.activeElement as HTMLElement;
       seen.push(active.getAttribute('aria-label') ?? active.textContent ?? active.tagName);

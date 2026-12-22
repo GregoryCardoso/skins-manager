@@ -1,6 +1,7 @@
 import {
   AlertTriangle,
   ArrowDown,
+  ArrowRightLeft,
   ArrowUp,
   ChartColumn,
   Check,
@@ -23,6 +24,7 @@ import {
   Minus,
   Moon,
   Package,
+  PackageOpen,
   PanelLeftClose,
   PanelLeftOpen,
   Plus,
@@ -85,6 +87,8 @@ export const ICONS = {
   eye: Eye,
   eyeOff: EyeOff,
   hourglass: Hourglass,
+  tradeUp: ArrowRightLeft,
+  openings: PackageOpen,
 } as const satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

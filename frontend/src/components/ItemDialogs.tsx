@@ -6,7 +6,7 @@ import { errorMessageFor } from '@/i18n/errorMessage';
 import { useLocale, useT, useTLoose } from '@/i18n/I18nProvider';
 import { ApiRequestError, deleteItem, markItemForSale, markItemOffSale, unsellItem } from '@/services/api';
 import { itemDisplayName } from '@/lib/itemName';
-import type { ItemView, Store } from '@/types/api';
+import type { ItemView, OpeningContents, Store } from '@/types/api';
 import ConfirmDialog from './ui/ConfirmDialog';
 import ItemFormModal from './ItemFormModal';
 import ApplyComponentModal from './ApplyComponentModal';
@@ -31,7 +31,7 @@ type Dialog =
   | { kind: 'unsell'; item: ItemView }
   | { kind: 'offSale'; item: ItemView }
   | { kind: 'apply'; item: ItemView }
-  | { kind: 'open'; item: ItemView }
+  | { kind: 'open'; item: ItemView; contents?: OpeningContents | null }
   | { kind: 'convertSouvenir'; item: ItemView }
   | { kind: 'sealSlab'; item: ItemView }
   | { kind: 'detach'; item: ItemView; componentId?: number }
@@ -52,7 +52,8 @@ export interface ItemDialogsApi {
   // "Aplicar do estoque" (10.3, D362): sticker, chaveiro, Sticker Slab ou patch em estoque vira componente deste item.
   openApply: (item: ItemView) => void;
   // Abrir caixa, cápsula, pacote ou terminal (10.4, D363) e o atalho "Cadastrar chave" (cadastro em OUTRO com o nome sugerido).
-  openOpen: (item: ItemView) => void;
+  // `contents`: o que pode sair do recipiente (aba de abertura, 16.4); sem ele, o modal não mostra o atalho nem o aviso.
+  openOpen: (item: ItemView, contents?: OpeningContents | null) => void;
   // "Separar chaveiro/slab" da arma (10.7, D366).
   openDetach: (item: ItemView, componentId?: number) => void;
   openRegisterKey: (keyName: string) => void;
@@ -205,6 +206,7 @@ export function useItemDialogs(stores: Store[], options: ItemDialogsOptions = {}
       {dialog?.kind === 'open' && (
         <OpenContainerModal
           item={dialog.item}
+          contents={dialog.contents}
           stores={stores}
           onClose={closeDialog}
           onDone={finish}
@@ -275,7 +277,7 @@ export function useItemDialogs(stores: Store[], options: ItemDialogsOptions = {}
     openDelete: (item) => setDialog({ kind: 'delete', item }),
     openOffSale: (item) => setDialog({ kind: 'offSale', item }),
     openApply: (item) => setDialog({ kind: 'apply', item }),
-    openOpen: (item) => setDialog({ kind: 'open', item }),
+    openOpen: (item, contents) => setDialog({ kind: 'open', item, contents }),
     openDetach: (item, componentId) => setDialog({ kind: 'detach', item, componentId }),
     openRegisterKey: (keyName) => setDialog({ kind: 'registerKey', keyName }),
     openConvertSouvenir: (item) => setDialog({ kind: 'convertSouvenir', item }),

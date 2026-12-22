@@ -70,4 +70,69 @@ function keyMatchesCase(keyName, caseName) {
   return norm(String(keyName).trim().replace(/\bWeapon Case Key$/i, 'Case Key')) === norm(`${withoutWeapon(caseName)} Key`);
 }
 
-module.exports = { SHARED_CASE_KEYS, isKey, needsKey, isKeyedCase, openingKindOf, caseKeyName, keyMatchesCase };
+// Rótulo do recipiente que aparece na operação e na aba de abertura: 'CASE' | 'CAPSULE' | 'PACKAGE' | 'TERMINAL' (D423).
+function containerKindLabel(item, kind) {
+  if (kind === 'CASE') return 'CASE';
+  if (kind === 'TERMINAL') return 'TERMINAL';
+  return item.category === 'CAPSULA' ? 'CAPSULE' : 'PACKAGE';
+}
+
+// Raridades do catálogo da mais alta para a mais baixa (D423). Facas e luvas ficam à parte, no grupo "item raro especial".
+const RARITY_ORDER = Object.freeze(['Contraband', 'Extraordinary', 'Covert', 'Classified', 'Restricted', 'Mil-Spec Grade', 'Industrial Grade', 'Consumer Grade']);
+
+// Chance divulgada pela Valve para as caixas com chave (E16-Q15, D427): por raridade, nunca por item. Fonte: tabela de chances que a Valve
+// publica para as caixas de armas (CS:GO/CS2, a partir de 2017; as caixas anteriores também usam esta tabela). Terminais, pacotes e cápsulas
+// não têm tabela oficial. `rarity: null` + `rareSpecial: true` = faca ou luva. Soma exata: 100.
+const OFFICIAL_CASE_ODDS = Object.freeze([
+  Object.freeze({ rarity: 'Mil-Spec Grade', rareSpecial: false, percent: 79.92 }),
+  Object.freeze({ rarity: 'Restricted', rareSpecial: false, percent: 15.98 }),
+  Object.freeze({ rarity: 'Classified', rareSpecial: false, percent: 3.2 }),
+  Object.freeze({ rarity: 'Covert', rareSpecial: false, percent: 0.64 }),
+  Object.freeze({ rarity: null, rareSpecial: true, percent: 0.26 }),
+]);
+
+const isRareSpecial = (member) => member.category === 'FACA' || member.category === 'LUVA';
+const rarityRank = (rarity) => {
+  const index = RARITY_ORDER.indexOf(rarity);
+  return index < 0 ? RARITY_ORDER.length : index;
+};
+const compareText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+// Conteúdo de um recipiente (membros do grupo no catálogo) por raridade, da mais alta para a mais baixa; facas e luvas num grupo só
+// (`rareSpecial`, primeiro). As fases (Doppler etc.) viram uma linha só. `members`: linhas do `CatalogItemCollection.findMembers`.
+// Devolve [{ rarity, rareSpecial, items: [{ catalogIds, name, category, phases, hasStattrak, hasSouvenir, minFloat, maxFloat }] }].
+function groupContents(members) {
+  const groups = new Map();
+  // Por id: os ids e as fases de cada linha ficam na mesma ordem (a tela os pareia pela posição).
+  for (const member of [...members].sort((a, b) => compareText(a.catalogId, b.catalogId))) {
+    const special = isRareSpecial(member);
+    const groupKey = special ? '*' : member.rarity ?? '';
+    if (!groups.has(groupKey)) groups.set(groupKey, { rarity: special ? null : member.rarity ?? null, rareSpecial: special, items: new Map() });
+    const group = groups.get(groupKey);
+    const itemKey = `${member.category}|${member.name}`;
+    if (!group.items.has(itemKey)) {
+      group.items.set(itemKey, {
+        catalogIds: [], name: member.name, category: member.category, phases: [], hasStattrak: false, hasSouvenir: false,
+        minFloat: member.minFloat ?? null, maxFloat: member.maxFloat ?? null,
+      });
+    }
+    const item = group.items.get(itemKey);
+    item.catalogIds.push(member.catalogId);
+    if (!isNil(member.phase)) item.phases.push(member.phase);
+    item.hasStattrak = item.hasStattrak || Boolean(member.hasStattrak);
+    item.hasSouvenir = item.hasSouvenir || Boolean(member.hasSouvenir);
+  }
+  return [...groups.values()]
+    .sort((a, b) => (a.rareSpecial === b.rareSpecial ? rarityRank(a.rarity) - rarityRank(b.rarity) : a.rareSpecial ? -1 : 1))
+    .map((group) => ({
+      rarity: group.rarity,
+      rareSpecial: group.rareSpecial,
+      items: [...group.items.values()]
+        .map((item) => ({ ...item }))
+        .sort((a, b) => compareText(a.name, b.name)),
+    }));
+}
+
+module.exports = {
+  SHARED_CASE_KEYS, RARITY_ORDER, OFFICIAL_CASE_ODDS, isKey, needsKey, isKeyedCase, openingKindOf, containerKindLabel, caseKeyName, keyMatchesCase, groupContents,
+};

@@ -21,6 +21,22 @@ export const queryKeys = {
     // Unidade sugerida e arma vendida da aplicação retroativa (10.3, E-P2-Q47).
     retroSource: (id: number) => ['items', 'retroSource', id] as const,
     retroTarget: (id: number) => ['items', 'retroTarget', id] as const,
+    // Contratos de troca (16.3, D419): candidatas, simulação e lista. Sob o prefixo `items` (mudam com qualquer item, idioma ou catálogo),
+    // então toda invalidação de item os recarrega; a única ação própria é `tradeUp.register`.
+    tradeUps: {
+      all: ['items', 'tradeUps'] as const,
+      candidates: ['items', 'tradeUps', 'candidates'] as const,
+      simulation: (itemIds: readonly number[], contractAt: string | null) => ['items', 'tradeUps', 'simulation', [...itemIds], contractAt] as const,
+      list: (includeUndone: boolean) => ['items', 'tradeUps', 'list', includeUndone] as const,
+    },
+    // Aba "Abertura de caixas" (16.4, D424): recipientes, conteúdo e histórico. Sob `items` pelo mesmo motivo dos contratos de troca (mudam com
+    // qualquer item, idioma ou catálogo); nenhuma ação nova no mapa de invalidação.
+    openings: {
+      all: ['items', 'openings'] as const,
+      containers: ['items', 'openings', 'containers'] as const,
+      contents: (catalogId: string) => ['items', 'openings', 'contents', catalogId] as const,
+      list: (includeUndone: boolean, type: string) => ['items', 'openings', 'list', includeUndone, type] as const,
+    },
   },
   sales: {
     all: ['sales'] as const,

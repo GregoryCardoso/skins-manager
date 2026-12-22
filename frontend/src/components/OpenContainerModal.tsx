@@ -15,13 +15,15 @@ import { buildSteamPaymentPart } from '@/lib/steamPayment';
 import { useSteamPaymentForm } from '@/lib/useSteamPaymentForm';
 import { queryKeys } from '@/lib/queryKeys';
 import { useInvalidate } from '@/lib/useInvalidate';
+import { choiceToCatalog, contentChoices, contentGroupKey, isOutsideContents } from '@/lib/openings';
 import { ApiRequestError, getCatalogStatus, getOpenOptions, openContainer } from '@/services/api';
 import { itemDisplayName, localizedOrName } from '@/lib/itemName';
-import type { CatalogItem, ItemView, OpenContainerBody, OpenDecision, OpenGeneratedBody, Store } from '@/types/api';
+import type { CatalogItem, ItemView, OpenContainerBody, OpenDecision, OpenGeneratedBody, OpeningContents, Store } from '@/types/api';
 import ComponentsPanel from './item/ComponentsPanel';
 import itemStyles from './item/item.module.css';
 import ItemIdentityFields from './ItemIdentityFields';
 import ItemImage from './ItemImage';
+import { rarityText } from './tradeUps/tradeUpText';
 import { usePreferences } from './PreferencesProvider';
 import Banner from './ui/Banner';
 import Button from './ui/Button';
@@ -43,6 +45,9 @@ interface Props {
   onGone: () => void;
   // Atalho "Cadastrar chave": fecha este modal e abre o cadastro em OUTRO com o nome sugerido.
   onRegisterKey: (keyName: string) => void;
+  // O que pode sair do recipiente (aba "Abertura de caixas", 16.4): vira um atalho para escolher o item obtido e um aviso (que não bloqueia)
+  // quando o item escolhido não está na lista. Sem ele, o modal é o de sempre.
+  contents?: OpeningContents | null;
 }
 
 // Campos da API que o modal sabe mostrar (o erro de outro campo vai para o topo).
@@ -64,7 +69,7 @@ function initialGeneratedState(stores: Store[], usdBrlRate: number | null, local
 
 // Abrir caixa, cápsula, pacote ou terminal (10.4, D363) no design system (12.6b): mesmo fluxo e mesmo contrato da API. A chave é um Select,
 // a decisão do terminal um SegmentedControl e a falta de chave ou de loja Steam um Banner com a ação.
-export default function OpenContainerModal({ item, stores, onClose, onDone, onGone, onRegisterKey }: Props) {
+export default function OpenContainerModal({ item, stores, onClose, onDone, onGone, onRegisterKey, contents = null }: Props) {
   const t = useT();
   const tLoose = useTLoose();
   const locale = useLocale();
@@ -123,6 +128,16 @@ export default function OpenContainerModal({ item, stores, onClose, onDone, onGo
     return isCase ? t('openForm.summaryCase', { value: usd(containerCost + keyCost) }) : t('openForm.summaryNoKey', { value: usd(containerCost) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isTerminal, isCase, decision, containerCost, keyCost, locale]);
+
+  // Atalho "itens desta caixa": uma opção por item e por fase, agrupadas por raridade; escolher preenche o item obtido.
+  const choices = useMemo(() => (contents?.available ? contentChoices(contents) : []), [contents]);
+  const choiceGroups = useMemo(
+    () => (contents?.groups ?? []).map((group) => ({ id: contentGroupKey(group), label: group.rareSpecial ? tLoose('openings.contents.rareSpecial') : rarityText(tLoose, group.rarity) })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [contents, locale],
+  );
+  const shortcutValue = state.catalog && choices.some((choice) => choice.catalogId === state.catalog?.id) ? state.catalog.id : '';
+  const outsideContents = generates && isOutsideContents(contents, state.catalog?.id ?? null);
 
   const onPickCatalog = (picked: CatalogItem) => {
     setState((s) => applyCatalogChoice(s, picked as CatalogChoice));
@@ -356,6 +371,28 @@ export default function OpenContainerModal({ item, stores, onClose, onDone, onGo
           <section className={itemStyles.section} aria-labelledby={`${formId}-generated`}>
             <h3 id={`${formId}-generated`} className={itemStyles.sectionTitle}>{t('openForm.generatedTitle')}</h3>
             <p className={itemStyles.muted}>{t('openForm.generatedHint')}</p>
+            {choices.length > 0 && (
+              <Select
+                label={t('openForm.contentsShortcut')}
+                name="contentsShortcut"
+                value={shortcutValue}
+                disabled={saving}
+                groups={choiceGroups}
+                onChange={(value) => {
+                  const choice = choices.find((candidate) => candidate.catalogId === value);
+                  if (!choice) return;
+                  setState((current) => applyCatalogChoice(current, choiceToCatalog(choice)));
+                  setChangingItem(false);
+                  clearError('catalogId');
+                }}
+                options={choices.map((choice) => ({
+                  value: choice.catalogId,
+                  label: [localizedOrName(choice.item.name, choice.item.localizedName), choice.phase].filter(Boolean).join(' · '),
+                  group: contentGroupKey(contents?.groups.find((group) => group.items.includes(choice.item)) ?? { rarity: null, rareSpecial: false }),
+                }))}
+              />
+            )}
+            {outsideContents && <Banner tone="warning" announce={false}>{t('openForm.outsideContents')}</Banner>}
             <ItemIdentityFields
               state={state}
               patch={patch}

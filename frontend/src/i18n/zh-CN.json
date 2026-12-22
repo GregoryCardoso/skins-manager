@@ -41,7 +41,9 @@
       "other": "{count} 笔待核对"
     },
     "countMax": "{count}+",
-    "stats": "统计"
+    "stats": "统计",
+    "tradeUps": "汰换合同",
+    "openings": "开箱"
   },
   "layout": {
     "skipToContent": "跳到内容",
@@ -377,7 +379,8 @@
     "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "请先编辑该物品并填写变体（普通、StatTrak 或 Souvenir），再用于汰换合同。",
     "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Souvenir 皮肤不能用于 5 件隐秘皮肤的合同。",
     "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "同一个单位不能在合同中使用两次。",
-    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "这件皮肤处于 trade lock，直到 {date}。处于 trade lock 的皮肤不能放入合同。"
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "这件皮肤处于 trade lock，直到 {date}。处于 trade lock 的皮肤不能放入合同。",
+    "OPERATION_DATE_INVALID_BEFORE_INPUT_ACQUIRED": "日期不能早于你获得合同中某件皮肤的日期（{date}）。"
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "这个商店没有设置卖出手续费。",
@@ -923,7 +926,8 @@
       "CAPSULE": "开启自 {container}",
       "PACKAGE": "开启自 {container}",
       "TERMINAL": "在终端机 {container} 购买",
-      "SEAL_SLAB": "封入自 {container}"
+      "SEAL_SLAB": "封入自 {container}",
+      "TRADE_UP": "来自 {date} 的汰换合同"
     },
     "convertedToSouvenir": "于 {date} 转换为 Souvenir",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -943,7 +947,15 @@
     "undoSeal": "撤销封入",
     "undoSealTitle": "要撤销封入 Sticker Slab 吗？",
     "undoSealMessage": "Sticker Slab 和空 slab 的付款记录会被删除，印花会按原样回到库存，Steam 商店余额也会收回这笔金额。仅用于纠正录入错误。",
-    "undoSealDone": "封入已撤销。印花已回到库存。"
+    "undoSealDone": "封入已撤销。印花已回到库存。",
+    "consumedInTradeUp": "已于 {date} 消耗：用于一份汰换合同，得到 {target}",
+    "tradeUp": {
+      "inputs": "合同中有 {count} 件皮肤",
+      "result": "得到 {name}",
+      "chance": "概率 {value}",
+      "unexpected": "不在模拟结果中",
+      "floatCompare": "float：预测 {predicted}，实际 {real}（{difference}）"
+    }
   },
   "sellForm": {
     "title": "出售物品",
@@ -2454,7 +2466,9 @@
     "submitDecline": "记录损失",
     "chooseItem": "请从目录中选择获得的物品。",
     "success": "{name} 已开启。{generated} 已加入库存。",
-    "successLost": "{name} 没有购买：成本已变成损失。"
+    "successLost": "{name} 没有购买：成本已变成损失。",
+    "contentsShortcut": "从可能开出的物品中选择",
+    "outsideContents": "此物品不在这个容器可能开出的物品列表中。你仍可保留它：目录可能已过时。"
   },
   "prices": {
     "status": {
@@ -2602,5 +2616,241 @@
     "submit": "封入 Sticker Slab",
     "success": "{name} 已封入 Sticker Slab。",
     "hangHint": "要把它挂到武器上，请在武器上使用“从库存中应用”。"
+  },
+  "tradeUps": {
+    "title": "汰换合同",
+    "subtitle": "从库存中选择皮肤，查看可能的结果及概率，然后记录实际得到的皮肤。",
+    "loadError": "无法加载汰换合同（{reason}）。请重试。",
+    "picker": {
+      "title": "库存中的皮肤",
+      "hint": "只有库存中的皮肤才能放入合同。处于 trade lock 的皮肤无法使用。",
+      "search": "按名称搜索",
+      "rarity": "稀有度",
+      "allRarities": "所有稀有度",
+      "variant": "版本",
+      "allVariants": "所有版本",
+      "eligibleOnly": "只显示可放入合同的皮肤",
+      "emptyTitle": "库存中没有皮肤",
+      "empty": "先在库存中登记皮肤，才能用于合同。",
+      "noMatchTitle": "没有符合的皮肤",
+      "noMatch": "请修改或清除筛选条件。",
+      "clearFilters": "清除筛选",
+      "listLabel": "库存中的皮肤",
+      "add": "添加",
+      "remove": "移除",
+      "addNamed": "将 {name} 加入合同",
+      "removeNamed": "将 {name} 从合同中移除",
+      "tradeLockUntil": "trade lock 至 {date}",
+      "holding": "Holding",
+      "groupMore": "{name}（另有 {count} 个）",
+      "truncated": "显示 {total} 件中的 {shown} 件。请用筛选缩小列表。",
+      "catalogMissing": "目录里还没有收藏品数据，因此没有皮肤可用。请在设置中更新目录。"
+    },
+    "hanging": {
+      "charm": "挂件：{name}",
+      "slab": "{name}"
+    },
+    "slots": {
+      "counter": "{count} / {total}",
+      "partial": "部分预览",
+      "complete": "已满",
+      "label": "合同栏位",
+      "removeNamed": "移除 {name}",
+      "empty": "空栏位"
+    },
+    "contract": {
+      "title": "合同",
+      "clear": "清空",
+      "register": "记录结果"
+    },
+    "simulation": {
+      "pickFirst": "从列表中选择皮肤，查看可能的结果。",
+      "loading": "正在模拟...",
+      "loadError": "无法模拟合同（{reason}）。",
+      "blockedTitle": "无法进行此合同",
+      "itemError": "{name}：{reason}",
+      "partial": "已选 {count} / {total}：部分预览。概率仅按已选的皮肤计算，随着添加会变化。",
+      "kindStandard": "10 件皮肤的合同：{from} → {to}",
+      "kindGold": "5 件皮肤（{from}）的合同：结果是刀或手套",
+      "totalCost": "皮肤总成本：{value}",
+      "groupsTitle": "收藏品",
+      "cratesTitle": "武器箱",
+      "groupLine": "{name} · 合同中有 {inputs} 件",
+      "outcomesTitle": "可能的结果",
+      "predicted": "预测 float {float}（{exterior}）",
+      "predictedUnavailable": "无法预测 float",
+      "chanceLabel": "概率 {value}"
+    },
+    "warnings": {
+      "AMBIGUOUS_GROUP": "部分皮肤属于多个收藏品。它们的概率份额会平分给所有收藏品的结果，因此概率可能与游戏略有差异。",
+      "FLOAT_UNAVAILABLE": "部分皮肤没有 float（或目录中没有它们的 float 范围），因此无法预测 float。请编辑这些皮肤并填写 float。",
+      "HANGING_COMPONENT_LOST": {
+        "title": "挂件和 Sticker Slab 将会丢失",
+        "message": "游戏会接受这些武器，而挂在上面的挂件或 Sticker Slab 会永久丢失，且没有任何提示。请在签订合同前先在游戏中取下它，并在此使用“拆下”，把它作为独立物品保留在应用中。",
+        "entry": "{weapon}（{kind}）",
+        "detach": "拆下"
+      }
+    },
+    "register": {
+      "title": "记录合同结果",
+      "intro": "请填写合同得到了什么。所选皮肤会离开库存，新皮肤会以它们的成本总和入库。余额和实际利润不变。",
+      "result": "得到的皮肤",
+      "resultHint": "从可能的结果中选择，或在目录中查找其他皮肤。",
+      "otherSkin": "目录中的其他皮肤",
+      "searchCatalog": "在目录中搜索",
+      "phase": "相位",
+      "variantN": "变体 {n}",
+      "chooseResult": "请选择得到的皮肤。",
+      "predictedLine": "预测 float {float}",
+      "float": "实际 float",
+      "floatRequired": "请填写得到的皮肤的 float。",
+      "floatRange": "float 必须在 {min} 和 {max} 之间。",
+      "predictedHint": "预测：{float}",
+      "difference": "预测 {predicted}；实际减预测：{difference}",
+      "paintSeed": "Paint seed",
+      "seedRange": "Paint seed 必须是 0 到 1000 的整数。",
+      "inspectLink": "检视链接",
+      "note": "备注",
+      "noteTooLong": "备注最多 {max} 个字符。",
+      "contractAt": "合同日期",
+      "tradable": "新皮肤没有 trade lock：可以立即交易或出售。",
+      "summary": "{count} 件皮肤离开库存，新皮肤以 {cost} 的成本入库（它们成本的总和）。余额和实际利润不变。",
+      "outsideWarning": "这件皮肤不在模拟结果中，需要你确认。",
+      "unexpectedTitle": "不在模拟中的皮肤",
+      "unexpectedMessage": "这件皮肤不在此合同的可能结果中。目录可能已过期。请确认确实是它。",
+      "unexpectedConfirm": "是，记录",
+      "submit": "记录合同",
+      "success": "合同已记录。得到了 {name}。"
+    },
+    "undo": "撤销合同",
+    "undoTitle": "撤销这份汰换合同？",
+    "undoMessage": "得到的皮肤会被移除，用掉的皮肤会原样回到库存。仅用于纠正错误的记录。",
+    "undoConfirm": "撤销合同",
+    "undoDone": "合同已撤销。皮肤已回到库存。",
+    "list": {
+      "title": "已记录的合同",
+      "hint": "你记录的合同，最新的在前。",
+      "label": "已记录的合同",
+      "showUndone": "显示已撤销的合同",
+      "loadError": "无法加载合同（{reason}）。",
+      "emptyTitle": "还没有合同",
+      "empty": "你记录的合同会显示在这里。",
+      "kindStandard": "{count} 件皮肤的合同",
+      "kindGold": "{count} 件皮肤换刀或手套的合同",
+      "undone": "已于 {date} 撤销",
+      "unexpected": "不在模拟中",
+      "gotLabel": "得到：",
+      "floatReal": "float {float}",
+      "floatPredicted": "预测 {float}",
+      "chance": "概率 {value}",
+      "cost": "成本 {value}",
+      "inputs": "使用的皮肤（{count}）"
+    },
+    "rarity": {
+      "consumer": "消费级",
+      "industrial": "工业级",
+      "milSpec": "军规级",
+      "restricted": "受限级",
+      "classified": "保密级",
+      "covert": "隐秘级",
+      "contraband": "违禁",
+      "extraordinary": "非凡级"
+    }
+  },
+  "openings": {
+    "title": "开箱",
+    "subtitle": "库存中的武器箱、终端机、胶囊和包裹：查看可能开出什么，打开它们，并回顾你开过的内容。",
+    "loadError": "无法加载开箱记录（{reason}）。",
+    "summary": {
+      "label": "开箱汇总",
+      "count": "开箱次数",
+      "spent": "总花费",
+      "spentHelp": "你开启的武器箱、钥匙和终端机的成本，加上为终端机物品支付的价格。已撤销的开箱不计入。",
+      "obtained": "获得的物品",
+      "losses": "损失",
+      "lossesHelp": "你选择不购买其物品的终端机的成本。已计入真实利润。",
+      "lossesNote": "未购买的终端机：{count}",
+      "market": "所得物品的市场价值",
+      "marketHelp": "仍在库存中的所得物品已保存的市场价值。仅供参考：不会改变真实利润，此处也不会获取任何价格。",
+      "noMarketValue": "没有已保存的价格",
+      "marketMissing": "没有已保存价格的：{count}"
+    },
+    "containers": {
+      "title": "库存中",
+      "hint": "你拥有的武器箱、终端机、胶囊和包裹，包括处于 trade lock 或 holding 的。",
+      "search": "按名称搜索",
+      "type": "类型",
+      "emptyTitle": "没有可打开的物品",
+      "empty": "库存中的武器箱、终端机、胶囊和包裹会显示在这里。",
+      "noMatchTitle": "没有符合的项目",
+      "noMatch": "请修改或清除筛选条件。",
+      "clearFilters": "清除筛选",
+      "listLabel": "库存中的容器",
+      "quantity": "库存中：{count}",
+      "cost": "成本 {value}",
+      "costOldest": "最早的一件成本 {value}",
+      "keysInStock": "库存中的钥匙：{count}",
+      "noKey": "库存中没有钥匙",
+      "needsKey": "需要 {keyName}",
+      "tradeLockUntil": "trade lock 至 {date}",
+      "tradeLockCount": "trade lock 中：{count}",
+      "holding": "Holding",
+      "holdingCount": "holding 中：{count}",
+      "showContents": "可能开出什么",
+      "showContentsNamed": "查看 {name} 可能开出什么",
+      "open": "打开",
+      "openNamed": "打开 {name}"
+    },
+    "filter": {
+      "ALL": "全部",
+      "CASE": "武器箱",
+      "CAPSULE": "胶囊",
+      "PACKAGE": "包裹",
+      "TERMINAL": "终端机"
+    },
+    "kind": {
+      "CASE": "武器箱",
+      "CAPSULE": "胶囊",
+      "PACKAGE": "包裹",
+      "TERMINAL": "终端机"
+    },
+    "contents": {
+      "title": "可能开出什么",
+      "hint": "来自目录。物品的顺序不代表概率。",
+      "pick": "在列表中选择一个武器箱、包裹或终端机，查看可能开出什么。",
+      "loadError": "无法加载内容（{reason}）。",
+      "forName": "{name} 的内容",
+      "unavailable": {
+        "NO_CONTENTS": "目录中没有列出此物品会开出什么。",
+        "CATALOG_WITHOUT_COLLECTIONS": "目录中还没有收藏品数据。请在设置中更新目录，以查看可能开出什么。"
+      },
+      "oddsNote": "Valve 公布的概率，按稀有度。不公布每件物品的概率。",
+      "oddsValue": "概率 {value}",
+      "rareSpecial": "稀有特殊物品 ★",
+      "otherRarity": "其他稀有度",
+      "noItemsOfRarity": "目录中没有这个容器的此稀有度物品。",
+      "showItems": "显示物品（{count}）"
+    },
+    "history": {
+      "title": "已登记的开箱",
+      "hint": "你开过的内容，最新的在前。",
+      "showUndone": "显示已撤销的开箱",
+      "loadError": "无法加载开箱记录（{reason}）。",
+      "emptyTitle": "还没有开箱记录",
+      "empty": "你开启的内容会显示在这里。",
+      "label": "已登记的开箱",
+      "undone": "已于 {date} 撤销",
+      "notBought": "未购买物品：损失 {value}",
+      "notBoughtUndone": "未购买物品",
+      "got": "得到：",
+      "float": "float {float}",
+      "cost": "成本 {value}",
+      "paid": "已支付 {value}"
+    },
+    "undo": "撤销",
+    "undoTitle": "撤销这次开箱？",
+    "undoMessage": "得到的物品会从库存中移除，打开的物品会按原样回到库存。你为终端机支付的价格会退回 Steam 商店余额。",
+    "undoConfirm": "撤销开箱",
+    "undoDone": "开箱已撤销。"
   }
 }

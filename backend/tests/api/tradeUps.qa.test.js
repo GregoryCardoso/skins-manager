@@ -235,7 +235,7 @@ describe('datas', () => {
     const inputs = [...old, recent];
     const res = await register(inputs, undefined, { contractAt: '2026-11-10T00:00:00.000Z' });
     expectError(res, 422, 'OPERATION_DATE_INVALID');
-    expect(res.body.error.params).toMatchObject({ reason: 'BEFORE_SOURCE_ACQUIRED', acquiredAt: '2026-11-15T00:00:00.000Z' });
+    expect(res.body.error.params).toMatchObject({ reason: 'BEFORE_INPUT_ACQUIRED', acquiredAt: '2026-11-15T00:00:00.000Z' });
     const nulo = await register(inputs, undefined, { contractAt: null });
     expect(nulo.status).toBe(201);
     expect(nulo.body.data.resultItem.acquiredAt).toBe(CONTRACT_AT);

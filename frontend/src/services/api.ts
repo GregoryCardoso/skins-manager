@@ -50,6 +50,15 @@ import type {
   MarketValueRefreshResponse,
   MarketValueSummary,
   ConvertSouvenirBody,
+  TradeUpCandidates,
+  OpeningContainers,
+  OpeningContents,
+  OpeningHistory,
+  OpeningTypeFilter,
+  TradeUpContracts,
+  TradeUpRegisterBody,
+  TradeUpRegisterResult,
+  TradeUpSimulation,
   ConvertSouvenirResult,
   SealSlabBody,
   SealSlabResult,
@@ -417,6 +426,26 @@ export const convertToSouvenir = (id: number, body: ConvertSouvenirBody) => requ
 export const getSlabSealOptions = (id: number, signal?: AbortSignal) => request<SlabSealOptions>('GET', `/items/${id}/slab-seal-options`, { signal });
 
 export const sealSlab = (id: number, body: SealSlabBody) => request<SealSlabResult>('POST', `/items/${id}/seal-slab`, { body });
+
+// Contratos de troca (16.3, D418): candidatas, simulação (só leitura), registro e lista. O desfazer é o `undoOperation`.
+export const getTradeUpCandidates = (signal?: AbortSignal) => request<TradeUpCandidates>('GET', '/trade-ups/candidates', { signal });
+
+export const getTradeUpSimulation = (itemIds: number[], contractAt: string | null, signal?: AbortSignal) =>
+  request<TradeUpSimulation>('GET', '/trade-ups/simulation', { signal, query: { itemIds: itemIds.join(','), contractAt: contractAt ?? undefined } });
+
+export const registerTradeUp = (body: TradeUpRegisterBody) => request<TradeUpRegisterResult>('POST', '/trade-ups', { body });
+
+export const listTradeUps = (includeUndone: boolean, signal?: AbortSignal) =>
+  request<TradeUpContracts>('GET', '/trade-ups', { signal, query: { includeUndone: includeUndone ? 'true' : 'false' } });
+
+// Aba "Abertura de caixas" (16.4, D423): só leitura. O registro é o `openContainer` e o desfazer é o `undoOperation`.
+export const getOpeningContainers = (signal?: AbortSignal) => request<OpeningContainers>('GET', '/openings/containers', { signal });
+
+export const getOpeningContents = (catalogId: string, signal?: AbortSignal) =>
+  request<OpeningContents>('GET', '/openings/contents', { signal, query: { catalogId } });
+
+export const listOpenings = (includeUndone: boolean, type: OpeningTypeFilter, signal?: AbortSignal) =>
+  request<OpeningHistory>('GET', '/openings', { signal, query: { includeUndone: includeUndone ? 'true' : 'false', type } });
 
 // Escolhe (ou limpa, com null) a loja Steam do app (10.4, D363).
 export const setSteamStore = (storeId: number | null) => request<Settings>('PUT', '/settings/steam-store', { body: { storeId } });

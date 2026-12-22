@@ -39,7 +39,9 @@
       "other": "확인 필요 {count}건"
     },
     "countMax": "{count}+",
-    "stats": "통계"
+    "stats": "통계",
+    "tradeUps": "트레이드업 계약",
+    "openings": "케이스 열기"
   },
   "layout": {
     "skipToContent": "본문으로 건너뛰기",
@@ -374,7 +376,8 @@
     "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "아이템을 수정해 변형(일반, StatTrak, Souvenir)을 입력한 뒤 교환 계약에 사용하세요.",
     "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Souvenir 스킨은 기밀 스킨 5개 계약에 넣을 수 없습니다.",
     "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "같은 유닛을 계약에 두 번 쓸 수 없습니다.",
-    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "이 스킨은 {date}까지 trade lock 상태입니다. trade lock 상태의 스킨은 계약에 넣을 수 없습니다."
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "이 스킨은 {date}까지 trade lock 상태입니다. trade lock 상태의 스킨은 계약에 넣을 수 없습니다.",
+    "OPERATION_DATE_INVALID_BEFORE_INPUT_ACQUIRED": "계약에 쓰는 스킨 중 하나를 얻은 날짜({date})보다 앞설 수 없어요."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "이 상점에는 판매 수수료가 설정되어 있지 않아요.",
@@ -913,7 +916,8 @@
       "CAPSULE": "{container} 개봉으로 획득",
       "PACKAGE": "{container} 개봉으로 획득",
       "TERMINAL": "터미널 {container}에서 구매",
-      "SEAL_SLAB": "{container}에서 봉인"
+      "SEAL_SLAB": "{container}에서 봉인",
+      "TRADE_UP": "{date} 트레이드업 계약에서"
     },
     "convertedToSouvenir": "{date}에 Souvenir로 변환됨",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -933,7 +937,15 @@
     "undoSeal": "봉인 취소",
     "undoSealTitle": "Sticker Slab 봉인을 취소할까요?",
     "undoSealMessage": "Sticker Slab과 빈 slab 결제가 삭제되고, 스티커는 원래대로 재고에 돌아오며, Steam 상점 잔액에 금액이 되돌아와요. 잘못 입력한 내용을 고칠 때만 사용하세요.",
-    "undoSealDone": "봉인을 취소했어요. 스티커가 재고로 돌아왔어요."
+    "undoSealDone": "봉인을 취소했어요. 스티커가 재고로 돌아왔어요.",
+    "consumedInTradeUp": "{date}에 소모됨: 트레이드업 계약에 사용되어 {target}이(가) 나왔어요",
+    "tradeUp": {
+      "inputs": "계약의 스킨 {count}개",
+      "result": "결과: {name}",
+      "chance": "확률 {value}",
+      "unexpected": "시뮬레이션 결과에 없음",
+      "floatCompare": "float: 예상 {predicted}, 실제 {real} ({difference})"
+    }
   },
   "sellForm": {
     "title": "아이템 판매",
@@ -2380,7 +2392,9 @@
     "submitDecline": "손실 기록",
     "chooseItem": "카탈로그에서 획득한 아이템을 선택해 주세요.",
     "success": "열었어요: {name}. 재고에 추가됨: {generated}.",
-    "successLost": "구매하지 않았어요: {name}. 그 비용은 손실이 되었어요."
+    "successLost": "구매하지 않았어요: {name}. 그 비용은 손실이 되었어요.",
+    "contentsShortcut": "나올 수 있는 것 중에서 고르기",
+    "outsideContents": "이 아이템은 이 컨테이너에서 나올 수 있는 목록에 없어요. 그대로 두셔도 돼요. 카탈로그가 오래됐을 수 있어요."
   },
   "prices": {
     "status": {
@@ -2528,5 +2542,241 @@
     "submit": "Sticker Slab에 봉인",
     "success": "{name}을(를) Sticker Slab에 봉인했어요.",
     "hangHint": "무기에 달려면 무기에서 \"재고에서 적용\"을 사용하세요."
+  },
+  "tradeUps": {
+    "title": "트레이드업 계약",
+    "subtitle": "재고에서 스킨을 고르고, 가능한 결과와 확률을 확인한 뒤, 실제로 나온 스킨을 기록하세요.",
+    "loadError": "트레이드업 계약을 불러오지 못했어요({reason}). 다시 시도해 주세요.",
+    "picker": {
+      "title": "재고의 스킨",
+      "hint": "재고에 있는 스킨만 계약에 넣을 수 있어요. trade lock 중인 스킨은 사용할 수 없어요.",
+      "search": "이름으로 검색",
+      "rarity": "희귀도",
+      "allRarities": "모든 희귀도",
+      "variant": "종류",
+      "allVariants": "모든 종류",
+      "eligibleOnly": "계약에 넣을 수 있는 스킨만 보기",
+      "emptyTitle": "재고에 스킨이 없어요",
+      "empty": "계약에 쓰려면 인벤토리에 스킨을 등록하세요.",
+      "noMatchTitle": "일치하는 스킨이 없어요",
+      "noMatch": "필터를 바꾸거나 지워 보세요.",
+      "clearFilters": "필터 지우기",
+      "listLabel": "재고의 스킨",
+      "add": "추가",
+      "remove": "빼기",
+      "addNamed": "{name}을(를) 계약에 추가",
+      "removeNamed": "{name}을(를) 계약에서 빼기",
+      "tradeLockUntil": "{date}까지 trade lock",
+      "holding": "Holding",
+      "groupMore": "{name} (외 {count}개)",
+      "truncated": "스킨 {total}개 중 {shown}개를 표시 중이에요. 필터로 목록을 좁혀 보세요.",
+      "catalogMissing": "카탈로그에 컬렉션 데이터가 아직 없어서 쓸 수 있는 스킨이 없어요. 설정에서 카탈로그를 업데이트하세요."
+    },
+    "hanging": {
+      "charm": "키체인: {name}",
+      "slab": "{name}"
+    },
+    "slots": {
+      "counter": "{total}개 중 {count}개",
+      "partial": "부분 미리보기",
+      "complete": "완료",
+      "label": "계약 칸",
+      "removeNamed": "{name} 빼기",
+      "empty": "빈 칸"
+    },
+    "contract": {
+      "title": "계약",
+      "clear": "비우기",
+      "register": "결과 기록"
+    },
+    "simulation": {
+      "pickFirst": "목록에서 스킨을 고르면 가능한 결과가 보여요.",
+      "loading": "시뮬레이션 중...",
+      "loadError": "계약을 시뮬레이션하지 못했어요({reason}).",
+      "blockedTitle": "이 계약은 할 수 없어요",
+      "itemError": "{name}: {reason}",
+      "partial": "{total}개 중 {count}개 선택: 부분 미리보기예요. 확률은 이미 고른 스킨으로만 계산하며, 더 추가하면 바뀌어요.",
+      "kindStandard": "스킨 10개 계약: {from} → {to}",
+      "kindGold": "스킨 5개({from}) 계약: 결과는 칼 또는 장갑이에요",
+      "totalCost": "스킨 총 비용: {value}",
+      "groupsTitle": "컬렉션",
+      "cratesTitle": "케이스",
+      "groupLine": "{name} · 계약에 {inputs}개",
+      "outcomesTitle": "가능한 결과",
+      "predicted": "예상 float {float} ({exterior})",
+      "predictedUnavailable": "예상 float를 계산할 수 없어요",
+      "chanceLabel": "확률 {value}"
+    },
+    "warnings": {
+      "AMBIGUOUS_GROUP": "일부 스킨은 둘 이상의 컬렉션에 속해요. 이 스킨의 확률 몫은 모든 컬렉션의 결과에 나뉘므로, 확률이 게임과 조금 다를 수 있어요.",
+      "FLOAT_UNAVAILABLE": "일부 스킨에 float가 없거나(또는 카탈로그에 float 범위가 없어서) 예상 float를 계산할 수 없어요. 해당 스킨을 수정해 float를 입력하세요.",
+      "HANGING_COMPONENT_LOST": {
+        "title": "키체인과 Sticker Slab이 사라져요",
+        "message": "게임은 이 무기를 받아주고, 걸려 있는 키체인이나 Sticker Slab은 아무 경고 없이 영원히 사라져요. 계약 전에 게임에서 먼저 빼고, 여기서 분리를 사용해 앱에 별도 아이템으로 보관하세요.",
+        "entry": "{weapon} ({kind})",
+        "detach": "분리"
+      }
+    },
+    "register": {
+      "title": "계약 결과 기록",
+      "intro": "계약에서 무엇이 나왔는지 알려 주세요. 고른 스킨은 재고에서 빠지고, 새 스킨은 그 비용의 합계로 들어와요. 잔액과 실제 수익은 바뀌지 않아요.",
+      "result": "나온 스킨",
+      "resultHint": "가능한 결과에서 고르거나, 카탈로그에서 다른 스킨을 찾으세요.",
+      "otherSkin": "카탈로그의 다른 스킨",
+      "searchCatalog": "카탈로그 검색",
+      "phase": "페이즈",
+      "variantN": "변형 {n}",
+      "chooseResult": "나온 스킨을 고르세요.",
+      "predictedLine": "예상 float {float}",
+      "float": "실제 float",
+      "floatRequired": "나온 스킨의 float를 입력하세요.",
+      "floatRange": "float는 {min}에서 {max} 사이여야 해요.",
+      "predictedHint": "예상: {float}",
+      "difference": "예상 {predicted}, 실제 − 예상: {difference}",
+      "paintSeed": "Paint seed",
+      "seedRange": "Paint seed는 0에서 1000 사이의 정수여야 해요.",
+      "inspectLink": "검사 링크",
+      "note": "메모",
+      "noteTooLong": "메모는 최대 {max}자까지 쓸 수 있어요.",
+      "contractAt": "계약 날짜",
+      "tradable": "새 스킨에는 trade lock이 없어요. 바로 거래하거나 판매할 수 있어요.",
+      "summary": "스킨 {count}개가 재고에서 빠지고, 새 스킨은 비용 {cost}(그 합계)로 들어와요. 잔액과 실제 수익은 바뀌지 않아요.",
+      "outsideWarning": "이 스킨은 시뮬레이션 결과에 없어요. 확인을 요청해요.",
+      "unexpectedTitle": "시뮬레이션에 없는 스킨",
+      "unexpectedMessage": "이 스킨은 이 계약에서 가능한 결과에 없어요. 카탈로그가 오래되었을 수 있어요. 정말 이 스킨이 나왔는지 확인해 주세요.",
+      "unexpectedConfirm": "네, 기록할게요",
+      "submit": "계약 기록",
+      "success": "계약을 기록했어요. {name}이(가) 나왔어요."
+    },
+    "undo": "계약 취소",
+    "undoTitle": "트레이드업 계약을 취소할까요?",
+    "undoMessage": "나온 스킨은 삭제되고, 사용한 스킨은 원래 상태 그대로 재고로 돌아와요. 잘못된 기록을 고칠 때만 사용하세요.",
+    "undoConfirm": "계약 취소",
+    "undoDone": "계약을 취소했어요. 스킨이 재고로 돌아왔어요.",
+    "list": {
+      "title": "기록한 계약",
+      "hint": "기록한 계약을 최신순으로 보여 줘요.",
+      "label": "기록한 계약",
+      "showUndone": "취소한 계약도 보기",
+      "loadError": "계약을 불러오지 못했어요({reason}).",
+      "emptyTitle": "아직 계약이 없어요",
+      "empty": "기록한 계약이 여기에 나타나요.",
+      "kindStandard": "스킨 {count}개 계약",
+      "kindGold": "칼 또는 장갑용 스킨 {count}개 계약",
+      "undone": "{date}에 취소됨",
+      "unexpected": "시뮬레이션에 없음",
+      "gotLabel": "나온 것:",
+      "floatReal": "float {float}",
+      "floatPredicted": "예상 {float}",
+      "chance": "확률 {value}",
+      "cost": "비용 {value}",
+      "inputs": "사용한 스킨 ({count})"
+    },
+    "rarity": {
+      "consumer": "소비자급",
+      "industrial": "산업급",
+      "milSpec": "군용급",
+      "restricted": "제한",
+      "classified": "비밀",
+      "covert": "기밀",
+      "contraband": "밀수품",
+      "extraordinary": "특별함"
+    }
+  },
+  "openings": {
+    "title": "케이스 열기",
+    "subtitle": "재고의 케이스, 터미널, 캡슐, 패키지: 나올 수 있는 것을 보고, 열어 보고, 연 내역을 확인하세요.",
+    "loadError": "개봉 기록을 불러오지 못했어요({reason}).",
+    "summary": {
+      "label": "개봉 요약",
+      "count": "개봉 횟수",
+      "spent": "총 지출",
+      "spentHelp": "연 케이스, 열쇠, 터미널의 비용에 터미널 아이템에 지불한 가격을 더한 금액이에요. 취소한 개봉은 포함하지 않아요.",
+      "obtained": "얻은 아이템",
+      "losses": "손실",
+      "lossesHelp": "아이템을 사지 않기로 한 터미널의 비용이에요. 실제 이익에는 이미 반영돼 있어요.",
+      "lossesNote": "사지 않은 터미널: {count}",
+      "market": "얻은 것의 시장 가치",
+      "marketHelp": "얻은 아이템 중 아직 재고에 있는 것의 저장된 시장 가치예요. 참고용이며 실제 이익은 바뀌지 않고, 여기서 가격을 가져오지도 않아요.",
+      "noMarketValue": "저장된 가격 없음",
+      "marketMissing": "저장된 가격이 없는 것: {count}"
+    },
+    "containers": {
+      "title": "재고",
+      "hint": "가지고 있는 케이스, 터미널, 캡슐, 패키지예요. trade lock이나 holding 중인 것도 포함해요.",
+      "search": "이름으로 검색",
+      "type": "종류",
+      "emptyTitle": "열 수 있는 것이 없어요",
+      "empty": "재고의 케이스, 터미널, 캡슐, 패키지가 여기에 표시돼요.",
+      "noMatchTitle": "일치하는 항목이 없어요",
+      "noMatch": "필터를 바꾸거나 지워 보세요.",
+      "clearFilters": "필터 지우기",
+      "listLabel": "재고의 컨테이너",
+      "quantity": "재고: {count}",
+      "cost": "비용 {value}",
+      "costOldest": "가장 오래된 1개의 비용은 {value}",
+      "keysInStock": "재고의 열쇠: {count}",
+      "noKey": "재고에 열쇠가 없어요",
+      "needsKey": "{keyName} 필요",
+      "tradeLockUntil": "{date}까지 trade lock",
+      "tradeLockCount": "trade lock 중: {count}",
+      "holding": "Holding",
+      "holdingCount": "holding 중: {count}",
+      "showContents": "나올 수 있는 것",
+      "showContentsNamed": "{name}에서 나올 수 있는 것 보기",
+      "open": "열기",
+      "openNamed": "{name} 열기"
+    },
+    "filter": {
+      "ALL": "전체",
+      "CASE": "케이스",
+      "CAPSULE": "캡슐",
+      "PACKAGE": "패키지",
+      "TERMINAL": "터미널"
+    },
+    "kind": {
+      "CASE": "케이스",
+      "CAPSULE": "캡슐",
+      "PACKAGE": "패키지",
+      "TERMINAL": "터미널"
+    },
+    "contents": {
+      "title": "나올 수 있는 것",
+      "hint": "카탈로그 기준이에요. 아이템 순서는 확률과 관계가 없어요.",
+      "pick": "목록에서 케이스, 패키지 또는 터미널을 고르면 나올 수 있는 것을 볼 수 있어요.",
+      "loadError": "내용을 불러오지 못했어요({reason}).",
+      "forName": "{name}의 내용",
+      "unavailable": {
+        "NO_CONTENTS": "카탈로그에는 이 아이템에서 무엇이 나오는지 나와 있지 않아요.",
+        "CATALOG_WITHOUT_COLLECTIONS": "카탈로그에 아직 컬렉션 데이터가 없어요. 설정에서 카탈로그를 업데이트하면 나올 수 있는 것을 볼 수 있어요."
+      },
+      "oddsNote": "Valve가 공개한 희귀도별 확률이에요. 아이템별 확률은 공개되지 않아요.",
+      "oddsValue": "확률 {value}",
+      "rareSpecial": "희귀 특별 아이템 ★",
+      "otherRarity": "기타 희귀도",
+      "noItemsOfRarity": "이 컨테이너에는 이 희귀도의 아이템이 카탈로그에 없어요.",
+      "showItems": "아이템 보기({count})"
+    },
+    "history": {
+      "title": "등록한 개봉",
+      "hint": "연 내역을 최신순으로 보여 줘요.",
+      "showUndone": "취소한 개봉도 보기",
+      "loadError": "개봉 기록을 불러오지 못했어요({reason}).",
+      "emptyTitle": "아직 개봉 기록이 없어요",
+      "empty": "연 내역이 여기에 표시돼요.",
+      "label": "등록한 개봉",
+      "undone": "{date}에 취소됨",
+      "notBought": "아이템을 사지 않음: {value} 손실",
+      "notBoughtUndone": "아이템을 사지 않음",
+      "got": "나온 것:",
+      "float": "float {float}",
+      "cost": "비용 {value}",
+      "paid": "지불 {value}"
+    },
+    "undo": "취소",
+    "undoTitle": "이 개봉을 취소할까요?",
+    "undoMessage": "얻은 아이템은 재고에서 빠지고, 연 아이템은 원래대로 재고에 돌아와요. 터미널에 지불한 가격은 Steam 스토어 잔액으로 돌아와요.",
+    "undoConfirm": "개봉 취소",
+    "undoDone": "개봉을 취소했어요."
   }
 }

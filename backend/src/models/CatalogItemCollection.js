@@ -78,10 +78,23 @@ function findMembers(kind, groupIds) {
   return out;
 }
 
+// Quantos itens tem cada grupo informado: Map groupId -> n (só os grupos com ao menos um item).
+function countByGroups(kind, groupIds) {
+  const unique = [...new Set(groupIds)];
+  const out = new Map();
+  for (let i = 0; i < unique.length; i += IDS_CHUNK) {
+    const chunk = unique.slice(i, i + IDS_CHUNK);
+    const sql = `SELECT g.group_id AS group_id, COUNT(*) AS n FROM catalog_item_collections g
+                  WHERE g.kind = ? AND g.group_id IN (${chunk.map(() => '?').join(',')}) GROUP BY g.group_id`;
+    for (const row of getDb().prepare(sql).all(kind, ...chunk)) out.set(row.group_id, row.n);
+  }
+  return out;
+}
+
 function countByKind() {
   const counts = { COLLECTION: 0, CRATE: 0 };
   for (const row of getDb().prepare('SELECT kind, COUNT(*) AS n FROM catalog_item_collections GROUP BY kind').all()) counts[row.kind] = row.n;
   return counts;
 }
 
-module.exports = { replaceForCatalogIds, insertMissing, count, countByKind, findByCatalogIds, findByGroup, findMembers };
+module.exports = { replaceForCatalogIds, insertMissing, count, countByKind, findByCatalogIds, findByGroup, findMembers, countByGroups };

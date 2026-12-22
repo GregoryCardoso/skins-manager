@@ -244,7 +244,7 @@ function register(input, { now = new Date() } = {}) {
 
     // Data do contrato: não futura e não anterior à aquisição nem à operação mais recente de cada entrada.
     const contractAt = isNil(input.contractAt) ? now : parseDate(input.contractAt, 'Data do contrato', { field: 'contractAt' });
-    const lowerBounds = items.flatMap((item) => lowerBoundsWithLastOperation(item, context, 'BEFORE_SOURCE_ACQUIRED'));
+    const lowerBounds = items.flatMap((item) => lowerBoundsWithLastOperation(item, context, 'BEFORE_INPUT_ACQUIRED'));
     assertDate(contractAt, { now, lowerBounds, field: 'contractAt', errorField: 'contractAt' });
     const stamp = contractAt.toISOString();
 

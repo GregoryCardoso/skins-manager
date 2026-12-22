@@ -41,7 +41,9 @@
       "other": "{count} à vérifier"
     },
     "countMax": "{count}+",
-    "stats": "Statistiques"
+    "stats": "Statistiques",
+    "tradeUps": "Contrats d'échange",
+    "openings": "Ouverture de caisses"
   },
   "layout": {
     "skipToContent": "Aller au contenu",
@@ -377,7 +379,8 @@
     "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Modifiez l'objet et indiquez sa variante (Normal, StatTrak ou Souvenir) avant de l'utiliser dans un contrat d'échange.",
     "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Les skins Souvenir n'entrent pas dans le contrat de 5 skins Secret.",
     "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "La même unité ne peut pas être utilisée deux fois dans le contrat.",
-    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Cette skin est en trade lock jusqu'au {date}. Une skin en trade lock ne peut pas entrer dans le contrat."
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Cette skin est en trade lock jusqu'au {date}. Une skin en trade lock ne peut pas entrer dans le contrat.",
+    "OPERATION_DATE_INVALID_BEFORE_INPUT_ACQUIRED": "La date ne peut pas être antérieure à l'obtention de l'un des skins du contrat ({date})."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "La boutique n'a pas de frais de vente définis.",
@@ -923,7 +926,8 @@
       "CAPSULE": "ouvert depuis {container}",
       "PACKAGE": "ouvert depuis {container}",
       "TERMINAL": "acheté au terminal {container}",
-      "SEAL_SLAB": "scellé depuis {container}"
+      "SEAL_SLAB": "scellé depuis {container}",
+      "TRADE_UP": "du contrat d'échange du {date}"
     },
     "convertedToSouvenir": "convertie en Souvenir le {date}",
     "souvenirTokens": "Souvenir-O-Matic Tokens",
@@ -943,7 +947,15 @@
     "undoSeal": "Annuler le scellage",
     "undoSealTitle": "Annuler le scellage dans le Sticker Slab ?",
     "undoSealMessage": "Le Sticker Slab et le paiement du slab vide sont supprimés, le sticker revient en stock tel qu'il était et le solde de la boutique Steam récupère le montant. À utiliser uniquement pour corriger une saisie erronée.",
-    "undoSealDone": "Scellage annulé. Le sticker est de retour en stock."
+    "undoSealDone": "Scellage annulé. Le sticker est de retour en stock.",
+    "consumedInTradeUp": "Consommé le {date} : utilisé dans un contrat d'échange qui a donné {target}",
+    "tradeUp": {
+      "inputs": "{count} skins dans le contrat",
+      "result": "obtenu : {name}",
+      "chance": "probabilité de {value}",
+      "unexpected": "hors des résultats simulés",
+      "floatCompare": "float : prévu {predicted}, réel {real} ({difference})"
+    }
   },
   "sellForm": {
     "title": "Vendre l'objet",
@@ -2465,7 +2477,9 @@
     "submitDecline": "Enregistrer la perte",
     "chooseItem": "Choisissez dans le catalogue l'objet obtenu.",
     "success": "{name} a été ouvert. {generated} a été ajouté au stock.",
-    "successLost": "{name} n'a pas été acheté : le coût est devenu une perte."
+    "successLost": "{name} n'a pas été acheté : le coût est devenu une perte.",
+    "contentsShortcut": "Choisir parmi ce qui peut sortir",
+    "outsideContents": "Cet objet ne figure pas dans la liste de ce qui peut sortir de ce contenant. Vous pouvez le garder : le catalogue est peut-être obsolète."
   },
   "prices": {
     "status": {
@@ -2621,5 +2635,241 @@
     "submit": "Sceller dans un Sticker Slab",
     "success": "{name} a été scellé dans un Sticker Slab.",
     "hangHint": "Pour l'accrocher à une arme, utilisez « Appliquer depuis le stock » sur l'arme."
+  },
+  "tradeUps": {
+    "title": "Contrats d'échange",
+    "subtitle": "Choisissez des skins de votre stock, voyez les résultats possibles et leurs probabilités, puis enregistrez ce que vous avez obtenu.",
+    "loadError": "Impossible de charger les contrats d'échange ({reason}). Réessayez.",
+    "picker": {
+      "title": "Skins du stock",
+      "hint": "Seuls les skins en stock peuvent entrer dans un contrat. Un skin en trade lock ne peut pas être utilisé.",
+      "search": "Rechercher par nom",
+      "rarity": "Rareté",
+      "allRarities": "Toutes les raretés",
+      "variant": "Variante",
+      "allVariants": "Toutes les variantes",
+      "eligibleOnly": "Afficher seulement les skins qui peuvent entrer dans un contrat",
+      "emptyTitle": "Aucun skin en stock",
+      "empty": "Enregistrez des skins dans l'inventaire pour les utiliser dans un contrat.",
+      "noMatchTitle": "Aucun skin trouvé",
+      "noMatch": "Modifiez ou effacez les filtres.",
+      "clearFilters": "Effacer les filtres",
+      "listLabel": "Skins du stock",
+      "add": "Ajouter",
+      "remove": "Retirer",
+      "addNamed": "Ajouter {name} au contrat",
+      "removeNamed": "Retirer {name} du contrat",
+      "tradeLockUntil": "Trade lock jusqu'au {date}",
+      "holding": "Holding",
+      "groupMore": "{name} (+{count})",
+      "truncated": "Affichage de {shown} skins sur {total}. Utilisez les filtres pour réduire la liste.",
+      "catalogMissing": "Le catalogue n'a pas encore les données de collection, donc aucun skin ne peut être utilisé. Mettez à jour le catalogue dans les Réglages."
+    },
+    "hanging": {
+      "charm": "Breloque : {name}",
+      "slab": "{name}"
+    },
+    "slots": {
+      "counter": "{count} sur {total}",
+      "partial": "Aperçu partiel",
+      "complete": "Complet",
+      "label": "Emplacements du contrat",
+      "removeNamed": "Retirer {name}",
+      "empty": "Emplacement libre"
+    },
+    "contract": {
+      "title": "Contrat",
+      "clear": "Vider",
+      "register": "Enregistrer le résultat"
+    },
+    "simulation": {
+      "pickFirst": "Choisissez des skins dans la liste pour voir les résultats possibles.",
+      "loading": "Simulation...",
+      "loadError": "Impossible de simuler le contrat ({reason}).",
+      "blockedTitle": "Ce contrat ne peut pas être fait",
+      "itemError": "{name} : {reason}",
+      "partial": "{count} sur {total} choisis : aperçu partiel. Les probabilités sont calculées seulement sur les skins déjà choisis et changent à mesure que vous en ajoutez.",
+      "kindStandard": "Contrat de 10 skins : {from} → {to}",
+      "kindGold": "Contrat de 5 skins ({from}) : le résultat est un couteau ou des gants",
+      "totalCost": "Coût total des skins : {value}",
+      "groupsTitle": "Collections",
+      "cratesTitle": "Caisses",
+      "groupLine": "{name} · {inputs} dans le contrat",
+      "outcomesTitle": "Résultats possibles",
+      "predicted": "Float prévu {float} ({exterior})",
+      "predictedUnavailable": "Float prévu indisponible",
+      "chanceLabel": "Probabilité de {value}"
+    },
+    "warnings": {
+      "AMBIGUOUS_GROUP": "Certains skins appartiennent à plusieurs collections. Leur part de probabilité est répartie entre les résultats de toutes, donc les probabilités peuvent différer un peu du jeu.",
+      "FLOAT_UNAVAILABLE": "Certains skins n'ont pas de float (ou le catalogue n'a pas leur plage de float), donc le float prévu est indisponible. Modifiez ces skins et indiquez le float.",
+      "HANGING_COMPONENT_LOST": {
+        "title": "Les breloques et Sticker Slabs seront perdus",
+        "message": "Le jeu accepte ces armes et la breloque ou le Sticker Slab accroché dessus est perdu à jamais, sans aucun avertissement. Retirez-le dans le jeu avant de faire le contrat et utilisez Séparer ici pour le garder dans l'app comme un objet à part.",
+        "entry": "{weapon} ({kind})",
+        "detach": "Séparer"
+      }
+    },
+    "register": {
+      "title": "Enregistrer le résultat du contrat",
+      "intro": "Indiquez ce qui est sorti du contrat. Les skins choisis quittent le stock et le nouveau skin entre avec leur coût cumulé. Les soldes et le bénéfice réel ne changent pas.",
+      "result": "Skin obtenu",
+      "resultHint": "Choisissez-le parmi les résultats possibles, ou prenez un autre skin du catalogue.",
+      "otherSkin": "Un autre skin du catalogue",
+      "searchCatalog": "Rechercher dans le catalogue",
+      "phase": "Phase",
+      "variantN": "Variante {n}",
+      "chooseResult": "Choisissez le skin obtenu.",
+      "predictedLine": "Float prévu {float}",
+      "float": "Float réel",
+      "floatRequired": "Indiquez le float du skin obtenu.",
+      "floatRange": "Le float doit être compris entre {min} et {max}.",
+      "predictedHint": "Prévu : {float}",
+      "difference": "Prévu {predicted} ; réel moins prévu : {difference}",
+      "paintSeed": "Paint seed",
+      "seedRange": "Le paint seed doit être un nombre entier de 0 à 1000.",
+      "inspectLink": "Lien d'inspection",
+      "note": "Note",
+      "noteTooLong": "La note peut avoir au maximum {max} caractères.",
+      "contractAt": "Date du contrat",
+      "tradable": "Le nouveau skin n'a pas de trade lock : vous pouvez l'échanger ou le vendre tout de suite.",
+      "summary": "{count} skins quittent le stock et le nouveau skin entre avec un coût de {cost} (la somme des leurs). Les soldes et le bénéfice réel ne changent pas.",
+      "outsideWarning": "Ce skin ne fait pas partie des résultats simulés. Une confirmation vous sera demandée.",
+      "unexpectedTitle": "Skin hors de la simulation",
+      "unexpectedMessage": "Ce skin ne fait pas partie des résultats possibles de ce contrat. Le catalogue est peut-être obsolète. Confirmez que c'est bien celui que vous avez obtenu.",
+      "unexpectedConfirm": "Oui, enregistrer",
+      "submit": "Enregistrer le contrat",
+      "success": "Contrat enregistré. Vous avez obtenu {name}."
+    },
+    "undo": "Annuler le contrat",
+    "undoTitle": "Annuler le contrat d'échange ?",
+    "undoMessage": "Le skin obtenu est supprimé et les skins utilisés reviennent au stock exactement comme ils étaient. À utiliser seulement pour corriger une erreur d'enregistrement.",
+    "undoConfirm": "Annuler le contrat",
+    "undoDone": "Contrat annulé. Les skins sont revenus au stock.",
+    "list": {
+      "title": "Contrats enregistrés",
+      "hint": "Les contrats que vous avez enregistrés, du plus récent au plus ancien.",
+      "label": "Contrats enregistrés",
+      "showUndone": "Afficher les contrats annulés",
+      "loadError": "Impossible de charger les contrats ({reason}).",
+      "emptyTitle": "Aucun contrat pour le moment",
+      "empty": "Les contrats que vous enregistrerez apparaîtront ici.",
+      "kindStandard": "Contrat de {count} skins",
+      "kindGold": "Contrat de {count} skins pour un couteau ou des gants",
+      "undone": "Annulé le {date}",
+      "unexpected": "Hors simulation",
+      "gotLabel": "Obtenu :",
+      "floatReal": "float {float}",
+      "floatPredicted": "prévu {float}",
+      "chance": "probabilité de {value}",
+      "cost": "coût {value}",
+      "inputs": "Skins utilisés ({count})"
+    },
+    "rarity": {
+      "consumer": "Qualité consommateur",
+      "industrial": "Qualité industrielle",
+      "milSpec": "Qualité militaire",
+      "restricted": "Restreint",
+      "classified": "Classifié",
+      "covert": "Secret",
+      "contraband": "Contrebande",
+      "extraordinary": "Extraordinaire"
+    }
+  },
+  "openings": {
+    "title": "Ouverture de caisses",
+    "subtitle": "Caisses, terminaux, capsules et paquets en stock : voyez ce qui peut sortir, ouvrez-les et consultez ce que vous avez ouvert.",
+    "loadError": "Impossible de charger les ouvertures ({reason}).",
+    "summary": {
+      "label": "Résumé des ouvertures",
+      "count": "Ouvertures",
+      "spent": "Total dépensé",
+      "spentHelp": "Coût des caisses, clés et terminaux ouverts, plus le prix payé pour les objets des terminaux. Les ouvertures annulées ne comptent pas.",
+      "obtained": "Objets obtenus",
+      "losses": "Pertes",
+      "lossesHelp": "Coût des terminaux dont vous avez choisi de ne pas acheter l'objet. Déjà compté dans le profit réel.",
+      "lossesNote": "Terminaux non achetés : {count}",
+      "market": "Valeur de marché de ce que vous avez obtenu",
+      "marketHelp": "Valeur de marché enregistrée des objets obtenus qui sont encore en stock. À titre indicatif : elle ne change pas le profit réel et aucun prix n'est récupéré ici.",
+      "noMarketValue": "Aucun prix enregistré",
+      "marketMissing": "Sans prix enregistré : {count}"
+    },
+    "containers": {
+      "title": "En stock",
+      "hint": "Caisses, terminaux, capsules et paquets que vous possédez, y compris ceux en trade lock ou en holding.",
+      "search": "Rechercher par nom",
+      "type": "Type",
+      "emptyTitle": "Rien à ouvrir",
+      "empty": "Les caisses, terminaux, capsules et paquets en stock apparaissent ici.",
+      "noMatchTitle": "Aucun résultat",
+      "noMatch": "Modifiez ou effacez les filtres.",
+      "clearFilters": "Effacer les filtres",
+      "listLabel": "Contenants en stock",
+      "quantity": "En stock : {count}",
+      "cost": "Coût {value}",
+      "costOldest": "L'unité la plus ancienne coûte {value}",
+      "keysInStock": "Clés en stock : {count}",
+      "noKey": "Aucune clé en stock",
+      "needsKey": "Nécessite {keyName}",
+      "tradeLockUntil": "Trade lock jusqu'au {date}",
+      "tradeLockCount": "En trade lock : {count}",
+      "holding": "Holding",
+      "holdingCount": "En holding : {count}",
+      "showContents": "Ce qui peut sortir",
+      "showContentsNamed": "Voir ce qui peut sortir de {name}",
+      "open": "Ouvrir",
+      "openNamed": "Ouvrir {name}"
+    },
+    "filter": {
+      "ALL": "Tous",
+      "CASE": "Caisses",
+      "CAPSULE": "Capsules",
+      "PACKAGE": "Paquets",
+      "TERMINAL": "Terminaux"
+    },
+    "kind": {
+      "CASE": "Caisse",
+      "CAPSULE": "Capsule",
+      "PACKAGE": "Paquet",
+      "TERMINAL": "Terminal"
+    },
+    "contents": {
+      "title": "Ce qui peut sortir",
+      "hint": "D'après le catalogue. L'ordre des objets ne dit rien sur la probabilité.",
+      "pick": "Choisissez une caisse, un paquet ou un terminal dans la liste pour voir ce qui peut en sortir.",
+      "loadError": "Impossible de charger le contenu ({reason}).",
+      "forName": "Contenu de {name}",
+      "unavailable": {
+        "NO_CONTENTS": "Le catalogue ne liste pas ce qui sort de cet objet.",
+        "CATALOG_WITHOUT_COLLECTIONS": "Le catalogue n'a pas encore de données de collections. Mettez-le à jour dans les Paramètres pour voir ce qui peut sortir."
+      },
+      "oddsNote": "Probabilités publiées par Valve, par rareté. La probabilité de chaque objet n'est pas publiée.",
+      "oddsValue": "Probabilité {value}",
+      "rareSpecial": "Objet spécial rare ★",
+      "otherRarity": "Autre rareté",
+      "noItemsOfRarity": "Le catalogue ne contient aucun objet de cette rareté pour ce contenant.",
+      "showItems": "Afficher les objets ({count})"
+    },
+    "history": {
+      "title": "Ouvertures enregistrées",
+      "hint": "Ce que vous avez ouvert, du plus récent au plus ancien.",
+      "showUndone": "Afficher les ouvertures annulées",
+      "loadError": "Impossible de charger les ouvertures ({reason}).",
+      "emptyTitle": "Aucune ouverture pour le moment",
+      "empty": "Ce que vous ouvrirez apparaîtra ici.",
+      "label": "Ouvertures enregistrées",
+      "undone": "Annulée le {date}",
+      "notBought": "Objet non acheté : perte de {value}",
+      "notBoughtUndone": "Objet non acheté",
+      "got": "Obtenu :",
+      "float": "float {float}",
+      "cost": "Coût {value}",
+      "paid": "Payé {value}"
+    },
+    "undo": "Annuler",
+    "undoTitle": "Annuler cette ouverture ?",
+    "undoMessage": "L'objet obtenu quitte le stock et les objets ouverts reviennent au stock comme ils étaient. Le prix payé pour un terminal revient au solde de la boutique Steam.",
+    "undoConfirm": "Annuler l'ouverture",
+    "undoDone": "Ouverture annulée."
   }
 }

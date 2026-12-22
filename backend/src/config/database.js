@@ -1,4 +1,5 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const Database = require('better-sqlite3');
 const env = require('./env');
@@ -173,8 +174,19 @@ function runMigrations(db, migrations = MIGRATIONS, { dbPath = ':memory:', now =
   return { from: current, to: latestVersion(pending), applied, backupPath };
 }
 
+// Trava de segurança (incidente de 2026-12-22): dentro do Jest (JEST_WORKER_ID existe mesmo sem o tests/setup.js), só abre banco em
+// memória ou dentro da pasta temporária do sistema. Assim um teste rodado com o comando errado nunca abre (nem migra) o banco real.
+function assertTestSafePath(dbPath, inMemory) {
+  if (inMemory || process.env.JEST_WORKER_ID === undefined) return;
+  const relative = path.relative(path.resolve(os.tmpdir()), path.resolve(dbPath));
+  if (relative === '' || relative.startsWith('..') || path.isAbsolute(relative)) {
+    throw new Error(`Teste tentou abrir um banco fora da pasta temporária (${dbPath}). Rode os testes pelo backend (cd backend && npx jest) ou por npm run test:all.`);
+  }
+}
+
 function openDatabase(dbPath, { migrations = MIGRATIONS, now = new Date(), skipMigrationBackup = false } = {}) {
   const inMemory = dbPath === ':memory:';
+  assertTestSafePath(dbPath, inMemory);
   if (!inMemory) fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 
   const db = new Database(dbPath);

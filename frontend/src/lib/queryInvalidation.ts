@@ -37,6 +37,8 @@ export const INVALIDATION_MAP = {
   // Separar o chaveiro ou o Sticker Slab da arma (10.7, D366): cria ou devolve uma unidade e divide o custo; o total não muda.
   'item.detachComponent': ITEM_IMPORTS,
   'operation.undo': ITEM_IMPORTS,
+  // Contrato de troca (16.3, D419): as entradas são consumidas e nasce uma skin (itens, vendas, lucro real, saldos, valor de mercado e a própria página).
+  'tradeUp.register': ITEM_IMPORTS,
   // Abrir caixa, cápsula, pacote ou terminal (10.4, D363): consome unidades, gera uma e, no terminal comprado, mexe no saldo da loja Steam.
   'item.open': ITEM_IMPORTS,
   // Converter em lembrança (15.2, D398): a variante da arma muda, uma unidade de tokens é paga na loja Steam (saldo, custo e lucro real).

@@ -33,7 +33,7 @@ describe('cada função de escrita do api.ts invalida a ação certa onde é usa
     createItem: ['item.create'], updateItem: ['item.update'], sellItem: ['item.sell'],
     deleteItem: ['item.delete'], unsellItem: ['item.unsell'],
     applyComponent: ['item.applyComponent'], scrapeOffComponent: ['item.scrapeOff'], detachComponent: ['item.detachComponent'], undoOperation: ['operation.undo'],
-    openContainer: ['item.open'], convertToSouvenir: ['item.convertSouvenir'], sealSlab: ['item.sealSlab'], setSteamStore: ['settings.steamStore'],
+    openContainer: ['item.open'], registerTradeUp: ['tradeUp.register'], convertToSouvenir: ['item.convertSouvenir'], sealSlab: ['item.sealSlab'], setSteamStore: ['settings.steamStore'],
     markItemOffSale: ['item.offSale'], markItemForSale: ['item.backOnSale'],
     createDeposit: ['deposit.create'], updateDeposit: ['deposit.update'], deleteDeposit: ['deposit.delete'],
     createWithdrawal: ['withdrawal.create'], updateWithdrawal: ['withdrawal.update'], deleteWithdrawal: ['withdrawal.delete'],
@@ -54,7 +54,7 @@ describe('cada função de escrita do api.ts invalida a ação certa onde é usa
     && new RegExp(`import[^;]*\\b${fn}\\b[^;]*from '@/services/api'`, 's').test(read(f)));
   const actionsIn = (file: string) => {
     const code = read(file);
-    return new Set([...code.matchAll(/'((?:item|deposit|withdrawal|balanceCheck|store|settings|catalog|backup|integration|import|operation|marketValues)\.\w+)'/g)].map((m) => m[1]));
+    return new Set([...code.matchAll(/'((?:item|tradeUp|deposit|withdrawal|balanceCheck|store|settings|catalog|backup|integration|import|operation|marketValues)\.\w+)'/g)].map((m) => m[1]));
   };
 
   test.each(Object.entries(WRITES))('%s: todo arquivo que a chama usa uma das ações esperadas', (fn, accepted) => {

@@ -1,0 +1,50 @@
+/* Abertura de caixas (16.4, D424): lista do estoque, "o que pode sair", resumo e histórico. Só tokens do design system. */
+.layout { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; min-width: 0; }
+@media (min-width: 1100px) {
+  .columns { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .side { position: sticky; top: var(--space-3); }
+}
+.side { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.muted { margin: 0; color: var(--muted); font-size: var(--fs-md); }
+.small { font-size: var(--fs-sm); color: var(--muted); }
+.mono { font-variant-numeric: tabular-nums; }
+
+/* Lista do estoque */
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-3); align-items: end; }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); max-height: 38rem; overflow: auto; }
+.row {
+  display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); min-width: 0;
+}
+.rowSelected { border-color: var(--brand, var(--line)); background: var(--surface-2); }
+.media { flex: none; display: inline-flex; }
+.info { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.name { font-weight: var(--fw-bold); }
+.meta { font-size: var(--fs-sm); color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.actions { flex: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
+@media (max-width: 800px) {
+  .row { flex-wrap: wrap; }
+  .actions { width: 100%; justify-content: flex-start; }
+}
+
+/* O que pode sair */
+.group { display: flex; flex-direction: column; gap: var(--space-2); }
+.groupHead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-3); }
+.groupTitle { margin: 0; font-size: var(--fs-md); font-weight: var(--fw-bold); }
+.odds { font-variant-numeric: tabular-nums; font-weight: var(--fw-bold); }
+.contentList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.contentRow { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-1) var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); min-width: 0; }
+.scroll { max-height: 34rem; overflow: auto; display: flex; flex-direction: column; gap: var(--space-4); padding-inline-end: var(--space-1); }
+.oddsNote { font-size: var(--fs-sm); color: var(--muted); margin: 0; }
+
+/* Histórico */
+.openings { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.opening { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); min-width: 0; }
+.openingUndone { color: var(--muted); }
+.openingUndone .resultName { text-decoration: line-through; }
+.openingHead { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.openingActions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.loss { color: var(--loss); }

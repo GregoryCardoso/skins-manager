@@ -472,6 +472,8 @@ export interface ItemGeneratedFrom {
   decision: OpenDecision | null;
   containerName: string | null;
   keyName: string | null;
+  // Contrato de troca (16.3, D418): número de entradas.
+  inputCount?: number;
 }
 export interface ItemDetachedFrom {
   operationId: number;
@@ -648,6 +650,21 @@ export interface ItemOperation extends OperationSummary {
       removedStickers: { catalogId: string | null; name: string; slot: number | null; origin: ComponentOrigin | null }[];
       addedStickers: { catalogId: string | null; name: string; slot: number | null }[];
       tokenItemId: number | null;
+    } | null;
+    // Contrato de troca (16.3, D418): entradas, resultado, chance que tinha e float previsto × real.
+    tradeUp?: {
+      contractKind: TradeUpContractKind | null;
+      rarity: string | null;
+      resultRarity: string | null;
+      stattrak: boolean;
+      inputCount: number;
+      inputs: { id: number; name: string | null; floatValue: number | null; variant: Variant | null }[];
+      result: { id: number | null; name: string | null; floatValue: number | null };
+      averageNormalizedFloat: number | null;
+      predictedFloat: number | null;
+      resultProbability: number | null;
+      resultExpected: boolean | null;
+      outcomeCount: number;
     } | null;
     detach?: {
       mode: DetachMode | null;
@@ -1268,6 +1285,105 @@ export interface StockPart {
   count: number;
 }
 
+// --- Abertura de caixas (Etapa 16.4, D423) ---------------------------------------------------------------------------------------
+export type OpeningContainerKind = 'CASE' | 'CAPSULE' | 'PACKAGE' | 'TERMINAL';
+export type OpeningTypeFilter = 'ALL' | OpeningContainerKind;
+export interface OpeningContainer {
+  itemId: number;
+  name: string;
+  localizedName: string | null;
+  catalogId: string;
+  imageUrl: string | null;
+  kind: OpeningContainerKind;
+  acquiredAt: string;
+  effectiveCostUsdCents: number | null;
+  costEstimated: boolean;
+  tradeLocked: boolean;
+  tradeUnlockAt: string | null;
+  offSale: boolean;
+  // Só nas caixas com chave.
+  requiredKeyName: string | null;
+  compatibleKeyCount: number;
+  hasContents: boolean;
+}
+export interface OpeningContainers {
+  containers: OpeningContainer[];
+  steamStore: { id: number; name: string; currency: Currency } | null;
+}
+export interface OpeningContentItem {
+  catalogIds: string[];
+  name: string;
+  localizedName: string | null;
+  imageUrl: string | null;
+  category: Category;
+  // Uma fase por id, na mesma ordem de `catalogIds` (Doppler etc.); vazio nas demais.
+  phases: string[];
+  hasStattrak: boolean;
+  hasSouvenir: boolean;
+  minFloat: number | null;
+  maxFloat: number | null;
+}
+export interface OpeningContentGroup {
+  // Nula no grupo "item raro especial" (facas e luvas).
+  rarity: string | null;
+  rareSpecial: boolean;
+  items: OpeningContentItem[];
+}
+export interface OpeningOdds {
+  rarity: string | null;
+  rareSpecial: boolean;
+  percent: number;
+}
+export type OpeningUnavailableReason = 'NO_CONTENTS' | 'CATALOG_WITHOUT_COLLECTIONS';
+export interface OpeningContents {
+  catalogId: string;
+  name: string;
+  localizedName: string | null;
+  imageUrl: string | null;
+  kind: OpeningContainerKind;
+  available: boolean;
+  unavailableReason: OpeningUnavailableReason | null;
+  groups: OpeningContentGroup[];
+  // Chance divulgada pela Valve: só nas caixas com chave.
+  officialOdds: OpeningOdds[] | null;
+}
+export interface OpeningEntry {
+  operationId: number;
+  occurredAt: string;
+  undoneAt: string | null;
+  note: string | null;
+  containerKind: OpeningContainerKind;
+  decision: OpenDecision | null;
+  container: { id: number | null; name: string | null; catalogId: string | null; imageUrl: string | null };
+  key: { id: number; name: string } | null;
+  result: { id: number; name: string; status: ItemStatus; floatValue: number | null; exterior: Exterior | null; variant: Variant | null } | { id: null; name: string } | null;
+  outcome: 'TRANSFERRED' | 'LOST';
+  consumedCostUsdCents: number | null;
+  paidPrice: { cents: number; currency: Currency; usdCents: number | null; estimated: boolean } | null;
+  totalSpentUsdCents: number | null;
+  lossUsdCents: number | null;
+  costEstimated: boolean;
+  canUndo: boolean;
+  undoBlockedReason: OperationBlockReason | null;
+}
+export interface OpeningSummaryData {
+  count: number;
+  spentUsdCents: number;
+  obtainedCount: number;
+  lostCount: number;
+  lossUsdCents: number;
+  estimated: boolean;
+  obtainedInStockMarketValueUsdCents: number | null;
+  marketValueMissingCount: number;
+  // "≈" na moeda de conversão, já calculado pelo backend (nulo em US$ ou sem cotação).
+  approxCurrency: Currency | null;
+  approx: { spent: number | null; loss: number | null; marketValue: number | null };
+}
+export interface OpeningHistory {
+  openings: OpeningEntry[];
+  summary: OpeningSummaryData;
+}
+
 export interface ProfitSummary {
   baseCurrency: 'USD';
   depositsUsdCents: number | null;
@@ -1688,4 +1804,138 @@ export interface DetachResult {
   operation: OperationSummary;
   item: ItemView;
   detachedItem: ItemView;
+}
+
+// --- Contratos de troca (Etapa 16.3, D418) ---------------------------------------------------------------------------------------
+export type TradeUpContractKind = 'STANDARD' | 'COVERT_GOLD';
+export type TradeUpGroupKind = 'COLLECTION' | 'CRATE';
+export interface TradeUpGroupRef {
+  kind: TradeUpGroupKind;
+  id: string;
+  name: string;
+}
+export interface TradeUpHanging {
+  kind: ComponentKind;
+  name: string;
+}
+export interface TradeUpCandidate {
+  id: number;
+  name: string;
+  localizedName: string | null;
+  catalogId: string | null;
+  imageUrl: string | null;
+  rarity: string | null;
+  groups: TradeUpGroupRef[];
+  variant: Variant | null;
+  floatValue: number | null;
+  exterior: Exterior | null;
+  acquiredAt: string;
+  effectiveCostUsdCents: number | null;
+  costEstimated: boolean;
+  tradeUnlockAt: string | null;
+  saleState: SaleState;
+  hanging: TradeUpHanging | null;
+  eligible: boolean;
+  // Motivo da inelegibilidade (`errorReasons.TRADE_UP_NOT_ALLOWED_<motivo>`); nulo se elegível.
+  reason: string | null;
+}
+export interface TradeUpCandidates {
+  units: TradeUpCandidate[];
+  catalogHasCollections: boolean;
+}
+export interface TradeUpOutcome {
+  catalogIds: string[];
+  name: string;
+  localizedName: string | null;
+  imageUrl: string | null;
+  category: Category;
+  rarity: string | null;
+  phases: string[];
+  // 0 a 1; a tela mostra em %.
+  probability: number;
+  minFloat: number | null;
+  maxFloat: number | null;
+  predictedFloat: number | null;
+  predictedExterior: Exterior | null;
+}
+export interface TradeUpGroupShare {
+  kind: TradeUpGroupKind;
+  id: string;
+  name: string;
+  inputCount: number;
+  probability: number;
+  outcomeCount: number;
+}
+export interface TradeUpSimulationError {
+  reason: string;
+  itemId?: number;
+  required?: number;
+  given?: number;
+  tradeUnlockAt?: string;
+}
+export type TradeUpWarningType = 'AMBIGUOUS_GROUP' | 'FLOAT_UNAVAILABLE' | 'HANGING_COMPONENT_LOST';
+export interface TradeUpWarning {
+  type: TradeUpWarningType;
+  itemIds: (number | string)[];
+}
+export interface TradeUpHangingLost {
+  itemId: number;
+  itemName: string;
+  kind: ComponentKind;
+  name: string;
+}
+export interface TradeUpSimulation {
+  contractKind: TradeUpContractKind | null;
+  requiredCount: number | null;
+  // Falso na prévia parcial (menos entradas que o exigido): as chances valem sobre as entradas já escolhidas.
+  complete: boolean;
+  rarity: string | null;
+  resultRarity: string | null;
+  stattrak: boolean;
+  averageNormalizedFloat: number | null;
+  outcomes: TradeUpOutcome[];
+  groups: TradeUpGroupShare[];
+  totalCostUsdCents: number | null;
+  costEstimated: boolean;
+  errors: TradeUpSimulationError[];
+  warnings: TradeUpWarning[];
+  hangingLost: TradeUpHangingLost[];
+}
+export interface TradeUpSimulationQuery {
+  itemIds: number[];
+  contractAt?: string | null;
+}
+export interface TradeUpRegisterBody {
+  inputItemIds: number[];
+  contractAt?: string;
+  result: { catalogId: string; floatValue: number; paintSeed?: number; inspectLink?: string };
+  confirmUnexpectedResult?: boolean;
+  note?: string;
+}
+export interface TradeUpRegisterResult {
+  operation: OperationSummary;
+  resultItem: ItemView;
+  consumedIds: number[];
+  warnings: TradeUpWarning[];
+  hangingLost: TradeUpHangingLost[];
+}
+export interface TradeUpContract {
+  operationId: number;
+  occurredAt: string;
+  undoneAt: string | null;
+  note: string | null;
+  contractKind: TradeUpContractKind | null;
+  stattrak: boolean;
+  inputs: { id: number; name: string | null; floatValue: number | null; variant: Variant | null }[];
+  result: { id: number | null; name: string | null; floatValue: number | null; exterior: Exterior | null; status: ItemStatus | null };
+  predictedFloat: number | null;
+  resultProbability: number | null;
+  resultExpected: boolean | null;
+  costUsdCents: number | null;
+  costEstimated: boolean;
+  canUndo: boolean;
+  undoBlockedReason: OperationBlockReason | null;
+}
+export interface TradeUpContracts {
+  contracts: TradeUpContract[];
 }
