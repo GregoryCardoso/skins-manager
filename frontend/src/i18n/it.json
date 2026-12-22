@@ -314,7 +314,11 @@
     "SPLIT_SHARE_REQUIRED": "Inserisci la quota del costo che va al ciondolo/slab, perché mancano i prezzi di riferimento.",
     "CONVERTED_FIELD_LOCKED": "Quest'arma è stata convertita in Souvenir. Annulla la conversione per cambiare questo campo.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "Questo oggetto non può essere convertito in Souvenir.",
-    "SLAB_SEAL_NOT_ALLOWED": "Questo oggetto non può essere sigillato in uno Sticker Slab."
+    "SLAB_SEAL_NOT_ALLOWED": "Questo oggetto non può essere sigillato in uno Sticker Slab.",
+    "TRADE_UP_NOT_ALLOWED": "Questo contratto di scambio non è consentito.",
+    "TRADE_UP_RESULT_INVALID": "Questo oggetto non può uscire da questo contratto di scambio.",
+    "TRADE_UP_RESULT_UNEXPECTED": "Questa skin non è tra i risultati possibili del contratto. Conferma che sia davvero quella che hai ottenuto.",
+    "FLOAT_REQUIRED": "Indica il float della skin ottenuta."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "La data non può essere nel futuro.",
@@ -360,7 +364,20 @@
     "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Questo sticker non può essere sigillato: il suo nome nel catalogo non corrisponde a uno Sticker Slab.",
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Solo gli oggetti in magazzino possono essere sigillati in uno Sticker Slab.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Questa unità è stata consumata. Annulla prima l'operazione.",
-    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "La fine del trade lock non può essere precedente alla sigillatura."
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "La fine del trade lock non può essere precedente alla sigillatura.",
+    "TRADE_UP_NOT_ALLOWED_COUNT": "Un contratto di scambio richiede esattamente 10 skin, o 5 skin Segreto per un coltello o dei guanti.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "Tutte le skin del contratto devono avere la stessa rarità.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "Le skin StatTrak non possono essere mescolate con skin normali o Souvenir.",
+    "TRADE_UP_NOT_ALLOWED_RARITY_NOT_ALLOWED": "Una skin di questa rarità non può entrare in un contratto di scambio.",
+    "TRADE_UP_NOT_ALLOWED_NO_HIGHER_RARITY": "Questa skin non ha una rarità superiore nella sua collezione, quindi non può entrare in un contratto di scambio.",
+    "TRADE_UP_NOT_ALLOWED_CATEGORY_NOT_ALLOWED": "Nel contratto di scambio entrano solo skin di armi (non coltelli, guanti o altri oggetti).",
+    "TRADE_UP_NOT_ALLOWED_CATALOG_REQUIRED": "Modifica l'oggetto e sceglilo dal catalogo prima di usarlo in un contratto di scambio.",
+    "TRADE_UP_NOT_ALLOWED_NO_COLLECTION": "Il catalogo non ha la collezione di questa skin. Aggiorna il catalogo nelle Impostazioni.",
+    "TRADE_UP_NOT_ALLOWED_NO_KNIFE_CRATE": "Questa skin Segreto non proviene da una cassa con coltelli o guanti, quindi non può entrare nel contratto di Segreti.",
+    "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Modifica l'oggetto e indica la variante (Normale, StatTrak o Souvenir) prima di usarlo in un contratto di scambio.",
+    "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Le skin Souvenir non entrano nel contratto da 5 skin Segreto.",
+    "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "La stessa unità non può essere usata due volte nel contratto.",
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Questa skin è in trade lock fino al {date}. Una skin in trade lock non può entrare nel contratto."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Il negozio non ha una commissione di vendita impostata.",

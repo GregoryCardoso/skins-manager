@@ -311,7 +311,11 @@
     "SPLIT_SHARE_REQUIRED": "参考価格がないため、チャーム／slabに割り当てる原価の割合を入力してください。",
     "CONVERTED_FIELD_LOCKED": "この武器はSouvenirに変換済みです。この項目を変更するには、変換を取り消してください。",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "このアイテムはSouvenirに変換できません。",
-    "SLAB_SEAL_NOT_ALLOWED": "このアイテムはSticker Slabに封入できません。"
+    "SLAB_SEAL_NOT_ALLOWED": "このアイテムはSticker Slabに封入できません。",
+    "TRADE_UP_NOT_ALLOWED": "このトレードアップ契約は許可されていません。",
+    "TRADE_UP_RESULT_INVALID": "このアイテムはこのトレードアップ契約からは出ません。",
+    "TRADE_UP_RESULT_UNEXPECTED": "このスキンは契約の結果候補にありません。本当に手に入ったスキンか確認してください。",
+    "FLOAT_REQUIRED": "手に入ったスキンのfloatを入力してください。"
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "日付は未来にできません。",
@@ -357,7 +361,20 @@
     "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "このステッカーは封入できません。カタログ上の名前がSticker Slabと一致しません。",
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Sticker Slabに封入できるのは在庫のアイテムだけです。",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "このユニットは消費済みです。先に操作を取り消してください。",
-    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "trade lockの終了日は、封入日より前にできません。"
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "trade lockの終了日は、封入日より前にできません。",
+    "TRADE_UP_NOT_ALLOWED_COUNT": "トレードアップ契約にはちょうど10個のスキンが必要です（ナイフまたはグローブの場合はコバート5個）。",
+    "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "契約内のスキンはすべて同じレアリティにしてください。",
+    "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "StatTrakスキンは通常スキンやSouvenirスキンと混ぜられません。",
+    "TRADE_UP_NOT_ALLOWED_RARITY_NOT_ALLOWED": "このレアリティのスキンはトレードアップ契約に使えません。",
+    "TRADE_UP_NOT_ALLOWED_NO_HIGHER_RARITY": "このスキンはコレクション内に上位のレアリティがないため、トレードアップ契約に使えません。",
+    "TRADE_UP_NOT_ALLOWED_CATEGORY_NOT_ALLOWED": "トレードアップ契約に使えるのは武器スキンだけです（ナイフ、グローブ、その他のアイテムは不可）。",
+    "TRADE_UP_NOT_ALLOWED_CATALOG_REQUIRED": "アイテムを編集してカタログから選んでから、トレードアップ契約に使ってください。",
+    "TRADE_UP_NOT_ALLOWED_NO_COLLECTION": "カタログにこのスキンのコレクションがありません。設定でカタログを更新してください。",
+    "TRADE_UP_NOT_ALLOWED_NO_KNIFE_CRATE": "このコバートスキンはナイフやグローブを含むケース産ではないため、コバート契約に使えません。",
+    "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "アイテムを編集してバリアント（ノーマル、StatTrak、Souvenir）を設定してから、トレードアップ契約に使ってください。",
+    "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Souvenirスキンはコバート5個の契約に使えません。",
+    "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "同じユニットを契約に2回使うことはできません。",
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "このスキンは{date}までtrade lock中です。trade lock中のスキンは契約に使えません。"
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "このストアには販売手数料が設定されていません。",

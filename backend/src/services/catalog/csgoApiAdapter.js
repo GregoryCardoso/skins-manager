@@ -136,6 +136,23 @@ function mapSource(raw, nameMaps, { source, categoryOf, extend }) {
   return { rows, skipped };
 }
 
+const GROUP_ID_MAX_LENGTH = 100;
+
+// Coleções (`collections`) e caixas (`crates`) de uma skin do skins.json (D412): [{ id, name }] sem repetir id; entradas sem id válido
+// ou sem nome são ignoradas. As facas e luvas também trazem `crates` no skins.json (conferido em 2026-12-22 contra `contains_rare` do
+// crates.json: 42 caixas, 100% iguais), então o crates.json não é usado.
+function mapGroups(list) {
+  const out = [];
+  if (!Array.isArray(list)) return out;
+  const seen = new Set();
+  for (const g of list) {
+    if (!g || !validId(g.id) || g.id.length > GROUP_ID_MAX_LENGTH || !isNonEmptyString(g.name) || seen.has(g.id)) continue;
+    seen.add(g.id);
+    out.push({ id: g.id, name: g.name.trim() });
+  }
+  return out;
+}
+
 function mapSkins(raw, nameMaps) {
   return mapSource(raw, nameMaps, {
     source: 'SKINS',
@@ -157,6 +174,8 @@ function mapSkins(raw, nameMaps) {
       row.hasStattrak = e.stattrak === true ? 1 : 0;
       row.hasSouvenir = e.souvenir === true ? 1 : 0;
       row.phase = isNonEmptyString(e.phase) ? e.phase.trim() : null;
+      row.collections = mapGroups(e.collections);
+      row.crates = mapGroups(e.crates);
     },
   });
 }
@@ -211,6 +230,7 @@ module.exports = {
   buildSearchText,
   toSafeImageUrl,
   mapSkins,
+  mapGroups,
   mapStickers,
   mapCrates,
   mapKeychains,

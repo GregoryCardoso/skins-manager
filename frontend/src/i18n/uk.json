@@ -320,7 +320,11 @@
     "SPLIT_SHARE_REQUIRED": "Вкажіть частку вартості, що припадає на брелок/slab, бо немає довідкових цін.",
     "CONVERTED_FIELD_LOCKED": "Цю зброю перетворено на Souvenir. Скасуйте перетворення, щоб змінити це поле.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "Цей предмет не можна перетворити на Souvenir.",
-    "SLAB_SEAL_NOT_ALLOWED": "Цей предмет не можна запечатати в Sticker Slab."
+    "SLAB_SEAL_NOT_ALLOWED": "Цей предмет не можна запечатати в Sticker Slab.",
+    "TRADE_UP_NOT_ALLOWED": "Цей контракт обміну недопустимий.",
+    "TRADE_UP_RESULT_INVALID": "Цей предмет не може випасти з цього контракту обміну.",
+    "TRADE_UP_RESULT_UNEXPECTED": "Цього скіна немає серед можливих результатів контракту. Підтвердьте, що ви справді отримали саме його.",
+    "FLOAT_REQUIRED": "Вкажіть float отриманого скіна."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Дата не може бути в майбутньому.",
@@ -366,7 +370,20 @@
     "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Цей стікер не можна запечатати: його назва в каталозі не відповідає Sticker Slab.",
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "У Sticker Slab можна запечатати лише предмети зі складу.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Цю одиницю використано. Спершу скасуйте операцію.",
-    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Кінець trade lock не може бути раніше за запечатування."
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Кінець trade lock не може бути раніше за запечатування.",
+    "TRADE_UP_NOT_ALLOWED_COUNT": "Контракт обміну потребує рівно 10 скінів або 5 скінів «Таємне» для ножа чи рукавичок.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "Усі скіни в контракті мають бути однієї рідкісності.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "Скіни StatTrak не можна змішувати зі звичайними скінами чи Souvenir.",
+    "TRADE_UP_NOT_ALLOWED_RARITY_NOT_ALLOWED": "Скін цієї рідкісності не можна використати в контракті обміну.",
+    "TRADE_UP_NOT_ALLOWED_NO_HIGHER_RARITY": "Цей скін не має вищої рідкісності у своїй колекції, тому не підходить для контракту обміну.",
+    "TRADE_UP_NOT_ALLOWED_CATEGORY_NOT_ALLOWED": "У контракт обміну підходять лише скіни зброї (не ножі, рукавички чи інші предмети).",
+    "TRADE_UP_NOT_ALLOWED_CATALOG_REQUIRED": "Змініть предмет і виберіть його з каталогу, перш ніж використовувати в контракті обміну.",
+    "TRADE_UP_NOT_ALLOWED_NO_COLLECTION": "У каталозі немає колекції для цього скіна. Оновіть каталог у налаштуваннях.",
+    "TRADE_UP_NOT_ALLOWED_NO_KNIFE_CRATE": "Цей скін «Таємне» випадає не з кейса з ножами чи рукавичками, тому не підходить для контракту на «Таємні».",
+    "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Змініть предмет і вкажіть варіант (Звичайний, StatTrak або Souvenir), перш ніж використовувати його в контракті обміну.",
+    "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Скіни Souvenir не можна використати в контракті з 5 скінів «Таємне».",
+    "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "Одну й ту саму одиницю не можна використати в контракті двічі.",
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Цей скін у trade lock до {date}. Скін у trade lock не можна використати в контракті."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Для магазину не задано комісію з продажу.",

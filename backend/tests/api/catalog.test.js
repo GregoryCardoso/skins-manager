@@ -152,6 +152,7 @@ describe('GET /api/catalog/:id e /status', () => {
       catalogUpdatedAt: '2026-11-01T00:00:00.000Z',
       countsBySource: { SKINS: 12, STICKERS: 2, CRATES: 5, KEYCHAINS: 1, AGENTS: 1, PATCHES: 0 },
       total: 21,
+      hasCollections: false,
     });
   });
 
@@ -159,7 +160,7 @@ describe('GET /api/catalog/:id e /status', () => {
     freshDb();
     const res = await request(makeApp(NOW)).get('/api/catalog/status');
     expect(res.body.data).toEqual({
-      catalogUpdatedAt: null, countsBySource: { SKINS: 0, STICKERS: 0, CRATES: 0, KEYCHAINS: 0, AGENTS: 0, PATCHES: 0 }, total: 0,
+      catalogUpdatedAt: null, countsBySource: { SKINS: 0, STICKERS: 0, CRATES: 0, KEYCHAINS: 0, AGENTS: 0, PATCHES: 0 }, total: 0, hasCollections: false,
     });
   });
 });
@@ -173,6 +174,8 @@ describe('POST /api/catalog/refresh', () => {
       catalogUpdatedAt: NOW.toISOString(),
       countsBySource: { SKINS: 8, STICKERS: 2, CRATES: 9, KEYCHAINS: 1, AGENTS: 1, PATCHES: 0 },
       total: 21,
+      hasCollections: false,
+      collectionsMissing: true,
       skipped: 3,
       linkedLegacyItems: 0,
       skippedLanguages: [],

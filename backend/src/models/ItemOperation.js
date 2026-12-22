@@ -56,6 +56,12 @@ function listByItem(itemId) {
     .map((row) => mapRow(row));
 }
 
+// Operações de um tipo (as desfeitas só com `includeUndone`), da mais nova para a mais antiga (lista de contratos de troca, D418).
+function listByKind(kind, { includeUndone = true } = {}) {
+  const where = includeUndone ? '' : 'AND undone_at IS NULL';
+  return getDb().prepare(`SELECT * FROM item_operations WHERE kind = ? ${where} ORDER BY id DESC`).all(kind).map((row) => mapRow(row));
+}
+
 // Há vínculo do item com alguma operação ativa?
 function hasActiveLink(itemId) {
   return Boolean(
@@ -144,6 +150,6 @@ function clearEnded(id) {
 
 module.exports = {
   markEnded, clearEnded, findActiveCreatingOperation, deleteCreatedLink, deleteLink, findActiveConversion, updateDetail,
-  findById, createOperation, createLink, markUndone, listActive, listLinksByOperationIds, listByItem, hasActiveLink, itemIdsWithActiveLink,
+  findById, createOperation, createLink, markUndone, listActive, listLinksByOperationIds, listByItem, listByKind, hasActiveLink, itemIdsWithActiveLink,
   deleteUndoneForItem,
 };

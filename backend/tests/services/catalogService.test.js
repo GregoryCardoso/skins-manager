@@ -76,6 +76,8 @@ describe('refreshCatalog', () => {
       catalogUpdatedAt: NOW.toISOString(),
       countsBySource: { SKINS: 8, STICKERS: 2, CRATES: 9, KEYCHAINS: 1, AGENTS: 1, PATCHES: 0 },
       total: 21,
+      hasCollections: false,
+      collectionsMissing: true,
       skipped: 3,
       linkedLegacyItems: 0,
       skippedLanguages: [],
@@ -191,7 +193,7 @@ describe('snapshot', () => {
     ];
     const text = svc.serializeSnapshot(rows, { now: NOW });
     const json = JSON.parse(text);
-    expect(json).toMatchObject({ formatVersion: 2, generatedAt: NOW.toISOString(), counts: { SKINS: 2, STICKERS: 0, CRATES: 0, KEYCHAINS: 0, AGENTS: 0 } });
+    expect(json).toMatchObject({ formatVersion: 3, generatedAt: NOW.toISOString(), counts: { SKINS: 2, STICKERS: 0, CRATES: 0, KEYCHAINS: 0, AGENTS: 0 } });
     expect(json.rows.map((r) => r[0])).toEqual(['a-1', 'b-2']); // ordenado por id
     expect(text.trim().split('\n')).toHaveLength(json.rows.length + 2); // cabeçalho + 1 linha por row + fechamento
     const parsed = svc.parseSnapshot(text);
@@ -215,7 +217,7 @@ describe('snapshot', () => {
       return s;
     };
     test.each([
-      ['formatVersion 3', (s) => { s.formatVersion = 3; }],
+      ['formatVersion 4', (s) => { s.formatVersion = 4; }],
       ['columns diferentes', (s) => { s.columns = [...s.columns].reverse(); }],
       ['columns a menos', (s) => { s.columns = s.columns.slice(1); }],
       ['categoria inválida', (s) => { s.rows[0][2] = 'XYZ'; }],
@@ -430,6 +432,7 @@ describe('consultas', () => {
       catalogUpdatedAt: '2026-11-01T00:00:00.000Z',
       countsBySource: { SKINS: 12, STICKERS: 2, CRATES: 5, KEYCHAINS: 1, AGENTS: 1, PATCHES: 0 },
       total: 21,
+      hasCollections: false,
     });
   });
 });

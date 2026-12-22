@@ -48,7 +48,7 @@ test('importar um backup v28 com operações migra para a v29 e mantém operaç�
 
   const res = await octet(fs.readFileSync(file));
   expect(res.status).toBe(200);
-  expect(res.body.data).toMatchObject({ fileVersion: 28, schemaVersion: 30, migrationsApplied: [29, 30] });
+  expect(res.body.data).toMatchObject({ fileVersion: 28, schemaVersion: 31, migrationsApplied: [29, 30, 31] });
   const db = database.getDb();
   expect(db.prepare('SELECT id, kind FROM item_operations').all()).toEqual([{ id: op, kind: 'APPLY_COMPONENT' }]);
   expect(db.prepare('SELECT COUNT(*) AS n FROM item_operation_links').get().n).toBe(2);
@@ -69,6 +69,6 @@ test('exportar e importar de volta um banco v29 com uma conversão ativa', async
   db.prepare('DELETE FROM item_operations WHERE id = ?').run(id);
   const res = await octet(exported);
   expect(res.status).toBe(200);
-  expect(res.body.data).toMatchObject({ fileVersion: 30, schemaVersion: 30, migrationsApplied: [] });
+  expect(res.body.data).toMatchObject({ fileVersion: 31, schemaVersion: 31, migrationsApplied: [] });
   expect(database.getDb().prepare("SELECT kind FROM item_operations WHERE kind = 'SOUVENIR_CONVERSION'").all()).toHaveLength(1);
 });

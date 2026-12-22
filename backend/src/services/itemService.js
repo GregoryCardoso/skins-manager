@@ -392,7 +392,7 @@ function consumedInOf(item, opCtx) {
   if (!link) return null;
   const operation = opCtx.opsById.get(link.operationId);
   // Na abertura o destino é a unidade gerada (`CREATED`), ou nenhum no terminal recusado (`lost`); na aplicação, o alvo (`TARGET`).
-  const opening = Boolean(operation) && (operation.kind.startsWith('OPEN_') || operation.kind === 'SEAL_SLAB');
+  const opening = Boolean(operation) && (operation.kind.startsWith('OPEN_') || operation.kind === 'SEAL_SLAB' || operation.kind === 'TRADE_UP');
   const targetLink = (opCtx.linksByOperation.get(link.operationId) ?? []).find((l) => l.role === (opening ? 'CREATED' : 'TARGET'));
   const target = targetLink ? opCtx.itemsById.get(targetLink.itemId) : null;
   return {
@@ -424,6 +424,13 @@ function generatedFromOf(item, opCtx) {
     return {
       operationId: operation.id, occurredAt: operation.occurredAt, kind: operation.kind, container: null, decision: null,
       containerName: sticker ? sticker.name : detail.stickerName ?? null, keyName: null,
+    };
+  }
+  if (operation.kind === 'TRADE_UP') {
+    // Contrato de troca (D418): "do contrato de troca de <data>", com o número de entradas.
+    return {
+      operationId: operation.id, occurredAt: operation.occurredAt, kind: operation.kind, container: null, decision: null,
+      containerName: null, keyName: null, inputCount: consumed.length,
     };
   }
   return {
@@ -640,13 +647,16 @@ function assertAcquiredBeforeOperations(itemId, acquiredAtIso) {
 // Unidade criada por uma abertura (vínculo CREATED ativo): aquisição, loja de compra e data não mudam na edição (D363 item 7); para
 // trocar, desfaz-se a abertura. Nome, atributos, componentes, trade lock, origem e (no terminal) preço e cotação são correção e podem mudar.
 function assertGeneratedFieldsUnlocked(existing, partial) {
-  if (!ItemOperation.findActiveCreatingOperation(existing.id)) return;
+  const creating = ItemOperation.findActiveCreatingOperation(existing.id);
+  if (!creating) return;
   const changed = (field) => {
     if (!hasKey(partial, field)) return false;
     if (field === 'acquiredAt') return toIso(partial.acquiredAt, 'Data de aquisição', { field }) !== toIso(existing.acquiredAt);
     return partial[field] !== existing[field];
   };
-  for (const field of ['acquisitionType', 'purchaseStoreId', 'acquiredAt']) {
+  // No contrato de troca a variante também fica travada: ela vem das entradas (StatTrak ou normal) e não se corrige à mão (D417).
+  const locked = ['acquisitionType', 'purchaseStoreId', 'acquiredAt', ...(creating.kind === 'TRADE_UP' ? ['variant'] : [])];
+  for (const field of locked) {
     if (changed(field)) {
       throw new ConflictError('Esta unidade foi gerada por uma operação (abertura ou separação): desfaça a operação para mudar este campo.', 'GENERATED_FIELD_LOCKED', { field, params: { field } });
     }

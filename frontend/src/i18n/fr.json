@@ -314,7 +314,11 @@
     "SPLIT_SHARE_REQUIRED": "Saisissez la part du coût qui revient à la breloque ou au slab, car les prix de référence sont manquants.",
     "CONVERTED_FIELD_LOCKED": "Cette arme a été convertie en Souvenir. Annulez la conversion pour modifier ce champ.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "Cet objet ne peut pas être converti en Souvenir.",
-    "SLAB_SEAL_NOT_ALLOWED": "Cet objet ne peut pas être scellé dans un Sticker Slab."
+    "SLAB_SEAL_NOT_ALLOWED": "Cet objet ne peut pas être scellé dans un Sticker Slab.",
+    "TRADE_UP_NOT_ALLOWED": "Ce contrat d'échange n'est pas autorisé.",
+    "TRADE_UP_RESULT_INVALID": "Cet objet ne peut pas sortir de ce contrat d'échange.",
+    "TRADE_UP_RESULT_UNEXPECTED": "Cette skin ne fait pas partie des résultats possibles du contrat. Confirmez que c'est bien celle que vous avez obtenue.",
+    "FLOAT_REQUIRED": "Indiquez le float de la skin obtenue."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "La date ne peut pas être dans le futur.",
@@ -360,7 +364,20 @@
     "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Ce sticker ne peut pas être scellé : son nom dans le catalogue ne correspond pas à un Sticker Slab.",
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Seuls les objets en stock peuvent être scellés dans un Sticker Slab.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Cette unité a été consommée. Annulez d'abord l'opération.",
-    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "La fin du trade lock ne peut pas être antérieure au scellage."
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "La fin du trade lock ne peut pas être antérieure au scellage.",
+    "TRADE_UP_NOT_ALLOWED_COUNT": "Un contrat d'échange prend exactement 10 skins, ou 5 skins Secret pour un couteau ou des gants.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "Toutes les skins du contrat doivent avoir la même rareté.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "Les skins StatTrak ne peuvent pas être mélangées avec des skins normales ou Souvenir.",
+    "TRADE_UP_NOT_ALLOWED_RARITY_NOT_ALLOWED": "Une skin de cette rareté ne peut pas entrer dans un contrat d'échange.",
+    "TRADE_UP_NOT_ALLOWED_NO_HIGHER_RARITY": "Cette skin n'a pas de rareté supérieure dans sa collection, elle ne peut donc pas entrer dans un contrat d'échange.",
+    "TRADE_UP_NOT_ALLOWED_CATEGORY_NOT_ALLOWED": "Seules les skins d'armes entrent dans un contrat d'échange (pas les couteaux, les gants ni les autres objets).",
+    "TRADE_UP_NOT_ALLOWED_CATALOG_REQUIRED": "Modifiez l'objet et choisissez-le dans le catalogue avant de l'utiliser dans un contrat d'échange.",
+    "TRADE_UP_NOT_ALLOWED_NO_COLLECTION": "Le catalogue n'a pas la collection de cette skin. Mettez à jour le catalogue dans les Réglages.",
+    "TRADE_UP_NOT_ALLOWED_NO_KNIFE_CRATE": "Cette skin Secret ne vient pas d'une caisse contenant des couteaux ou des gants, elle ne peut donc pas entrer dans le contrat de Secret.",
+    "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Modifiez l'objet et indiquez sa variante (Normal, StatTrak ou Souvenir) avant de l'utiliser dans un contrat d'échange.",
+    "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Les skins Souvenir n'entrent pas dans le contrat de 5 skins Secret.",
+    "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "La même unité ne peut pas être utilisée deux fois dans le contrat.",
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Cette skin est en trade lock jusqu'au {date}. Une skin en trade lock ne peut pas entrer dans le contrat."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "La boutique n'a pas de frais de vente définis.",

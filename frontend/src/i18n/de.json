@@ -314,7 +314,11 @@
     "SPLIT_SHARE_REQUIRED": "Gib den Kostenanteil für den Anhänger bzw. das Slab ein, weil Referenzpreise fehlen.",
     "CONVERTED_FIELD_LOCKED": "Diese Waffe wurde in ein Souvenir umgewandelt. Mach die Umwandlung rückgängig, um dieses Feld zu ändern.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "Dieses Item kann nicht in ein Souvenir umgewandelt werden.",
-    "SLAB_SEAL_NOT_ALLOWED": "Dieses Item kann nicht in einen Sticker Slab versiegelt werden."
+    "SLAB_SEAL_NOT_ALLOWED": "Dieses Item kann nicht in einen Sticker Slab versiegelt werden.",
+    "TRADE_UP_NOT_ALLOWED": "Dieser Tauschvertrag ist nicht erlaubt.",
+    "TRADE_UP_RESULT_INVALID": "Dieser Gegenstand kann nicht aus diesem Tauschvertrag stammen.",
+    "TRADE_UP_RESULT_UNEXPECTED": "Dieser Skin gehört nicht zu den möglichen Ergebnissen des Vertrags. Bestätige, dass du genau diesen erhalten hast.",
+    "FLOAT_REQUIRED": "Gib den Float des erhaltenen Skins an."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Das Datum darf nicht in der Zukunft liegen.",
@@ -360,7 +364,20 @@
     "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Dieser Sticker kann nicht versiegelt werden: Sein Katalogname passt zu keinem Sticker Slab.",
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Nur Items im Bestand können in einen Sticker Slab versiegelt werden.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Diese Einheit wurde verbraucht. Mach zuerst den Vorgang rückgängig.",
-    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Das Ende des Trade lock darf nicht vor der Versiegelung liegen."
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Das Ende des Trade lock darf nicht vor der Versiegelung liegen.",
+    "TRADE_UP_NOT_ALLOWED_COUNT": "Ein Tauschvertrag braucht genau 10 Skins, oder 5 Verdeckt-Skins für ein Messer oder Handschuhe.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "Alle Skins im Vertrag müssen dieselbe Seltenheit haben.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "StatTrak-Skins dürfen nicht mit normalen oder Souvenir-Skins gemischt werden.",
+    "TRADE_UP_NOT_ALLOWED_RARITY_NOT_ALLOWED": "Ein Skin dieser Seltenheit kann nicht in einen Tauschvertrag.",
+    "TRADE_UP_NOT_ALLOWED_NO_HIGHER_RARITY": "Dieser Skin hat in seiner Kollektion keine höhere Seltenheit und kann daher nicht in einen Tauschvertrag.",
+    "TRADE_UP_NOT_ALLOWED_CATEGORY_NOT_ALLOWED": "Nur Waffen-Skins können in einen Tauschvertrag (keine Messer, Handschuhe oder andere Gegenstände).",
+    "TRADE_UP_NOT_ALLOWED_CATALOG_REQUIRED": "Bearbeite den Gegenstand und wähle ihn aus dem Katalog, bevor du ihn in einem Tauschvertrag verwendest.",
+    "TRADE_UP_NOT_ALLOWED_NO_COLLECTION": "Der Katalog hat keine Kollektion für diesen Skin. Aktualisiere den Katalog in den Einstellungen.",
+    "TRADE_UP_NOT_ALLOWED_NO_KNIFE_CRATE": "Dieser Verdeckt-Skin stammt nicht aus einer Kiste mit Messern oder Handschuhen und kann daher nicht in den Verdeckt-Vertrag.",
+    "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Bearbeite den Gegenstand und gib die Variante an (Normal, StatTrak oder Souvenir), bevor du ihn in einem Tauschvertrag verwendest.",
+    "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Souvenir-Skins können nicht in den Vertrag mit 5 Verdeckt-Skins.",
+    "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "Dieselbe Einheit kann nicht zweimal im Vertrag verwendet werden.",
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Dieser Skin ist bis {date} im Trade lock. Ein Skin im Trade lock kann nicht in den Vertrag."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Für den Shop ist keine Verkaufsgebühr festgelegt.",

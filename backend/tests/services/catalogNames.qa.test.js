@@ -280,17 +280,27 @@ describe('snapshot (bordas)', () => {
     }
   });
 
-  test('colunas e versão: v1 com coluna names, v2 com coluna namePtBr e versão 3 são recusados', () => {
-    const v1Wrong = base(); v1Wrong.formatVersion = 1;
+  // O formato 3 (16.1) acrescenta duas colunas no fim; os formatos 1 e 2 têm 12.
+  const asOlder = (snap, version) => {
+    snap.formatVersion = version;
+    snap.columns = snap.columns.slice(0, 12);
+    snap.rows = snap.rows.map((r) => r.slice(0, 12));
+    if (version === 1) snap.columns[4] = 'namePtBr';
+    return snap;
+  };
+
+  test('colunas e versão: v1 com coluna names, v2 com coluna namePtBr e versão 4 são recusados', () => {
+    const v1Wrong = asOlder(base(), 1); v1Wrong.columns[4] = 'names';
     expect(() => svc.parseSnapshot(v1Wrong)).toThrow(expect.objectContaining({ code: 'CATALOG_INVALID_FORMAT' }));
-    const v2Wrong = base(); v2Wrong.columns[4] = 'namePtBr';
+    const v2Wrong = asOlder(base(), 2); v2Wrong.columns[4] = 'namePtBr';
     expect(() => svc.parseSnapshot(v2Wrong)).toThrow(expect.objectContaining({ code: 'CATALOG_INVALID_FORMAT' }));
-    const v3 = base(); v3.formatVersion = 3;
-    expect(() => svc.parseSnapshot(v3)).toThrow(expect.objectContaining({ code: 'CATALOG_INVALID_FORMAT' }));
+    const v4 = base(); v4.formatVersion = 4;
+    expect(() => svc.parseSnapshot(v4)).toThrow(expect.objectContaining({ code: 'CATALOG_INVALID_FORMAT' }));
+    expect(svc.parseSnapshot(asOlder(base(), 2)).rows[0].collections).toEqual([]); // v2 ainda é aceito, sem coleções
   });
 
   test('v1: namePtBr não string é recusado; vazio vira sem nome', () => {
-    const v1 = base(); v1.formatVersion = 1; v1.columns[4] = 'namePtBr';
+    const v1 = asOlder(base(), 1);
     v1.rows[0][4] = 5;
     expect(() => svc.parseSnapshot(v1)).toThrow(expect.objectContaining({ code: 'CATALOG_INVALID_FORMAT' }));
     v1.rows[0][4] = '  ';

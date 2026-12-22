@@ -314,7 +314,11 @@
     "SPLIT_SHARE_REQUIRED": "由于缺少参考价，请输入分给挂件/slab 的成本比例。",
     "CONVERTED_FIELD_LOCKED": "这把武器已转换为 Souvenir。要修改这个字段，请先撤销转换。",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "这件物品不能转换为 Souvenir。",
-    "SLAB_SEAL_NOT_ALLOWED": "这件物品不能封入 Sticker Slab。"
+    "SLAB_SEAL_NOT_ALLOWED": "这件物品不能封入 Sticker Slab。",
+    "TRADE_UP_NOT_ALLOWED": "不允许这个汰换合同。",
+    "TRADE_UP_RESULT_INVALID": "这个物品不可能从该汰换合同中产出。",
+    "TRADE_UP_RESULT_UNEXPECTED": "这件皮肤不在合同的可能结果中。请确认确实是它。",
+    "FLOAT_REQUIRED": "请填写你获得的皮肤的 float。"
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "日期不能在未来。",
@@ -360,7 +364,20 @@
     "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "这枚印花无法封入：它在目录中的名称与任何 Sticker Slab 都对不上。",
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "只有库存中的物品可以封入 Sticker Slab。",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "这个单位已被消耗。请先撤销该操作。",
-    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Trade lock 的结束时间不能早于封入时间。"
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Trade lock 的结束时间不能早于封入时间。",
+    "TRADE_UP_NOT_ALLOWED_COUNT": "汰换合同需要正好 10 件皮肤；换刀或手套则需要 5 件隐秘皮肤。",
+    "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "合同中的所有皮肤必须是同一品质。",
+    "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "StatTrak 皮肤不能与普通皮肤或 Souvenir 皮肤混用。",
+    "TRADE_UP_NOT_ALLOWED_RARITY_NOT_ALLOWED": "这个品质的皮肤不能放入汰换合同。",
+    "TRADE_UP_NOT_ALLOWED_NO_HIGHER_RARITY": "这件皮肤在其收藏品中没有更高品质，因此不能放入汰换合同。",
+    "TRADE_UP_NOT_ALLOWED_CATEGORY_NOT_ALLOWED": "只有武器皮肤可以放入汰换合同（刀、手套和其他物品不行）。",
+    "TRADE_UP_NOT_ALLOWED_CATALOG_REQUIRED": "请先编辑该物品并从目录中选择它，再用于汰换合同。",
+    "TRADE_UP_NOT_ALLOWED_NO_COLLECTION": "目录中没有这件皮肤的收藏品信息。请在设置中更新目录。",
+    "TRADE_UP_NOT_ALLOWED_NO_KNIFE_CRATE": "这件隐秘皮肤不是来自含刀或手套的武器箱，因此不能用于隐秘合同。",
+    "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "请先编辑该物品并填写变体（普通、StatTrak 或 Souvenir），再用于汰换合同。",
+    "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Souvenir 皮肤不能用于 5 件隐秘皮肤的合同。",
+    "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "同一个单位不能在合同中使用两次。",
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "这件皮肤处于 trade lock，直到 {date}。处于 trade lock 的皮肤不能放入合同。"
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "这个商店没有设置卖出手续费。",

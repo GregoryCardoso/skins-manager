@@ -314,7 +314,11 @@
     "SPLIT_SHARE_REQUIRED": "Referans fiyatlar eksik olduğundan maliyetin anahtarlığa/slab'a giden payını girin.",
     "CONVERTED_FIELD_LOCKED": "Bu silah Souvenir'e dönüştürüldü. Bu alanı değiştirmek için dönüştürmeyi geri alın.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "Bu eşya Souvenir'e dönüştürülemez.",
-    "SLAB_SEAL_NOT_ALLOWED": "Bu eşya bir Sticker Slab'e mühürlenemez."
+    "SLAB_SEAL_NOT_ALLOWED": "Bu eşya bir Sticker Slab'e mühürlenemez.",
+    "TRADE_UP_NOT_ALLOWED": "Bu takas sözleşmesine izin verilmiyor.",
+    "TRADE_UP_RESULT_INVALID": "Bu eşya bu takas sözleşmesinden çıkamaz.",
+    "TRADE_UP_RESULT_UNEXPECTED": "Bu kaplama sözleşmenin olası sonuçları arasında değil. Gerçekten bunu aldığınızı onaylayın.",
+    "FLOAT_REQUIRED": "Aldığınız kaplamanın float değerini girin."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Tarih gelecekte olamaz.",
@@ -360,7 +364,20 @@
     "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Bu sticker mühürlenemez: katalogdaki adı bir Sticker Slab ile eşleşmiyor.",
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Yalnızca envanterdeki eşyalar bir Sticker Slab'e mühürlenebilir.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Bu birim tüketildi. Önce işlemi geri alın.",
-    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Trade lock bitişi mühürlemeden önce olamaz."
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Trade lock bitişi mühürlemeden önce olamaz.",
+    "TRADE_UP_NOT_ALLOWED_COUNT": "Takas sözleşmesi tam olarak 10 kaplama ister; bıçak veya eldiven için 5 Gizli kaplama gerekir.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "Sözleşmedeki tüm kaplamaların nadirliği aynı olmalıdır.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "StatTrak kaplamalar normal veya Souvenir kaplamalarla karıştırılamaz.",
+    "TRADE_UP_NOT_ALLOWED_RARITY_NOT_ALLOWED": "Bu nadirlikteki bir kaplama takas sözleşmesine giremez.",
+    "TRADE_UP_NOT_ALLOWED_NO_HIGHER_RARITY": "Bu kaplamanın koleksiyonunda daha yüksek bir nadirlik yok, bu yüzden takas sözleşmesine giremez.",
+    "TRADE_UP_NOT_ALLOWED_CATEGORY_NOT_ALLOWED": "Takas sözleşmesine yalnızca silah kaplamaları girebilir (bıçak, eldiven veya başka eşyalar giremez).",
+    "TRADE_UP_NOT_ALLOWED_CATALOG_REQUIRED": "Eşyayı düzenleyin ve takas sözleşmesinde kullanmadan önce katalogdan seçin.",
+    "TRADE_UP_NOT_ALLOWED_NO_COLLECTION": "Katalogda bu kaplamanın koleksiyonu yok. Kataloğu Ayarlar'dan güncelleyin.",
+    "TRADE_UP_NOT_ALLOWED_NO_KNIFE_CRATE": "Bu Gizli kaplama bıçak veya eldiven içeren bir kasadan çıkmıyor, bu yüzden Gizli sözleşmesine giremez.",
+    "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Eşyayı düzenleyin ve takas sözleşmesinde kullanmadan önce varyantını (Normal, StatTrak veya Souvenir) belirtin.",
+    "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Souvenir kaplamalar 5 Gizli kaplamalı sözleşmeye giremez.",
+    "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "Aynı birim sözleşmede iki kez kullanılamaz.",
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Bu kaplama {date} tarihine kadar trade lock'ta. Trade lock'taki kaplama sözleşmeye giremez."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Mağazada satış ücreti tanımlı değil.",

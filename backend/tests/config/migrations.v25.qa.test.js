@@ -97,7 +97,8 @@ describe('v25 sobre um banco v24 cheio', () => {
   test('todas as tabelas ficam com linhas idênticas (só as colunas novas de aportes e saques, em BRL)', () => {
     const after = dumpTables(db);
     delete after.catalog_item_names; // tabela da v026
-    expect(db.pragma('user_version', { simple: true })).toBe(30);
+    delete after.catalog_item_collections; // tabela da v031
+    expect(db.pragma('user_version', { simple: true })).toBe(31);
     for (const name of Object.keys(ctx.tables)) {
       if (name === 'deposits' || name === 'withdrawals') expect(stripNewColumn(after[name])).toEqual(ctx.tables[name]);
       else expect({ [name]: after[name] }).toEqual({ [name]: ctx.tables[name] });
@@ -111,12 +112,14 @@ describe('v25 sobre um banco v24 cheio', () => {
     expect(db.pragma('foreign_key_check')).toEqual([]);
     const fkNow = fkOf(db);
     delete fkNow.catalog_item_names; // tabela da v026
+    delete fkNow.catalog_item_collections; // tabela da v031
     expect(fkNow).toEqual(ctx.fk);
   });
 
   test('sqlite_master: só stores, items, deposits e withdrawals mudam o SQL; índices e demais objetos idênticos', () => {
     const after = masterOf(db);
     delete after['table:catalog_item_names']; // tabela da v026
+    delete after['table:catalog_item_collections']; delete after['index:idx_catalog_item_collections_group']; // tabela da v031
     expect(Object.keys(after).sort()).toEqual(Object.keys(ctx.master).sort());
     const changed = Object.keys(after).filter((key) => JSON.stringify(after[key]) !== JSON.stringify(ctx.master[key])).sort();
     expect(changed).toEqual(['table:deposits', 'table:item_operations', 'table:items', 'table:settings', 'table:stores', 'table:withdrawals']) // settings: coluna da v027;

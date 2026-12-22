@@ -128,7 +128,7 @@ describe('snapshot com names', () => {
   test('ida e volta com vários idiomas (ordem alfabética, sem os iguais ao inglês) e texto de busca com todos', () => {
     const text = svc.serializeSnapshot([row('a', 'Alpha', { names: { 'zh-CN': 'x-zh', 'pt-BR': 'Alfa', es: 'Alpha' } })], { now: NOW });
     const json = JSON.parse(text);
-    expect(json.formatVersion).toBe(2);
+    expect(json.formatVersion).toBe(3);
     expect(json.columns[4]).toBe('names');
     expect(json.rows[0][4]).toEqual({ 'pt-BR': 'Alfa', 'zh-CN': 'x-zh' });
     const [parsed] = svc.parseSnapshot(text).rows;
@@ -140,6 +140,7 @@ describe('snapshot com names', () => {
     expect(JSON.parse(svc.serializeSnapshot([row('a', 'Alpha')], { now: NOW })).rows[0][4]).toBeNull();
     const v1 = JSON.parse(svc.serializeSnapshot([row('a', 'Alpha')], { now: NOW }));
     v1.formatVersion = 1;
+    v1.columns = v1.columns.slice(0, 12);
     v1.columns[4] = 'namePtBr';
     v1.rows = [['a', 'SKINS', 'SKIN', 'Alpha', 'Alfa', null, null, null, 0, 0, null, null], ['b', 'SKINS', 'SKIN', 'Beta', null, null, null, null, 0, 0, null, null]];
     const { rows } = svc.parseSnapshot(v1);

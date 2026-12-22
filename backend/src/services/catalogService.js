@@ -8,6 +8,7 @@ const {
   CATALOG_SEARCH_MAX_LIMIT, CATALOG_ID_MAX_LENGTH, CATALOG_SNAPSHOT_PATH, CATALOG_MIN_ROWS, CATALOG_MAX_SKIPPED_RATIO,
 } = require('../config/constants');
 const CatalogItem = require('../models/CatalogItem');
+const CatalogItemCollection = require('../models/CatalogItemCollection');
 const Item = require('../models/Item');
 const Setting = require('../models/Setting');
 const { runInTransaction } = require('../models/modelHelpers');
@@ -16,14 +17,18 @@ const { CATEGORIES, CATALOG_CATEGORIES } = require('./itemAttributesService');
 const { readLimitedText } = require('./fxRates/fxHttp');
 const { SOURCES, normalizeSearchText, buildSearchText, toSafeImageUrl, mapCatalog } = require('./catalog/csgoApiAdapter');
 
-// Formato 2 (11.5): a coluna `namePtBr` virou `names` (objeto { idioma: nome } ou nulo). O formato 1 ainda é aceito na leitura.
-const SNAPSHOT_FORMAT_VERSION = 2;
+// Formato 2 (11.5): a coluna `namePtBr` virou `names` (objeto { idioma: nome } ou nulo). Formato 3 (16.1, D412): duas colunas no fim,
+// `collections` e `crates` ([[id, nome], ...] ou nulo). Os formatos 1 e 2 ainda são aceitos na leitura (sem coleções).
+const SNAPSHOT_FORMAT_VERSION = 3;
 const SNAPSHOT_SOURCE_URL = 'https://github.com/ByMykel/CSGO-API';
-const SNAPSHOT_COLUMNS = Object.freeze([
+const SNAPSHOT_COLUMNS_V2 = Object.freeze([
   'id', 'source', 'category', 'name', 'names', 'imageUrl', 'minFloat', 'maxFloat', 'hasStattrak',
   'hasSouvenir', 'phase', 'rarity',
 ]);
-const SNAPSHOT_COLUMNS_V1 = Object.freeze(SNAPSHOT_COLUMNS.map((c) => (c === 'names' ? 'namePtBr' : c)));
+const SNAPSHOT_COLUMNS = Object.freeze([...SNAPSHOT_COLUMNS_V2, 'collections', 'crates']);
+const SNAPSHOT_COLUMNS_V1 = Object.freeze(SNAPSHOT_COLUMNS_V2.map((c) => (c === 'names' ? 'namePtBr' : c)));
+const SNAPSHOT_COLUMNS_BY_VERSION = Object.freeze({ 1: SNAPSHOT_COLUMNS_V1, 2: SNAPSHOT_COLUMNS_V2, 3: SNAPSHOT_COLUMNS });
+const GROUP_ID_MAX_LENGTH = 100;
 const LANGUAGE_CODE_PATTERN = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
 const ID_PATTERN = /^[A-Za-z0-9_-]+$/;
 const MIN_QUERY_LENGTH = 2;
@@ -144,7 +149,7 @@ function findExactMatches(names, category) {
 function getCatalogStatus() {
   const countsBySource = CatalogItem.countBySource();
   const total = Object.values(countsBySource).reduce((sum, n) => sum + n, 0);
-  return { catalogUpdatedAt: Setting.get().catalogUpdatedAt, countsBySource, total };
+  return { catalogUpdatedAt: Setting.get().catalogUpdatedAt, countsBySource, total, hasCollections: CatalogItemCollection.count() > 0 };
 }
 
 // --- Download online ----------------------------------------------------------------------------
@@ -271,11 +276,30 @@ async function downloadCatalog({ fetchFn = globalThis.fetch, timeoutMs = CATALOG
 
 // --- Gravação -----------------------------------------------------------------------------------
 
+// Grupos (coleções e caixas) das linhas SKINS: [{ catalogId, kind, groupId, groupName }].
+function groupEntries(rows) {
+  const entries = [];
+  for (const row of rows) {
+    if (row.source !== 'SKINS') continue;
+    for (const g of row.collections || []) entries.push({ catalogId: row.id, kind: 'COLLECTION', groupId: g.id, groupName: g.name });
+    for (const g of row.crates || []) entries.push({ catalogId: row.id, kind: 'CRATE', groupId: g.id, groupName: g.name });
+  }
+  return entries;
+}
+
+// Grava o catálogo. Os grupos de cada skin do lote são substituídos pelos do lote (D412); se NENHUMA skin do lote trouxe grupo
+// (fonte mudou ou snapshot antigo), os grupos gravados são mantidos e `collectionsMissing` volta `true`.
 function writeCatalog(rows, { now, catalogUpdatedAt }) {
+  const entries = groupEntries(rows);
+  const collectionsMissing = entries.length === 0;
   runInTransaction(() => {
     CatalogItem.upsertMany(rows, { now });
+    if (!collectionsMissing) {
+      CatalogItemCollection.replaceForCatalogIds(rows.filter((r) => r.source === 'SKINS').map((r) => r.id), entries);
+    }
     Setting.update({ catalogUpdatedAt }, { now });
   });
+  return { collectionsMissing };
 }
 
 // Os nomes já gravados de um idioma que o download não trouxe (pasta ausente, 404) são preservados; o texto de busca é recalculado.
@@ -304,9 +328,9 @@ async function refreshCatalog({ fetchFn = globalThis.fetch, now = new Date(), ti
   try {
     const { rows, skipped, skippedLanguages } = await downloadCatalog({ fetchFn, timeoutMs, validation });
     keepStoredNames(rows);
-    writeCatalog(rows, { now, catalogUpdatedAt: now.toISOString() });
+    const { collectionsMissing } = writeCatalog(rows, { now, catalogUpdatedAt: now.toISOString() });
     const linkedLegacyItems = linkLegacyItems({ now });
-    return { ...getCatalogStatus(), skipped, linkedLegacyItems, skippedLanguages };
+    return { ...getCatalogStatus(), skipped, linkedLegacyItems, skippedLanguages, collectionsMissing };
   } finally {
     refreshInProgress = false;
   }
@@ -320,6 +344,22 @@ function invalidSnapshot(detail) {
 
 function isStringOrNull(v) {
   return v === null || typeof v === 'string';
+}
+
+// Grupos da linha (formato 3): `null` ou [[id, nome], ...] -> [{ id, name }], com a validação.
+function snapshotGroups(raw, where, label) {
+  if (raw === null) return [];
+  if (!Array.isArray(raw)) throw invalidSnapshot(`${where} com ${label} inválidas`);
+  const seen = new Set();
+  return raw.map((pair) => {
+    if (!Array.isArray(pair) || pair.length !== 2) throw invalidSnapshot(`${where} com ${label} inválidas`);
+    const [id, name] = pair;
+    if (typeof id !== 'string' || id.length > GROUP_ID_MAX_LENGTH || !ID_PATTERN.test(id) || typeof name !== 'string' || name.trim() === '' || seen.has(id)) {
+      throw invalidSnapshot(`${where} com ${label} inválidas`);
+    }
+    seen.add(id);
+    return { id, name: name.trim() };
+  });
 }
 
 // Nomes da linha como objeto { idioma: nome } (ou {}): `names` (formato 2) ou `namePtBr` (formato 1), com a validação.
@@ -340,7 +380,7 @@ function snapshotNames(raw, where, version) {
 
 function validateSnapshotRow(row, index, version) {
   const where = `linha ${index}`;
-  if (!Array.isArray(row) || row.length !== SNAPSHOT_COLUMNS.length) throw invalidSnapshot(`${where} com formato incorreto`);
+  if (!Array.isArray(row) || row.length !== SNAPSHOT_COLUMNS_BY_VERSION[version].length) throw invalidSnapshot(`${where} com formato incorreto`);
   const [id, source, category, name, rawNames, imageUrl, minFloat, maxFloat, hasStattrak, hasSouvenir, phase, rarity] = row;
   if (typeof id !== 'string' || id.length > CATALOG_ID_MAX_LENGTH || !ID_PATTERN.test(id)) throw invalidSnapshot(`${where} com id inválido`);
   if (!SOURCES.includes(source)) throw invalidSnapshot(`${where} com fonte inválida`);
@@ -355,6 +395,10 @@ function validateSnapshotRow(row, index, version) {
   }
   if (minFloat !== null && maxFloat !== null && minFloat > maxFloat) throw invalidSnapshot(`${where} com minFloat maior que maxFloat`);
   if (![0, 1].includes(hasStattrak) || ![0, 1].includes(hasSouvenir)) throw invalidSnapshot(`${where} com StatTrak/Souvenir inválido`);
+  if (version >= 3) {
+    snapshotGroups(row[12], where, 'coleções');
+    snapshotGroups(row[13], where, 'caixas');
+  }
 }
 
 // Valida e converte o snapshot (objeto ou texto JSON) em linhas prontas para gravar.
@@ -368,9 +412,9 @@ function parseSnapshot(json) {
     }
   }
   if (data === null || typeof data !== 'object' || Array.isArray(data)) throw invalidSnapshot('estrutura inesperada');
-  if (data.formatVersion !== SNAPSHOT_FORMAT_VERSION && data.formatVersion !== 1) throw invalidSnapshot(`formatVersion ${data.formatVersion} não suportado`);
+  if (!Number.isInteger(data.formatVersion) || !Object.prototype.hasOwnProperty.call(SNAPSHOT_COLUMNS_BY_VERSION, data.formatVersion)) throw invalidSnapshot(`formatVersion ${data.formatVersion} não suportado`);
   const version = data.formatVersion;
-  const expectedColumns = version === 1 ? SNAPSHOT_COLUMNS_V1 : SNAPSHOT_COLUMNS;
+  const expectedColumns = SNAPSHOT_COLUMNS_BY_VERSION[version];
   if (!Array.isArray(data.columns) || data.columns.length !== expectedColumns.length || data.columns.some((c, i) => c !== expectedColumns[i])) {
     throw invalidSnapshot('colunas diferentes do esperado');
   }
@@ -389,6 +433,8 @@ function parseSnapshot(json) {
       id, source, category, name, names, nameKey,
       searchText: buildSearchText(nameKey, names),
       imageUrl: toSafeImageUrl(imageUrl), minFloat, maxFloat, hasStattrak, hasSouvenir, phase, rarity,
+      collections: version >= 3 ? snapshotGroups(row[12], `linha ${index}`, 'coleções') : [],
+      crates: version >= 3 ? snapshotGroups(row[13], `linha ${index}`, 'caixas') : [],
     };
   });
   return { generatedAt: data.generatedAt, rows };
@@ -399,6 +445,13 @@ function serializeNames(names, canonical) {
   const entries = Object.entries(names || {}).filter(([, n]) => typeof n === 'string' && n.trim() !== '' && n !== canonical);
   if (entries.length === 0) return null;
   return Object.fromEntries(entries.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+}
+
+// Grupos no snapshot: [[id, nome], ...] ordenado por id; `null` quando não há nenhum.
+function serializeGroups(groups) {
+  const list = (groups || []).filter((g) => g && typeof g.id === 'string' && typeof g.name === 'string' && g.name.trim() !== '');
+  if (list.length === 0) return null;
+  return list.map((g) => [g.id, g.name.trim()]).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
 }
 
 // Texto do snapshot: JSON válido, uma linha de `rows` por linha do arquivo, ordenado por id.
@@ -417,6 +470,7 @@ function serializeSnapshot(rows, { now = new Date() } = {}) {
     JSON.stringify([
       r.id, r.source, r.category, r.name, serializeNames(r.names, r.name), r.imageUrl ?? null, r.minFloat ?? null, r.maxFloat ?? null,
       r.hasStattrak ? 1 : 0, r.hasSouvenir ? 1 : 0, r.phase ?? null, r.rarity ?? null,
+      serializeGroups(r.collections), serializeGroups(r.crates),
     ])
   );
   const head = JSON.stringify(header);
@@ -433,7 +487,7 @@ function importSnapshot(snapshot, { now = new Date() } = {}) {
 
 // Importa o snapshot do projeto se for mais novo que a última atualização. Nunca lança (D81).
 function syncBundledCatalog({ now = new Date(), snapshotPath = CATALOG_SNAPSHOT_PATH } = {}) {
-  const result = { imported: 0, linkedLegacyItems: 0, error: null };
+  const result = { imported: 0, collectionsImported: 0, linkedLegacyItems: 0, error: null };
   try {
     const text = fs.readFileSync(snapshotPath, 'utf8');
     const parsed = parseSnapshot(text);
@@ -442,6 +496,11 @@ function syncBundledCatalog({ now = new Date(), snapshotPath = CATALOG_SNAPSHOT_
       keepStoredNames(parsed.rows);
       writeCatalog(parsed.rows, { now, catalogUpdatedAt: parsed.generatedAt });
       result.imported = parsed.rows.length;
+    } else if (CatalogItemCollection.count() === 0) {
+      // Catálogo já instalado e mais novo que o embutido (ou igual) mas sem coleções (D412): importa SÓ os grupos, sem regravar nomes,
+      // imagens nem floats, e sem mexer em `catalog_updated_at`.
+      const entries = groupEntries(parsed.rows);
+      if (entries.length > 0) result.collectionsImported = CatalogItemCollection.insertMissing(entries);
     }
   } catch (err) {
     result.error = err;

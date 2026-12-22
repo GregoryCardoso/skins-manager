@@ -154,9 +154,9 @@ describe('POST /api/catalog/refresh: bordas', () => {
   test('resposta traz o contrato completo e /status reflete o refresh', async () => {
     const app = makeApp(NOW, { fetchFn: fixtureFetch() });
     const res = await request(app).post('/api/catalog/refresh').set('Content-Type', 'application/json').send({});
-    expect(Object.keys(res.body.data).sort()).toEqual(['catalogUpdatedAt', 'countsBySource', 'linkedLegacyItems', 'skipped', 'skippedLanguages', 'total']);
+    expect(Object.keys(res.body.data).sort()).toEqual(['catalogUpdatedAt', 'collectionsMissing', 'countsBySource', 'hasCollections', 'linkedLegacyItems', 'skipped', 'skippedLanguages', 'total']);
     const st = await request(app).get('/api/catalog/status');
-    expect(st.body.data).toEqual({ catalogUpdatedAt: NOW.toISOString(), countsBySource: res.body.data.countsBySource, total: res.body.data.total });
+    expect(st.body.data).toEqual({ catalogUpdatedAt: NOW.toISOString(), countsBySource: res.body.data.countsBySource, total: res.body.data.total, hasCollections: false });
   });
 
   test('refresh sem catálogo prévio deixa o catálogo utilizável na busca', async () => {
@@ -188,7 +188,7 @@ describe('GET /api/catalog/:id e /status: bordas', () => {
   test('/status com tudo zerado devolve as 5 fontes', async () => {
     const res = await request(makeApp()).get('/api/catalog/status');
     expect(res.body.data).toEqual({
-      catalogUpdatedAt: null, countsBySource: { SKINS: 0, STICKERS: 0, CRATES: 0, KEYCHAINS: 0, AGENTS: 0, PATCHES: 0 }, total: 0,
+      catalogUpdatedAt: null, countsBySource: { SKINS: 0, STICKERS: 0, CRATES: 0, KEYCHAINS: 0, AGENTS: 0, PATCHES: 0 }, total: 0, hasCollections: false,
     });
   });
 });

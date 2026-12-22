@@ -320,7 +320,11 @@
     "SPLIT_SHARE_REQUIRED": "Wpisz udział kosztu przypadający na brelok/slab, bo brakuje cen referencyjnych.",
     "CONVERTED_FIELD_LOCKED": "Ta broń została zamieniona w Souvenir. Cofnij zamianę, aby zmienić to pole.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "Tego przedmiotu nie można zamienić w Souvenir.",
-    "SLAB_SEAL_NOT_ALLOWED": "Tego przedmiotu nie można zapieczętować w Sticker Slab."
+    "SLAB_SEAL_NOT_ALLOWED": "Tego przedmiotu nie można zapieczętować w Sticker Slab.",
+    "TRADE_UP_NOT_ALLOWED": "Ten kontrakt wymiany jest niedozwolony.",
+    "TRADE_UP_RESULT_INVALID": "Ten przedmiot nie może wypaść z tego kontraktu wymiany.",
+    "TRADE_UP_RESULT_UNEXPECTED": "Tego skina nie ma wśród możliwych wyników kontraktu. Potwierdź, że to naprawdę on.",
+    "FLOAT_REQUIRED": "Podaj float otrzymanego skina."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Data nie może być w przyszłości.",
@@ -366,7 +370,20 @@
     "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "Tej naklejki nie można zapieczętować: jej nazwa w katalogu nie pasuje do Sticker Slab.",
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "W Sticker Slab można zapieczętować tylko przedmioty z magazynu.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Ta sztuka została zużyta. Najpierw cofnij operację.",
-    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Koniec trade lock nie może być wcześniejszy niż zapieczętowanie."
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Koniec trade lock nie może być wcześniejszy niż zapieczętowanie.",
+    "TRADE_UP_NOT_ALLOWED_COUNT": "Kontrakt wymiany wymaga dokładnie 10 skinów albo 5 skinów Tajne dla noża lub rękawic.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "Wszystkie skiny w kontrakcie muszą mieć tę samą rzadkość.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "Skinów StatTrak nie można mieszać ze zwykłymi skinami ani Souvenir.",
+    "TRADE_UP_NOT_ALLOWED_RARITY_NOT_ALLOWED": "Skin tej rzadkości nie może wejść do kontraktu wymiany.",
+    "TRADE_UP_NOT_ALLOWED_NO_HIGHER_RARITY": "Ten skin nie ma wyższej rzadkości w swojej kolekcji, więc nie może wejść do kontraktu wymiany.",
+    "TRADE_UP_NOT_ALLOWED_CATEGORY_NOT_ALLOWED": "Do kontraktu wymiany wchodzą tylko skiny broni (nie noże, rękawice ani inne przedmioty).",
+    "TRADE_UP_NOT_ALLOWED_CATALOG_REQUIRED": "Edytuj przedmiot i wybierz go z katalogu, zanim użyjesz go w kontrakcie wymiany.",
+    "TRADE_UP_NOT_ALLOWED_NO_COLLECTION": "Katalog nie ma kolekcji tego skina. Zaktualizuj katalog w Ustawieniach.",
+    "TRADE_UP_NOT_ALLOWED_NO_KNIFE_CRATE": "Ten skin Tajne nie pochodzi ze skrzyni z nożami lub rękawicami, więc nie może wejść do kontraktu na Tajne.",
+    "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Edytuj przedmiot i podaj wariant (Zwykły, StatTrak lub Souvenir), zanim użyjesz go w kontrakcie wymiany.",
+    "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Skiny Souvenir nie wchodzą do kontraktu z 5 skinów Tajne.",
+    "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "Tej samej sztuki nie można użyć w kontrakcie dwa razy.",
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "Ten skin ma trade lock do {date}. Skin z trade lock nie może wejść do kontraktu."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "Sklep nie ma ustawionej prowizji od sprzedaży.",

@@ -125,12 +125,12 @@ export function errorDetailParams(
 // Código conhecido -> texto traduzido (com detalhes quando vierem `params`/`field`); senão a mensagem do backend;
 // senão "erro desconhecido".
 // Erros com vários motivos (10.3, D362): o texto sai de `errors.<CÓDIGO>_<MOTIVO>`, com a data do limite quando vier.
-const REASON_CODES = ['OPERATION_DATE_INVALID', 'OPERATION_UNDO_BLOCKED', 'INVALID_OPERATION_INPUT', 'SOUVENIR_CONVERSION_NOT_ALLOWED', 'SLAB_SEAL_NOT_ALLOWED'];
+const REASON_CODES = ['OPERATION_DATE_INVALID', 'OPERATION_UNDO_BLOCKED', 'INVALID_OPERATION_INPUT', 'SOUVENIR_CONVERSION_NOT_ALLOWED', 'SLAB_SEAL_NOT_ALLOWED', 'TRADE_UP_NOT_ALLOWED'];
 
 function reasonMessage(error: ApiRequestError, t: LooseT, locale: string): string | null {
   const p = error.params ?? {};
   if (!REASON_CODES.includes(error.code) || typeof p.reason !== 'string') return null;
-  const limit = [p.soldAt, p.acquiredAt, p.occurredAt].find((value) => typeof value === 'string');
+  const limit = [p.soldAt, p.acquiredAt, p.occurredAt, p.tradeUnlockAt].find((value) => typeof value === 'string');
   const key = `errorReasons.${error.code}_${p.reason}`;
   const text = t(key, { date: typeof limit === 'string' ? formatDate(limit, locale) : '' });
   return text !== key ? text : null;

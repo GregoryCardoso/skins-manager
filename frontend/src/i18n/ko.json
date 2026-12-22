@@ -311,7 +311,11 @@
     "SPLIT_SHARE_REQUIRED": "기준 가격이 없어서 키체인/slab에 배분할 비용 비율을 입력해 주세요.",
     "CONVERTED_FIELD_LOCKED": "이 무기는 Souvenir로 변환됐어요. 이 입력란을 바꾸려면 변환을 취소해 주세요.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "이 아이템은 Souvenir로 변환할 수 없어요.",
-    "SLAB_SEAL_NOT_ALLOWED": "이 아이템은 Sticker Slab에 봉인할 수 없어요."
+    "SLAB_SEAL_NOT_ALLOWED": "이 아이템은 Sticker Slab에 봉인할 수 없어요.",
+    "TRADE_UP_NOT_ALLOWED": "이 교환 계약은 허용되지 않습니다.",
+    "TRADE_UP_RESULT_INVALID": "이 아이템은 이 교환 계약에서 나올 수 없습니다.",
+    "TRADE_UP_RESULT_UNEXPECTED": "이 스킨은 계약의 가능한 결과에 없습니다. 실제로 받은 스킨이 맞는지 확인하세요.",
+    "FLOAT_REQUIRED": "받은 스킨의 float를 입력하세요."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "날짜는 미래일 수 없어요.",
@@ -357,7 +361,20 @@
     "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "이 스티커는 봉인할 수 없어요. 카탈로그의 이름이 Sticker Slab과 맞지 않아요.",
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "재고에 있는 아이템만 Sticker Slab에 봉인할 수 있어요.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "이 유닛은 이미 소모됐어요. 먼저 작업을 취소해 주세요.",
-    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "trade lock 종료일은 봉인일보다 앞설 수 없어요."
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "trade lock 종료일은 봉인일보다 앞설 수 없어요.",
+    "TRADE_UP_NOT_ALLOWED_COUNT": "교환 계약에는 정확히 10개의 스킨이 필요합니다(칼이나 장갑은 기밀 스킨 5개).",
+    "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "계약의 모든 스킨은 같은 등급이어야 합니다.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "StatTrak 스킨은 일반 스킨이나 Souvenir 스킨과 섞을 수 없습니다.",
+    "TRADE_UP_NOT_ALLOWED_RARITY_NOT_ALLOWED": "이 등급의 스킨은 교환 계약에 넣을 수 없습니다.",
+    "TRADE_UP_NOT_ALLOWED_NO_HIGHER_RARITY": "이 스킨은 컬렉션에 더 높은 등급이 없어 교환 계약에 넣을 수 없습니다.",
+    "TRADE_UP_NOT_ALLOWED_CATEGORY_NOT_ALLOWED": "교환 계약에는 무기 스킨만 넣을 수 있습니다(칼, 장갑, 기타 아이템은 불가).",
+    "TRADE_UP_NOT_ALLOWED_CATALOG_REQUIRED": "아이템을 수정해 카탈로그에서 선택한 뒤 교환 계약에 사용하세요.",
+    "TRADE_UP_NOT_ALLOWED_NO_COLLECTION": "카탈로그에 이 스킨의 컬렉션이 없습니다. 설정에서 카탈로그를 업데이트하세요.",
+    "TRADE_UP_NOT_ALLOWED_NO_KNIFE_CRATE": "이 기밀 스킨은 칼이나 장갑이 들어 있는 상자에서 나오지 않아 기밀 계약에 넣을 수 없습니다.",
+    "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "아이템을 수정해 변형(일반, StatTrak, Souvenir)을 입력한 뒤 교환 계약에 사용하세요.",
+    "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Souvenir 스킨은 기밀 스킨 5개 계약에 넣을 수 없습니다.",
+    "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "같은 유닛을 계약에 두 번 쓸 수 없습니다.",
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "이 스킨은 {date}까지 trade lock 상태입니다. trade lock 상태의 스킨은 계약에 넣을 수 없습니다."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "이 상점에는 판매 수수료가 설정되어 있지 않아요.",

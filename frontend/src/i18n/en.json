@@ -314,7 +314,11 @@
     "SPLIT_SHARE_REQUIRED": "Enter the share of the cost that goes to the charm/slab, because reference prices are missing.",
     "CONVERTED_FIELD_LOCKED": "This weapon was converted to a Souvenir. Undo the conversion to change this field.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "This item cannot be converted to a Souvenir.",
-    "SLAB_SEAL_NOT_ALLOWED": "This item cannot be sealed in a Sticker Slab."
+    "SLAB_SEAL_NOT_ALLOWED": "This item cannot be sealed in a Sticker Slab.",
+    "TRADE_UP_NOT_ALLOWED": "This trade-up contract is not allowed.",
+    "TRADE_UP_RESULT_INVALID": "This item cannot come out of this trade-up contract.",
+    "TRADE_UP_RESULT_UNEXPECTED": "This skin is not among the possible results of the contract. Confirm that it is really the one you got.",
+    "FLOAT_REQUIRED": "Enter the float of the skin you got."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "The date cannot be in the future.",
@@ -360,7 +364,20 @@
     "SLAB_SEAL_NOT_ALLOWED_NAME_NOT_SUPPORTED": "This sticker cannot be sealed: its catalog name does not match a Sticker Slab.",
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Only items in stock can be sealed in a Sticker Slab.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "This unit was consumed. Undo the operation first.",
-    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "The trade lock end cannot be before the sealing."
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "The trade lock end cannot be before the sealing.",
+    "TRADE_UP_NOT_ALLOWED_COUNT": "A trade-up contract takes exactly 10 skins, or 5 Covert skins for a knife or glove.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "All skins in the contract must have the same rarity.",
+    "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "StatTrak skins cannot be mixed with normal or Souvenir skins.",
+    "TRADE_UP_NOT_ALLOWED_RARITY_NOT_ALLOWED": "A skin of this rarity cannot go into a trade-up contract.",
+    "TRADE_UP_NOT_ALLOWED_NO_HIGHER_RARITY": "This skin has no higher rarity in its collection, so it cannot go into a trade-up contract.",
+    "TRADE_UP_NOT_ALLOWED_CATEGORY_NOT_ALLOWED": "Only weapon skins can go into a trade-up contract (not knives, gloves or other items).",
+    "TRADE_UP_NOT_ALLOWED_CATALOG_REQUIRED": "Edit the item and pick it from the catalog before using it in a trade-up contract.",
+    "TRADE_UP_NOT_ALLOWED_NO_COLLECTION": "The catalog has no collection for this skin. Update the catalog in Settings.",
+    "TRADE_UP_NOT_ALLOWED_NO_KNIFE_CRATE": "This Covert skin does not come from a case that has knives or gloves, so it cannot go into the Covert contract.",
+    "TRADE_UP_NOT_ALLOWED_VARIANT_NOT_INFORMED": "Edit the item and set its variant (Normal, StatTrak or Souvenir) before using it in a trade-up contract.",
+    "TRADE_UP_NOT_ALLOWED_SOUVENIR_NOT_ALLOWED": "Souvenir skins cannot go into the contract of 5 Covert skins.",
+    "TRADE_UP_NOT_ALLOWED_DUPLICATE_INPUT": "The same unit cannot be used twice in the contract.",
+    "TRADE_UP_NOT_ALLOWED_INPUT_TRADE_LOCKED": "This skin is in trade lock until {date}. A skin in trade lock cannot go into the contract."
   },
   "warnings": {
     "FEES_NOT_CONFIGURED": "The store has no sale fee set.",

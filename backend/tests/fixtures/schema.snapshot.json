@@ -1,6 +1,12 @@
 {
-  "userVersion": 30,
+  "userVersion": 31,
   "objects": [
+    {
+      "type": "index",
+      "name": "idx_catalog_item_collections_group",
+      "tblName": "catalog_item_collections",
+      "sql": "CREATE INDEX idx_catalog_item_collections_group ON catalog_item_collections(kind, group_id)"
+    },
     {
       "type": "index",
       "name": "idx_catalog_items_category_key",
@@ -165,6 +171,12 @@
     },
     {
       "type": "table",
+      "name": "catalog_item_collections",
+      "tblName": "catalog_item_collections",
+      "sql": "CREATE TABLE catalog_item_collections (\n  catalog_id TEXT NOT NULL REFERENCES catalog_items(id) ON DELETE CASCADE,\n  kind TEXT NOT NULL CHECK (kind IN ('COLLECTION','CRATE')),\n  group_id TEXT NOT NULL CHECK (length(group_id) BETWEEN 1 AND 100),\n  group_name TEXT NOT NULL CHECK (length(trim(group_name, ' ' || char(9, 10, 11, 12, 13))) > 0),\n  PRIMARY KEY (catalog_id, kind, group_id)\n) STRICT"
+    },
+    {
+      "type": "table",
       "name": "catalog_item_names",
       "tblName": "catalog_item_names",
       "sql": "CREATE TABLE catalog_item_names (\n  catalog_id TEXT NOT NULL REFERENCES catalog_items(id) ON DELETE CASCADE,\n  language TEXT NOT NULL CHECK (length(language) BETWEEN 2 AND 10),\n  name TEXT NOT NULL CHECK (length(trim(name, ' ' || char(9, 10, 11, 12, 13))) > 0),\n  PRIMARY KEY (catalog_id, language)\n) STRICT"
@@ -302,6 +314,7 @@
     "v027_inventory_density.js": "12a1529ce4d8f632af3da8cf123c976d57c01c4f28f8d9101443911d94b0984c",
     "v028_store_sells_here.js": "bf68266672ac544dd518a01babd4b7edab31cae7dc6efaaa7b7bd4611bcf9bbd",
     "v029_souvenir_conversion.js": "eb2b19d7053240e4622cd622e023c2b60b638c6d952b79c6a2c150fbd3e07266",
-    "v030_seal_slab.js": "255e70ada6b4de5bd127082996303802c42ce4155511b2231b877a825b53c1ed"
+    "v030_seal_slab.js": "255e70ada6b4de5bd127082996303802c42ce4155511b2231b877a825b53c1ed",
+    "v031_catalog_collections.js": "d7f992182a07b88f27df2917ca8d8d930925f12308a753c774c7ca7728921b49"
   }
 }

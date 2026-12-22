@@ -145,6 +145,34 @@ function sealView(detail, itemsById) {
   };
 }
 
+// Detalhe do contrato de troca para o histórico (D418): entradas, resultado, chance e float previsto x real (sem valores convertidos).
+function tradeUpView(detail, links, itemsById) {
+  const itemOf = (id) => itemsById.get(id) ?? null;
+  const inputs = links.filter((link) => link.role === 'CONSUMED').map((link) => {
+    const item = itemOf(link.itemId);
+    return { id: link.itemId, name: item ? item.name : null, floatValue: item ? item.floatValue ?? null : null, variant: item ? item.variant ?? null : null };
+  });
+  const createdLink = links.find((link) => link.role === 'CREATED');
+  const created = createdLink ? itemOf(createdLink.itemId) : null;
+  const undone = detail.undoneGenerated ?? null;
+  return {
+    contractKind: detail.contractKind ?? null,
+    rarity: detail.rarity ?? null,
+    resultRarity: detail.resultRarity ?? null,
+    stattrak: Boolean(detail.stattrak),
+    inputCount: inputs.length,
+    inputs,
+    result: created
+      ? { id: created.id, name: created.name, floatValue: created.floatValue ?? null }
+      : { id: null, name: undone ? undone.name : null, floatValue: undone ? undone.floatValue ?? null : null },
+    averageNormalizedFloat: detail.averageNormalizedFloat ?? null,
+    predictedFloat: detail.predictedFloat ?? null,
+    resultProbability: detail.resultProbability ?? null,
+    resultExpected: detail.resultExpected ?? null,
+    outcomeCount: Array.isArray(detail.outcomes) ? detail.outcomes.length : 0,
+  };
+}
+
 // Histórico das operações do item (D362 item 10): da mais nova para a mais antiga, as desfeitas inclusive.
 function listForItem(itemId) {
   if (!Item.findById(itemId)) throw new NotFoundError('Item não encontrado.', 'ITEM_NOT_FOUND');
@@ -181,6 +209,7 @@ function listForItem(itemId) {
         detach: operation.kind === 'DETACH_COMPONENT' ? detachView(detail) : null,
         souvenir: operation.kind === 'SOUVENIR_CONVERSION' ? souvenirView(detail, itemsById) : null,
         seal: operation.kind === 'SEAL_SLAB' ? sealView(detail, itemsById) : null,
+        tradeUp: operation.kind === 'TRADE_UP' ? tradeUpView(detail, linksByOperation.get(operation.id) ?? [], itemsById) : null,
       },
       role: own ? own.role : null,
       counterparts: (linksByOperation.get(operation.id) ?? [])
