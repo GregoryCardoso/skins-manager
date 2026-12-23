@@ -1,5 +1,5 @@
 {
-  "userVersion": 31,
+  "userVersion": 32,
   "objects": [
     {
       "type": "index",
@@ -189,6 +189,24 @@
     },
     {
       "type": "table",
+      "name": "craft_plan_inputs",
+      "tblName": "craft_plan_inputs",
+      "sql": "CREATE TABLE craft_plan_inputs (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  plan_id INTEGER NOT NULL REFERENCES craft_plans(id) ON DELETE CASCADE,\n  position INTEGER NOT NULL CHECK (position BETWEEN 0 AND 9),\n  source TEXT NOT NULL CHECK (source IN ('STOCK','CATALOG')),\n  item_id INTEGER NULL REFERENCES items(id) ON DELETE SET NULL,\n  catalog_id TEXT NULL,\n  name TEXT NOT NULL,\n  variant TEXT NULL,\n  float_value REAL NULL,\n  price_cents INTEGER NULL CHECK (price_cents >= 0),\n  price_currency TEXT NULL,\n  store_id INTEGER NULL REFERENCES stores(id) ON DELETE SET NULL,\n  store_name TEXT NULL,\n  CHECK ((price_cents IS NULL) = (price_currency IS NULL)),\n  UNIQUE (plan_id, position)\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "craft_plan_outcomes",
+      "tblName": "craft_plan_outcomes",
+      "sql": "CREATE TABLE craft_plan_outcomes (\n  plan_id INTEGER NOT NULL REFERENCES craft_plans(id) ON DELETE CASCADE,\n  catalog_id TEXT NOT NULL,\n  exterior TEXT NOT NULL DEFAULT '',\n  stattrak INTEGER NOT NULL CHECK (stattrak IN (0,1)),\n  price_cents INTEGER NULL CHECK (price_cents > 0),\n  price_currency TEXT NULL,\n  store_id INTEGER NULL REFERENCES stores(id) ON DELETE SET NULL,\n  store_name TEXT NULL,\n  CHECK ((price_cents IS NULL) = (price_currency IS NULL)),\n  PRIMARY KEY (plan_id, catalog_id, exterior, stattrak)\n) STRICT"
+    },
+    {
+      "type": "table",
+      "name": "craft_plans",
+      "tblName": "craft_plans",
+      "sql": "CREATE TABLE craft_plans (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  name TEXT NOT NULL CHECK (length(trim(name)) BETWEEN 1 AND 100),\n  sale_store_id INTEGER NULL REFERENCES stores(id) ON DELETE SET NULL,\n  sale_store_name TEXT NULL,\n  created_at TEXT NOT NULL,\n  updated_at TEXT NOT NULL\n) STRICT"
+    },
+    {
+      "type": "table",
       "name": "deposits",
       "tblName": "deposits",
       "sql": "CREATE TABLE \"deposits\" (\n  id INTEGER PRIMARY KEY AUTOINCREMENT,\n  store_id INTEGER NULL REFERENCES stores(id) ON DELETE RESTRICT,\n  amount_store_cents INTEGER NULL CHECK (amount_store_cents > 0),\n  amount_brl_cents INTEGER NULL CHECK (amount_brl_cents > 0),\n  deposited_at TEXT NOT NULL,\n  note TEXT NULL,\n  created_at TEXT NOT NULL,\n  updated_at TEXT NOT NULL, fee_cents INTEGER NULL CHECK (fee_cents IS NULL OR fee_cents >= 0), amount_brl_currency TEXT NOT NULL DEFAULT 'BRL' CHECK (length(amount_brl_currency) = 3),\n  CHECK (amount_store_cents IS NULL OR store_id IS NOT NULL),\n  CHECK (amount_store_cents IS NOT NULL OR amount_brl_cents IS NOT NULL)\n) STRICT"
@@ -315,6 +333,7 @@
     "v028_store_sells_here.js": "bf68266672ac544dd518a01babd4b7edab31cae7dc6efaaa7b7bd4611bcf9bbd",
     "v029_souvenir_conversion.js": "eb2b19d7053240e4622cd622e023c2b60b638c6d952b79c6a2c150fbd3e07266",
     "v030_seal_slab.js": "255e70ada6b4de5bd127082996303802c42ce4155511b2231b877a825b53c1ed",
-    "v031_catalog_collections.js": "d7f992182a07b88f27df2917ca8d8d930925f12308a753c774c7ca7728921b49"
+    "v031_catalog_collections.js": "d7f992182a07b88f27df2917ca8d8d930925f12308a753c774c7ca7728921b49",
+    "v032_craft_plans.js": "b165dd3cbf29324899839ea25d497bc9cc160db390ebfe2922d1b2ebdd67cebe"
   }
 }

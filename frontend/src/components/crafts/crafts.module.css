@@ -1,0 +1,32 @@
+/* Testar craft (17.2): só tokens do design system. */
+.layout { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; min-width: 0; }
+@media (min-width: 1100px) {
+  .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.column { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.stack { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
+.small { font-size: var(--fs-sm); color: var(--muted); overflow-wrap: anywhere; }
+.note { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+.note:empty { display: none; }
+.problem { margin: 0; font-size: var(--fs-md); color: var(--loss); }
+.mono { font-variant-numeric: tabular-nums; }
+.name { font-weight: var(--fw-bold); overflow-wrap: anywhere; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.plainList { margin: 0; padding-inline-start: var(--space-4); display: flex; flex-direction: column; gap: var(--space-1); }
+.entry { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); min-width: 0; }
+.entryOff { background: var(--surface-2); }
+.entryHead { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.values { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-3); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.chance { flex: none; min-width: 3.5rem; text-align: end; font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
+.editor { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: var(--space-2) var(--space-3); align-items: start; width: 100%; }
+.outcomeControls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2) var(--space-3); }
+.chosen { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.formGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--space-3); align-items: start; }
+.approx { display: block; font-size: var(--fs-sm); font-weight: var(--fw-regular, 400); color: var(--muted); }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: var(--space-2); align-items: start; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-2) var(--space-3); margin: 0; }
+.stats dd { margin: 0; font-weight: var(--fw-bold); overflow-wrap: anywhere; }

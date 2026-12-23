@@ -25,6 +25,7 @@ const SAMPLE_KEYS: Array<readonly unknown[]> = [
   queryKeys.integrations.csfloat,
   queryKeys.imports.batches,
   queryKeys.marketValues.summary,
+  queryKeys.items.crafts.plans,
 ];
 const GROUPS = ['items', 'sales', 'stores', 'settings', 'deposits', 'withdrawals', 'storeBalances', 'profitSummary', 'catalog', 'health', 'backupInfo', 'integrations', 'imports', 'marketValues'];
 const MONEY = ['items', 'sales', 'stores', 'deposits', 'withdrawals', 'storeBalances', 'profitSummary', 'marketValues'];
@@ -37,6 +38,10 @@ const EXPECTED: Record<string, string[]> = {
   'item.sell': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary'],
   'item.unsell': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
   // Aplicar do estoque (10.3, D362): os mesmos alvos de editar/desfazer venda.
+  'craft.prices': ['items', 'marketValues'],
+  // Só as chaves dos crafts, sob `items` (teste próprio abaixo), e o resumo de valor.
+  'craft.save': ['items', 'marketValues'],
+  'craft.delete': ['items', 'marketValues'],
   'item.applyComponent': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
   'item.scrapeOff': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
   'item.detachComponent': ['items', 'marketValues', 'sales', 'stores', 'storeBalances', 'profitSummary', 'imports'],
@@ -134,6 +139,13 @@ describe('INVALIDATION_MAP (D259)', () => {
     expect(state(queryKeys.deposits.all)).toBe(true);
     expect(state(queryKeys.stores.all)).toBe(true);
     expect(state(queryKeys.settings.all)).toBe(false);
+  });
+
+  test.each(['craft.save', 'craft.delete'] as const)('%s não invalida as listas de itens, só os crafts', async (action) => {
+    const client = populated();
+    await invalidateAfter(client, action);
+    expect(client.getQueryState(queryKeys.items.crafts.plans)?.isInvalidated).toBe(true);
+    expect(client.getQueryState(queryKeys.items.list({ status: 'EM_ESTOQUE' }))?.isInvalidated).toBe(false);
   });
 
   test('10.6: toda ação que invalida items invalida também marketValues', () => {

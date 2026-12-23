@@ -98,7 +98,8 @@ describe('v25 sobre um banco v24 cheio', () => {
     const after = dumpTables(db);
     delete after.catalog_item_names; // tabela da v026
     delete after.catalog_item_collections; // tabela da v031
-    expect(db.pragma('user_version', { simple: true })).toBe(31);
+    delete after.craft_plans; delete after.craft_plan_inputs; delete after.craft_plan_outcomes; // tabelas da v032
+    expect(db.pragma('user_version', { simple: true })).toBe(32);
     for (const name of Object.keys(ctx.tables)) {
       if (name === 'deposits' || name === 'withdrawals') expect(stripNewColumn(after[name])).toEqual(ctx.tables[name]);
       else expect({ [name]: after[name] }).toEqual({ [name]: ctx.tables[name] });
@@ -113,6 +114,7 @@ describe('v25 sobre um banco v24 cheio', () => {
     const fkNow = fkOf(db);
     delete fkNow.catalog_item_names; // tabela da v026
     delete fkNow.catalog_item_collections; // tabela da v031
+    delete fkNow.craft_plans; delete fkNow.craft_plan_inputs; delete fkNow.craft_plan_outcomes; // tabelas da v032
     expect(fkNow).toEqual(ctx.fk);
   });
 
@@ -120,6 +122,7 @@ describe('v25 sobre um banco v24 cheio', () => {
     const after = masterOf(db);
     delete after['table:catalog_item_names']; // tabela da v026
     delete after['table:catalog_item_collections']; delete after['index:idx_catalog_item_collections_group']; // tabela da v031
+    for (const key of Object.keys(after)) if (/craft_plan/.test(key)) delete after[key]; // tabelas da v032
     expect(Object.keys(after).sort()).toEqual(Object.keys(ctx.master).sort());
     const changed = Object.keys(after).filter((key) => JSON.stringify(after[key]) !== JSON.stringify(ctx.master[key])).sort();
     expect(changed).toEqual(['table:deposits', 'table:item_operations', 'table:items', 'table:settings', 'table:stores', 'table:withdrawals']) // settings: coluna da v027;

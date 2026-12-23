@@ -2,7 +2,7 @@
 
 // Validação de FORMA do `CraftDraft` (D442). Catálogo, variante, float, lojas e estado das unidades ficam no `craftService`.
 const {
-  CRAFT_MAX_INPUTS, CRAFT_MAX_OUTCOME_PRICES, CURRENCIES, CATALOG_ID_MAX_LENGTH, MAX_NAME_LENGTH, maxAmountCents,
+  CRAFT_MAX_INPUTS, CRAFT_MAX_NAME_LENGTH, CRAFT_MAX_OUTCOME_PRICES, CURRENCIES, CATALOG_ID_MAX_LENGTH, MAX_NAME_LENGTH, maxAmountCents,
 } = require('../config/constants');
 const { ValidationError } = require('../errors/AppError');
 const { assertAmountPrecision } = require('../services/currencyService');
@@ -115,9 +115,64 @@ const validateCraftBody = (missingCode) => (req, res, next) => {
   }
 };
 
+// Nome do craft salvo: texto de 1 a 100 caracteres depois do trim (o caractere nulo encurtaria o texto no banco).
+function checkPlanName(name) {
+  if (isNil(name)) throw required('name');
+  if (typeof name !== 'string' || name.includes('\0')) throw invalid('name');
+  if (name.trim() === '') throw required('name');
+  if (name.trim().length > CRAFT_MAX_NAME_LENGTH) throw new ValidationError(`O nome deve ter no máximo ${CRAFT_MAX_NAME_LENGTH} caracteres.`, 'FIELD_TOO_LONG', { field: 'name', params: { maxLength: CRAFT_MAX_NAME_LENGTH } });
+}
+
+// Corpo `{ name, craft }` de salvar (POST e PUT).
+function validatePlanBody(req, res, next) {
+  try {
+    const body = req.body;
+    if (!isPlainObject(body)) throw fail('O corpo da requisição deve ser um objeto JSON.', 'INVALID_BODY');
+    rejectUnknownFields(body, ['name', 'craft']);
+    checkPlanName(body.name);
+    if (isNil(body.craft)) throw required('craft');
+    checkDraft(body.craft);
+    next();
+  } catch (err) {
+    next(err);
+  }
+}
+
+// Corpo do `prices/fetch`: `{ craft }` ou `{ suggestions: { includeHolding } }`, exatamente um.
+function validateFetchBody(req, res, next) {
+  try {
+    const body = req.body;
+    if (!isPlainObject(body)) throw fail('O corpo da requisição deve ser um objeto JSON.', 'INVALID_BODY');
+    rejectUnknownFields(body, ['craft', 'suggestions']);
+    if (isNil(body.craft) === isNil(body.suggestions)) {
+      throw fail('Informe craft ou suggestions (um dos dois).', 'INVALID_FIELD', 'craft');
+    }
+    if (!isNil(body.craft)) checkDraft(body.craft);
+    else {
+      const { suggestions } = body;
+      if (!isPlainObject(suggestions)) throw invalid('suggestions');
+      checkKeys(suggestions, ['includeHolding'], 'suggestions.');
+      if (isNil(suggestions.includeHolding)) throw required('suggestions.includeHolding');
+      if (typeof suggestions.includeHolding !== 'boolean') throw invalid('suggestions.includeHolding');
+    }
+    next();
+  } catch (err) {
+    next(err);
+  }
+}
+
+// Query das sugestões: só `includeHolding=true|false`.
+function validateSuggestionsQuery(req, res, next) {
+  const unknown = Object.keys(req.query).find((key) => key !== 'includeHolding');
+  const { includeHolding } = req.query;
+  const bad = unknown ?? (includeHolding === undefined || includeHolding === 'true' || includeHolding === 'false' ? null : 'includeHolding');
+  next(bad === null ? undefined : fail(`Parâmetro inválido: ${bad}.`, 'INVALID_QUERY', bad));
+}
+
 module.exports = {
+  validatePlanBody,
+  validateFetchBody,
+  validateSuggestionsQuery,
   validateEvaluateBody: validateCraftBody('REQUIRED_FIELD'),
-  // Na 17.4 o corpo passa a aceitar `suggestions` no lugar de `craft` (exatamente um, senão INVALID_FIELD).
-  validateFetchBody: validateCraftBody('INVALID_FIELD'),
   checkDraft,
 };

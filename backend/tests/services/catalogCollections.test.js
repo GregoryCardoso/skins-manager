@@ -82,7 +82,7 @@ describe('migração v031', () => {
 
     const db = openDatabase(dbPath, { now: NOW });
     try {
-      expect(db.pragma('user_version', { simple: true })).toBe(31);
+      expect(db.pragma('user_version', { simple: true })).toBe(32);
       expect(db.pragma('foreign_key_check')).toEqual([]);
       for (const t of tables) expect(db.prepare(`SELECT * FROM ${t} ORDER BY 1`).all()).toEqual(before[t]);
       expect(db.prepare('SELECT COUNT(*) AS n FROM catalog_item_collections').get().n).toBe(0);

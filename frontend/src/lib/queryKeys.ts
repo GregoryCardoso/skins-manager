@@ -30,6 +30,14 @@ export const queryKeys = {
       simulation: (itemIds: readonly number[], contractAt: string | null) => ['items', 'tradeUps', 'simulation', [...itemIds], contractAt] as const,
       list: (includeUndone: boolean) => ['items', 'tradeUps', 'list', includeUndone] as const,
     },
+    // Testar craft (17.2, D442): avaliação sem gravar nada. Sob `items`: item, loja, cotação, idioma, catálogo e preços recarregam.
+    crafts: {
+      all: ['items', 'crafts'] as const,
+      evaluate: (draft: unknown, uids: readonly number[] = []) => ['items', 'crafts', 'evaluate', draft, uids] as const,
+      // Crafts salvos (17.3) e sugestões com o estoque (17.4).
+      plans: ['items', 'crafts', 'plans'] as const,
+      suggestions: (includeHolding: boolean) => ['items', 'crafts', 'suggestions', includeHolding] as const,
+    },
     // Aba "Abertura de caixas" (16.4, D424): recipientes, conteúdo e histórico. Sob `items` pelo mesmo motivo dos contratos de troca (mudam com
     // qualquer item, idioma ou catálogo); nenhuma ação nova no mapa de invalidação.
     openings: {

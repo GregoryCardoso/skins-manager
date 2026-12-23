@@ -10,7 +10,8 @@ const Store = require('../../models/Store');
 const Setting = require('../../models/Setting');
 const { AppError, ValidationError } = require('../../errors/AppError');
 const catalogService = require('../catalogService');
-const { assertFloatInCatalogRange, deriveExterior } = require('../itemAttributesService');
+const { assertFloatInCatalogRange, deriveExterior, VARIANTS } = require('../itemAttributesService');
+const { MAX_NAME_LENGTH } = require('../../config/constants');
 const { isOffSale } = require('../inventoryAgingService');
 const { fxFromSettings, toUsdBase, approxOf } = require('../currencyService');
 const operationContext = require('../operations/operationContext');
@@ -39,19 +40,19 @@ function assertStoresExist(draft, storesById) {
   (draft.outcomePrices ?? []).forEach((entry, n) => check(entry.storeId, `outcomePrices[${n}].storeId`));
 }
 
-// Skin do catálogo: a variante precisa existir para ela e o float é obrigatório, dentro da faixa (sem faixa: 0 a 1).
-function assertCatalogInput(input, entry, n) {
-  const variant = input.variant ?? 'NORMAL';
-  if ((variant === 'STATTRAK' && !entry.hasStattrak) || (variant === 'SOUVENIR' && !entry.hasSouvenir)) {
-    throw unprocessable('VARIANT_NOT_AVAILABLE', 'Esta skin não existe nesta variante.', `inputs[${n}].variant`);
-  }
+// Skin do catálogo: o float é obrigatório. Variante que a skin não tem ou float fora da faixa do catálogo (sem faixa: 0 a 1) não são erro:
+// a entrada fica indisponível (D443), para uma atualização do catálogo não impedir de abrir nem de salvar um craft.
+function catalogInputState(input, entry, n) {
   if (isNil(input.floatValue)) throw unprocessable('FLOAT_REQUIRED', 'Informe o float da skin.', `inputs[${n}].floatValue`);
+  const variant = input.variant ?? 'NORMAL';
+  if ((variant === 'STATTRAK' && !entry.hasStattrak) || (variant === 'SOUVENIR' && !entry.hasSouvenir)) return 'NOT_VALID_IN_CATALOG';
   try {
     assertFloatInCatalogRange(input.floatValue, { minFloat: entry.minFloat ?? 0, maxFloat: entry.maxFloat ?? 1 });
   } catch (err) {
     if (!(err instanceof ValidationError)) throw err;
-    throw new ValidationError(err.message, err.code, { field: `inputs[${n}].floatValue`, params: err.params });
+    return 'NOT_VALID_IN_CATALOG';
   }
+  return null;
 }
 
 // Entradas na ordem enviada: { inputKey, source, input, item, entry, unavailable, duplicate }.
@@ -76,7 +77,7 @@ function loadSlots(draft) {
     } else {
       slot.entry = entries.get(input.catalogId) ?? null;
       if (!slot.entry) slot.unavailable = 'NOT_IN_CATALOG';
-      else assertCatalogInput(input, slot.entry, n);
+      else slot.unavailable = catalogInputState(input, slot.entry, n);
     }
     return slot;
   });
@@ -112,6 +113,15 @@ function ruleSubject(slot) {
 }
 
 const nativePrice = (price) => ({ cents: price.cents, currency: price.currency, storeId: price.storeId ?? null });
+
+// Retrato enviado de uma unidade que já não existe.
+function sentSnapshot(input) {
+  return {
+    name: typeof input.name === 'string' && input.name.trim() !== '' && input.name.length <= MAX_NAME_LENGTH ? input.name : null,
+    variant: VARIANTS.includes(input.variant) ? input.variant : null,
+    floatValue: Number.isFinite(input.floatValue) ? input.floatValue : null,
+  };
+}
 
 const emptyCost = () => ({
   usdCents: null, approxCents: null, estimated: false, origin: null, native: null, pricedAt: null, isStale: false, missingReason: 'COST_UNAVAILABLE',
@@ -185,8 +195,8 @@ function stockSale(slot, env) {
 function inputView(slot, cost, sale) {
   const { item, entry, input } = slot;
   const stock = slot.source === 'STOCK';
-  // STOCK sem unidade (excluída): o retrato enviado só é lido com `itemId` nulo.
-  const snapshot = stock && !item && isNil(input.itemId) ? input : {};
+  // STOCK sem unidade (excluída): vale o retrato enviado. Com `itemId` preenchido os campos não passam pelo validador (só o que for válido).
+  const snapshot = stock && !item ? sentSnapshot(input) : {};
   const floatValue = stock ? (item ? item.floatValue : snapshot.floatValue) ?? null : input.floatValue ?? null;
   return {
     inputKey: slot.inputKey,
@@ -197,6 +207,9 @@ function inputView(slot, cost, sale) {
     localizedName: entry?.localizedName ?? null,
     imageUrl: entry?.imageUrl ?? null,
     rarity: entry?.rarity ?? null,
+    // Faixa de float da skin, para editar o float de um craft salvo sem nova consulta ao catálogo.
+    minFloat: entry?.minFloat ?? null,
+    maxFloat: entry?.maxFloat ?? null,
     variant: (stock ? (item ? item.variant : snapshot.variant) : input.variant ?? 'NORMAL') ?? null,
     floatValue,
     exterior: item ? item.exterior ?? null : floatValue === null ? null : deriveExterior(floatValue),
@@ -299,24 +312,30 @@ function collectCraftTargets({ slots, outcomes, status, env }) {
 
 // --- Avaliação ----------------------------------------------------------------------------------
 
-function loadEnv(draft, { now }) {
-  const storesById = new Map(Store.findAll().map((s) => [s.id, s]));
-  assertStoresExist(draft, storesById);
-  const slots = loadSlots(draft);
-  const stockItems = slots.filter((s) => s.source === 'STOCK' && !s.unavailable).map((s) => s.item);
+// O que não depende do craft (lojas, preços em cache e cotações); a lista de crafts salvos carrega uma vez só.
+function loadShared() {
+  return {
+    storesById: new Map(Store.findAll().map((s) => [s.id, s])),
+    rows: new Map(MarketPrice.listBySource(ACTIVE_VALUATION_SOURCE).map((r) => [r.priceKey, r])),
+    fx: fxFromSettings(Setting.get()),
+  };
+}
+
+// Dados das unidades do estoque usados na conta (custo, pendurado, catálogo e preços). `catalogIds`: os demais ids a carregar.
+// Usado pela avaliação do craft e pelas sugestões (D440), para as duas darem o mesmo número.
+function makeEnv({ now, shared = loadShared(), stockItems, catalogIds = [] }) {
+  const { storesById, rows, fx } = shared;
   const componentsByItemId = ItemComponent.listByItemIds(stockItems.map((i) => i.id));
-  const catalogIds = new Set(slots.map((s) => s.entry?.id).filter(Boolean));
-  for (const rows of componentsByItemId.values()) for (const row of rows) if (!isNil(row.catalogId)) catalogIds.add(row.catalogId);
-  const catalogById = new Map(catalogService.getCatalogItemsByIds([...catalogIds]).map((c) => [c.id, c]));
-  const rows = new Map(MarketPrice.listBySource(ACTIVE_VALUATION_SOURCE).map((r) => [r.priceKey, r]));
+  const ids = new Set([...catalogIds, ...stockItems.map((i) => i.catalogId)].filter((id) => !isNil(id)));
+  for (const list of componentsByItemId.values()) for (const row of list) if (!isNil(row.catalogId)) ids.add(row.catalogId);
+  const catalogById = new Map(catalogService.getCatalogItemsByIds([...ids]).map((c) => [c.id, c]));
   // Preço 0 no cache conta como NOT_FOUND.
   const priceOf = (key) => {
     const row = rows.get(key) ?? null;
     return row && row.basePriceCents === 0 ? { ...row, status: 'NOT_FOUND', basePriceCents: null, pricedAt: null } : row;
   };
   const env = {
-    now, storesById, slots, stockItems, componentsByItemId, catalogById, rows, priceOf,
-    fx: fxFromSettings(Setting.get()),
+    now, storesById, stockItems, componentsByItemId, catalogById, rows, priceOf, fx,
     costIndex: operationContext.loadCostIndex(stockItems),
   };
   // Alvo e linha do cache de um nome de mercado.
@@ -328,9 +347,17 @@ function loadEnv(draft, { now }) {
   return env;
 }
 
+function loadEnv(draft, { now, shared = loadShared() }) {
+  assertStoresExist(draft, shared.storesById);
+  const slots = loadSlots(draft);
+  const stockItems = slots.filter((s) => s.source === 'STOCK' && !s.unavailable).map((s) => s.item);
+  const env = makeEnv({ now, shared, stockItems, catalogIds: slots.map((s) => s.entry?.id) });
+  return Object.assign(env, { slots });
+}
+
 // Avalia o craft (forma já validada). Devolve { evaluation, queue } (`queue`: as chaves que o botão de preços buscaria agora).
-function analyze(draft, { now = new Date() } = {}) {
-  const env = loadEnv(draft, { now });
+function analyze(draft, { now = new Date(), shared } = {}) {
+  const env = loadEnv(draft, { now, shared });
   const { slots, storesById } = env;
   const sale = resolveSaleStore(draft.saleStoreId, storesById);
   env.saleStore = sale.store;
@@ -427,4 +454,4 @@ function analyze(draft, { now = new Date() } = {}) {
 
 const evaluate = (draft, options) => analyze(draft, options).evaluation;
 
-module.exports = { analyze, evaluate, resolveSaleStore };
+module.exports = { analyze, evaluate, loadShared, makeEnv, stockCost, stockSale, outcomeView, resolveSaleStore, sentSnapshot };

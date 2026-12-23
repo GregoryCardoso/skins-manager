@@ -13,6 +13,7 @@ const csfloatAdapter = require('./imports/adapters/csfloatAdapter');
 const importLock = require('./imports/importLock');
 const cutoffService = require('./imports/cutoffService');
 const externalLinkService = require('./externalLinkService');
+const priceRateMemory = require('./valuation/priceRateMemory');
 const { AppError, ValidationError, ConflictError } = require('../errors/AppError');
 const {
   API_KEY_MIN_LENGTH,
@@ -176,6 +177,7 @@ function saveApiKey(apiKey, { source = SOURCE, now = new Date() } = {}) {
   loadRow(source);
   const key = normalizeApiKey(apiKey);
   Integration.update(source, { apiKey: key, apiKeySavedAt: now.toISOString() }, { now });
+  priceRateMemory.clearLimit();
   return toView(loadRow(source), source);
 }
 
@@ -184,6 +186,7 @@ function removeApiKey({ source = SOURCE, now = new Date() } = {}) {
   getAdapter(source);
   loadRow(source);
   Integration.update(source, { apiKey: null, apiKeySavedAt: null }, { now });
+  priceRateMemory.clearLimit();
   return toView(loadRow(source), source);
 }
 

@@ -17,8 +17,13 @@ function recordLimit({ remaining = null, resetAt = null } = {}) {
   memory.resetAt = resetAt;
 }
 
+// O limite é da chave: trocar ou apagar a chave o esquece (o intervalo entre chamadas continua).
+function clearLimit() {
+  recordLimit();
+}
+
 function resetForTests() {
   memory = { ...EMPTY };
 }
 
-module.exports = { get, markCall, recordLimit, resetForTests };
+module.exports = { get, markCall, recordLimit, clearLimit, resetForTests };

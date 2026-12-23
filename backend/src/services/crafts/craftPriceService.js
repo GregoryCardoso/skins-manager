@@ -14,6 +14,7 @@ const priceRateMemory = require('../valuation/priceRateMemory');
 const { runPriceQueue } = require('../valuation/priceFetchQueue');
 const { getSource, ACTIVE_VALUATION_SOURCE } = require('../valuation/valuationSources');
 const craftService = require('./craftService');
+const craftSuggestionService = require('./craftSuggestionService');
 
 const isNil = (v) => v === null || v === undefined;
 const defaultSleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -31,9 +32,10 @@ function assertCanFetch(valuationSource) {
 }
 
 // Um bloco: { requested, fetched, updated, notFound, remaining, stoppedBy, retryAt }. `requested` = fila no início do bloco.
-async function fetchCraftPrices(draft, { now = new Date(), fetchFn, nowFn = Date.now, sleepFn = defaultSleep, source = ACTIVE_VALUATION_SOURCE } = {}) {
+// `queueOf()` calcula a fila do bloco (o cliente nunca envia nomes de mercado).
+async function fetchBlock(queueOf, { now = new Date(), fetchFn, nowFn = Date.now, sleepFn = defaultSleep, source = ACTIVE_VALUATION_SOURCE } = {}) {
   const valuationSource = getSource(source);
-  const { queue } = craftService.analyze(draft, { now });
+  const queue = queueOf();
   const apiKey = assertCanFetch(valuationSource);
   const result = { requested: queue.length, fetched: 0, updated: 0, notFound: 0, remaining: queue.length, stoppedBy: null, retryAt: null };
   if (queue.length === 0) return result;
@@ -77,4 +79,10 @@ async function fetchCraftPrices(draft, { now = new Date(), fetchFn, nowFn = Date
   };
 }
 
-module.exports = { fetchCraftPrices };
+const fetchCraftPrices = (draft, options = {}) => fetchBlock(() => craftService.analyze(draft, { now: options.now }).queue, options);
+
+// Preços que faltam nas sugestões (D440): o cálculo é refeito a cada bloco.
+const fetchSuggestionPrices = ({ includeHolding }, options = {}) =>
+  fetchBlock(() => craftSuggestionService.analyze({ includeHolding, now: options.now }).queue, options);
+
+module.exports = { fetchCraftPrices, fetchSuggestionPrices };

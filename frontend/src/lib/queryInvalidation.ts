@@ -39,6 +39,11 @@ export const INVALIDATION_MAP = {
   'operation.undo': ITEM_IMPORTS,
   // Contrato de troca (16.3, D419): as entradas são consumidas e nasce uma skin (itens, vendas, lucro real, saldos, valor de mercado e a própria página).
   'tradeUp.register': ITEM_IMPORTS,
+  // Buscar preços no "Testar craft" (17.2): grava só o cache de preços; recarrega a avaliação (sob `items`) e o resumo.
+  'craft.prices': [K.items.all, K.marketValues.all],
+  // Salvar e excluir um craft (17.3): não mexem em item, saldo nem preço. `marketValues` acompanha qualquer chave sob `items` (D365).
+  'craft.save': [K.items.crafts.all, K.marketValues.all],
+  'craft.delete': [K.items.crafts.all, K.marketValues.all],
   // Abrir caixa, cápsula, pacote ou terminal (10.4, D363): consome unidades, gera uma e, no terminal comprado, mexe no saldo da loja Steam.
   'item.open': ITEM_IMPORTS,
   // Converter em lembrança (15.2, D398): a variante da arma muda, uma unidade de tokens é paga na loja Steam (saldo, custo e lucro real).

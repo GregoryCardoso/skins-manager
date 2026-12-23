@@ -15,6 +15,12 @@ import type {
   BackupInfo,
   Category,
   CatalogRefreshResult,
+  CraftDraft,
+  CraftEvaluation,
+  CraftPriceBlock,
+  CraftSuggestions,
+  SavedCraft,
+  SavedCraftSummary,
   CsfloatSwitchAccountResult,
   CutoffPreview,
   CsfloatBalanceCheckResult,
@@ -436,6 +442,27 @@ export const getSlabUnsealOptions = (id: number, signal?: AbortSignal) => reques
 export const unsealSlab = (id: number, body: UnsealSlabBody) => request<UnsealSlabResult>('POST', `/items/${id}/unseal-slab`, { body });
 
 // Contratos de troca (16.3, D418): candidatas, simulação (só leitura), registro e lista. O desfazer é o `undoOperation`.
+// Testar craft (17.2). `evaluate` só lê; `prices/fetch` busca um bloco de preços no CSFloat (no máximo 60 s no servidor).
+export const evaluateCraft = (craft: CraftDraft, signal?: AbortSignal) => request<CraftEvaluation>('POST', '/crafts/evaluate', { body: { craft }, signal });
+
+export const fetchCraftPrices = (craft: CraftDraft) => request<CraftPriceBlock>('POST', '/crafts/prices/fetch', { body: { craft }, timeoutMs: 75000 });
+
+export const fetchSuggestionPrices = (includeHolding: boolean) =>
+  request<CraftPriceBlock>('POST', '/crafts/prices/fetch', { body: { suggestions: { includeHolding } }, timeoutMs: 75000 });
+
+export const getCraftSuggestions = (includeHolding: boolean, signal?: AbortSignal) =>
+  request<CraftSuggestions>('GET', '/crafts/suggestions', { signal, query: { includeHolding: includeHolding ? 'true' : 'false' }, timeoutMs: 45000 });
+
+export const listCrafts = (signal?: AbortSignal) => request<{ crafts: SavedCraftSummary[] }>('GET', '/crafts', { signal });
+
+export const getCraft = (id: number) => request<SavedCraft>('GET', `/crafts/${id}`);
+
+export const createCraft = (name: string, craft: CraftDraft) => request<SavedCraft>('POST', '/crafts', { body: { name, craft } });
+
+export const updateCraft = (id: number, name: string, craft: CraftDraft) => request<SavedCraft>('PUT', `/crafts/${id}`, { body: { name, craft } });
+
+export const deleteCraft = (id: number) => request<{ id: number }>('DELETE', `/crafts/${id}`);
+
 export const getTradeUpCandidates = (signal?: AbortSignal) => request<TradeUpCandidates>('GET', '/trade-ups/candidates', { signal });
 
 export const getTradeUpSimulation = (itemIds: number[], contractAt: string | null, signal?: AbortSignal) =>

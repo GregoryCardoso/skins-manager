@@ -47,6 +47,8 @@ describe('cada função de escrita do api.ts invalida a ação certa onde é usa
     switchCsfloatAccount: ['integration.switchAccount'],
     runCsfloatImport: ['import.run'], undoImportBatch: ['import.undo'], resolveImportEntry: ['import.resolve'], changeCutoff: ['import.changeCutoff'], reopenImportEntry: ['import.resolve'], bulkResolveImportEntries: ['import.resolve'], updateCsfloatIntegration: ['integration.update'],
     refreshMarketValues: ['marketValues.refresh', 'marketValues.status'],
+    fetchCraftPrices: ['craft.prices'], fetchSuggestionPrices: ['craft.prices'],
+    createCraft: ['craft.save'], updateCraft: ['craft.save'], deleteCraft: ['craft.delete'],
     bulkMarkOffSale: ['item.offSaleBulk'], bulkMarkForSale: ['item.backOnSaleBulk'],
   };
   // Só quem importa a função do api.ts (o PreferencesProvider expõe refreshFxRate/saveFxRate já com a invalidação).
@@ -54,7 +56,7 @@ describe('cada função de escrita do api.ts invalida a ação certa onde é usa
     && new RegExp(`import[^;]*\\b${fn}\\b[^;]*from '@/services/api'`, 's').test(read(f)));
   const actionsIn = (file: string) => {
     const code = read(file);
-    return new Set([...code.matchAll(/'((?:item|tradeUp|deposit|withdrawal|balanceCheck|store|settings|catalog|backup|integration|import|operation|marketValues)\.\w+)'/g)].map((m) => m[1]));
+    return new Set([...code.matchAll(/'((?:item|tradeUp|craft|deposit|withdrawal|balanceCheck|store|settings|catalog|backup|integration|import|operation|marketValues)\.\w+)'/g)].map((m) => m[1]));
   };
 
   test.each(Object.entries(WRITES))('%s: todo arquivo que a chama usa uma das ações esperadas', (fn, accepted) => {
@@ -70,7 +72,7 @@ describe('cada função de escrita do api.ts invalida a ação certa onde é usa
     const api = read(path.join(src, 'services', 'api.ts'));
     const writers = [...api.matchAll(/export const (\w+)\s*=[^;]*?request<[^>]+>\(\s*'(POST|PUT|PATCH|DELETE)'/gs)].map((m) => m[1]);
     // isentas: não mudam dados guardados (pasta de backups, importação tratada à parte)
-    const EXEMPT = ['importBackup', 'openBackupsFolder', 'previewBackupImport'];
+    const EXEMPT = ['importBackup', 'openBackupsFolder', 'previewBackupImport', 'evaluateCraft'];
     expect(writers.length).toBeGreaterThan(15);
     for (const fn of writers) expect(Object.keys(WRITES).concat(EXEMPT), `${fn} sem invalidação mapeada`).toContain(fn);
     expect(writers).toEqual(expect.arrayContaining(['createItem', 'sellItem', 'createDeposit', 'refreshCatalog']));

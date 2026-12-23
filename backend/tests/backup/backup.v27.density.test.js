@@ -37,7 +37,7 @@ test('importar um backup v26 deixa a densidade em COMPACT', async () => {
   database.openDatabase(file, { migrations: MIGRATIONS.filter((m) => m.version <= 26) }).close();
   const res = await octet(fs.readFileSync(file));
   expect(res.status).toBe(200);
-  expect(res.body.data).toMatchObject({ fileVersion: 26, schemaVersion: 31 });
+  expect(res.body.data).toMatchObject({ fileVersion: 26, schemaVersion: 32 });
   expect((await settings()).inventoryDensity).toBe('COMPACT');
 });
 
@@ -51,6 +51,6 @@ test('exportar com COMFORTABLE, mudar e importar de volta restaura COMFORTABLE',
   await request(app).patch('/api/settings').send({ inventoryDensity: 'COMPACT' });
   const res = await octet(exported);
   expect(res.status).toBe(200);
-  expect(res.body.data).toMatchObject({ fileVersion: 31, schemaVersion: 31 });
+  expect(res.body.data).toMatchObject({ fileVersion: 32, schemaVersion: 32 });
   expect((await settings()).inventoryDensity).toBe('COMFORTABLE');
 });

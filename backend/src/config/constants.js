@@ -271,6 +271,7 @@ const VALUATION_RATE_LIMIT_RESERVE = 3;
 const VALUATION_COOLDOWN_MS = 15 * 60000;
 // Craft (Etapa 17, D436, D439): entradas, preços de resultado e a busca de preços sob demanda em blocos.
 const CRAFT_MAX_INPUTS = 10;
+const CRAFT_MAX_NAME_LENGTH = 100;
 const CRAFT_MAX_OUTCOME_PRICES = 300;
 const CRAFT_PRICE_BLOCK_KEYS = 10;
 const CRAFT_PRICE_BLOCK_TIMEOUT_MS = 60000;
@@ -278,6 +279,19 @@ const CRAFT_PRICE_BLOCK_TIMEOUT_MS = 60000;
 const CRAFT_RATE_LIMIT_RESERVE = 20;
 // Float previsto a menos disto de uma fronteira de exterior é sinalizado (D438).
 const CRAFT_BOUNDARY_MARGIN = 0.0005;
+// Sugestões (D440, D443): teto de simulações por pedido (a API é síncrona) e os tamanhos das listas. Num grupo grande demais para testar
+// todas as combinações: a fração para as sementes, quantas sementes sorteadas de 3 ou mais coleções, o limite de cada partida da busca
+// local e até quantas unidades toda troca é tentada.
+const CRAFT_SUGGESTION_MAX_SIMULATIONS = 3000;
+const CRAFT_SUGGESTION_SEED_SHARE = 0.3;
+const CRAFT_SUGGESTION_RANDOM_SEEDS = 200;
+const CRAFT_SUGGESTION_MAX_COLLECTIONS = 12;
+const CRAFT_SUGGESTION_REFINE_SIMULATIONS = 250;
+const CRAFT_SUGGESTION_ALL_SWAPS_UNITS = 30;
+const CRAFT_SUGGESTION_MAX_RESULTS = 10;
+const CRAFT_SUGGESTION_MAX_PENDING = 10;
+const CRAFT_SUGGESTION_QUEUE_CANDIDATES = 30;
+const CRAFT_SUGGESTION_NEAR_MISSING = 3;
 // Colunas com segredo (D290): zeradas em todo arquivo de backup que sai do banco (exportação e backups automáticos).
 const SECRET_COLUMNS = Object.freeze([Object.freeze({ table: 'integrations', column: 'api_key' })]);
 
@@ -289,11 +303,22 @@ module.exports = Object.freeze({
   VALUATION_RATE_LIMIT_RESERVE,
   VALUATION_COOLDOWN_MS,
   CRAFT_MAX_INPUTS,
+  CRAFT_MAX_NAME_LENGTH,
   CRAFT_MAX_OUTCOME_PRICES,
   CRAFT_PRICE_BLOCK_KEYS,
   CRAFT_PRICE_BLOCK_TIMEOUT_MS,
   CRAFT_RATE_LIMIT_RESERVE,
   CRAFT_BOUNDARY_MARGIN,
+  CRAFT_SUGGESTION_MAX_SIMULATIONS,
+  CRAFT_SUGGESTION_SEED_SHARE,
+  CRAFT_SUGGESTION_RANDOM_SEEDS,
+  CRAFT_SUGGESTION_MAX_COLLECTIONS,
+  CRAFT_SUGGESTION_REFINE_SIMULATIONS,
+  CRAFT_SUGGESTION_ALL_SWAPS_UNITS,
+  CRAFT_SUGGESTION_MAX_RESULTS,
+  CRAFT_SUGGESTION_MAX_PENDING,
+  CRAFT_SUGGESTION_QUEUE_CANDIDATES,
+  CRAFT_SUGGESTION_NEAR_MISSING,
   CSFLOAT_IMPORT_TOTAL_TIMEOUT_MS,
   CSFLOAT_PAGE_LIMIT,
   CSFLOAT_MAX_PAGES,

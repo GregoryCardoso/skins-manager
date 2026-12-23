@@ -143,6 +143,8 @@ function withApproxTotals(totals, fx) {
       expectedProfit: approxOf(totals.expectedProfitUsdCents, fx),
       sellInputs: approxOf(totals.sellInputsUsdCents, fx),
       advantage: approxOf(totals.advantageUsdCents, fx),
+      bestProfit: approxOf(totals.best?.profitUsdCents ?? null, fx),
+      worstProfit: approxOf(totals.worst?.profitUsdCents ?? null, fx),
     },
   };
 }

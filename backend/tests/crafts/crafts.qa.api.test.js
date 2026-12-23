@@ -118,7 +118,7 @@ describe('conta calculada à mão (duas coleções)', () => {
     // 0,1 x (2609 + 435 + 869) + 0,7 x 913 = 391,3 + 639,1 = 1030,4 -> 1030
     expect(data.totals).toMatchObject({
       expectedNetUsdCents: 1030, expectedProfitUsdCents: 30, profitChance: 0.1, advantageUsdCents: 30, estimated: true,
-      approx: { cost: 5000, expectedNet: 5150, expectedProfit: 150, sellInputs: 5000, advantage: 150 },
+      approx: { cost: 5000, expectedNet: 5150, expectedProfit: 150, sellInputs: 5000, advantage: 150, bestProfit: 8045, worstProfit: -2825 },
     });
     expect(data.saleStore).toMatchObject({ name: 'Steam', currency: 'BRL', source: 'CHOSEN' });
   });
@@ -226,11 +226,18 @@ describe('status e composição', () => {
 
   test('StatTrak e Souvenir inexistentes; float nos limites da faixa', async () => {
     const send = (input) => post('/api/crafts/evaluate', { craft: { inputs: [input] } });
-    expectError(await send(fromCatalog(TU.A_MS1, { variant: 'SOUVENIR' })), 422, 'VARIANT_NOT_AVAILABLE', { field: 'inputs[0].variant' });
-    expectError(await send(fromCatalog(TU.A_R3, { variant: 'STATTRAK' })), 422, 'VARIANT_NOT_AVAILABLE', { field: 'inputs[0].variant' });
+    const invalid = async (input) => {
+      const res = await send(input);
+      expect(res.status).toBe(200);
+      expect(res.body.data).toMatchObject({ status: 'BLOCKED', inputs: [{ unavailable: 'NOT_VALID_IN_CATALOG' }] });
+    };
+    await invalid(fromCatalog(TU.A_MS1, { variant: 'SOUVENIR' }));
+    await invalid(fromCatalog(TU.A_R3, { variant: 'STATTRAK' }));
     expect((await send(fromCatalog(TU.A_MS1, { floatValue: 0 }))).status).toBe(200);
     expect((await send(fromCatalog(TU.A_MS1, { floatValue: 0.5 }))).status).toBe(200);
-    expectError(await send(fromCatalog(TU.A_MS1, { floatValue: -0.0001 })), 400, 'FLOAT_OUT_OF_RANGE', { field: 'inputs[0].floatValue' });
+    // Fora de 0 a 1 é erro de forma; dentro de 0 a 1 e fora da faixa da skin, entrada indisponível.
+    expectError(await send(fromCatalog(TU.A_MS1, { floatValue: -0.0001 })), 400, 'INVALID_FLOAT');
+    await invalid(fromCatalog(TU.A_MS1, { floatValue: 0.5001 }));
   });
 
   test('preço digitado inválido: venda 0, compra negativa e centavos em JPY', async () => {

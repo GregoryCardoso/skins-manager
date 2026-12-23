@@ -66,9 +66,11 @@ export default function Tabs({ label, value, onChange, items, orientation = 'hor
   );
 }
 
-export function TabPanel({ value, children, className }: { value: string; children: ReactNode; className?: string }) {
+// `keepMounted`: o conteúdo continua montado (e escondido) com a aba inativa, para não perder o que o usuário estava editando. Quem usa
+// informa `active`.
+export function TabPanel({ value, children, className, keepMounted, active }: { value: string; children: ReactNode; className?: string; keepMounted?: boolean; active?: boolean }) {
   return (
-    <RadixTabs.Content value={value} className={`${styles.panel} ${className ?? ''}`}>
+    <RadixTabs.Content value={value} className={`${styles.panel} ${className ?? ''}`} {...(keepMounted ? { forceMount: true as const, hidden: !active } : {})}>
       {children}
     </RadixTabs.Content>
   );

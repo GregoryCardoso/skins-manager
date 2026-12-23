@@ -2,7 +2,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-// 16.5 (D429, D432): sem migração nova. Um backup v30 importado grava `UNSEAL_SLAB` (a última versão continua 31) e a ida e volta com a
+// 16.5 (D429, D432): sem migração nova. Um backup v30 importado grava `UNSEAL_SLAB` (a última versão passou a 32 na 17.3) e a ida e volta com a
 // retirada feita pela API (ativa e desfeita) é idêntica. Bancos temporários, nunca o %APPDATA%.
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'skins-backup-unseal-'));
 const dbFile = path.join(dir, 'inventory.sqlite');
@@ -47,8 +47,8 @@ const snapshot = () => {
   };
 };
 
-test('a última versão do esquema continua 31', () => {
-  expect(MIGRATIONS[MIGRATIONS.length - 1].version).toBe(31);
+test('a última versão do esquema é a 32', () => {
+  expect(MIGRATIONS[MIGRATIONS.length - 1].version).toBe(32);
 });
 
 test('um backup v30 importado migra, aceita a retirada e volta idêntico (ativa e desfeita)', async () => {
@@ -62,7 +62,7 @@ test('um backup v30 importado migra, aceita a retirada e volta idêntico (ativa 
   seed.close();
   const imported = await octet(fs.readFileSync(file));
   expect(imported.status).toBe(200);
-  expect(imported.body.data).toMatchObject({ fileVersion: 30, schemaVersion: 31, migrationsApplied: [31] });
+  expect(imported.body.data).toMatchObject({ fileVersion: 30, schemaVersion: 32, migrationsApplied: [31, 32] });
   require('../helpers/catalog').importCatalogFixture();
 
   const res = await json(`/api/items/${slabId}/unseal-slab`, { unsealedAt: '2026-12-10T12:00:00.000Z' });

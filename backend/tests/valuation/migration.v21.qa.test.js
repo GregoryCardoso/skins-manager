@@ -65,8 +65,8 @@ describe('v21 sobre um banco v20 mais completo', () => {
 
     const db = database.openDatabase(file, { now: NOW });
     try {
-      expect(db.pragma('user_version', { simple: true })).toBe(31);
-      const after = dumpAll(db, ['market_prices', 'fx_rates', 'catalog_item_names', 'catalog_item_collections']);
+      expect(db.pragma('user_version', { simple: true })).toBe(32);
+      const after = dumpAll(db, ['market_prices', 'fx_rates', 'catalog_item_names', 'catalog_item_collections', 'craft_plans', 'craft_plan_inputs', 'craft_plan_outcomes']);
       const { settings: settingsBefore, ...restBefore } = before;
       const { settings: settingsAfter, ...restAfter } = after;
       expect(restAfter).toEqual(restBefore);

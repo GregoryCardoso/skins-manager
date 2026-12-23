@@ -32,6 +32,7 @@
 .text { min-width: 0; }
 .count { padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--surface-2); color: var(--muted); font-size: var(--fs-xs); }
 .panel { padding-top: var(--space-4); }
+.panel[hidden] { display: none; }
 .panel:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
 
 /* Índice vertical (Configurações, 12.8): uma coluna à esquerda e o conteúdo à direita. */

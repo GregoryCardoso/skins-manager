@@ -104,9 +104,10 @@ describe('avaliar', () => {
 
   test('variante, float, loja e forma', async () => {
     const bad = (input) => post('/api/crafts/evaluate', { craft: { inputs: [input] } });
-    expectError(await bad(fromCatalog(TU.A_R3, { variant: 'STATTRAK', floatValue: 0.1 })), 422, 'VARIANT_NOT_AVAILABLE', { field: 'inputs[0].variant' });
+    for (const input of [fromCatalog(TU.A_R3, { variant: 'STATTRAK', floatValue: 0.1 }), fromCatalog(TU.A_MS1, { floatValue: 0.51 })]) {
+      expect((await evaluate({ inputs: [input] })).errors).toContainEqual({ reason: 'INPUT_UNAVAILABLE', inputKey: 'i0', unavailable: 'NOT_VALID_IN_CATALOG' });
+    }
     expectError(await bad(fromCatalog(TU.A_MS1, { floatValue: undefined })), 422, 'FLOAT_REQUIRED', { field: 'inputs[0].floatValue' });
-    expectError(await bad(fromCatalog(TU.A_MS1, { floatValue: 0.51 })), 400, 'FLOAT_OUT_OF_RANGE', { field: 'inputs[0].floatValue' });
     expectError(await bad(fromCatalog(TU.A_MS1, { extra: 1 })), 400, 'UNKNOWN_FIELD', { field: 'inputs[0].extra' });
     expectError(await post('/api/crafts/evaluate', { craft: { inputs: Array.from({ length: 11 }, () => fromCatalog()) } }), 400, 'INVALID_FIELD');
     expectError(await post('/api/crafts/evaluate', { craft: { saleStoreId: 9999, inputs: [fromCatalog()] } }), 400, 'STORE_NOT_FOUND', { field: 'saleStoreId' });
@@ -161,6 +162,18 @@ describe('buscar preços', () => {
     const second = (await fetchPrices(many())).body.data;
     expect(second).toMatchObject({ requested: 1, fetched: 0, stoppedBy: 'IMPORT_RATE_LIMITED', retryAt: first.retryAt });
     expect(currentFetch).not.toHaveBeenCalled();
+  });
+
+  test('trocar ou apagar a chave do CSFloat esquece o limite lembrado', async () => {
+    for (const change of [saveKey, async () => {
+      await request(app).delete('/api/integrations/csfloat/api-key').set('Content-Type', 'application/json').expect(200);
+      await saveKey();
+    }]) {
+      await saveKey();
+      priceRateMemory.recordLimit({ remaining: 0, resetAt: new Date(Date.parse(NOW) + 3600000).toISOString() });
+      await change();
+      expect(priceRateMemory.get()).toMatchObject({ remaining: null, resetAt: null });
+    }
   });
 
   test('sem headers de limite, uma chave por bloco; 1 s antes da primeira chamada do bloco seguinte', async () => {

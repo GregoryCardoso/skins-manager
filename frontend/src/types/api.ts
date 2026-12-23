@@ -1965,3 +1965,235 @@ export interface TradeUpContract {
 export interface TradeUpContracts {
   contracts: TradeUpContract[];
 }
+
+// --- Testar craft (Etapa 17.2, D442) -----------------------------------------------------------
+
+export interface CraftPrice {
+  cents: number;
+  currency: Currency;
+  // Só nas entradas: a loja onde a skin foi achada (informação).
+  storeId?: number | null;
+}
+export type CraftInput =
+  // `itemId` nulo: unidade de um craft salvo que foi excluída; vale o retrato (nome, variante e float).
+  | { source: 'STOCK'; itemId: number | null; name?: string; variant?: Variant | null; floatValue?: number | null; price?: CraftPrice }
+  | { source: 'CATALOG'; catalogId: string; floatValue: number; variant?: Variant; price?: CraftPrice };
+export interface CraftOutcomePrice {
+  catalogId: string;
+  exterior: Exterior | null;
+  stattrak: boolean;
+  price?: CraftPrice | null;
+  storeId?: number | null;
+}
+export interface CraftDraft {
+  saleStoreId?: number | null;
+  inputs: CraftInput[];
+  outcomePrices?: CraftOutcomePrice[];
+}
+
+export type CraftStatus = 'BLOCKED' | 'PARTIAL' | 'INCOMPLETE' | 'COMPLETE';
+export type CraftUnavailable = 'SOLD' | 'CONSUMED' | 'DELETED' | 'NOT_IN_CATALOG' | 'NOT_VALID_IN_CATALOG';
+export type CraftPriceOrigin = 'MANUAL' | 'CSFLOAT';
+
+export interface CraftInputView {
+  inputKey: string;
+  source: 'STOCK' | 'CATALOG';
+  itemId: number | null;
+  catalogId: string | null;
+  name: string | null;
+  localizedName: string | null;
+  imageUrl: string | null;
+  rarity: string | null;
+  minFloat: number | null;
+  maxFloat: number | null;
+  variant: Variant | null;
+  floatValue: number | null;
+  exterior: Exterior | null;
+  tradeUnlockAt: string | null;
+  saleState: SaleState | null;
+  unavailable: CraftUnavailable | null;
+  cost: {
+    usdCents: number | null;
+    approxCents: number | null;
+    estimated: boolean;
+    origin: 'EFFECTIVE' | 'MANUAL' | 'CSFLOAT' | null;
+    native: CraftPrice | null;
+    pricedAt: string | null;
+    isStale: boolean;
+    missingReason: string | null;
+  };
+  sale: {
+    priceCents: number | null;
+    currency: Currency;
+    origin: CraftPriceOrigin;
+    netUsdCents: number | null;
+    pricedAt: string | null;
+    isStale: boolean;
+    missingReason: string | null;
+  } | null;
+}
+
+export interface CraftOutcomeView {
+  outcomeKey: string;
+  catalogIds: string[];
+  name: string;
+  localizedName: string | null;
+  imageUrl: string | null;
+  category: Category;
+  rarity: string | null;
+  phases: string[];
+  probability: number;
+  minFloat: number | null;
+  maxFloat: number | null;
+  predictedFloat: number | null;
+  predictedExterior: Exterior | null;
+  nearExteriorBoundary: boolean;
+  price: { cents: number; currency: Currency; origin: CraftPriceOrigin; pricedAt: string | null; isStale: boolean; phase: string | null } | null;
+  suggestedUsdCents: number | null;
+  phasesWithoutPrice: string[];
+  storeId: number | null;
+  netUsdCents: number | null;
+  approxNetCents: number | null;
+  missingReason: string | null;
+}
+
+export interface CraftExtreme {
+  outcomeKey: string;
+  netUsdCents: number;
+  profitUsdCents: number;
+}
+export interface CraftTotals {
+  costUsdCents: number | null;
+  expectedNetUsdCents: number | null;
+  expectedProfitUsdCents: number | null;
+  profitChance: number | null;
+  best: CraftExtreme | null;
+  worst: CraftExtreme | null;
+  sellInputsUsdCents: number | null;
+  advantageUsdCents: number | null;
+  coveredProbability: number | null;
+  comparisonComplete: boolean;
+  estimated: boolean;
+  approxCurrency: Currency | null;
+  approx: {
+    cost: number | null;
+    expectedNet: number | null;
+    expectedProfit: number | null;
+    sellInputs: number | null;
+    advantage: number | null;
+    bestProfit: number | null;
+    worstProfit: number | null;
+  };
+}
+
+export interface CraftError {
+  reason: string;
+  inputKey?: string;
+  unavailable?: CraftUnavailable;
+  required?: number;
+  given?: number;
+  tradeUnlockAt?: string;
+}
+export interface CraftWarning {
+  type: 'AMBIGUOUS_GROUP' | 'FLOAT_UNAVAILABLE' | 'HANGING_COMPONENT_LOST' | 'STORE_NOT_FOR_SALE';
+  inputKeys?: string[];
+  storeId?: number;
+}
+
+export interface CraftEvaluation {
+  status: CraftStatus;
+  contractKind: TradeUpContractKind | null;
+  requiredCount: number | null;
+  rarity: string | null;
+  resultRarity: string | null;
+  stattrak: boolean | null;
+  averageNormalizedFloat: number | null;
+  groups: TradeUpGroupShare[];
+  possibleFrom: string | null;
+  saleStore: { id: number; name: string; currency: Currency; source: 'CHOSEN' | 'CSFLOAT' | 'PRIMARY' } | null;
+  inputs: CraftInputView[];
+  outcomes: CraftOutcomeView[];
+  totals: CraftTotals;
+  missing: { scope: 'INPUT_COST' | 'INPUT_SALE' | 'OUTCOME'; inputKey?: string; outcomeKey?: string; reason: string }[];
+  missingPriceCount: number;
+  errors: CraftError[];
+  warnings: CraftWarning[];
+  hangingLost: TradeUpHangingLost[];
+}
+
+export interface CraftPriceBlock {
+  requested: number;
+  fetched: number;
+  updated: number;
+  notFound: number;
+  remaining: number;
+  stoppedBy: string | null;
+  retryAt: string | null;
+}
+
+// Crafts salvos (17.3, D441).
+export interface SavedCraftSummary {
+  id: number;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+  inputCount: number;
+  unavailableCount: number;
+  status: CraftStatus;
+  totals: CraftTotals;
+}
+export interface SavedCraft {
+  id: number;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+  craft: CraftDraft;
+  // Lojas de "onde achou" excluídas depois de salvar.
+  lostStoreNames: string[];
+  evaluation: CraftEvaluation;
+}
+
+// Sugestões com o estoque (17.4, D440).
+export interface CraftSuggestion {
+  key: string;
+  contractKind: TradeUpContractKind;
+  rarity: string;
+  resultRarity: string;
+  stattrak: boolean;
+  itemIds: number[];
+  inputs: {
+    itemId: number;
+    name: string;
+    localizedName: string | null;
+    imageUrl: string | null;
+    floatValue: number | null;
+    exterior: Exterior | null;
+    hanging: unknown | null;
+  }[];
+  groups: TradeUpGroupShare[];
+  outcomeCount: number;
+  totals: CraftTotals;
+  // Data do preço mais antigo usado na conta quando ele tem mais de 24 h (D443); senão nulo.
+  stalePriceAt: string | null;
+}
+export interface CraftNearMiss {
+  contractKind: TradeUpContractKind;
+  rarity: string;
+  stattrak: boolean;
+  have: number;
+  missing: number;
+  itemIds: number[];
+}
+export type CraftSuggestionBlock = 'NO_SALE_STORE' | 'FEES_NOT_CONFIGURED' | 'FX_NOT_CONFIGURED' | 'CATALOG_WITHOUT_COLLECTIONS';
+export interface CraftSuggestions {
+  suggestions: CraftSuggestion[];
+  pendingPrices: (CraftSuggestion & { missingPriceKeys: number })[];
+  nearMisses: CraftNearMiss[];
+  excluded: { locked: number; holding: number; noFloat: number; other: number };
+  // Conjuntos de unidades (não crafts) sem preço que a busca resolva.
+  unpriceableCount: number;
+  missingPriceCount: number;
+  truncated: boolean;
+  blockedReason: CraftSuggestionBlock | null;
+  saleStore: CraftEvaluation['saleStore'];
+}

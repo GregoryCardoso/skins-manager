@@ -53,14 +53,4 @@ function upsertResult(row, now = new Date()) {
   }
 }
 
-function maxFetchedAt(source) {
-  const row = getDb().prepare('SELECT MAX(fetched_at) AS at FROM market_prices WHERE source = ?').get(source);
-  return row ? row.at : null;
-}
-
-function maxPricedAt(source) {
-  const row = getDb().prepare('SELECT MAX(priced_at) AS at FROM market_prices WHERE source = ?').get(source);
-  return row ? row.at : null;
-}
-
-module.exports = { findByKeys, listBySource, upsertResult, maxFetchedAt, maxPricedAt };
+module.exports = { findByKeys, listBySource, upsertResult };
