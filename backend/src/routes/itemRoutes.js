@@ -37,6 +37,9 @@ router.post('/:id/convert-souvenir', validateIdParam, operationValidators.valida
 // Selar no Sticker Slab (Etapa 15, D406).
 router.get('/:id/slab-seal-options', validateIdParam, operationController.slabSealOptions);
 router.post('/:id/seal-slab', validateIdParam, operationValidators.validateSealSlabBody, operationController.sealSlab);
+// Retirar do slab (16.5, D429).
+router.get('/:id/slab-unseal-options', validateIdParam, operationController.slabUnsealOptions);
+router.post('/:id/unseal-slab', validateIdParam, operationValidators.validateUnsealSlabBody, operationController.unsealSlab);
 router.post('/:id/apply-component', validateIdParam, operationValidators.validateApplyBody, operationController.apply);
 router.post(
   '/:id/components/:componentId/scrape-off', validateIdParam, operationValidators.validateComponentIdParam,

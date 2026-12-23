@@ -259,6 +259,8 @@ const IMPORT_RECHECK_WINDOW_MS = 2 * 86400000;
 const IMPORT_OPEN_GRACE_MS = 2 * 86400000;
 const IMPORT_DEFAULT_TRADE_LOCK_DAYS = 7;
 const IMPORT_BATCHES_PAGE_SIZE = 20;
+// Retirar do slab (D428, D429): trade lock padrão do sticker que volta, em dias a partir da retirada. Separado do padrão da importação.
+const UNSEAL_TRADE_LOCK_DAYS = 7;
 // Valor de mercado (D364, 10.5): cache de preços do CSFloat, atualizado só pelo botão ou ao abrir o app.
 const MARKET_PRICE_STALE_HOURS = 24;
 const VALUATION_CALL_DELAY_MS = 1000;
@@ -285,6 +287,7 @@ module.exports = Object.freeze({
   IMPORT_OPEN_GRACE_MS,
   IMPORT_DEFAULT_TRADE_LOCK_DAYS,
   IMPORT_BATCHES_PAGE_SIZE,
+  UNSEAL_TRADE_LOCK_DAYS,
   CSFLOAT_API_BASE_URL,
   CSFLOAT_CALL_TIMEOUT_MS,
   CSFLOAT_TEST_TOTAL_TIMEOUT_MS,

@@ -62,6 +62,9 @@ import type {
   ConvertSouvenirResult,
   SealSlabBody,
   SealSlabResult,
+  SlabUnsealOptions,
+  UnsealSlabBody,
+  UnsealSlabResult,
   SlabSealOptions,
   SouvenirOptions,
   OpenContainerBody,
@@ -426,6 +429,11 @@ export const convertToSouvenir = (id: number, body: ConvertSouvenirBody) => requ
 export const getSlabSealOptions = (id: number, signal?: AbortSignal) => request<SlabSealOptions>('GET', `/items/${id}/slab-seal-options`, { signal });
 
 export const sealSlab = (id: number, body: SealSlabBody) => request<SealSlabResult>('POST', `/items/${id}/seal-slab`, { body });
+
+// Retirar do slab (16.5, D429): prévia (elegibilidade, o sticker que volta) e a retirada.
+export const getSlabUnsealOptions = (id: number, signal?: AbortSignal) => request<SlabUnsealOptions>('GET', `/items/${id}/slab-unseal-options`, { signal });
+
+export const unsealSlab = (id: number, body: UnsealSlabBody) => request<UnsealSlabResult>('POST', `/items/${id}/unseal-slab`, { body });
 
 // Contratos de troca (16.3, D418): candidatas, simulação (só leitura), registro e lista. O desfazer é o `undoOperation`.
 export const getTradeUpCandidates = (signal?: AbortSignal) => request<TradeUpCandidates>('GET', '/trade-ups/candidates', { signal });

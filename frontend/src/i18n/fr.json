@@ -317,6 +317,7 @@
     "CONVERTED_FIELD_LOCKED": "Cette arme a été convertie en Souvenir. Annulez la conversion pour modifier ce champ.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "Cet objet ne peut pas être converti en Souvenir.",
     "SLAB_SEAL_NOT_ALLOWED": "Cet objet ne peut pas être scellé dans un Sticker Slab.",
+    "SLAB_UNSEAL_NOT_ALLOWED": "Impossible de retirer le sticker de cet objet.",
     "TRADE_UP_NOT_ALLOWED": "Ce contrat d'échange n'est pas autorisé.",
     "TRADE_UP_RESULT_INVALID": "Cet objet ne peut pas sortir de ce contrat d'échange.",
     "TRADE_UP_RESULT_UNEXPECTED": "Cette skin ne fait pas partie des résultats possibles du contrat. Confirmez que c'est bien celle que vous avez obtenue.",
@@ -367,6 +368,12 @@
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Seuls les objets en stock peuvent être scellés dans un Sticker Slab.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Cette unité a été consommée. Annulez d'abord l'opération.",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "La fin du trade lock ne peut pas être antérieure au scellage.",
+    "OPERATION_DATE_INVALID_BEFORE_SLAB_ACQUIRED": "La date ne peut pas être antérieure à l'obtention du Sticker Slab ({date}).",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_UNSEALED": "La fin du trade lock ne peut pas être antérieure au retrait.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_A_SLAB": "Seul un Sticker Slab contenant un sticker permet de le retirer.",
+    "SLAB_UNSEAL_NOT_ALLOWED_STICKER_NOT_FOUND": "Le sticker de ce Sticker Slab n'est pas dans le catalogue. Corrigez le nom de l'objet ou mettez à jour le catalogue.",
+    "SLAB_UNSEAL_NOT_ALLOWED_CONSUMED": "Cette unité a été consommée. Annulez d'abord l'opération.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_IN_STOCK": "Seul un Sticker Slab en stock permet de retirer son sticker.",
     "TRADE_UP_NOT_ALLOWED_COUNT": "Un contrat d'échange prend exactement 10 skins, ou 5 skins Secret pour un couteau ou des gants.",
     "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "Toutes les skins du contrat doivent avoir la même rareté.",
     "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "Les skins StatTrak ne peuvent pas être mélangées avec des skins normales ou Souvenir.",
@@ -475,7 +482,9 @@
       "convertSouvenir": "Convertir en Souvenir",
       "sealSlab": "Sceller dans un Sticker Slab",
       "sealSlabNeedsCatalog": "Modifiez l'objet et choisissez le sticker du catalogue avant de le sceller dans un Sticker Slab.",
-      "sealSlabNameNotSupported": "Ce sticker ne peut pas être scellé : son nom dans le catalogue ne correspond pas à un Sticker Slab."
+      "sealSlabNameNotSupported": "Ce sticker ne peut pas être scellé : son nom dans le catalogue ne correspond pas à un Sticker Slab.",
+      "unsealSlab": "Retirer du Sticker Slab",
+      "unsealSlabStickerNotFound": "Le sticker de ce Sticker Slab n'est pas dans le catalogue. Corrigez le nom de l'objet ou mettez à jour le catalogue."
     },
     "itemGone": "Cet objet n'existe plus. Il a peut-être été supprimé dans un autre onglet. La liste a été actualisée.",
     "inTradeLock": "En trade lock · {time}",
@@ -927,6 +936,7 @@
       "PACKAGE": "ouvert depuis {container}",
       "TERMINAL": "acheté au terminal {container}",
       "SEAL_SLAB": "scellé depuis {container}",
+      "UNSEAL_SLAB": "retiré de {container}",
       "TRADE_UP": "du contrat d'échange du {date}"
     },
     "convertedToSouvenir": "convertie en Souvenir le {date}",
@@ -948,6 +958,11 @@
     "undoSealTitle": "Annuler le scellage dans le Sticker Slab ?",
     "undoSealMessage": "Le Sticker Slab et le paiement du slab vide sont supprimés, le sticker revient en stock tel qu'il était et le solde de la boutique Steam récupère le montant. À utiliser uniquement pour corriger une saisie erronée.",
     "undoSealDone": "Scellage annulé. Le sticker est de retour en stock.",
+    "consumedInUnseal": "Consommé le {date} : retrait, devenu {target}",
+    "undoUnseal": "Annuler le retrait",
+    "undoUnsealTitle": "Annuler le retrait du slab ?",
+    "undoUnsealMessage": "Le sticker obtenu est supprimé et le Sticker Slab revient en stock tel qu'il était. À utiliser uniquement pour corriger une saisie erronée.",
+    "undoUnsealDone": "Retrait annulé. Le Sticker Slab est revenu en stock.",
     "consumedInTradeUp": "Consommé le {date} : utilisé dans un contrat d'échange qui a donné {target}",
     "tradeUp": {
       "inputs": "{count} skins dans le contrat",
@@ -2635,6 +2650,18 @@
     "submit": "Sceller dans un Sticker Slab",
     "success": "{name} a été scellé dans un Sticker Slab.",
     "hangHint": "Pour l'accrocher à une arme, utilisez « Appliquer depuis le stock » sur l'arme."
+  },
+  "slabUnsealForm": {
+    "title": "Retirer le sticker de {name}",
+    "intro": "Retirer le sticker casse le Sticker Slab : le slab est consommé et le sticker revient dans votre stock, en vente, avec tout le coût du slab. Rien n'est payé.",
+    "unsealedAt": "Date du retrait",
+    "earliestHint": "La plus ancienne acceptée : {date}",
+    "tradeLock": "Fin du blocage d'échange",
+    "tradeLockHint": "Par défaut, la date du retrait plus 7 jours. Pour ne pas avoir de blocage, utilisez la date du retrait.",
+    "note": "Note",
+    "summary": "Le sticker revient avec le coût du slab ({cost}). Les soldes des boutiques et le profit réel ne changent pas.",
+    "submit": "Retirer du Sticker Slab",
+    "success": "Le sticker a été retiré de {name}."
   },
   "tradeUps": {
     "title": "Contrats d'échange",

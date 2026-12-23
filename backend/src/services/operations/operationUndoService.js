@@ -60,9 +60,10 @@ function undoOperation(operationId, { now = new Date() } = {}) {
       const { component } = JSON.parse(operation.detailJson);
       const target = links.find((link) => link.role === 'TARGET');
       ItemComponent.insertOne(target.itemId, component, { now });
-    } else if (operation.kind === 'OPEN_CASE' || operation.kind === 'OPEN_TERMINAL' || operation.kind === 'TRADE_UP') {
+    } else if (operation.kind === 'OPEN_CASE' || operation.kind === 'OPEN_TERMINAL' || operation.kind === 'TRADE_UP' || operation.kind === 'UNSEAL_SLAB') {
       // Abertura (D363 item 6) e contrato de troca (D417): a unidade gerada é excluída (com os componentes, em cascata; no terminal comprado,
       // a compra some e o saldo da loja Steam volta) e as consumidas voltam como estavam. Um retrato da gerada fica no histórico.
+      // Retirada do slab (D430): o mesmo caminho, sem pagamento; o sticker gerado é excluído e o slab volta como estava.
       const created = links.find((link) => link.role === 'CREATED');
       let snapshot = null;
       if (created) {
@@ -72,6 +73,7 @@ function undoOperation(operationId, { now = new Date() } = {}) {
             name: generated.name, catalogId: generated.catalogId, category: generated.category, acquisitionType: generated.acquisitionType,
             purchasePriceCents: generated.purchasePriceCents, purchaseCurrency: generated.purchaseCurrency,
             ...(operation.kind === 'TRADE_UP' ? { floatValue: generated.floatValue ?? null, variant: generated.variant ?? null } : {}),
+            ...(operation.kind === 'UNSEAL_SLAB' ? { tradeUnlockAt: generated.tradeUnlockAt, acquiredAt: generated.acquiredAt } : {}),
           };
           removedItemIds.push(removeGeneratedUnit(operation, generated, { now }));
         }

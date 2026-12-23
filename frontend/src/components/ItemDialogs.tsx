@@ -13,6 +13,7 @@ import ApplyComponentModal from './ApplyComponentModal';
 import DetachComponentModal from './DetachComponentModal';
 import ConvertSouvenirModal from './ConvertSouvenirModal';
 import SealSlabModal from './SealSlabModal';
+import UnsealSlabModal from './UnsealSlabModal';
 import OpenContainerModal from './OpenContainerModal';
 import itemStyles from './item/item.module.css';
 import ItemHistoryBox from './ItemHistoryBox';
@@ -34,6 +35,7 @@ type Dialog =
   | { kind: 'open'; item: ItemView; contents?: OpeningContents | null }
   | { kind: 'convertSouvenir'; item: ItemView }
   | { kind: 'sealSlab'; item: ItemView }
+  | { kind: 'unsealSlab'; item: ItemView }
   | { kind: 'detach'; item: ItemView; componentId?: number }
   | { kind: 'registerKey'; keyName: string }
   | { kind: 'history'; item: ItemView };
@@ -61,6 +63,8 @@ export interface ItemDialogsApi {
   openConvertSouvenir: (item: ItemView) => void;
   // Selar no Sticker Slab (15.3, D407).
   openSealSlab: (item: ItemView) => void;
+  // Retirar do slab (16.5, D431).
+  openUnsealSlab: (item: ItemView) => void;
   putForSale: (item: ItemView) => void;
   // Id do item cujo "Colocar à venda" está em andamento (o botão fica desabilitado).
   forSalePendingId: number | null;
@@ -220,6 +224,9 @@ export function useItemDialogs(stores: Store[], options: ItemDialogsOptions = {}
       {dialog?.kind === 'sealSlab' && (
         <SealSlabModal item={dialog.item} onClose={closeDialog} onDone={finish} onGone={itemGone} />
       )}
+      {dialog?.kind === 'unsealSlab' && (
+        <UnsealSlabModal item={dialog.item} onClose={closeDialog} onDone={finish} onGone={itemGone} />
+      )}
       {dialog?.kind === 'detach' && (
         <DetachComponentModal item={dialog.item} componentId={dialog.componentId} onClose={closeDialog} onDone={finish} onGone={itemGone} />
       )}
@@ -282,6 +289,7 @@ export function useItemDialogs(stores: Store[], options: ItemDialogsOptions = {}
     openRegisterKey: (keyName) => setDialog({ kind: 'registerKey', keyName }),
     openConvertSouvenir: (item) => setDialog({ kind: 'convertSouvenir', item }),
     openSealSlab: (item) => setDialog({ kind: 'sealSlab', item }),
+    openUnsealSlab: (item) => setDialog({ kind: 'unsealSlab', item }),
     putForSale,
     forSalePendingId,
     openHistory: (item) => setDialog({ kind: 'history', item }),

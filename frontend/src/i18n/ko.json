@@ -314,6 +314,7 @@
     "CONVERTED_FIELD_LOCKED": "이 무기는 Souvenir로 변환됐어요. 이 입력란을 바꾸려면 변환을 취소해 주세요.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "이 아이템은 Souvenir로 변환할 수 없어요.",
     "SLAB_SEAL_NOT_ALLOWED": "이 아이템은 Sticker Slab에 봉인할 수 없어요.",
+    "SLAB_UNSEAL_NOT_ALLOWED": "이 아이템에서는 스티커를 꺼낼 수 없어요.",
     "TRADE_UP_NOT_ALLOWED": "이 교환 계약은 허용되지 않습니다.",
     "TRADE_UP_RESULT_INVALID": "이 아이템은 이 교환 계약에서 나올 수 없습니다.",
     "TRADE_UP_RESULT_UNEXPECTED": "이 스킨은 계약의 가능한 결과에 없습니다. 실제로 받은 스킨이 맞는지 확인하세요.",
@@ -364,6 +365,12 @@
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "재고에 있는 아이템만 Sticker Slab에 봉인할 수 있어요.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "이 유닛은 이미 소모됐어요. 먼저 작업을 취소해 주세요.",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "trade lock 종료일은 봉인일보다 앞설 수 없어요.",
+    "OPERATION_DATE_INVALID_BEFORE_SLAB_ACQUIRED": "날짜는 Sticker Slab을 얻은 날짜({date})보다 앞설 수 없어요.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_UNSEALED": "trade lock 종료일은 꺼낸 날짜보다 앞설 수 없어요.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_A_SLAB": "스티커가 든 Sticker Slab에서만 스티커를 꺼낼 수 있어요.",
+    "SLAB_UNSEAL_NOT_ALLOWED_STICKER_NOT_FOUND": "이 Sticker Slab의 스티커가 카탈로그에 없어요. 아이템 이름을 고치거나 카탈로그를 업데이트해 주세요.",
+    "SLAB_UNSEAL_NOT_ALLOWED_CONSUMED": "이 유닛은 이미 소모됐어요. 먼저 작업을 취소해 주세요.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_IN_STOCK": "재고에 있는 Sticker Slab에서만 스티커를 꺼낼 수 있어요.",
     "TRADE_UP_NOT_ALLOWED_COUNT": "교환 계약에는 정확히 10개의 스킨이 필요합니다(칼이나 장갑은 기밀 스킨 5개).",
     "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "계약의 모든 스킨은 같은 등급이어야 합니다.",
     "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "StatTrak 스킨은 일반 스킨이나 Souvenir 스킨과 섞을 수 없습니다.",
@@ -468,7 +475,9 @@
       "convertSouvenir": "Souvenir로 변환",
       "sealSlab": "Sticker Slab에 봉인",
       "sealSlabNeedsCatalog": "Sticker Slab에 봉인하기 전에 아이템을 수정해 카탈로그에서 스티커를 선택해 주세요.",
-      "sealSlabNameNotSupported": "이 스티커는 봉인할 수 없어요. 카탈로그의 이름이 Sticker Slab과 맞지 않아요."
+      "sealSlabNameNotSupported": "이 스티커는 봉인할 수 없어요. 카탈로그의 이름이 Sticker Slab과 맞지 않아요.",
+      "unsealSlab": "Sticker Slab에서 꺼내기",
+      "unsealSlabStickerNotFound": "이 Sticker Slab의 스티커가 카탈로그에 없어요. 아이템 이름을 고치거나 카탈로그를 업데이트해 주세요."
     },
     "itemGone": "이 아이템은 더 이상 존재하지 않아요. 다른 탭에서 삭제되었을 수 있어요. 목록을 새로고침했어요.",
     "inTradeLock": "trade lock 중 · {time}",
@@ -917,6 +926,7 @@
       "PACKAGE": "{container} 개봉으로 획득",
       "TERMINAL": "터미널 {container}에서 구매",
       "SEAL_SLAB": "{container}에서 봉인",
+      "UNSEAL_SLAB": "{container}에서 꺼냄",
       "TRADE_UP": "{date} 트레이드업 계약에서"
     },
     "convertedToSouvenir": "{date}에 Souvenir로 변환됨",
@@ -938,6 +948,11 @@
     "undoSealTitle": "Sticker Slab 봉인을 취소할까요?",
     "undoSealMessage": "Sticker Slab과 빈 slab 결제가 삭제되고, 스티커는 원래대로 재고에 돌아오며, Steam 상점 잔액에 금액이 되돌아와요. 잘못 입력한 내용을 고칠 때만 사용하세요.",
     "undoSealDone": "봉인을 취소했어요. 스티커가 재고로 돌아왔어요.",
+    "consumedInUnseal": "{date}에 소진됨: 꺼내서 {target}이(가) 됨",
+    "undoUnseal": "꺼내기 취소",
+    "undoUnsealTitle": "slab에서 꺼낸 작업을 취소할까요?",
+    "undoUnsealMessage": "꺼낸 스티커는 삭제되고 Sticker Slab은 원래대로 재고에 돌아와요. 잘못 입력한 내용을 고칠 때만 사용하세요.",
+    "undoUnsealDone": "꺼내기를 취소했어요. Sticker Slab이 재고에 돌아왔어요.",
     "consumedInTradeUp": "{date}에 소모됨: 트레이드업 계약에 사용되어 {target}이(가) 나왔어요",
     "tradeUp": {
       "inputs": "계약의 스킨 {count}개",
@@ -2542,6 +2557,18 @@
     "submit": "Sticker Slab에 봉인",
     "success": "{name}을(를) Sticker Slab에 봉인했어요.",
     "hangHint": "무기에 달려면 무기에서 \"재고에서 적용\"을 사용하세요."
+  },
+  "slabUnsealForm": {
+    "title": "{name}에서 스티커 꺼내기",
+    "intro": "스티커를 꺼내면 Sticker Slab이 깨져요. slab은 소진되고, 스티커는 slab의 원가를 그대로 가지고 판매 중 상태로 재고에 돌아와요. 결제는 없어요.",
+    "unsealedAt": "꺼낸 날짜",
+    "earliestHint": "선택 가능한 가장 이른 날짜: {date}",
+    "tradeLock": "트레이드 제한 종료",
+    "tradeLockHint": "기본값은 꺼낸 날짜에 7일을 더한 날이에요. 제한이 없게 하려면 꺼낸 날짜를 입력하세요.",
+    "note": "메모",
+    "summary": "스티커는 slab의 원가({cost})를 가지고 돌아와요. 상점 잔액과 실제 이익은 바뀌지 않아요.",
+    "submit": "Sticker Slab에서 꺼내기",
+    "success": "{name}에서 스티커를 꺼냈어요."
   },
   "tradeUps": {
     "title": "트레이드업 계약",

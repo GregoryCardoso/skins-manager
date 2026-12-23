@@ -314,6 +314,7 @@
     "CONVERTED_FIELD_LOCKED": "この武器はSouvenirに変換済みです。この項目を変更するには、変換を取り消してください。",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "このアイテムはSouvenirに変換できません。",
     "SLAB_SEAL_NOT_ALLOWED": "このアイテムはSticker Slabに封入できません。",
+    "SLAB_UNSEAL_NOT_ALLOWED": "このアイテムからステッカーは取り出せません。",
     "TRADE_UP_NOT_ALLOWED": "このトレードアップ契約は許可されていません。",
     "TRADE_UP_RESULT_INVALID": "このアイテムはこのトレードアップ契約からは出ません。",
     "TRADE_UP_RESULT_UNEXPECTED": "このスキンは契約の結果候補にありません。本当に手に入ったスキンか確認してください。",
@@ -364,6 +365,12 @@
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Sticker Slabに封入できるのは在庫のアイテムだけです。",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "このユニットは消費済みです。先に操作を取り消してください。",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "trade lockの終了日は、封入日より前にできません。",
+    "OPERATION_DATE_INVALID_BEFORE_SLAB_ACQUIRED": "日付は、Sticker Slabを入手した日（{date}）より前にできません。",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_UNSEALED": "trade lockの終了日は、取り出し日より前にできません。",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_A_SLAB": "ステッカーを取り出せるのは、ステッカー入りのSticker Slabだけです。",
+    "SLAB_UNSEAL_NOT_ALLOWED_STICKER_NOT_FOUND": "このSticker Slabのステッカーはカタログにありません。アイテム名を修正するか、カタログを更新してください。",
+    "SLAB_UNSEAL_NOT_ALLOWED_CONSUMED": "このユニットは消費済みです。先に操作を取り消してください。",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_IN_STOCK": "ステッカーを取り出せるのは在庫のSticker Slabだけです。",
     "TRADE_UP_NOT_ALLOWED_COUNT": "トレードアップ契約にはちょうど10個のスキンが必要です（ナイフまたはグローブの場合はコバート5個）。",
     "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "契約内のスキンはすべて同じレアリティにしてください。",
     "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "StatTrakスキンは通常スキンやSouvenirスキンと混ぜられません。",
@@ -468,7 +475,9 @@
       "convertSouvenir": "Souvenirに変換",
       "sealSlab": "Sticker Slabに封入",
       "sealSlabNeedsCatalog": "Sticker Slabに封入する前に、アイテムを編集してカタログからステッカーを選んでください。",
-      "sealSlabNameNotSupported": "このステッカーは封入できません。カタログ上の名前がSticker Slabと一致しません。"
+      "sealSlabNameNotSupported": "このステッカーは封入できません。カタログ上の名前がSticker Slabと一致しません。",
+      "unsealSlab": "Sticker Slabから取り出す",
+      "unsealSlabStickerNotFound": "このSticker Slabのステッカーはカタログにありません。アイテム名を修正するか、カタログを更新してください。"
     },
     "itemGone": "このアイテムはもう存在しません。別のタブで削除された可能性があります。一覧を更新しました。",
     "inTradeLock": "trade lock中 · {time}",
@@ -917,6 +926,7 @@
       "PACKAGE": "{container}から開封",
       "TERMINAL": "ターミナル{container}で購入",
       "SEAL_SLAB": "{container}から封入",
+      "UNSEAL_SLAB": "{container}から取り出し",
       "TRADE_UP": "{date} のトレードアップ契約から"
     },
     "convertedToSouvenir": "{date}にSouvenirに変換",
@@ -938,6 +948,11 @@
     "undoSealTitle": "Sticker Slabへの封入を取り消しますか？",
     "undoSealMessage": "Sticker Slabと空のslabの支払いは削除され、ステッカーは元の状態で在庫に戻り、Steamストアの残高に金額が戻ります。入力ミスを直すときだけ使ってください。",
     "undoSealDone": "封入を取り消しました。ステッカーは在庫に戻りました。",
+    "consumedInUnseal": "{date}に消費：取り出して{target}になりました",
+    "undoUnseal": "取り出しを取り消す",
+    "undoUnsealTitle": "slabからの取り出しを取り消しますか？",
+    "undoUnsealMessage": "取り出したステッカーは削除され、Sticker Slabは元の状態で在庫に戻ります。入力ミスを直すときだけ使ってください。",
+    "undoUnsealDone": "取り出しを取り消しました。Sticker Slabは在庫に戻りました。",
     "consumedInTradeUp": "{date} に消費: トレードアップ契約に使われ、{target} になりました",
     "tradeUp": {
       "inputs": "契約のスキン {count} 個",
@@ -2542,6 +2557,18 @@
     "submit": "Sticker Slabに封入",
     "success": "{name}をSticker Slabに封入しました。",
     "hangHint": "武器に付けるには、武器の「在庫から適用」を使ってください。"
+  },
+  "slabUnsealForm": {
+    "title": "{name}からステッカーを取り出す",
+    "intro": "ステッカーを取り出すとSticker Slabは壊れます。slabは消費され、ステッカーはslabの原価をすべて引き継いで、販売中として在庫に戻ります。支払いはありません。",
+    "unsealedAt": "取り出し日時",
+    "earliestHint": "指定できる最も古い日時：{date}",
+    "tradeLock": "トレードロックの終了",
+    "tradeLockHint": "初期値は取り出し日の7日後です。ロックなしにする場合は、取り出し日を指定してください。",
+    "note": "メモ",
+    "summary": "ステッカーはslabの原価（{cost}）で戻ります。ストアの残高と実質利益は変わりません。",
+    "submit": "Sticker Slabから取り出す",
+    "success": "{name}からステッカーを取り出しました。"
   },
   "tradeUps": {
     "title": "トレードアップ契約",

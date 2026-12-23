@@ -183,4 +183,18 @@ const validateSealSlabBody = wrap((req) => {
   }
 });
 
-module.exports = { validateSealSlabBody, validateConvertSouvenirBody, validateDetachPreviewQuery, validateDetachBody, validateOpenBody, validateApplyBody, validateScrapeBody, validateUndoBody, validateComponentIdParam, checkApplyFields };
+// POST /api/items/:id/unseal-slab (D429): só a FORMA; corpo `{}` aceito (data = agora, trade lock = padrão).
+const validateUnsealSlabBody = wrap((req) => {
+  const body = req.body === undefined ? {} : req.body;
+  if (!isPlainObject(body)) throw fail('O corpo da requisição deve ser um objeto JSON.', 'INVALID_BODY');
+  rejectUnknownFields(body, ['unsealedAt', 'tradeUnlockAt', 'note']);
+  for (const field of ['unsealedAt', 'tradeUnlockAt']) {
+    if (body[field] !== undefined && body[field] !== null && typeof body[field] !== 'string') throw fail('Data inválida.', 'INVALID_FIELD', field);
+  }
+  if (body.note !== undefined && body.note !== null && (typeof body.note !== 'string' || body.note.length > MAX_NOTE_SHAPE)) {
+    throw fail('Observação inválida.', 'INVALID_FIELD', 'note');
+  }
+  req.body = body;
+});
+
+module.exports = { validateUnsealSlabBody, validateSealSlabBody, validateConvertSouvenirBody, validateDetachPreviewQuery, validateDetachBody, validateOpenBody, validateApplyBody, validateScrapeBody, validateUndoBody, validateComponentIdParam, checkApplyFields };

@@ -323,6 +323,7 @@
     "CONVERTED_FIELD_LOCKED": "Ta broń została zamieniona w Souvenir. Cofnij zamianę, aby zmienić to pole.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "Tego przedmiotu nie można zamienić w Souvenir.",
     "SLAB_SEAL_NOT_ALLOWED": "Tego przedmiotu nie można zapieczętować w Sticker Slab.",
+    "SLAB_UNSEAL_NOT_ALLOWED": "Z tego przedmiotu nie można wyjąć naklejki.",
     "TRADE_UP_NOT_ALLOWED": "Ten kontrakt wymiany jest niedozwolony.",
     "TRADE_UP_RESULT_INVALID": "Ten przedmiot nie może wypaść z tego kontraktu wymiany.",
     "TRADE_UP_RESULT_UNEXPECTED": "Tego skina nie ma wśród możliwych wyników kontraktu. Potwierdź, że to naprawdę on.",
@@ -373,6 +374,12 @@
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "W Sticker Slab można zapieczętować tylko przedmioty z magazynu.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Ta sztuka została zużyta. Najpierw cofnij operację.",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Koniec trade lock nie może być wcześniejszy niż zapieczętowanie.",
+    "OPERATION_DATE_INVALID_BEFORE_SLAB_ACQUIRED": "Data nie może być wcześniejsza niż moment zdobycia Sticker Slab ({date}).",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_UNSEALED": "Koniec trade lock nie może być wcześniejszy niż wyjęcie.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_A_SLAB": "Naklejkę można wyjąć tylko ze Sticker Slab z naklejką.",
+    "SLAB_UNSEAL_NOT_ALLOWED_STICKER_NOT_FOUND": "Naklejki z tego Sticker Slab nie ma w katalogu. Popraw nazwę przedmiotu lub zaktualizuj katalog.",
+    "SLAB_UNSEAL_NOT_ALLOWED_CONSUMED": "Ta sztuka została zużyta. Najpierw cofnij operację.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_IN_STOCK": "Naklejkę można wyjąć tylko ze Sticker Slab z magazynu.",
     "TRADE_UP_NOT_ALLOWED_COUNT": "Kontrakt wymiany wymaga dokładnie 10 skinów albo 5 skinów Tajne dla noża lub rękawic.",
     "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "Wszystkie skiny w kontrakcie muszą mieć tę samą rzadkość.",
     "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "Skinów StatTrak nie można mieszać ze zwykłymi skinami ani Souvenir.",
@@ -489,7 +496,9 @@
       "convertSouvenir": "Zamień w Souvenir",
       "sealSlab": "Zapieczętuj w Sticker Slab",
       "sealSlabNeedsCatalog": "Edytuj przedmiot i wybierz naklejkę z katalogu, zanim zapieczętujesz ją w Sticker Slab.",
-      "sealSlabNameNotSupported": "Tej naklejki nie można zapieczętować: jej nazwa w katalogu nie pasuje do Sticker Slab."
+      "sealSlabNameNotSupported": "Tej naklejki nie można zapieczętować: jej nazwa w katalogu nie pasuje do Sticker Slab.",
+      "unsealSlab": "Wyjmij ze Sticker Slab",
+      "unsealSlabStickerNotFound": "Naklejki z tego Sticker Slab nie ma w katalogu. Popraw nazwę przedmiotu lub zaktualizuj katalog."
     },
     "itemGone": "Ten przedmiot już nie istnieje. Mógł zostać usunięty w innej karcie. Lista została odświeżona.",
     "inTradeLock": "W trade lock · {time}",
@@ -947,6 +956,7 @@
       "PACKAGE": "otwarto z: {container}",
       "TERMINAL": "kupiono w terminalu: {container}",
       "SEAL_SLAB": "zapieczętowano z: {container}",
+      "UNSEAL_SLAB": "wyjęto z: {container}",
       "TRADE_UP": "z kontraktu wymiany z {date}"
     },
     "convertedToSouvenir": "zamieniona w Souvenir {date}",
@@ -968,6 +978,11 @@
     "undoSealTitle": "Cofnąć zapieczętowanie w Sticker Slab?",
     "undoSealMessage": "Sticker Slab i płatność za pusty slab zostaną usunięte, naklejka wróci do magazynu taka, jaka była, a saldo sklepu Steam odzyska tę kwotę. Używaj tego tylko do poprawienia błędnego wpisu.",
     "undoSealDone": "Zapieczętowanie cofnięte. Naklejka wróciła do magazynu.",
+    "consumedInUnseal": "Zużyto {date}: wyjęto naklejkę, powstało {target}",
+    "undoUnseal": "Cofnij wyjęcie",
+    "undoUnsealTitle": "Cofnąć wyjęcie ze slaba?",
+    "undoUnsealMessage": "Uzyskana naklejka zostanie usunięta, a Sticker Slab wróci do magazynu taki, jaki był. Używaj tego tylko do poprawienia błędnego wpisu.",
+    "undoUnsealDone": "Cofnięto wyjęcie. Sticker Slab wrócił do magazynu.",
     "consumedInTradeUp": "Zużyty {date}: w kontrakcie wymiany, który dał {target}",
     "tradeUp": {
       "inputs": "{count} skinów w kontrakcie",
@@ -2821,6 +2836,18 @@
     "submit": "Zapieczętuj w Sticker Slab",
     "success": "{name} została zapieczętowana w Sticker Slab.",
     "hangHint": "Aby powiesić go na broni, użyj przy broni opcji „Zastosuj z magazynu”."
+  },
+  "slabUnsealForm": {
+    "title": "Wyjmij naklejkę z {name}",
+    "intro": "Wyjęcie naklejki niszczy Sticker Slab: slab zostaje zużyty, a naklejka wraca do Twojego magazynu, na sprzedaż, z całym kosztem slaba. Nic się nie płaci.",
+    "unsealedAt": "Data wyjęcia",
+    "earliestHint": "Najwcześniejsza dozwolona: {date}",
+    "tradeLock": "Koniec blokady wymiany",
+    "tradeLockHint": "Domyślnie data wyjęcia plus 7 dni. Aby nie było blokady, ustaw datę wyjęcia.",
+    "note": "Notatka",
+    "summary": "Naklejka wraca z kosztem slaba ({cost}). Salda sklepów i rzeczywisty zysk się nie zmieniają.",
+    "submit": "Wyjmij ze Sticker Slab",
+    "success": "Naklejka została wyjęta z {name}."
   },
   "tradeUps": {
     "title": "Kontrakty wymiany",

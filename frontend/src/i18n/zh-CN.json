@@ -317,6 +317,7 @@
     "CONVERTED_FIELD_LOCKED": "这把武器已转换为 Souvenir。要修改这个字段，请先撤销转换。",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "这件物品不能转换为 Souvenir。",
     "SLAB_SEAL_NOT_ALLOWED": "这件物品不能封入 Sticker Slab。",
+    "SLAB_UNSEAL_NOT_ALLOWED": "无法从此物品取出印花。",
     "TRADE_UP_NOT_ALLOWED": "不允许这个汰换合同。",
     "TRADE_UP_RESULT_INVALID": "这个物品不可能从该汰换合同中产出。",
     "TRADE_UP_RESULT_UNEXPECTED": "这件皮肤不在合同的可能结果中。请确认确实是它。",
@@ -367,6 +368,12 @@
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "只有库存中的物品可以封入 Sticker Slab。",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "这个单位已被消耗。请先撤销该操作。",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Trade lock 的结束时间不能早于封入时间。",
+    "OPERATION_DATE_INVALID_BEFORE_SLAB_ACQUIRED": "日期不能早于你获得 Sticker Slab 的日期（{date}）。",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_UNSEALED": "Trade lock 的结束时间不能早于取出时间。",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_A_SLAB": "只有装有印花的 Sticker Slab 才能取出印花。",
+    "SLAB_UNSEAL_NOT_ALLOWED_STICKER_NOT_FOUND": "目录中没有这个 Sticker Slab 里的印花。请修改物品名称或更新目录。",
+    "SLAB_UNSEAL_NOT_ALLOWED_CONSUMED": "这个单位已被消耗。请先撤销该操作。",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_IN_STOCK": "只有库存中的 Sticker Slab 才能取出印花。",
     "TRADE_UP_NOT_ALLOWED_COUNT": "汰换合同需要正好 10 件皮肤；换刀或手套则需要 5 件隐秘皮肤。",
     "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "合同中的所有皮肤必须是同一品质。",
     "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "StatTrak 皮肤不能与普通皮肤或 Souvenir 皮肤混用。",
@@ -475,7 +482,9 @@
       "convertSouvenir": "转换为 Souvenir",
       "sealSlab": "封入 Sticker Slab",
       "sealSlabNeedsCatalog": "请先编辑物品并从目录中选择印花，再封入 Sticker Slab。",
-      "sealSlabNameNotSupported": "这枚印花无法封入：它在目录中的名称与任何 Sticker Slab 都对不上。"
+      "sealSlabNameNotSupported": "这枚印花无法封入：它在目录中的名称与任何 Sticker Slab 都对不上。",
+      "unsealSlab": "从 Sticker Slab 取出",
+      "unsealSlabStickerNotFound": "目录中没有这个 Sticker Slab 里的印花。请修改物品名称或更新目录。"
     },
     "itemGone": "这件物品已不存在，可能已在另一个标签页中删除。列表已刷新。",
     "inTradeLock": "Trade lock 中 · {time}",
@@ -927,6 +936,7 @@
       "PACKAGE": "开启自 {container}",
       "TERMINAL": "在终端机 {container} 购买",
       "SEAL_SLAB": "封入自 {container}",
+      "UNSEAL_SLAB": "取自 {container}",
       "TRADE_UP": "来自 {date} 的汰换合同"
     },
     "convertedToSouvenir": "于 {date} 转换为 Souvenir",
@@ -948,6 +958,11 @@
     "undoSealTitle": "要撤销封入 Sticker Slab 吗？",
     "undoSealMessage": "Sticker Slab 和空 slab 的付款记录会被删除，印花会按原样回到库存，Steam 商店余额也会收回这笔金额。仅用于纠正录入错误。",
     "undoSealDone": "封入已撤销。印花已回到库存。",
+    "consumedInUnseal": "{date}已消耗：已取出，变为 {target}",
+    "undoUnseal": "撤销取出",
+    "undoUnsealTitle": "要撤销从 slab 取出吗？",
+    "undoUnsealMessage": "取出的印花会被删除，Sticker Slab 会按原样回到库存。仅用于纠正录入错误。",
+    "undoUnsealDone": "已撤销取出。Sticker Slab 已回到库存。",
     "consumedInTradeUp": "已于 {date} 消耗：用于一份汰换合同，得到 {target}",
     "tradeUp": {
       "inputs": "合同中有 {count} 件皮肤",
@@ -2616,6 +2631,18 @@
     "submit": "封入 Sticker Slab",
     "success": "{name} 已封入 Sticker Slab。",
     "hangHint": "要把它挂到武器上，请在武器上使用“从库存中应用”。"
+  },
+  "slabUnsealForm": {
+    "title": "从 {name} 取出印花",
+    "intro": "取出印花会打碎 Sticker Slab：slab 会被消耗，印花带着 slab 的全部成本回到你的库存并处于出售状态。无需付款。",
+    "unsealedAt": "取出时间",
+    "earliestHint": "最早可选：{date}",
+    "tradeLock": "交易锁定结束时间",
+    "tradeLockHint": "默认为取出时间加 7 天。若不需要锁定，请使用取出时间。",
+    "note": "备注",
+    "summary": "印花会带着 slab 的成本（{cost}）返回。商店余额和实际利润不变。",
+    "submit": "从 Sticker Slab 取出",
+    "success": "已从 {name} 取出印花。"
   },
   "tradeUps": {
     "title": "汰换合同",

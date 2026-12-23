@@ -101,7 +101,7 @@ describe('conteúdo e chances (bordas)', () => {
 describe('invalidação (D424): toda ação que muda itens recarrega a aba sem F5', () => {
   const OPENING_KEYS = [queryKeys.items.openings.containers, queryKeys.items.openings.contents('crate-1'), queryKeys.items.openings.list(true, 'ALL'), queryKeys.items.openings.list(false, 'CASE')];
 
-  test.each<InvalidationAction>(['item.open', 'operation.undo', 'item.create', 'item.update', 'item.delete', 'item.sell', 'item.unsell', 'item.offSale', 'tradeUp.register', 'item.convertSouvenir', 'item.sealSlab'])(
+  test.each<InvalidationAction>(['item.open', 'operation.undo', 'item.create', 'item.update', 'item.delete', 'item.sell', 'item.unsell', 'item.offSale', 'tradeUp.register', 'item.convertSouvenir', 'item.sealSlab', 'item.unsealSlab'])(
     'após %s todas as consultas da aba ficam inválidas',
     async (action) => {
       const client = new QueryClient();

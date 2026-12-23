@@ -361,6 +361,8 @@ export interface ItemView {
   convertedToSouvenir?: { operationId: number; occurredAt: string } | null;
   // Selar no Sticker Slab (15.3, D406): nulo fora de STICKER em estoque; `allowed: false` com o motivo (sem catálogo ou nome sem slab).
   slabSeal?: SlabSealState | null;
+  // Retirar do slab (16.5, D429): nulo fora de Sticker Slab em estoque; `allowed: false` quando o sticker não está no catálogo.
+  slabUnseal?: SlabUnsealState | null;
   consumedAt?: string | null;
   stats: ItemStats;
   // Valor de mercado (10.5, D364): só informativo; null para vendidas e consumidas. A tela chega na 10.6.
@@ -549,6 +551,30 @@ export interface SealSlabResult {
   slabItem: ItemView;
   stickerItemId: number;
   emptySlabItemId: number;
+}
+
+// Retirar do slab (16.5, D429).
+export type SlabUnsealState = { allowed: true } | { allowed: false; reason: 'STICKER_NOT_FOUND' };
+export type SlabUnsealIneligibleReason = 'NOT_A_SLAB' | 'STICKER_NOT_FOUND' | 'CONSUMED' | 'NOT_IN_STOCK';
+export interface SlabUnsealOptions {
+  eligible: boolean;
+  reason: SlabUnsealIneligibleReason | null;
+  slab: { name: string; localizedName: string | null; effectiveCostUsdCents: number | null; costEstimated: boolean; tradeUnlockAt: string | null; saleState: SaleState | null };
+  // O sticker que volta; nulo se o nome do slab não corresponde a um sticker do catálogo.
+  sticker: { catalogId: string; name: string; localizedName: string | null; imageUrl: string | null } | null;
+  // Data mais antiga aceita para a retirada (aquisição do slab ou a operação mais recente dele).
+  earliestDate: string;
+  defaultTradeLockDays: number;
+}
+export interface UnsealSlabBody {
+  unsealedAt?: string | null;
+  tradeUnlockAt?: string | null;
+  note?: string | null;
+}
+export interface UnsealSlabResult {
+  operation: OperationSummary;
+  stickerItem: ItemView;
+  slabItemId: number;
 }
 
 // Abrir caixa, cápsula, pacote e terminal (10.4, D363).

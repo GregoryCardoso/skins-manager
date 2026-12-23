@@ -25,17 +25,19 @@ interface Props {
   disabledReason?: string | null;
 }
 
-// Textos próprios do desfazer por tipo de operação (abertura, 10.4; conversão em lembrança, 15.2; selagem no slab, 15.3).
+// Textos próprios do desfazer por tipo de operação (abertura, 10.4; conversão em lembrança, 15.2; selagem no slab, 15.3; retirada, 16.5).
 const UNDO_TEXTS: Record<string, { done: string; button: string; title: string; message: string }> = {
   OPEN_CASE: { done: 'operations.undoOpenDone', button: 'operations.undoOpen', title: 'operations.undoOpenTitle', message: 'operations.undoOpenMessage' },
   OPEN_TERMINAL: { done: 'operations.undoOpenDone', button: 'operations.undoOpen', title: 'operations.undoOpenTitle', message: 'operations.undoOpenMessage' },
   SEAL_SLAB: { done: 'operations.undoSealDone', button: 'operations.undoSeal', title: 'operations.undoSealTitle', message: 'operations.undoSealMessage' },
+  UNSEAL_SLAB: { done: 'operations.undoUnsealDone', button: 'operations.undoUnseal', title: 'operations.undoUnsealTitle', message: 'operations.undoUnsealMessage' },
   TRADE_UP: { done: 'tradeUps.undoDone', button: 'tradeUps.undo', title: 'tradeUps.undoTitle', message: 'tradeUps.undoMessage' },
   SOUVENIR_CONVERSION: { done: 'operations.undoSouvenirDone', button: 'operations.undoSouvenir', title: 'operations.undoSouvenirTitle', message: 'operations.undoSouvenirMessage' },
 };
 // Nota "consumida em" por tipo da operação que consumiu a unidade (o resto usa `operations.consumedIn`).
 const CONSUMED_IN_KEYS: Record<string, string> = {
   SEAL_SLAB: 'operations.consumedInSeal',
+  UNSEAL_SLAB: 'operations.consumedInUnseal',
   SOUVENIR_CONVERSION: 'operations.consumedInSouvenir',
   OPEN_CASE: 'operations.consumedInOpen',
   OPEN_TERMINAL: 'operations.consumedInOpen',

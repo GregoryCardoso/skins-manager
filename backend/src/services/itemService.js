@@ -41,7 +41,7 @@ const { buildValuationIndex, groupValuation } = require('./valuation/valuationIn
 const operationContextService = require('./operations/operationContext');
 const openingRules = require('./operations/openingRules');
 const { souvenirConversionView } = require('./operations/souvenirRules');
-const { slabSealView } = require('./operations/slabSealRules');
+const { slabSealView, slabUnsealView, stickerNameFromSlab } = require('./operations/slabSealRules');
 
 // `GERADO` só nasce de uma transformação (2.1, D363): o cadastro e a edição não o aceitam (a edição só mantém uma unidade que já é `GERADO`).
 const ACQUISITION_TYPES = ['GANHEI', 'COMPRA'];
@@ -392,7 +392,7 @@ function consumedInOf(item, opCtx) {
   if (!link) return null;
   const operation = opCtx.opsById.get(link.operationId);
   // Na abertura o destino é a unidade gerada (`CREATED`), ou nenhum no terminal recusado (`lost`); na aplicação, o alvo (`TARGET`).
-  const opening = Boolean(operation) && (operation.kind.startsWith('OPEN_') || operation.kind === 'SEAL_SLAB' || operation.kind === 'TRADE_UP');
+  const opening = Boolean(operation) && (operation.kind.startsWith('OPEN_') || operation.kind === 'SEAL_SLAB' || operation.kind === 'UNSEAL_SLAB' || operation.kind === 'TRADE_UP');
   const targetLink = (opCtx.linksByOperation.get(link.operationId) ?? []).find((l) => l.role === (opening ? 'CREATED' : 'TARGET'));
   const target = targetLink ? opCtx.itemsById.get(targetLink.itemId) : null;
   return {
@@ -493,11 +493,23 @@ function slabMatchFinder(catalogById) {
   return ({ name }) => byName.get(normalizeSearchText(name)) ?? null;
 }
 
+// Sticker do catálogo de cada Sticker Slab em estoque (D429): o slab não tem `catalogId`, a busca é pelo nome. Uma consulta por lista,
+// nenhuma sem slabs. Map nome normalizado do sticker -> entrada (a de menor id, como no "Aplicar do estoque").
+function loadSlabStickers(items) {
+  const names = items.filter((i) => i.status === 'EM_ESTOQUE' && i.category === 'OUTRO').map((i) => stickerNameFromSlab(i.name)).filter(Boolean);
+  return names.length ? catalogService.findExactMatches(names, 'STICKER') : new Map();
+}
+
+function slabStickerOf(item, slabStickers) {
+  const name = stickerNameFromSlab(item.name);
+  return name ? slabStickers.get(normalizeSearchText(name)) ?? null : null;
+}
+
 function toItemView(
   item,
   {
     stores, settings, statsIndex, catalogById = new Map(), externalSources = new Map(), componentsByItemId = new Map(), now = new Date(), thresholds,
-    operationContext: opCtx = operationContextService.EMPTY_OPERATION_CONTEXT, stockKeys = [], valuationIndex = null,
+    operationContext: opCtx = operationContextService.EMPTY_OPERATION_CONTEXT, stockKeys = [], valuationIndex = null, slabStickers = new Map(),
   }
 ) {
   const inStock = item.status === 'EM_ESTOQUE';
@@ -528,6 +540,8 @@ function toItemView(
     convertedToSouvenir: convertedToSouvenirOf(item, opCtx),
     // Selar no Sticker Slab (Revisão 39, D406): nulo fora de STICKER em estoque.
     slabSeal: slabSealView(item, isNil(item.catalogId) ? null : catalogById.get(item.catalogId) ?? null, { findExactMatch: slabMatchFinder(catalogById) }),
+    // Retirar do slab (16.5, D429): nulo fora de Sticker Slab em estoque.
+    slabUnseal: slabUnsealView(item, slabStickerOf(item, slabStickers)),
     openable: inStock ? openableOf(item, isNil(item.catalogId) ? null : catalogById.get(item.catalogId) ?? null, stockKeys) : null,
     canReceiveComponents: inStock && itemComponentService.allowedKindsFor(item.category).length > 0,
     // Origem da importação (D318): 'CSFLOAT' se o item tem vínculo de compra ou venda com a loja externa; senão null.
@@ -571,6 +585,7 @@ function loadContext(ctxNow = new Date(), { withValuation = true } = {}) {
     valuationIndex: !withValuation ? null : buildValuationIndex({ items, componentsByItemId, catalogById, costIndex: operationContext.costIndex, fx: fxFromSettings(settings), now: ctxNow }),
     externalSources: externalLinkService.sourcesByItemIds(), operationContext,
     stockKeys: items.filter((item) => item.status === 'EM_ESTOQUE' && openingRules.isKey(item)),
+    slabStickers: loadSlabStickers(items),
   };
 }
 
@@ -598,6 +613,7 @@ function viewOf(item, { now, thresholds }) {
   return toItemView(item, {
     stores: Store.findAll(), settings, valuationIndex, statsIndex, catalogById, externalSources, componentsByItemId, now, thresholds, operationContext,
     stockKeys: openingRules.needsKey(item) ? Item.findInStockByCategories(['OUTRO']).filter(openingRules.isKey) : [],
+    slabStickers: loadSlabStickers([item]),
   });
 }
 
@@ -707,11 +723,11 @@ function selectItems(all, query, { now, thresholds, catalogById = new Map() }) {
 }
 
 function listItems(query = {}, { now = new Date(), thresholds = getAgingThresholds() } = {}) {
-  const { items: all, stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, operationContext, stockKeys, valuationIndex } = loadContext(now);
+  const { items: all, stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, operationContext, stockKeys, valuationIndex, slabStickers } = loadContext(now);
   const { items, saleStateCounts } = selectItems(all, query, { now, thresholds, catalogById });
 
   return {
-    items: items.map((item) => toItemView(item, { stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, now, thresholds, operationContext, stockKeys, valuationIndex })),
+    items: items.map((item) => toItemView(item, { stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, now, thresholds, operationContext, stockKeys, valuationIndex, slabStickers })),
     meta: {
       count: items.length,
       saleStateCounts,
@@ -727,7 +743,7 @@ function listItems(query = {}, { now = new Date(), thresholds = getAgingThreshol
 // Visão agrupada (D271-D275): só itens em estoque, mesma seleção e ordenação da lista individual. Os grupos seguem a
 // ordem da primeira aparição na lista ordenada; `stock` conta todo o estoque da chave, independente da aba e dos filtros.
 function listItemGroups(query = {}, { now = new Date(), thresholds = getAgingThresholds() } = {}) {
-  const { items: all, stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, operationContext, stockKeys, valuationIndex } = loadContext(now);
+  const { items: all, stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, operationContext, stockKeys, valuationIndex, slabStickers } = loadContext(now);
   const { items, saleStateCounts } = selectItems(all, { ...query, status: 'EM_ESTOQUE' }, { now, thresholds, catalogById });
 
   const stockByKey = new Map();
@@ -758,7 +774,7 @@ function listItemGroups(query = {}, { now = new Date(), thresholds = getAgingThr
       componentUnits: (stockByKey.get(key) ?? units).filter((u) => (componentsByItemId.get(u.id) ?? []).length > 0).length,
       stagnantCount: countStagnant(units, thresholds, now),
       stock: summarizeStockStates(stockByKey.get(key) ?? [], now),
-      units: units.map((item) => toItemView(item, { stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, now, thresholds, operationContext, stockKeys, valuationIndex })),
+      units: units.map((item) => toItemView(item, { stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, now, thresholds, operationContext, stockKeys, valuationIndex, slabStickers })),
     };
   });
 
@@ -786,13 +802,13 @@ function selectSoldInRange(all, query) {
 
 // Vendas (D124/D127): lista filtrada/ordenada + resumo sobre o mesmo conjunto. Estatísticas usam todos os itens.
 function listSales(query = {}, { now = new Date(), thresholds = getAgingThresholds() } = {}) {
-  const { items: all, stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, operationContext, stockKeys } = loadContext(now, { withValuation: false });
+  const { items: all, stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, operationContext, stockKeys, slabStickers } = loadContext(now, { withValuation: false });
   let items = selectSoldInRange(all, query);
   const sortKey = query.sortBy ?? 'soldAt';
   if (sortKey === 'turnaround') items = sortByTurnaround(items, query.order ?? 'asc');
   else items = sortBySoldAt(items, query.order ?? 'desc');
   return {
-    items: items.map((item) => toItemView(item, { stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, now, thresholds, operationContext, stockKeys })),
+    items: items.map((item) => toItemView(item, { stores, settings, statsIndex, catalogById, externalSources, componentsByItemId, now, thresholds, operationContext, stockKeys, slabStickers })),
     summary: computeSalesSummary(items, { fx: fxFromSettings(settings), costIndex: operationContext.costIndex }),
     meta: {
       count: items.length,

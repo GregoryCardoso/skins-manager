@@ -15,6 +15,7 @@ const openingService = require('./openingService');
 const detachService = require('./detachService');
 const souvenirConversionService = require('./souvenirConversionService');
 const slabSealService = require('./slabSealService');
+const slabUnsealService = require('./slabUnsealService');
 
 const componentRowsOf = (itemId) => ItemComponent.listByItemIds([itemId]).get(itemId) ?? [];
 
@@ -86,6 +87,16 @@ function slabSealOptions(itemId, ctx = {}) {
 function sealSlab(itemId, body, ctx = {}) {
   const { operation, slab, stickerItemId, emptySlabItemId } = slabSealService.seal({ ...body, itemId }, ctx);
   return { operation: operationView(operation), slabItem: itemService.getItem(slab.id, ctx), stickerItemId, emptySlabItemId };
+}
+
+// Retirar do slab (D429): prévia (só leitura) e a operação.
+function slabUnsealOptions(itemId, ctx = {}) {
+  return slabUnsealService.getOptions(itemId, ctx);
+}
+
+function unsealSlab(itemId, body, ctx = {}) {
+  const { operation, sticker, slabItemId } = slabUnsealService.unseal({ ...body, itemId }, ctx);
+  return { operation: operationView(operation), stickerItem: itemService.getItem(sticker.id, ctx), slabItemId };
 }
 
 function candidates(targetId, ctx = {}) {
@@ -225,5 +236,5 @@ function listForItem(itemId) {
 }
 
 module.exports = {
-  operationView, applyComponent, scrapeComponent, undo, openContainer, openOptions, souvenirOptions, convertToSouvenir, slabSealOptions, sealSlab, candidates, listForItem, detachPreview, detachComponent,
+  operationView, applyComponent, scrapeComponent, undo, openContainer, openOptions, souvenirOptions, convertToSouvenir, slabSealOptions, sealSlab, slabUnsealOptions, unsealSlab, candidates, listForItem, detachPreview, detachComponent,
 };

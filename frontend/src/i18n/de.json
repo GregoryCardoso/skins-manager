@@ -317,6 +317,7 @@
     "CONVERTED_FIELD_LOCKED": "Diese Waffe wurde in ein Souvenir umgewandelt. Mach die Umwandlung rückgängig, um dieses Feld zu ändern.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "Dieses Item kann nicht in ein Souvenir umgewandelt werden.",
     "SLAB_SEAL_NOT_ALLOWED": "Dieses Item kann nicht in einen Sticker Slab versiegelt werden.",
+    "SLAB_UNSEAL_NOT_ALLOWED": "Aus diesem Item kann kein Sticker entnommen werden.",
     "TRADE_UP_NOT_ALLOWED": "Dieser Tauschvertrag ist nicht erlaubt.",
     "TRADE_UP_RESULT_INVALID": "Dieser Gegenstand kann nicht aus diesem Tauschvertrag stammen.",
     "TRADE_UP_RESULT_UNEXPECTED": "Dieser Skin gehört nicht zu den möglichen Ergebnissen des Vertrags. Bestätige, dass du genau diesen erhalten hast.",
@@ -367,6 +368,12 @@
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Nur Items im Bestand können in einen Sticker Slab versiegelt werden.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Diese Einheit wurde verbraucht. Mach zuerst den Vorgang rückgängig.",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Das Ende des Trade lock darf nicht vor der Versiegelung liegen.",
+    "OPERATION_DATE_INVALID_BEFORE_SLAB_ACQUIRED": "Das Datum darf nicht vor dem Erhalt des Sticker Slabs liegen ({date}).",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_UNSEALED": "Das Ende des Trade lock darf nicht vor der Entnahme liegen.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_A_SLAB": "Ein Sticker lässt sich nur aus einem Sticker Slab mit Sticker entnehmen.",
+    "SLAB_UNSEAL_NOT_ALLOWED_STICKER_NOT_FOUND": "Der Sticker in diesem Sticker Slab steht nicht im Katalog. Korrigiere den Namen des Items oder aktualisiere den Katalog.",
+    "SLAB_UNSEAL_NOT_ALLOWED_CONSUMED": "Diese Einheit wurde verbraucht. Mach zuerst den Vorgang rückgängig.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_IN_STOCK": "Nur aus einem Sticker Slab im Bestand kann der Sticker entnommen werden.",
     "TRADE_UP_NOT_ALLOWED_COUNT": "Ein Tauschvertrag braucht genau 10 Skins, oder 5 Verdeckt-Skins für ein Messer oder Handschuhe.",
     "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "Alle Skins im Vertrag müssen dieselbe Seltenheit haben.",
     "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "StatTrak-Skins dürfen nicht mit normalen oder Souvenir-Skins gemischt werden.",
@@ -475,7 +482,9 @@
       "convertSouvenir": "In Souvenir umwandeln",
       "sealSlab": "In Sticker Slab versiegeln",
       "sealSlabNeedsCatalog": "Bearbeite das Item und wähle den Sticker aus dem Katalog, bevor du ihn in einen Sticker Slab versiegelst.",
-      "sealSlabNameNotSupported": "Dieser Sticker kann nicht versiegelt werden: Sein Katalogname passt zu keinem Sticker Slab."
+      "sealSlabNameNotSupported": "Dieser Sticker kann nicht versiegelt werden: Sein Katalogname passt zu keinem Sticker Slab.",
+      "unsealSlab": "Aus Sticker Slab entnehmen",
+      "unsealSlabStickerNotFound": "Der Sticker in diesem Sticker Slab steht nicht im Katalog. Korrigiere den Namen des Items oder aktualisiere den Katalog."
     },
     "itemGone": "Dieses Item gibt es nicht mehr. Es wurde vielleicht in einem anderen Tab gelöscht. Die Liste wurde aktualisiert.",
     "inTradeLock": "Im Trade lock · {time}",
@@ -927,6 +936,7 @@
       "PACKAGE": "geöffnet aus {container}",
       "TERMINAL": "am Terminal {container} gekauft",
       "SEAL_SLAB": "versiegelt aus {container}",
+      "UNSEAL_SLAB": "entnommen aus {container}",
       "TRADE_UP": "aus dem Tauschvertrag vom {date}"
     },
     "convertedToSouvenir": "am {date} in Souvenir umgewandelt",
@@ -948,6 +958,11 @@
     "undoSealTitle": "Versiegelung im Sticker Slab rückgängig machen?",
     "undoSealMessage": "Der Sticker Slab und die Zahlung für den leeren Slab werden gelöscht, der Sticker kommt wie zuvor in den Bestand zurück und das Guthaben des Steam-Shops bekommt den Betrag zurück. Nutze das nur, um einen falschen Eintrag zu korrigieren.",
     "undoSealDone": "Versiegelung rückgängig gemacht. Der Sticker ist wieder im Bestand.",
+    "consumedInUnseal": "Verbraucht am {date}: entnommen, wurde zu {target}",
+    "undoUnseal": "Entnahme rückgängig machen",
+    "undoUnsealTitle": "Entnahme aus dem Slab rückgängig machen?",
+    "undoUnsealMessage": "Der erhaltene Sticker wird gelöscht und der Sticker Slab kommt wie zuvor in den Bestand zurück. Nutze das nur, um einen falschen Eintrag zu korrigieren.",
+    "undoUnsealDone": "Entnahme rückgängig gemacht. Der Sticker Slab ist wieder im Bestand.",
     "consumedInTradeUp": "Verbraucht am {date}: in einem Tauschvertrag verwendet, der {target} ergab",
     "tradeUp": {
       "inputs": "{count} Skins im Vertrag",
@@ -2635,6 +2650,18 @@
     "submit": "In Sticker Slab versiegeln",
     "success": "{name} wurde in einen Sticker Slab versiegelt.",
     "hangHint": "Um ihn an eine Waffe zu hängen, nutze bei der Waffe „Aus dem Bestand anbringen“."
+  },
+  "slabUnsealForm": {
+    "title": "Sticker aus {name} entnehmen",
+    "intro": "Beim Entnehmen zerbricht der Sticker Slab: Er wird verbraucht und der Sticker kommt mit den gesamten Kosten des Slabs wieder in deinen Bestand, zum Verkauf. Es wird nichts bezahlt.",
+    "unsealedAt": "Datum der Entnahme",
+    "earliestHint": "Frühestens zulässig: {date}",
+    "tradeLock": "Ende der Handelssperre",
+    "tradeLockHint": "Standard ist das Datum der Entnahme plus 7 Tage. Ohne Sperre: nimm das Datum der Entnahme.",
+    "note": "Notiz",
+    "summary": "Der Sticker kommt mit den Kosten des Slabs ({cost}) zurück. Die Guthaben der Shops und der reale Gewinn ändern sich nicht.",
+    "submit": "Aus Sticker Slab entnehmen",
+    "success": "Der Sticker wurde aus {name} entnommen."
   },
   "tradeUps": {
     "title": "Tauschverträge",

@@ -323,6 +323,7 @@
     "CONVERTED_FIELD_LOCKED": "Это оружие превращено в Souvenir. Отмените преобразование, чтобы изменить это поле.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "Этот предмет нельзя превратить в Souvenir.",
     "SLAB_SEAL_NOT_ALLOWED": "Этот предмет нельзя запечатать в Sticker Slab.",
+    "SLAB_UNSEAL_NOT_ALLOWED": "Из этого предмета нельзя извлечь стикер.",
     "TRADE_UP_NOT_ALLOWED": "Этот контракт обмена недопустим.",
     "TRADE_UP_RESULT_INVALID": "Этот предмет не может выпасть из этого контракта обмена.",
     "TRADE_UP_RESULT_UNEXPECTED": "Этого скина нет среди возможных результатов контракта. Подтвердите, что вы действительно получили именно его.",
@@ -373,6 +374,12 @@
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "В Sticker Slab можно запечатать только предметы из запаса.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Эта единица использована. Сначала отмените операцию.",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Окончание trade lock не может быть раньше запечатывания.",
+    "OPERATION_DATE_INVALID_BEFORE_SLAB_ACQUIRED": "Дата не может быть раньше получения Sticker Slab ({date}).",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_UNSEALED": "Окончание trade lock не может быть раньше извлечения.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_A_SLAB": "Извлечь стикер можно только из Sticker Slab со стикером.",
+    "SLAB_UNSEAL_NOT_ALLOWED_STICKER_NOT_FOUND": "Стикера из этого Sticker Slab нет в каталоге. Исправьте название предмета или обновите каталог.",
+    "SLAB_UNSEAL_NOT_ALLOWED_CONSUMED": "Эта единица использована. Сначала отмените операцию.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_IN_STOCK": "Извлечь стикер можно только из Sticker Slab из запаса.",
     "TRADE_UP_NOT_ALLOWED_COUNT": "Контракт обмена требует ровно 10 скинов или 5 скинов «Тайное» для ножа или перчаток.",
     "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "Все скины в контракте должны быть одной редкости.",
     "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "Скины StatTrak нельзя смешивать с обычными скинами или Souvenir.",
@@ -489,7 +496,9 @@
       "convertSouvenir": "Превратить в Souvenir",
       "sealSlab": "Запечатать в Sticker Slab",
       "sealSlabNeedsCatalog": "Измените предмет и выберите стикер из каталога, прежде чем запечатывать его в Sticker Slab.",
-      "sealSlabNameNotSupported": "Этот стикер нельзя запечатать: его название в каталоге не соответствует Sticker Slab."
+      "sealSlabNameNotSupported": "Этот стикер нельзя запечатать: его название в каталоге не соответствует Sticker Slab.",
+      "unsealSlab": "Извлечь из Sticker Slab",
+      "unsealSlabStickerNotFound": "Стикера из этого Sticker Slab нет в каталоге. Исправьте название предмета или обновите каталог."
     },
     "itemGone": "Этого предмета больше нет. Возможно, он был удалён в другой вкладке. Список обновлён.",
     "inTradeLock": "В trade lock · {time}",
@@ -947,6 +956,7 @@
       "PACKAGE": "открыто из {container}",
       "TERMINAL": "куплено в терминале {container}",
       "SEAL_SLAB": "запечатано из {container}",
+      "UNSEAL_SLAB": "извлечено из {container}",
       "TRADE_UP": "из контракта обмена от {date}"
     },
     "convertedToSouvenir": "превращено в Souvenir {date}",
@@ -968,6 +978,11 @@
     "undoSealTitle": "Отменить запечатывание в Sticker Slab?",
     "undoSealMessage": "Sticker Slab и оплата пустого слаба будут удалены, стикер вернётся в запас таким, каким был, а баланс магазина Steam вернёт эту сумму. Используйте только для исправления ошибочной записи.",
     "undoSealDone": "Запечатывание отменено. Стикер снова в запасе.",
+    "consumedInUnseal": "Израсходовано {date}: стикер извлечён, получено {target}",
+    "undoUnseal": "Отменить извлечение",
+    "undoUnsealTitle": "Отменить извлечение из слаба?",
+    "undoUnsealMessage": "Полученный стикер будет удалён, а Sticker Slab вернётся в запас таким, каким был. Используйте только для исправления ошибочной записи.",
+    "undoUnsealDone": "Извлечение отменено. Sticker Slab вернулся в запас.",
     "consumedInTradeUp": "Использован {date}: в контракте обмена, давшем {target}",
     "tradeUp": {
       "inputs": "{count} скинов в контракте",
@@ -2821,6 +2836,18 @@
     "submit": "Запечатать в Sticker Slab",
     "success": "{name} запечатано в Sticker Slab.",
     "hangHint": "Чтобы повесить его на оружие, используйте у оружия «Применить из запаса»."
+  },
+  "slabUnsealForm": {
+    "title": "Извлечь стикер из {name}",
+    "intro": "При извлечении Sticker Slab разрушается: слаб расходуется, а стикер возвращается в ваш запас, на продажу, с полной стоимостью слаба. Платить ничего не нужно.",
+    "unsealedAt": "Дата извлечения",
+    "earliestHint": "Самая ранняя допустимая: {date}",
+    "tradeLock": "Конец блокировки обмена",
+    "tradeLockHint": "По умолчанию — дата извлечения плюс 7 дней. Чтобы не было блокировки, укажите дату извлечения.",
+    "note": "Заметка",
+    "summary": "Стикер вернётся со стоимостью слаба ({cost}). Балансы магазинов и реальная прибыль не изменятся.",
+    "submit": "Извлечь из Sticker Slab",
+    "success": "Стикер извлечён из {name}."
   },
   "tradeUps": {
     "title": "Контракты обмена",

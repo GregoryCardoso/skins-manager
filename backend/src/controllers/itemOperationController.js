@@ -47,6 +47,14 @@ function sealSlab(req, res) {
   ok(res, itemOperationService.sealSlab(req.params.id, req.body, ctx(req)), 201);
 }
 
+function slabUnsealOptions(req, res) {
+  ok(res, itemOperationService.slabUnsealOptions(req.params.id, ctx(req)));
+}
+
+function unsealSlab(req, res) {
+  ok(res, itemOperationService.unsealSlab(req.params.id, req.body, ctx(req)), 201);
+}
+
 function listForItem(req, res) {
   ok(res, itemOperationService.listForItem(req.params.id));
 }
@@ -55,4 +63,4 @@ function undo(req, res) {
   ok(res, itemOperationService.undo(req.params.id, ctx(req)));
 }
 
-module.exports = { detachPreview, detach, souvenirOptions, convertSouvenir, slabSealOptions, sealSlab, openOptions, open, candidates, apply, scrapeOff, listForItem, undo };
+module.exports = { detachPreview, detach, souvenirOptions, convertSouvenir, slabSealOptions, sealSlab, slabUnsealOptions, unsealSlab, openOptions, open, candidates, apply, scrapeOff, listForItem, undo };

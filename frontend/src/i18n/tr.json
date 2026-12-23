@@ -317,6 +317,7 @@
     "CONVERTED_FIELD_LOCKED": "Bu silah Souvenir'e dönüştürüldü. Bu alanı değiştirmek için dönüştürmeyi geri alın.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "Bu eşya Souvenir'e dönüştürülemez.",
     "SLAB_SEAL_NOT_ALLOWED": "Bu eşya bir Sticker Slab'e mühürlenemez.",
+    "SLAB_UNSEAL_NOT_ALLOWED": "Bu eşyadan sticker çıkarılamaz.",
     "TRADE_UP_NOT_ALLOWED": "Bu takas sözleşmesine izin verilmiyor.",
     "TRADE_UP_RESULT_INVALID": "Bu eşya bu takas sözleşmesinden çıkamaz.",
     "TRADE_UP_RESULT_UNEXPECTED": "Bu kaplama sözleşmenin olası sonuçları arasında değil. Gerçekten bunu aldığınızı onaylayın.",
@@ -367,6 +368,12 @@
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Yalnızca envanterdeki eşyalar bir Sticker Slab'e mühürlenebilir.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "Bu birim tüketildi. Önce işlemi geri alın.",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "Trade lock bitişi mühürlemeden önce olamaz.",
+    "OPERATION_DATE_INVALID_BEFORE_SLAB_ACQUIRED": "Tarih, Sticker Slab'i edindiğiniz tarihten ({date}) önce olamaz.",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_UNSEALED": "Trade lock bitişi çıkarmadan önce olamaz.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_A_SLAB": "Sticker yalnızca içinde sticker olan bir Sticker Slab'den çıkarılabilir.",
+    "SLAB_UNSEAL_NOT_ALLOWED_STICKER_NOT_FOUND": "Bu Sticker Slab içindeki sticker katalogda yok. Eşyanın adını düzeltin veya kataloğu güncelleyin.",
+    "SLAB_UNSEAL_NOT_ALLOWED_CONSUMED": "Bu birim tüketildi. Önce işlemi geri alın.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_IN_STOCK": "Sticker yalnızca envanterdeki bir Sticker Slab'den çıkarılabilir.",
     "TRADE_UP_NOT_ALLOWED_COUNT": "Takas sözleşmesi tam olarak 10 kaplama ister; bıçak veya eldiven için 5 Gizli kaplama gerekir.",
     "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "Sözleşmedeki tüm kaplamaların nadirliği aynı olmalıdır.",
     "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "StatTrak kaplamalar normal veya Souvenir kaplamalarla karıştırılamaz.",
@@ -475,7 +482,9 @@
       "convertSouvenir": "Souvenir'e dönüştür",
       "sealSlab": "Sticker Slab'e mühürle",
       "sealSlabNeedsCatalog": "Eşyayı düzenleyin ve Sticker Slab'e mühürlemeden önce stickerı katalogdan seçin.",
-      "sealSlabNameNotSupported": "Bu sticker mühürlenemez: katalogdaki adı bir Sticker Slab ile eşleşmiyor."
+      "sealSlabNameNotSupported": "Bu sticker mühürlenemez: katalogdaki adı bir Sticker Slab ile eşleşmiyor.",
+      "unsealSlab": "Sticker Slab'den çıkar",
+      "unsealSlabStickerNotFound": "Bu Sticker Slab içindeki sticker katalogda yok. Eşyanın adını düzeltin veya kataloğu güncelleyin."
     },
     "itemGone": "Bu eşya artık yok. Başka bir sekmede silinmiş olabilir. Liste yenilendi.",
     "inTradeLock": "Trade lock altında · {time}",
@@ -927,6 +936,7 @@
       "PACKAGE": "açılan: {container}",
       "TERMINAL": "terminalden satın alındı: {container}",
       "SEAL_SLAB": "mühürlenen: {container}",
+      "UNSEAL_SLAB": "çıkarıldığı yer: {container}",
       "TRADE_UP": "{date} tarihli takas sözleşmesinden"
     },
     "convertedToSouvenir": "{date} tarihinde Souvenir'e dönüştürüldü",
@@ -948,6 +958,11 @@
     "undoSealTitle": "Sticker Slab'e mühürleme geri alınsın mı?",
     "undoSealMessage": "Sticker Slab ve boş slab ödemesi silinir, sticker envantere olduğu gibi geri döner ve Steam mağazası bakiyesi tutarı geri alır. Bunu yalnızca yanlış bir kaydı düzeltmek için kullanın.",
     "undoSealDone": "Mühürleme geri alındı. Sticker envantere döndü.",
+    "consumedInUnseal": "Tüketildi ({date}): çıkarıldı, {target} oldu",
+    "undoUnseal": "Çıkarmayı geri al",
+    "undoUnsealTitle": "Slabdan çıkarma geri alınsın mı?",
+    "undoUnsealMessage": "Elde edilen sticker silinir ve Sticker Slab envantere olduğu gibi geri döner. Bunu yalnızca yanlış bir kaydı düzeltmek için kullanın.",
+    "undoUnsealDone": "Çıkarma geri alındı. Sticker Slab envantere döndü.",
     "consumedInTradeUp": "{date} tarihinde tüketildi: {target} veren bir takas sözleşmesinde kullanıldı",
     "tradeUp": {
       "inputs": "Sözleşmede {count} kaplama",
@@ -2635,6 +2650,18 @@
     "submit": "Sticker Slab'e mühürle",
     "success": "{name} bir Sticker Slab'e mühürlendi.",
     "hangHint": "Bir silaha takmak için silahta \"Stoktan uygula\" seçeneğini kullanın."
+  },
+  "slabUnsealForm": {
+    "title": "{name} içindeki stickerı çıkar",
+    "intro": "Stickerı çıkarmak Sticker Slab'i kırar: slab tüketilir ve sticker, slabın tüm maliyetiyle satışta olacak şekilde envanterinize döner. Hiçbir ödeme yapılmaz.",
+    "unsealedAt": "Çıkarma tarihi",
+    "earliestHint": "Kabul edilen en eski tarih: {date}",
+    "tradeLock": "Takas kilidi bitişi",
+    "tradeLockHint": "Varsayılan, çıkarma tarihi artı 7 gündür. Kilit olmaması için çıkarma tarihini kullanın.",
+    "note": "Not",
+    "summary": "Sticker, slabın maliyetiyle ({cost}) geri döner. Mağaza bakiyeleri ve gerçek kâr değişmez.",
+    "submit": "Sticker Slab'den çıkar",
+    "success": "Sticker, {name} içinden çıkarıldı."
   },
   "tradeUps": {
     "title": "Takas sözleşmeleri",

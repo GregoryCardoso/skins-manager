@@ -45,6 +45,8 @@ export const INVALIDATION_MAP = {
   'item.convertSouvenir': ITEM_IMPORTS,
   // Selar no Sticker Slab (15.3, D407): o sticker é consumido, nasce o slab e o slab vazio é pago na loja Steam (saldo, custo, lucro real e valor de mercado).
   'item.sealSlab': ITEM_IMPORTS,
+  // Retirar do slab (16.5, D431): o slab é consumido e nasce o sticker (itens, cards holding/à venda e valor de mercado).
+  'item.unsealSlab': ITEM_IMPORTS,
   // Loja Steam do app (10.4): muda a configuração, o selo nas lojas e o que o modal de abertura mostra.
   'settings.steamStore': [K.settings.all, K.stores.all, K.items.all, K.marketValues.all],
   'import.run': IMPORT_CHANGE,

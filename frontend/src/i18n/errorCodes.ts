@@ -49,6 +49,8 @@ export const API_ERROR_CODES = [
   'CONVERTED_FIELD_LOCKED', 'SOUVENIR_CONVERSION_NOT_ALLOWED',
   // Selar no Sticker Slab (Etapa 15, D406).
   'SLAB_SEAL_NOT_ALLOWED',
+  // Retirar do slab (Etapa 16.5, D429).
+  'SLAB_UNSEAL_NOT_ALLOWED',
   // Contrato de troca (Etapa 16, D418).
   'TRADE_UP_NOT_ALLOWED', 'TRADE_UP_RESULT_INVALID', 'TRADE_UP_RESULT_UNEXPECTED', 'FLOAT_REQUIRED',
 ] as const;

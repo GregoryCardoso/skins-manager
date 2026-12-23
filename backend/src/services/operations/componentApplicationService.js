@@ -20,7 +20,7 @@ const operationContext = require('./operationContext');
 
 const SOURCE_CATEGORIES = Object.freeze(['STICKER', 'PINGENTE', 'PATCH', 'OUTRO']);
 const KIND_BY_CATEGORY = Object.freeze({ STICKER: 'STICKER', PINGENTE: 'CHARM', PATCH: 'PATCH' });
-const { SLAB_PREFIX } = itemComponentService;
+const { stickerNameFromSlab } = require('./slabSealRules');
 const isNil = (v) => v === null || v === undefined;
 
 const unprocessable = (code, message, extra) => new AppError(422, code, message, extra);
@@ -33,8 +33,9 @@ function resolveSourceKind(item, { getCatalogItem = (id) => catalogService.getCa
     if (!entry || entry.category !== item.category) return null;
     return { kind: KIND_BY_CATEGORY[item.category], entry };
   }
-  if (item.category === 'OUTRO' && typeof item.name === 'string' && item.name.startsWith(SLAB_PREFIX)) {
-    const entry = findExactMatch({ name: `Sticker | ${item.name.slice(SLAB_PREFIX.length)}`, category: 'STICKER' });
+  const slabSticker = item.category === 'OUTRO' ? stickerNameFromSlab(item.name) : null;
+  if (slabSticker) {
+    const entry = findExactMatch({ name: slabSticker, category: 'STICKER' });
     return entry ? { kind: 'STICKER_SLAB', entry } : null;
   }
   return null;
@@ -44,8 +45,8 @@ function resolveSourceKind(item, { getCatalogItem = (id) => catalogService.getCa
 // Sticker Slab, em vez de uma por unidade. Mesma regra de `resolveSourceKind`.
 function resolveSourceKinds(units) {
   const entries = new Map(catalogService.getCatalogItemsByIds(units.map((u) => u.catalogId).filter((id) => !isNil(id))).map((c) => [c.id, c]));
-  const slabs = units.filter((u) => !KIND_BY_CATEGORY[u.category] && u.category === 'OUTRO' && typeof u.name === 'string' && u.name.startsWith(SLAB_PREFIX));
-  const stickerByName = slabs.length ? catalogService.findExactMatches(slabs.map((u) => `Sticker | ${u.name.slice(SLAB_PREFIX.length)}`), 'STICKER') : new Map();
+  const slabStickers = units.filter((u) => u.category === 'OUTRO').map((u) => stickerNameFromSlab(u.name)).filter(Boolean);
+  const stickerByName = slabStickers.length ? catalogService.findExactMatches(slabStickers, 'STICKER') : new Map();
   const out = new Map();
   for (const unit of units) {
     const resolved = resolveSourceKind(unit, {

@@ -317,6 +317,7 @@
     "CONVERTED_FIELD_LOCKED": "This weapon was converted to a Souvenir. Undo the conversion to change this field.",
     "SOUVENIR_CONVERSION_NOT_ALLOWED": "This item cannot be converted to a Souvenir.",
     "SLAB_SEAL_NOT_ALLOWED": "This item cannot be sealed in a Sticker Slab.",
+    "SLAB_UNSEAL_NOT_ALLOWED": "The sticker cannot be removed from this item.",
     "TRADE_UP_NOT_ALLOWED": "This trade-up contract is not allowed.",
     "TRADE_UP_RESULT_INVALID": "This item cannot come out of this trade-up contract.",
     "TRADE_UP_RESULT_UNEXPECTED": "This skin is not among the possible results of the contract. Confirm that it is really the one you got.",
@@ -367,6 +368,12 @@
     "SLAB_SEAL_NOT_ALLOWED_NOT_IN_STOCK": "Only items in stock can be sealed in a Sticker Slab.",
     "SLAB_SEAL_NOT_ALLOWED_CONSUMED": "This unit was consumed. Undo the operation first.",
     "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_SEALED": "The trade lock end cannot be before the sealing.",
+    "OPERATION_DATE_INVALID_BEFORE_SLAB_ACQUIRED": "The date cannot be before you got the Sticker Slab ({date}).",
+    "OPERATION_DATE_INVALID_TRADE_UNLOCK_BEFORE_UNSEALED": "The trade lock end cannot be before the removal.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_A_SLAB": "Only a Sticker Slab with a sticker can have it removed.",
+    "SLAB_UNSEAL_NOT_ALLOWED_STICKER_NOT_FOUND": "The sticker inside this Sticker Slab is not in the catalog. Fix the item name or update the catalog.",
+    "SLAB_UNSEAL_NOT_ALLOWED_CONSUMED": "This unit was consumed. Undo the operation first.",
+    "SLAB_UNSEAL_NOT_ALLOWED_NOT_IN_STOCK": "Only a Sticker Slab in stock can have its sticker removed.",
     "TRADE_UP_NOT_ALLOWED_COUNT": "A trade-up contract takes exactly 10 skins, or 5 Covert skins for a knife or glove.",
     "TRADE_UP_NOT_ALLOWED_MIXED_RARITY": "All skins in the contract must have the same rarity.",
     "TRADE_UP_NOT_ALLOWED_MIXED_STATTRAK": "StatTrak skins cannot be mixed with normal or Souvenir skins.",
@@ -475,7 +482,9 @@
       "convertSouvenir": "Convert to Souvenir",
       "sealSlab": "Seal in Sticker Slab",
       "sealSlabNeedsCatalog": "Edit the item and pick the sticker from the catalog before sealing it in a Sticker Slab.",
-      "sealSlabNameNotSupported": "This sticker cannot be sealed: its catalog name does not match a Sticker Slab."
+      "sealSlabNameNotSupported": "This sticker cannot be sealed: its catalog name does not match a Sticker Slab.",
+      "unsealSlab": "Remove from Sticker Slab",
+      "unsealSlabStickerNotFound": "The sticker inside this Sticker Slab is not in the catalog. Fix the item name or update the catalog."
     },
     "itemGone": "This item no longer exists. It may have been deleted in another tab. The list was refreshed.",
     "inTradeLock": "In trade lock · {time}",
@@ -927,6 +936,7 @@
       "PACKAGE": "opened from {container}",
       "TERMINAL": "bought at the terminal {container}",
       "SEAL_SLAB": "sealed from {container}",
+      "UNSEAL_SLAB": "removed from {container}",
       "TRADE_UP": "from the trade-up contract of {date}"
     },
     "convertedToSouvenir": "converted to Souvenir on {date}",
@@ -948,6 +958,11 @@
     "undoSealTitle": "Undo the sealing in the Sticker Slab?",
     "undoSealMessage": "The Sticker Slab and the payment for the empty slab are deleted, the sticker goes back to stock as it was and the Steam store balance gets the amount back. Use this only to fix a wrong entry.",
     "undoSealDone": "Sealing undone. The sticker is back in stock.",
+    "consumedInUnseal": "Consumed on {date}: removed from slab, became {target}",
+    "undoUnseal": "Undo removal",
+    "undoUnsealTitle": "Undo the removal from the slab?",
+    "undoUnsealMessage": "The sticker obtained is deleted and the Sticker Slab goes back to stock as it was. Use this only to fix a wrong entry.",
+    "undoUnsealDone": "Removal undone. The Sticker Slab is back in stock.",
     "consumedInTradeUp": "Consumed on {date}: used in a trade-up contract that gave {target}",
     "tradeUp": {
       "inputs": "{count} skins in the contract",
@@ -2635,6 +2650,18 @@
     "submit": "Seal in Sticker Slab",
     "success": "{name} was sealed in a Sticker Slab.",
     "hangHint": "To hang it on a weapon, use \"Apply from stock\" on the weapon."
+  },
+  "slabUnsealForm": {
+    "title": "Remove the sticker from {name}",
+    "intro": "Removing the sticker breaks the Sticker Slab: the slab is consumed and the sticker goes back to your stock, for sale, with the whole cost of the slab. Nothing is paid.",
+    "unsealedAt": "Removal date",
+    "earliestHint": "Earliest accepted: {date}",
+    "tradeLock": "Trade lock end",
+    "tradeLockHint": "The default is the removal date plus 7 days. For no lock, use the removal date.",
+    "note": "Note",
+    "summary": "The sticker comes back with the cost of the slab ({cost}). Store balances and real profit do not change.",
+    "submit": "Remove from Sticker Slab",
+    "success": "The sticker was removed from {name}."
   },
   "tradeUps": {
     "title": "Trade-up contracts",
