@@ -16,12 +16,13 @@ const settingsService = require('../settingsService');
 const { fxFromSettings, approxOf, displayCurrencyOf } = require('../currencyService');
 const { buildValuationIndex } = require('../valuation/valuationIndex');
 const { steamStoreView, steamDefaultFxRate, checkSteamPaymentShape, prepareSteamPayment } = require('./steamPurchase');
-const { normalizeNote, MAX_NOTE_LENGTH } = require('./operationInput');
+const { normalizeNote, alignTradeUnlock, MAX_NOTE_LENGTH } = require('./operationInput');
 const itemService = require('../itemService');
 const { parseDate } = require('../dateUtils');
 const { isInTradeLock, isOffSale } = require('../inventoryAgingService');
 const { assertDate, invalidDate } = require('./operationDates');
 const operationContext = require('./operationContext');
+const { ownCostUsd } = require('./costService');
 const openingRules = require('./openingRules');
 
 const isNil = (v) => v === null || v === undefined;
@@ -160,10 +161,10 @@ function openContainer(input, ctx = {}) {
     if (generates) assertGeneratedShape(input.generated);
 
     // Data.
-    const openedAt = isNil(input.openedAt) ? now : parseDate(input.openedAt, 'Data da abertura', { field: 'openedAt' });
+    const requestedAt = isNil(input.openedAt) ? now : parseDate(input.openedAt, 'Data da abertura', { field: 'openedAt' });
     const lowerBounds = [{ reason: 'BEFORE_CONTAINER_ACQUIRED', at: container.acquiredAt }];
     if (key) lowerBounds.push({ reason: 'BEFORE_KEY_ACQUIRED', at: key.acquiredAt });
-    assertDate(openedAt, { now, lowerBounds, field: 'openedAt', errorField: 'openedAt' });
+    const openedAt = assertDate(requestedAt, { now, lowerBounds, field: 'openedAt', errorField: 'openedAt' });
     const stamp = openedAt.toISOString();
 
     // Item obtido: a mesma montagem do cadastro, sem gravar ainda.
@@ -172,6 +173,9 @@ function openContainer(input, ctx = {}) {
       prepared = buying
         ? prepareSteamPayment(input.generated, { steamStore, paidPriceCents: input.paidPriceCents, fxRateAtPurchase: input.fxRateAtPurchase, acquiredAt: openedAt, now })
         : itemService.prepareItemRecord(input.generated, { acquisition: { type: 'GERADO' }, acquiredAt: openedAt, now });
+      if (!isNil(prepared.record.tradeUnlockAt)) {
+        prepared.record.tradeUnlockAt = alignTradeUnlock(new Date(prepared.record.tradeUnlockAt), { operatedAt: openedAt, requestedAt }).toISOString();
+      }
       if (!isNil(prepared.record.tradeUnlockAt) && Date.parse(prepared.record.tradeUnlockAt) < openedAt.getTime()) {
         throw invalidDate('A liberação da troca não pode ser anterior à abertura.', 'TRADE_UNLOCK_BEFORE_OPENED', { tradeUnlockAt: prepared.record.tradeUnlockAt }, 'tradeUnlockAt');
       }
@@ -268,7 +272,7 @@ function getContents(catalogId) {
   if (label === 'CAPSULE') return { ...base, available: false, unavailableReason: 'NO_CONTENTS', groups: [] };
   const members = CatalogItemCollection.findMembers('CRATE', [entry.id]);
   if (members.length === 0) {
-    return { ...base, available: false, unavailableReason: CatalogItemCollection.count() === 0 ? 'CATALOG_WITHOUT_COLLECTIONS' : 'NO_CONTENTS', groups: [] };
+    return { ...base, available: false, unavailableReason: CatalogItemCollection.countByKind().CRATE === 0 ? 'CATALOG_WITHOUT_COLLECTIONS' : 'NO_CONTENTS', groups: [] };
   }
   const groups = openingRules.groupContents(members);
   const views = new Map(catalogService.getCatalogItemsByIds(groups.flatMap((g) => g.items.flatMap((i) => i.catalogIds))).map((c) => [c.id, c]));
@@ -361,7 +365,7 @@ function listOpenings({ includeUndone = true, type = 'ALL' } = {}, { now = new D
     let paidPrice = null;
     if (bought && created && created.acquisitionType === 'COMPRA') {
       const cost = context.costIndex.effectiveOf(created);
-      paidPrice = { cents: created.purchasePriceCents, currency: created.purchaseCurrency, usdCents: cost.ownUsdCents, estimated: cost.estimated };
+      paidPrice = { cents: created.purchasePriceCents, currency: created.purchaseCurrency, usdCents: cost.ownUsdCents, estimated: ownCostUsd(created).estimated };
     } else if (bought && undone && undone.acquisitionType === 'COMPRA') {
       paidPrice = { cents: undone.purchasePriceCents, currency: undone.purchaseCurrency, usdCents: null, estimated: false };
     }

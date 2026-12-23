@@ -50,7 +50,8 @@ export default function TradeUpsPage() {
     placeholderData: keepPreviousData,
   });
   const simulation = ids.length > 0 ? simulationQuery.data ?? null : null;
-  const canRegister = simulation !== null && simulation.complete && simulation.errors.length === 0 && ids.length === simulation.requiredCount;
+  // Enquanto a simulação da nova seleção não chega, a tela mostra a anterior: ela não libera o registro.
+  const canRegister = simulation !== null && !simulationQuery.isPlaceholderData && simulation.complete && simulation.errors.length === 0 && ids.length === simulation.requiredCount;
 
   const toggle = useCallback(
     (id: number) => setSelectedIds((current) => toggleSelection(current, id, slotCapacity(units.filter((unit) => current.includes(unit.id))))),

@@ -486,7 +486,7 @@ describe('RETURN completo', () => {
     expect(await itemOf(unit.id)).toMatchObject({ status: 'CONSUMIDO', tradeUnlockAt: '2026-11-22T12:00:00.000Z' });
   });
 
-  test('data igual à da aplicação vale; um milissegundo antes é BEFORE_APPLIED; futura é FUTURE', async () => {
+  test('data igual à da aplicação vale; um milissegundo antes, já no minuto anterior, é BEFORE_APPLIED; futura é FUTURE', async () => {
     const { ak, component } = await applied();
     blocked(await detach(ak.id, component.id, { detachedAt: new Date(Date.parse(AT) - 1).toISOString() }), 422, 'OPERATION_DATE_INVALID', { reason: 'BEFORE_APPLIED' });
     blocked(await detach(ak.id, component.id, { detachedAt: '2026-12-31T00:00:00.000Z' }), 422, 'OPERATION_DATE_INVALID', { reason: 'FUTURE' });

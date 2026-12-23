@@ -104,8 +104,8 @@ function applyFromStock(input, ctx = {}) {
     const existing = ItemComponent.listByItemIds([target.id]).get(target.id) ?? [];
     itemComponentService.assertLimits([...existing, { kind }]);
 
-    const appliedAt = isNil(input.appliedAt) ? now : parseDate(input.appliedAt, 'Data da aplicação', { field: 'appliedAt' });
-    assertDate(appliedAt, {
+    const requestedAt = isNil(input.appliedAt) ? now : parseDate(input.appliedAt, 'Data da aplicação', { field: 'appliedAt' });
+    const appliedAt = assertDate(requestedAt, {
       now,
       lowerBounds: lowerBoundsWithLastOperation(target, operationContext.loadOperationContext([target]), 'BEFORE_TARGET_ACQUIRED', [{ reason: 'BEFORE_SOURCE_ACQUIRED', at: source.acquiredAt }]),
       soldAt: target.status === 'VENDIDO' ? target.soldAt : null,
@@ -144,8 +144,8 @@ function scrapeOff({ targetId, componentId, occurredAt = null }, ctx = {}) {
       throw new ConflictError('Este componente não pode ser removido para sempre.', 'COMPONENT_NOT_SCRAPEABLE', { params: { componentId, kind: component.kind } });
     }
     const applyOp = ItemOperation.findById(component.operationId);
-    const date = isNil(occurredAt) ? now : parseDate(occurredAt, 'Data da remoção', { field: 'occurredAt' });
-    assertDate(date, { now, lowerBounds: [{ reason: 'BEFORE_APPLICATION', at: applyOp.occurredAt }], field: 'occurredAt', errorField: 'occurredAt' });
+    const requestedAt = isNil(occurredAt) ? now : parseDate(occurredAt, 'Data da remoção', { field: 'occurredAt' });
+    const date = assertDate(requestedAt, { now, lowerBounds: [{ reason: 'BEFORE_APPLICATION', at: applyOp.occurredAt }], field: 'occurredAt', errorField: 'occurredAt' });
     const stamp = date.toISOString();
     const detail = {
       component: {

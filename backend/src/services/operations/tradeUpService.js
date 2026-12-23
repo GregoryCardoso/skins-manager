@@ -142,7 +142,7 @@ function getCandidates({ now = new Date() } = {}) {
         reason: verdict.reason,
       };
     }),
-    catalogHasCollections: CatalogItemCollection.count() > 0,
+    catalogHasCollections: CatalogItemCollection.countByKind().COLLECTION > 0,
   };
 }
 
@@ -243,9 +243,9 @@ function register(input, { now = new Date() } = {}) {
     const context = operationContext.loadOperationContext(items);
 
     // Data do contrato: não futura e não anterior à aquisição nem à operação mais recente de cada entrada.
-    const contractAt = isNil(input.contractAt) ? now : parseDate(input.contractAt, 'Data do contrato', { field: 'contractAt' });
+    const requestedAt = isNil(input.contractAt) ? now : parseDate(input.contractAt, 'Data do contrato', { field: 'contractAt' });
     const lowerBounds = items.flatMap((item) => lowerBoundsWithLastOperation(item, context, 'BEFORE_INPUT_ACQUIRED'));
-    assertDate(contractAt, { now, lowerBounds, field: 'contractAt', errorField: 'contractAt' });
+    const contractAt = assertDate(requestedAt, { now, lowerBounds, field: 'contractAt', errorField: 'contractAt' });
     const stamp = contractAt.toISOString();
 
     // Composição: as regras bloqueiam o que o jogo não aceita (a primeira falha vence).

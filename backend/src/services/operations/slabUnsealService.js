@@ -85,13 +85,13 @@ function unseal(input, { now = new Date() } = {}) {
 
     // Data, trade lock e observação. Sem trade lock informado, vale o padrão do jogo (data + 7 dias).
     const context = operationContext.loadOperationContext([slab]);
-    const unsealedAt = isNil(input.unsealedAt) ? now : parseDate(input.unsealedAt, 'Data da retirada', { field: 'unsealedAt' });
-    assertDate(unsealedAt, { now, lowerBounds: boundsOf(slab, context), field: 'unsealedAt', errorField: 'unsealedAt' });
+    const requestedAt = isNil(input.unsealedAt) ? now : parseDate(input.unsealedAt, 'Data da retirada', { field: 'unsealedAt' });
+    const unsealedAt = assertDate(requestedAt, { now, lowerBounds: boundsOf(slab, context), field: 'unsealedAt', errorField: 'unsealedAt' });
     const stamp = unsealedAt.toISOString();
     const tradeUnlockAt = isNil(input.tradeUnlockAt)
       ? new Date(unsealedAt.getTime() + UNSEAL_TRADE_LOCK_DAYS * DAY_MS)
       : parseTradeUnlock(input.tradeUnlockAt, {
-        operatedAt: unsealedAt, reason: 'TRADE_UNLOCK_BEFORE_UNSEALED', message: 'A liberação da troca não pode ser anterior à retirada.',
+        operatedAt: unsealedAt, requestedAt, reason: 'TRADE_UNLOCK_BEFORE_UNSEALED', message: 'A liberação da troca não pode ser anterior à retirada.',
       });
     const note = normalizeNote(input.note);
 

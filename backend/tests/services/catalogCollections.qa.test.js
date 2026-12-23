@@ -311,6 +311,37 @@ describe('refreshCatalog: variações do download', () => {
     expect(groupsOf('skin-ak-redline')).toEqual(['COLLECTION:same', 'CRATE:same']);
   });
 
+  test('download só com crates: as coleções gravadas ficam, as caixas são substituídas e collectionsMissing volta true', async () => {
+    await svc.refreshCatalog({ fetchFn: fetchWith(full), now: NOW });
+    const r = await svc.refreshCatalog({
+      fetchFn: fetchWith((skins) => { byId(skins, 'skin-ak-redline').crates = [g('cr-9', 'Case 9')]; }),
+      now: NOW,
+    });
+    expect(r.collectionsMissing).toBe(true);
+    expect(r.hasCollections).toBe(true);
+    expect(groupsOf('skin-ak-redline')).toEqual(['COLLECTION:col-a', 'CRATE:cr-9']);
+    expect(groupsOf('skin-deagle-ddpat')).toEqual(['COLLECTION:col-b']);
+    expect(groupsOf('skin-karambit-doppler-p2')).toEqual([]); // o tipo que veio vale para todas as skins do lote
+  });
+
+  test('download só com collections: as caixas gravadas ficam, as coleções são substituídas e collectionsMissing volta true', async () => {
+    await svc.refreshCatalog({ fetchFn: fetchWith(full), now: NOW });
+    const r = await svc.refreshCatalog({
+      fetchFn: fetchWith((skins) => { byId(skins, 'skin-ak-redline').collections = [g('col-9', 'Nine')]; }),
+      now: NOW,
+    });
+    expect(r.collectionsMissing).toBe(true);
+    expect(groupsOf('skin-ak-redline')).toEqual(['COLLECTION:col-9', 'CRATE:cr-1']);
+    expect(groupsOf('skin-deagle-ddpat')).toEqual([]);
+    expect(groupsOf('skin-karambit-doppler-p2')).toEqual(['CRATE:cr-2']);
+  });
+
+  test('só caixas em banco vazio: hasCollections false (só as coleções contam)', async () => {
+    const r = await svc.refreshCatalog({ fetchFn: fetchWith((skins) => { byId(skins, 'skin-ak-redline').crates = [g('cr-1', 'Case 1')]; }), now: NOW });
+    expect(r).toMatchObject({ collectionsMissing: true, hasCollections: false });
+    expect(CatalogItemCollection.countByKind()).toEqual({ COLLECTION: 0, CRATE: 1 });
+  });
+
   test('download inválido (falha de rede) não toca nos grupos', async () => {
     await svc.refreshCatalog({ fetchFn: fetchWith(full), now: NOW });
     const before = CatalogItemCollection.countByKind();
@@ -554,6 +585,7 @@ describe('API: GET /api/catalog/status e POST /api/catalog/refresh', () => {
     if (withGroups && lang === 'en' && file === 'skins.json') {
       const skins = JSON.parse(body);
       skins.find((s) => s.id === 'skin-ak-redline').collections = [{ id: 'col-a', name: 'A' }];
+      skins.find((s) => s.id === 'skin-ak-redline').crates = [{ id: 'cr-a', name: 'A Case' }];
       body = JSON.stringify(skins);
     }
     return { ok: true, status: 200, text: async () => body };

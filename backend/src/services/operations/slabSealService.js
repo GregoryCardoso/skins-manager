@@ -98,11 +98,11 @@ function seal(input, { now = new Date() } = {}) {
 
     // Data, trade lock e observação.
     const context = operationContext.loadOperationContext([sticker]);
-    const sealedAt = isNil(input.sealedAt) ? now : parseDate(input.sealedAt, 'Data da selagem', { field: 'sealedAt' });
-    assertDate(sealedAt, { now, lowerBounds: lowerBoundsWithLastOperation(sticker, context, 'BEFORE_SOURCE_ACQUIRED'), field: 'sealedAt', errorField: 'sealedAt' });
+    const requestedAt = isNil(input.sealedAt) ? now : parseDate(input.sealedAt, 'Data da selagem', { field: 'sealedAt' });
+    const sealedAt = assertDate(requestedAt, { now, lowerBounds: lowerBoundsWithLastOperation(sticker, context, 'BEFORE_SOURCE_ACQUIRED'), field: 'sealedAt', errorField: 'sealedAt' });
     const stamp = sealedAt.toISOString();
     const tradeUnlockAt = parseTradeUnlock(input.tradeUnlockAt, {
-      operatedAt: sealedAt, reason: 'TRADE_UNLOCK_BEFORE_SEALED', message: 'A liberação da troca não pode ser anterior à selagem.',
+      operatedAt: sealedAt, requestedAt, reason: 'TRADE_UNLOCK_BEFORE_SEALED', message: 'A liberação da troca não pode ser anterior à selagem.',
     });
     const note = normalizeNote(input.note);
 

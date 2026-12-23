@@ -124,11 +124,11 @@ function convert(input, { now = new Date() } = {}) {
 
     // Data, trade lock e observação.
     const context = operationContext.loadOperationContext([weapon]);
-    const convertedAt = isNil(input.convertedAt) ? now : parseDate(input.convertedAt, 'Data da conversão', { field: 'convertedAt' });
-    assertDate(convertedAt, { now, lowerBounds: lowerBoundsWithLastOperation(weapon, context, 'BEFORE_TARGET_ACQUIRED'), field: 'convertedAt', errorField: 'convertedAt' });
+    const requestedAt = isNil(input.convertedAt) ? now : parseDate(input.convertedAt, 'Data da conversão', { field: 'convertedAt' });
+    const convertedAt = assertDate(requestedAt, { now, lowerBounds: lowerBoundsWithLastOperation(weapon, context, 'BEFORE_TARGET_ACQUIRED'), field: 'convertedAt', errorField: 'convertedAt' });
     const stamp = convertedAt.toISOString();
     const tradeUnlockAt = parseTradeUnlock(input.tradeUnlockAt, {
-      operatedAt: convertedAt, reason: 'TRADE_UNLOCK_BEFORE_CONVERTED', message: 'A liberação da troca não pode ser anterior à conversão.',
+      operatedAt: convertedAt, requestedAt, reason: 'TRADE_UNLOCK_BEFORE_CONVERTED', message: 'A liberação da troca não pode ser anterior à conversão.',
     });
     const note = normalizeNote(input.note);
 

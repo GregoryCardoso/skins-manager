@@ -168,15 +168,15 @@ function detachComponent(input, { now = new Date() } = {}) {
     if (mode === 'RETURN' && !isNil(input.hangingShareBp)) {
       throw invalidInput('SHARE_NOT_ALLOWED', 'A porcentagem só vale para o pendurado que veio junto com a arma.', 'hangingShareBp');
     }
-    const detachedAt = isNil(input.detachedAt) ? now : parseDate(input.detachedAt, 'Data da separação', { field: 'detachedAt' });
+    const requestedAt = isNil(input.detachedAt) ? now : parseDate(input.detachedAt, 'Data da separação', { field: 'detachedAt' });
     const lowerBounds = lowerBoundsWithLastOperation(
       weapon, operationContext.loadOperationContext([weapon]), 'BEFORE_TARGET_ACQUIRED',
       mode === 'RETURN' ? [{ reason: 'BEFORE_APPLIED', at: subject.applyOperation.occurredAt }] : []
     );
-    assertDate(detachedAt, { now, lowerBounds, field: 'detachedAt', errorField: 'detachedAt' });
+    const detachedAt = assertDate(requestedAt, { now, lowerBounds, field: 'detachedAt', errorField: 'detachedAt' });
     const stamp = detachedAt.toISOString();
     const tradeUnlockAt = parseTradeUnlock(input.tradeUnlockAt, {
-      operatedAt: detachedAt, reason: 'TRADE_UNLOCK_BEFORE_DETACHED', message: 'A liberação da troca não pode ser anterior à separação.',
+      operatedAt: detachedAt, requestedAt, reason: 'TRADE_UNLOCK_BEFORE_DETACHED', message: 'A liberação da troca não pode ser anterior à separação.',
     });
     const note = normalizeNote(input.note);
     const baseDetail = { mode, weaponItemId: weapon.id, component: componentSnapshot(component) };

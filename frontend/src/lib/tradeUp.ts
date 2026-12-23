@@ -169,5 +169,8 @@ export function buildRegisterBody(input: RegisterInput): RegisterBuild {
   return { ok: true, body };
 }
 
-// Categorias de skin que um contrato pode gerar (a busca do catálogo no registro filtra por elas).
-export const resultCategories = (contractKind: 'STANDARD' | 'COVERT_GOLD' | null): Category[] => (contractKind === 'COVERT_GOLD' ? ['FACA', 'LUVA'] : ['SKIN']);
+// Categorias de skin que um contrato pode gerar (a busca do catálogo no registro filtra por elas). O de Secretos StatTrak só dá faca.
+export const resultCategories = (contractKind: 'STANDARD' | 'COVERT_GOLD' | null, stattrak = false): Category[] => {
+  if (contractKind !== 'COVERT_GOLD') return ['SKIN'];
+  return stattrak ? ['FACA'] : ['FACA', 'LUVA'];
+};

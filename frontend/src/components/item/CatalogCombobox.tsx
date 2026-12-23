@@ -23,8 +23,9 @@ export const CATALOG_FILTER_CATEGORIES: Category[] = [
 
 interface Props {
   label: string;
-  // Filtro fixo de categoria (vincular item legado, componentes). Sem ele, o usuário pode filtrar pela categoria.
-  fixedCategory?: Category;
+  // Filtro fixo de categoria (vincular item legado, componentes). Sem ele, o usuário pode filtrar pela categoria. Com várias (faca e
+  // luva), a busca é feita em cada uma e os resultados são juntados.
+  fixedCategory?: Category | Category[];
   error?: string | null;
   autoFocus?: boolean;
   // Esconde "Não achou? Atualizar o catálogo" (seletores de componentes, que são secundários).
@@ -60,7 +61,8 @@ export default function CatalogCombobox({ label, fixedCategory, error, autoFocus
     };
   }, []);
 
-  const category = fixedCategory ?? (categoryFilter === '' ? undefined : categoryFilter);
+  // Texto (e não a lista) nas dependências da busca: a lista muda de identidade a cada render.
+  const category = Array.isArray(fixedCategory) ? fixedCategory.join(',') : fixedCategory ?? categoryFilter;
 
   useEffect(() => {
     const query = text.trim();
@@ -74,10 +76,11 @@ export default function CatalogCombobox({ label, fixedCategory, error, autoFocus
     const controller = new AbortController();
     setLoading(true);
     const timer = setTimeout(() => {
-      searchCatalog(query, { category, limit: RESULT_LIMIT, signal: controller.signal })
-        .then((res) => {
+      const categories = category === '' ? [undefined] : (category.split(',') as Category[]);
+      Promise.all(categories.map((one) => searchCatalog(query, { category: one, limit: RESULT_LIMIT, signal: controller.signal })))
+        .then((responses) => {
           if (controller.signal.aborted) return;
-          setResults(res.items);
+          setResults(responses.flatMap((res) => res.items));
           setSearched(true);
           setSearchError(null);
           setLoading(false);

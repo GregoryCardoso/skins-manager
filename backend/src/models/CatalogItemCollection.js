@@ -7,14 +7,14 @@ const INSERT_SQL = `
   INSERT OR REPLACE INTO catalog_item_collections (catalog_id, kind, group_id, group_name)
   SELECT @catalogId, @kind, @groupId, @groupName WHERE EXISTS (SELECT 1 FROM catalog_items WHERE id = @catalogId)`;
 
-// `entries`: [{ catalogId, kind, groupId, groupName }]. Para cada catalogId citado, apaga os grupos gravados e regrava os informados
-// (D412). Os ids que não aparecem em `entries` não são tocados. `catalogIds`: ids a limpar mesmo sem linhas novas.
-function replaceForCatalogIds(catalogIds, entries) {
+// `entries`: [{ catalogId, kind, groupId, groupName }]. Para cada id de `catalogIds`, apaga os grupos gravados dos tipos `kinds` e regrava
+// os informados (D412). Os outros ids e os tipos fora de `kinds` não são tocados.
+function replaceForCatalogIds(catalogIds, entries, kinds = ['COLLECTION', 'CRATE']) {
   const db = getDb();
-  const del = db.prepare('DELETE FROM catalog_item_collections WHERE catalog_id = ?');
+  const del = db.prepare('DELETE FROM catalog_item_collections WHERE catalog_id = ? AND kind = ?');
   const ins = db.prepare(INSERT_SQL);
   db.transaction(() => {
-    for (const id of new Set(catalogIds)) del.run(id);
+    for (const id of new Set(catalogIds)) for (const kind of kinds) del.run(id, kind);
     for (const e of entries) ins.run({ catalogId: e.catalogId, kind: e.kind, groupId: e.groupId, groupName: e.groupName });
   })();
   return entries.length;

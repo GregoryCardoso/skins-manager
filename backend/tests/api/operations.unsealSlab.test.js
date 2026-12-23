@@ -196,26 +196,48 @@ describe('datas no mesmo minuto (o campo do modal tem precisão de minuto)', () 
     expect((await unseal(sealed.body.data.slabItem.id, { unsealedAt: minuteOf(NOW_ISO) })).status).toBe(201);
   });
 
-  // DEFEITO (baixa gravidade): slab com segundos na data de aquisição (importado do CSFloat, ou criado pela API sem `acquiredAt`).
-  // A prévia devolve `earliestDate` com segundos, o campo do modal mostra esse minuto como mínimo aceito e o envio é recusado.
-  // `test.failing`: passa enquanto o defeito existir; quando for corrigido, o Jest acusa e basta trocar por `test`.
-  test.failing('a data mais antiga oferecida pelo formulário (earliestDate truncada no minuto) é aceita', async () => {
+  // O campo do modal só tem minuto: a data mais antiga com segundos (CSFloat, ou API sem `acquiredAt`) vale no mesmo minuto (D433).
+  test('a data mais antiga oferecida pelo formulário (earliestDate truncada no minuto) é aceita', async () => {
     const slab = await makeSlab({ acquiredAt: '2026-11-10T12:34:45.000Z' });
     const { earliestDate } = await options(slab.id);
     const res = await unseal(slab.id, { unsealedAt: minuteOf(earliestDate) });
     expect(res.status).toBe(201);
   });
 
-  test('reprodução do defeito: o erro é BEFORE_SLAB_ACQUIRED; a selagem (15.3) se comporta igual (comportamento anterior)', async () => {
+  test('no mesmo minuto grava a data do limite; no minuto anterior é recusado (também na selagem)', async () => {
     const acquiredAt = '2026-11-10T12:34:45.000Z';
     const slab = await makeSlab({ acquiredAt });
-    expect((await options(slab.id)).earliestDate).toBe(acquiredAt);
-    expectError(await unseal(slab.id, { unsealedAt: '2026-11-10T12:34:00.000Z' }), 422, 'OPERATION_DATE_INVALID', {
+    expectError(await unseal(slab.id, { unsealedAt: '2026-11-10T12:33:59.999Z' }), 422, 'OPERATION_DATE_INVALID', {
       field: 'unsealedAt', params: { reason: 'BEFORE_SLAB_ACQUIRED', acquiredAt },
     });
+    const res = await unseal(slab.id, { unsealedAt: '2026-11-10T12:34:00.000Z' });
+    expect(res.status).toBe(201);
+    expect(res.body.data.operation.occurredAt).toBe(acquiredAt);
+    expect(res.body.data.stickerItem).toMatchObject({ acquiredAt, tradeUnlockAt: plusDays(acquiredAt, 7) });
+    expect((await itemOf(slab.id)).consumedAt).toBe(acquiredAt);
     const sticker = await createItemViaApi(app, purchaseBody({ catalogId: CAT.STICKER_TITAN, acquiredAt }));
-    expectError(await post(`/api/items/${sticker.id}/seal-slab`, { sealedAt: '2026-11-10T12:34:00.000Z', paidPriceCents: 100, fxRateAtPurchase: 5 }),
+    const sealBody = { paidPriceCents: 100, fxRateAtPurchase: 5 };
+    expectError(await post(`/api/items/${sticker.id}/seal-slab`, { sealedAt: '2026-11-10T12:33:00.000Z', ...sealBody }),
       422, 'OPERATION_DATE_INVALID', { field: 'sealedAt', params: { reason: 'BEFORE_SOURCE_ACQUIRED', acquiredAt } });
+    const sealed = await post(`/api/items/${sticker.id}/seal-slab`, { sealedAt: '2026-11-10T12:34:00.000Z', tradeUnlockAt: '2026-11-10T12:34:00.000Z', ...sealBody });
+    expect(sealed.status).toBe(201); // "sem bloqueio" (mesma data informada) acompanha a data efetiva
+    expect(sealed.body.data.slabItem).toMatchObject({ acquiredAt, tradeUnlockAt: acquiredAt });
+  });
+
+  test('retirada com "sem bloqueio" (liberação igual à data informada) no mesmo minuto é aceita; antes da informada não', async () => {
+    const acquiredAt = '2026-11-10T12:34:45.000Z';
+    const slab = await makeSlab({ acquiredAt });
+    const at = '2026-11-10T12:34:00.000Z';
+    expectError(await unseal(slab.id, { unsealedAt: at, tradeUnlockAt: '2026-11-10T12:33:00.000Z' }), 422, 'OPERATION_DATE_INVALID', { field: 'tradeUnlockAt' });
+    const res = await unseal(slab.id, { unsealedAt: at, tradeUnlockAt: at });
+    expect(res.status).toBe(201);
+    expect(res.body.data.stickerItem.tradeUnlockAt).toBe(acquiredAt);
+  });
+
+  test('o limite no futuro (mesmo minuto do relógio) não puxa a data para o futuro', async () => {
+    const acquiredAt = '2026-11-19T15:00:30.000Z'; // NOW_ISO + 30 s
+    const slab = await makeSlab({ acquiredAt });
+    expectError(await unseal(slab.id, { unsealedAt: NOW_ISO }), 422, 'OPERATION_DATE_INVALID', { field: 'unsealedAt', params: { reason: 'BEFORE_SLAB_ACQUIRED', acquiredAt } });
   });
 });
 

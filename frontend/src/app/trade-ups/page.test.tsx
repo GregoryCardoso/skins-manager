@@ -196,6 +196,44 @@ describe('página Contratos de troca (16.3)', () => {
     expect(within(dialog).getByText(/10 skins leave the stock and the new skin enters with a cost of .*100\.00/)).toBeInTheDocument();
   });
 
+  test('o registro fica desligado enquanto a simulação da nova seleção não chega (a anterior não vale)', async () => {
+    const user = userEvent.setup();
+    api.getTradeUpCandidates.mockResolvedValue(makeCandidates([...tenUnits, makeCandidate({ id: 11, name: 'Skin 11' })]));
+    api.getTradeUpSimulation.mockImplementation((ids: number[]) =>
+      ids.includes(11) && ids.length === 10 ? new Promise(() => {}) : Promise.resolve(makeSimulation({ complete: ids.length === 10 })));
+    renderPage();
+    await screen.findByText('Skin 1');
+    for (let i = 1; i <= 10; i += 1) await addByName(user, `Skin ${i}`);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Register result' })).toBeEnabled());
+    // troca a 1ª: a seleção de 9 e a nova de 10 não respondem, e a simulação anterior (completa) continua na tela
+    api.getTradeUpSimulation.mockImplementation(() => new Promise(() => {}));
+    await user.click(screen.getByRole('button', { name: 'Remove Skin 1' }));
+    await addByName(user, 'Skin 11');
+    await screen.findByText('10 of 10');
+    expect(screen.getByRole('button', { name: 'Register result' })).toBeDisabled();
+  });
+
+  test.each([
+    [false, ['FACA', 'LUVA']],
+    [true, ['FACA']],
+  ])('contrato de Secretos (StatTrak %s): "outra skin" só busca %j', async (stattrak, categories) => {
+    const user = userEvent.setup();
+    api.getTradeUpCandidates.mockResolvedValue(makeCandidates(tenUnits.slice(0, 5).map((unit) => ({ ...unit, rarity: 'Covert' }))));
+    api.getTradeUpSimulation.mockImplementation((ids: number[]) =>
+      Promise.resolve(makeSimulation({ contractKind: 'COVERT_GOLD', requiredCount: 5, complete: ids.length === 5, stattrak })));
+    api.searchCatalog.mockResolvedValue({ items: [], meta: { catalogUpdatedAt: null, total: 0 } });
+    renderPage();
+    await screen.findByText('Skin 1');
+    for (let i = 1; i <= 5; i += 1) await addByName(user, `Skin ${i}`);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Register result' })).toBeEnabled());
+    await user.click(screen.getByRole('button', { name: 'Register result' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Register the contract result' });
+    await user.click(within(dialog).getByRole('radio', { name: 'Another skin from the catalog' }));
+    await user.type(within(dialog).getByRole('combobox', { name: /Search the catalog/ }), 'karambit');
+    await waitFor(() => expect(api.searchCatalog).toHaveBeenCalledTimes(categories.length));
+    expect(api.searchCatalog.mock.calls.map((call) => call[1].category)).toEqual(categories);
+  });
+
   test('registrar: escolhe o resultado simulado, informa o float e envia o corpo certo; mostra a diferença para o previsto', async () => {
     const user = userEvent.setup();
     api.registerTradeUp.mockResolvedValue(makeRegisterResult());

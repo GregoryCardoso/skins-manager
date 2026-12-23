@@ -19,10 +19,18 @@ function normalizeNote(note) {
   return text === '' ? null : text;
 }
 
+// "Sem bloqueio" é a liberação na mesma data da operação. Se a data da operação foi ajustada dentro do minuto (`assertDate`, D433), uma
+// liberação entre a data informada (`requestedAt`) e a efetiva (`operatedAt`) acompanha a efetiva.
+function alignTradeUnlock(tradeUnlockAt, { operatedAt, requestedAt }) {
+  const time = tradeUnlockAt.getTime();
+  return time >= requestedAt.getTime() && time < operatedAt.getTime() ? operatedAt : tradeUnlockAt;
+}
+
 // Liberação da troca informada (opcional): data válida e não anterior à operação. `reason`/`message` identificam a operação. Devolve Date ou null.
-function parseTradeUnlock(value, { operatedAt, reason, message }) {
+function parseTradeUnlock(value, { operatedAt, requestedAt = operatedAt, reason, message }) {
   if (isNil(value)) return null;
-  const tradeUnlockAt = parseDate(value, 'Data de liberação da troca', { field: 'tradeUnlockAt' });
+  const informed = parseDate(value, 'Data de liberação da troca', { field: 'tradeUnlockAt' });
+  const tradeUnlockAt = alignTradeUnlock(informed, { operatedAt, requestedAt });
   if (tradeUnlockAt.getTime() < operatedAt.getTime()) {
     throw invalidDate(message, reason, { tradeUnlockAt: tradeUnlockAt.toISOString() }, 'tradeUnlockAt');
   }
@@ -44,4 +52,4 @@ function earliestDateOf(bounds) {
   return new Date(Math.max(...bounds.map((b) => Date.parse(b.at)))).toISOString();
 }
 
-module.exports = { MAX_NOTE_LENGTH, normalizeNote, parseTradeUnlock, lowerBoundsWithLastOperation, earliestDateOf };
+module.exports = { MAX_NOTE_LENGTH, normalizeNote, alignTradeUnlock, parseTradeUnlock, lowerBoundsWithLastOperation, earliestDateOf };

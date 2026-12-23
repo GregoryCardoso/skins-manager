@@ -134,7 +134,7 @@ describe('separar: data contra a última operação ativa da arma', () => {
   const charm = { kind: 'CHARM', catalogId: CAT.CHARM_LIL_AVA, pattern: 42 };
   const detach = (itemId, componentId, body) => post(`/api/items/${itemId}/components/${componentId}/detach`, { hangingShareBp: 2000, ...body });
 
-  test('data igual à da última operação (conversão) é aceita; um instante antes é recusado com BEFORE_LAST_OPERATION', async () => {
+  test('data igual à da última operação (conversão) é aceita; um instante antes, já no minuto anterior, é recusado com BEFORE_LAST_OPERATION', async () => {
     const ak = await createItemViaApi(app, akBody({ components: [charm] }));
     expect((await convert(ak.id)).status).toBe(201);
     const hanging = (await itemOf(ak.id)).components.find((c) => c.kind === 'CHARM');

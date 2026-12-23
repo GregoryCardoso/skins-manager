@@ -149,7 +149,7 @@ function findExactMatches(names, category) {
 function getCatalogStatus() {
   const countsBySource = CatalogItem.countBySource();
   const total = Object.values(countsBySource).reduce((sum, n) => sum + n, 0);
-  return { catalogUpdatedAt: Setting.get().catalogUpdatedAt, countsBySource, total, hasCollections: CatalogItemCollection.count() > 0 };
+  return { catalogUpdatedAt: Setting.get().catalogUpdatedAt, countsBySource, total, hasCollections: CatalogItemCollection.countByKind().COLLECTION > 0 };
 }
 
 // --- Download online ----------------------------------------------------------------------------
@@ -287,15 +287,19 @@ function groupEntries(rows) {
   return entries;
 }
 
-// Grava o catálogo. Os grupos de cada skin do lote são substituídos pelos do lote (D412); se NENHUMA skin do lote trouxe grupo
-// (fonte mudou ou snapshot antigo), os grupos gravados são mantidos e `collectionsMissing` volta `true`.
+const GROUP_KINDS = Object.freeze(['COLLECTION', 'CRATE']);
+
+// Grava o catálogo. A decisão é POR TIPO (D412, D433): só o tipo (coleção ou caixa) que veio em ao menos uma skin do lote substitui o
+// gravado das skins do lote; o tipo que não veio em nenhuma (fonte mudou, download parcial ou snapshot antigo) fica como está e
+// `collectionsMissing` volta `true`.
 function writeCatalog(rows, { now, catalogUpdatedAt }) {
   const entries = groupEntries(rows);
-  const collectionsMissing = entries.length === 0;
+  const kinds = GROUP_KINDS.filter((kind) => entries.some((e) => e.kind === kind));
+  const collectionsMissing = kinds.length < GROUP_KINDS.length;
   runInTransaction(() => {
     CatalogItem.upsertMany(rows, { now });
-    if (!collectionsMissing) {
-      CatalogItemCollection.replaceForCatalogIds(rows.filter((r) => r.source === 'SKINS').map((r) => r.id), entries);
+    if (kinds.length > 0) {
+      CatalogItemCollection.replaceForCatalogIds(rows.filter((r) => r.source === 'SKINS').map((r) => r.id), entries, kinds);
     }
     Setting.update({ catalogUpdatedAt }, { now });
   });

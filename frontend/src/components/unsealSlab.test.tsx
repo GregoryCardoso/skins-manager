@@ -106,7 +106,7 @@ describe('UnsealSlabModal', () => {
     expect(await field(LOCK)).toHaveAttribute('aria-invalid', 'true');
   });
 
-  test('limitação do campo (precisão de minuto): a data mínima de um slab com segundos vai antes do earliestDate', async () => {
+  test('precisão de minuto do campo: a data mínima de um slab com segundos vai no mesmo minuto do earliestDate', async () => {
     const earliestDate = new Date(2026, 11, 1, 10, 20, 45).toISOString();
     api.getSlabUnsealOptions.mockResolvedValue(options({ earliestDate }));
     open();
@@ -114,7 +114,8 @@ describe('UnsealSlabModal', () => {
     set(await field(DATE), min);
     await submit();
     await waitFor(() => expect(api.unsealSlab).toHaveBeenCalledTimes(1));
-    expect(Date.parse(lastBody().unsealedAt)).toBeLessThan(Date.parse(earliestDate)); // o backend recusa (BEFORE_SLAB_ACQUIRED)
+    // o backend grava o earliestDate (ajuste dentro do minuto, D433); a tela não arredonda
+    expect(Date.parse(earliestDate) - Date.parse(lastBody().unsealedAt)).toBe(45000);
   });
 
   test.each([

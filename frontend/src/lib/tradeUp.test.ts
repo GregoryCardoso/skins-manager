@@ -103,6 +103,8 @@ describe('exibição', () => {
     expect(resultCategories('STANDARD')).toEqual(['SKIN']);
     expect(resultCategories('COVERT_GOLD')).toEqual(['FACA', 'LUVA']);
     expect(resultCategories(null)).toEqual(['SKIN']);
+    expect(resultCategories('COVERT_GOLD', true)).toEqual(['FACA']);
+    expect(resultCategories('STANDARD', true)).toEqual(['SKIN']);
   });
 });
 

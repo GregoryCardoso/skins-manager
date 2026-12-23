@@ -213,6 +213,15 @@ describe('GET /api/openings (histórico e resumo)', () => {
     expect(data.summary).toMatchObject({ count: 1, spentUsdCents: 600, obtainedCount: 1, lostCount: 0, estimated: true });
   });
 
+  test('preço pago em US$ não é marcado como estimado mesmo com o terminal pago em BRL (o total gasto é)', async () => {
+    getDb().prepare('UPDATE settings SET steam_store_id = ?').run(storeId('CSFloat'));
+    const terminal = await createItemViaApi(app, purchaseBody({ catalogId: ID.TERMINAL, purchaseStoreId: storeId('Steam'), purchasePriceCents: 1100, fxRateAtPurchase: 5.5 }));
+    expect((await open(terminal.id, { decision: 'BUY', paidPriceCents: 300, generated: generatedAk() })).status).toBe(201);
+    const [row] = (await list()).openings;
+    expect(row.paidPrice).toEqual({ cents: 300, currency: 'USD', usdCents: 300, estimated: false });
+    expect(row.costEstimated).toBe(true);
+  });
+
   test('terminal recusado: perda; sem resultado; entra em "perdas" e no total gasto', async () => {
     const terminal = await createItemViaApi(app, purchaseBody({ catalogId: ID.TERMINAL, purchasePriceCents: 400 }));
     await open(terminal.id, { decision: 'DECLINE' });

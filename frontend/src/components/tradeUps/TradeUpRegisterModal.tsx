@@ -276,7 +276,7 @@ export default function TradeUpRegisterModal({ units, simulation: pageSimulation
                 name="catalogId"
                 hideRefresh
                 error={errors.catalogId}
-                fixedCategory={resultCategories(simulation.contractKind).length === 1 ? resultCategories(simulation.contractKind)[0] : undefined}
+                fixedCategory={resultCategories(simulation.contractKind, simulation.stattrak === true)}
                 onSelect={(picked) => {
                   setOther(picked);
                   clearError('catalogId');
