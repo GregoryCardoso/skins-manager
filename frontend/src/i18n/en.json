@@ -321,7 +321,8 @@
     "TRADE_UP_NOT_ALLOWED": "This trade-up contract is not allowed.",
     "TRADE_UP_RESULT_INVALID": "This item cannot come out of this trade-up contract.",
     "TRADE_UP_RESULT_UNEXPECTED": "This skin is not among the possible results of the contract. Confirm that it is really the one you got.",
-    "FLOAT_REQUIRED": "Enter the float of the skin you got."
+    "FLOAT_REQUIRED": "Enter the float of the skin you got.",
+    "VARIANT_NOT_AVAILABLE": "This skin does not exist in this variant. Choose another variant."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "The date cannot be in the future.",

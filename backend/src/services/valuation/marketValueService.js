@@ -4,10 +4,9 @@
 // (`POST /api/market-values/refresh`): sem botão e sem escopo "todos". Preços do cache: nunca entram no lucro real, nos saldos, no
 // itemStats nem no preço mínimo (2.13).
 const {
-  MARKET_PRICE_STALE_HOURS, VALUATION_CALL_DELAY_MS, VALUATION_FALLBACK_MAX_KEYS, VALUATION_TOTAL_TIMEOUT_MS, VALUATION_RATE_LIMIT_RESERVE,
+  MARKET_PRICE_STALE_HOURS, VALUATION_FALLBACK_MAX_KEYS, VALUATION_TOTAL_TIMEOUT_MS, VALUATION_RATE_LIMIT_RESERVE,
   VALUATION_COOLDOWN_MS,
 } = require('../../config/constants');
-const { UpstreamError } = require('../../errors/AppError');
 const Item = require('../../models/Item');
 const ItemComponent = require('../../models/ItemComponent');
 const MarketPrice = require('../../models/MarketPrice');
@@ -22,6 +21,7 @@ const { approxOf, fxFromSettings, displayCurrencyOf } = require('../currencyServ
 const valuationLock = require('./valuationLock');
 const valuationService = require('./valuationService');
 const valuationIndex = require('./valuationIndex');
+const { runPriceQueue } = require('./priceFetchQueue');
 const { buildPriceTarget } = require('./marketHashName');
 const { getSource, ACTIVE_VALUATION_SOURCE } = require('./valuationSources');
 
@@ -76,6 +76,22 @@ function nextAllowedAtOf(lastRefreshAt) {
 function cooldownUntil(lastRefreshAt, now) {
   const next = nextAllowedAtOf(lastRefreshAt);
   return next !== null && now.getTime() < Date.parse(next) ? next : null;
+}
+
+// Maior e menor `pricedAt` entre as linhas das chaves informadas (as do estoque atual, D439): os preços buscados só para crafts não contam.
+// Conjunto vazio -> nulos.
+function pricedRangeOf(targets, rowsByKey) {
+  let max = null;
+  let min = null;
+  for (const t of targets) {
+    const row = rowsByKey.get(t.priceKey);
+    if (!row || isNil(row.pricedAt)) continue;
+    const at = Date.parse(row.pricedAt);
+    if (max === null || at > max) max = at;
+    if (min === null || at < min) min = at;
+  }
+  const iso = (ms) => (ms === null ? null : new Date(ms).toISOString());
+  return { lastRefreshAt: iso(max), oldestPricedAt: iso(min) };
 }
 
 function loadStock() {
@@ -138,7 +154,7 @@ async function runRound({ now, fetchFn, nowFn, sleepFn, source, valuationSource,
   const stamp = now.toISOString();
   if (queue.length === 0) {
     Setting.updatePriceRefresh({ priceRefreshLastAt: stamp, priceRefreshLastStatus: 'OK', priceRefreshLastErrorCode: null });
-    return { skipped: null, result: { ...result, lastRefreshAt: MarketPrice.maxPricedAt(source) }, failed: null };
+    return { skipped: null, result: { ...result, lastRefreshAt: pricedRangeOf(targets, rowsByKey).lastRefreshAt }, failed: null };
   }
 
   const release = valuationLock.acquire();
@@ -148,45 +164,12 @@ async function runRound({ now, fetchFn, nowFn, sleepFn, source, valuationSource,
   let errorCode = null;
   try {
     Setting.updatePriceRefresh({ priceRefreshStartedAt: stamp }); // antes da 1.ª chamada: a rodada interrompida também conta
-    for (let i = 0; i < queue.length; i += 1) {
-      if (i > 0) {
-        await sleepFn(VALUATION_CALL_DELAY_MS, controller.signal);
-        if (nowFn() >= deadlineAt) { result.stoppedBy = 'VALUATION_DEADLINE'; break; }
-      }
-      const target = queue[i];
-      let found;
-      try {
-        found = await valuationSource.fetchReference({
-          marketHashName: target.marketHashName, paintIndex: target.paintIndex, apiKey, fetchFn, totalSignal: controller.signal,
-          totalDeadlineAt: deadlineAt, nowFn, sleepFn,
-        });
-      } catch (err) {
-        if (!(err instanceof UpstreamError)) throw err;
-        errorCode = err.code;
-        result.stoppedBy = err.code;
-        if (err.params && err.params.retryAt) result.retryAt = err.params.retryAt;
-        break;
-      }
-      MarketPrice.upsertResult({
-        source, priceKey: target.priceKey, marketHashName: target.marketHashName, paintIndex: target.paintIndex, status: found.status,
-        basePriceCents: found.basePriceCents, referenceQuantity: found.referenceQuantity, sourceUpdatedAt: found.sourceUpdatedAt,
-      }, now);
-      result.fetched += 1;
-      if (found.status === 'OK') result.updated += 1;
-      else result.notFound += 1;
-      if (i + 1 >= queue.length) break;
-      const rate = found.rateLimit;
-      const remaining = rate ? rate.remaining : null;
-      if (remaining !== null && remaining <= VALUATION_RATE_LIMIT_RESERVE) {
-        result.stoppedBy = 'IMPORT_RATE_LIMITED';
-        result.retryAt = rate.resetAt ?? null;
-        break;
-      }
-      if (remaining === null && result.fetched >= VALUATION_FALLBACK_MAX_KEYS) {
-        result.stoppedBy = 'VALUATION_FALLBACK_LIMIT';
-        break;
-      }
-    }
+    const run = await runPriceQueue({
+      queue, source, valuationSource, apiKey, now, fetchFn, nowFn, sleepFn, signal: controller.signal, deadlineAt,
+      rateLimitReserve: VALUATION_RATE_LIMIT_RESERVE, fallbackMaxKeys: VALUATION_FALLBACK_MAX_KEYS,
+    });
+    errorCode = run.error ? run.error.code : null;
+    Object.assign(result, { fetched: run.fetched, updated: run.updated, notFound: run.notFound, stoppedBy: run.stoppedBy, retryAt: run.retryAt });
   } finally {
     clearTimeout(timer);
     release();
@@ -196,7 +179,7 @@ async function runRound({ now, fetchFn, nowFn, sleepFn, source, valuationSource,
   const failedAll = errorCode !== null && result.fetched === 0;
   const status = failedAll ? 'FAILED' : result.stoppedBy ? 'PARTIAL' : 'OK';
   Setting.updatePriceRefresh({ priceRefreshLastAt: stamp, priceRefreshLastStatus: status, priceRefreshLastErrorCode: errorCode });
-  result.lastRefreshAt = MarketPrice.maxPricedAt(source);
+  result.lastRefreshAt = pricedRangeOf(targets, MarketPrice.findByKeys(source, targets.map((t) => t.priceKey))).lastRefreshAt;
   return { skipped: null, result, failed: failedAll ? { code: errorCode } : null };
 }
 
@@ -220,21 +203,21 @@ function getSummary({ now = new Date(), source = ACTIVE_VALUATION_SOURCE } = {})
     };
   };
   const rows = MarketPrice.listBySource(source);
-  const pricedAts = rows.filter((r) => !isNil(r.pricedAt)).map((r) => Date.parse(r.pricedAt));
   const { targets } = collectTargets(stock);
   const rowsByKey = new Map(rows.map((r) => [r.priceKey, r]));
+  const priced = pricedRangeOf(targets, rowsByKey);
   const state = Setting.getPriceRefresh();
   return {
     configured: Boolean(integrationService.getApiKeyForCall(valuationSource.adapterSource)),
     inProgress: valuationLock.isValuationInProgress(),
     source,
     staleHours: MARKET_PRICE_STALE_HOURS,
-    lastRefreshAt: MarketPrice.maxPricedAt(source),
+    lastRefreshAt: priced.lastRefreshAt,
     lastRun: state.priceRefreshLastAt
       ? { at: state.priceRefreshLastAt, status: state.priceRefreshLastStatus, errorCode: state.priceRefreshLastErrorCode }
       : null,
     nextAllowedAt: cooldownUntil(state.priceRefreshStartedAt, now),
-    oldestPricedAt: pricedAts.length ? new Date(Math.min(...pricedAts)).toISOString() : null,
+    oldestPricedAt: priced.oldestPricedAt,
     staleKeys: pickStale(targets, rowsByKey, now).length,
     isEstimated: true,
     totals: totalsOf(stock.items),
@@ -245,4 +228,4 @@ function getSummary({ now = new Date(), source = ACTIVE_VALUATION_SOURCE } = {})
   };
 }
 
-module.exports = { collectTargets, pickStale, refreshPrices, getSummary, cooldownUntil, resetAttemptForTests };
+module.exports = { collectTargets, pickStale, pricedRangeOf, refreshPrices, getSummary, cooldownUntil, resetAttemptForTests };

@@ -321,7 +321,8 @@
     "TRADE_UP_NOT_ALLOWED": "不允许这个汰换合同。",
     "TRADE_UP_RESULT_INVALID": "这个物品不可能从该汰换合同中产出。",
     "TRADE_UP_RESULT_UNEXPECTED": "这件皮肤不在合同的可能结果中。请确认确实是它。",
-    "FLOAT_REQUIRED": "请填写你获得的皮肤的 float。"
+    "FLOAT_REQUIRED": "请填写你获得的皮肤的 float。",
+    "VARIANT_NOT_AVAILABLE": "这款皮肤没有该版本。请选择其他版本。"
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "日期不能在未来。",

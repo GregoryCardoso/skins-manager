@@ -160,6 +160,7 @@ module.exports = {
   displayCurrencyOf,
   toUsdBase,
   approxOf,
+  convertViaUsd,
   approxCounterpart,
   isValidFxRate,
   toUsdCents,

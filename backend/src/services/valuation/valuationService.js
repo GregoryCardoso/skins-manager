@@ -135,4 +135,4 @@ function componentShares(valuation) {
   return { base: valuation.parts.baseCents / total, hanging: hanging / total };
 }
 
-module.exports = { MARKET_PRICE_STALE_HOURS, isStaleRow, valueUnit, summarize, componentShares };
+module.exports = { MARKET_PRICE_STALE_HOURS, hasPrice, isStaleRow, valueUnit, summarize, componentShares };

@@ -269,6 +269,15 @@ const VALUATION_TOTAL_TIMEOUT_MS = 240000;
 const VALUATION_RATE_LIMIT_RESERVE = 3;
 // Intervalo mínimo entre rodadas de atualização de preços (o instante fica no banco: vale entre reinícios).
 const VALUATION_COOLDOWN_MS = 15 * 60000;
+// Craft (Etapa 17, D436, D439): entradas, preços de resultado e a busca de preços sob demanda em blocos.
+const CRAFT_MAX_INPUTS = 10;
+const CRAFT_MAX_OUTCOME_PRICES = 300;
+const CRAFT_PRICE_BLOCK_KEYS = 10;
+const CRAFT_PRICE_BLOCK_TIMEOUT_MS = 60000;
+// Reserva do limite de consultas, maior que a da abertura: deixa consultas para a importação.
+const CRAFT_RATE_LIMIT_RESERVE = 20;
+// Float previsto a menos disto de uma fronteira de exterior é sinalizado (D438).
+const CRAFT_BOUNDARY_MARGIN = 0.0005;
 // Colunas com segredo (D290): zeradas em todo arquivo de backup que sai do banco (exportação e backups automáticos).
 const SECRET_COLUMNS = Object.freeze([Object.freeze({ table: 'integrations', column: 'api_key' })]);
 
@@ -279,6 +288,12 @@ module.exports = Object.freeze({
   VALUATION_TOTAL_TIMEOUT_MS,
   VALUATION_RATE_LIMIT_RESERVE,
   VALUATION_COOLDOWN_MS,
+  CRAFT_MAX_INPUTS,
+  CRAFT_MAX_OUTCOME_PRICES,
+  CRAFT_PRICE_BLOCK_KEYS,
+  CRAFT_PRICE_BLOCK_TIMEOUT_MS,
+  CRAFT_RATE_LIMIT_RESERVE,
+  CRAFT_BOUNDARY_MARGIN,
   CSFLOAT_IMPORT_TOTAL_TIMEOUT_MS,
   CSFLOAT_PAGE_LIMIT,
   CSFLOAT_MAX_PAGES,

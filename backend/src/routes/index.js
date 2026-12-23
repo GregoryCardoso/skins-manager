@@ -14,6 +14,7 @@ const operationRoutes = require('./operationRoutes');
 const marketValueRoutes = require('./marketValueRoutes');
 const tradeUpRoutes = require('./tradeUpRoutes');
 const openingRoutes = require('./openingRoutes');
+const craftRoutes = require('./craftRoutes');
 
 const { APP_NAME, APP_VERSION } = require('../config/appInfo');
 
@@ -38,5 +39,6 @@ router.use('/operations', operationRoutes);
 router.use('/market-values', marketValueRoutes);
 router.use('/trade-ups', tradeUpRoutes);
 router.use('/openings', openingRoutes);
+router.use('/crafts', craftRoutes);
 
 module.exports = router;

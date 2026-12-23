@@ -321,7 +321,8 @@
     "TRADE_UP_NOT_ALLOWED": "Dieser Tauschvertrag ist nicht erlaubt.",
     "TRADE_UP_RESULT_INVALID": "Dieser Gegenstand kann nicht aus diesem Tauschvertrag stammen.",
     "TRADE_UP_RESULT_UNEXPECTED": "Dieser Skin gehört nicht zu den möglichen Ergebnissen des Vertrags. Bestätige, dass du genau diesen erhalten hast.",
-    "FLOAT_REQUIRED": "Gib den Float des erhaltenen Skins an."
+    "FLOAT_REQUIRED": "Gib den Float des erhaltenen Skins an.",
+    "VARIANT_NOT_AVAILABLE": "Diesen Skin gibt es in dieser Variante nicht. Wähle eine andere Variante."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Das Datum darf nicht in der Zukunft liegen.",

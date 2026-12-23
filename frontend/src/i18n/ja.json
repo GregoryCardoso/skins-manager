@@ -318,7 +318,8 @@
     "TRADE_UP_NOT_ALLOWED": "このトレードアップ契約は許可されていません。",
     "TRADE_UP_RESULT_INVALID": "このアイテムはこのトレードアップ契約からは出ません。",
     "TRADE_UP_RESULT_UNEXPECTED": "このスキンは契約の結果候補にありません。本当に手に入ったスキンか確認してください。",
-    "FLOAT_REQUIRED": "手に入ったスキンのfloatを入力してください。"
+    "FLOAT_REQUIRED": "手に入ったスキンのfloatを入力してください。",
+    "VARIANT_NOT_AVAILABLE": "このスキンにはこの種類がありません。別の種類を選んでください。"
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "日付は未来にできません。",

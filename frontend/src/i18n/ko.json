@@ -318,7 +318,8 @@
     "TRADE_UP_NOT_ALLOWED": "이 교환 계약은 허용되지 않습니다.",
     "TRADE_UP_RESULT_INVALID": "이 아이템은 이 교환 계약에서 나올 수 없습니다.",
     "TRADE_UP_RESULT_UNEXPECTED": "이 스킨은 계약의 가능한 결과에 없습니다. 실제로 받은 스킨이 맞는지 확인하세요.",
-    "FLOAT_REQUIRED": "받은 스킨의 float를 입력하세요."
+    "FLOAT_REQUIRED": "받은 스킨의 float를 입력하세요.",
+    "VARIANT_NOT_AVAILABLE": "이 스킨에는 이 변형이 없어요. 다른 변형을 선택해 주세요."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "날짜는 미래일 수 없어요.",

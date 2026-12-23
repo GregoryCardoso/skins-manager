@@ -327,7 +327,8 @@
     "TRADE_UP_NOT_ALLOWED": "Ten kontrakt wymiany jest niedozwolony.",
     "TRADE_UP_RESULT_INVALID": "Ten przedmiot nie może wypaść z tego kontraktu wymiany.",
     "TRADE_UP_RESULT_UNEXPECTED": "Tego skina nie ma wśród możliwych wyników kontraktu. Potwierdź, że to naprawdę on.",
-    "FLOAT_REQUIRED": "Podaj float otrzymanego skina."
+    "FLOAT_REQUIRED": "Podaj float otrzymanego skina.",
+    "VARIANT_NOT_AVAILABLE": "Ta skórka nie występuje w tym wariancie. Wybierz inny wariant."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Data nie może być w przyszłości.",

@@ -321,7 +321,8 @@
     "TRADE_UP_NOT_ALLOWED": "Este contrato de intercambio no está permitido.",
     "TRADE_UP_RESULT_INVALID": "Este objeto no puede salir de este contrato de intercambio.",
     "TRADE_UP_RESULT_UNEXPECTED": "Esta skin no está entre los resultados posibles del contrato. Confirma que es realmente la que obtuviste.",
-    "FLOAT_REQUIRED": "Indica el float de la skin que obtuviste."
+    "FLOAT_REQUIRED": "Indica el float de la skin que obtuviste.",
+    "VARIANT_NOT_AVAILABLE": "Este aspecto no existe en esta variante. Elige otra variante."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "La fecha no puede ser futura.",

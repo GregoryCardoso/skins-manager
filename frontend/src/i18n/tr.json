@@ -321,7 +321,8 @@
     "TRADE_UP_NOT_ALLOWED": "Bu takas sözleşmesine izin verilmiyor.",
     "TRADE_UP_RESULT_INVALID": "Bu eşya bu takas sözleşmesinden çıkamaz.",
     "TRADE_UP_RESULT_UNEXPECTED": "Bu kaplama sözleşmenin olası sonuçları arasında değil. Gerçekten bunu aldığınızı onaylayın.",
-    "FLOAT_REQUIRED": "Aldığınız kaplamanın float değerini girin."
+    "FLOAT_REQUIRED": "Aldığınız kaplamanın float değerini girin.",
+    "VARIANT_NOT_AVAILABLE": "Bu görünümün bu varyantı yok. Başka bir varyant seç."
   },
   "errorReasons": {
     "OPERATION_DATE_INVALID_FUTURE": "Tarih gelecekte olamaz.",
