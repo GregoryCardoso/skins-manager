@@ -284,12 +284,17 @@ describe('conteúdo com o catálogo embutido real', () => {
     expect(genesis).toMatchObject({ kind: 'TERMINAL', officialOdds: null });
   });
 
-  test('pacote Souvenir: PACKAGE, sem chance oficial, com itens; cápsula NO_CONTENTS sem chance; Gift Package 422', async () => {
+  test('pacote Souvenir: PACKAGE, sem chance oficial, com itens; cápsula com stickers por raridade, sem chance; Gift Package 422', async () => {
     const pkg = (await get(`/api/openings/contents?catalogId=${ids.pkg}`)).body.data;
     expect(pkg).toMatchObject({ kind: 'PACKAGE', officialOdds: null });
     expect(pkg.available).toBe(true);
     const cap = (await get(`/api/openings/contents?catalogId=${ids.capsule}`)).body.data;
-    expect(cap).toMatchObject({ kind: 'CAPSULE', available: false, unavailableReason: 'NO_CONTENTS', groups: [], officialOdds: null });
+    expect(cap).toMatchObject({ kind: 'CAPSULE', available: true, unavailableReason: null, officialOdds: null });
+    expect(cap.groups.flatMap((g) => g.items).every((i) => i.category === 'STICKER')).toBe(true);
+    const order = ['Contraband', 'Extraordinary', 'Exotic', 'Remarkable', 'High Grade'];
+    const ranks = cap.groups.map((g) => order.indexOf(g.rarity));
+    expect(ranks.every((r) => r >= 0)).toBe(true);
+    expect([...ranks].sort((a, b) => a - b)).toEqual(ranks);
     expectError(await get(`/api/openings/contents?catalogId=${ids.gift}`), 422, 'ITEM_NOT_OPENABLE');
   });
 
@@ -323,7 +328,7 @@ describe('conteúdo com o catálogo embutido real', () => {
     // a chance oficial continua (é a tabela da Valve, não um cálculo)
     expect(d.officialOdds).toHaveLength(5);
     const cap = (await get(`/api/openings/contents?catalogId=${ids.capsule}`)).body.data;
-    expect(cap.unavailableReason).toBe('NO_CONTENTS');
+    expect(cap.unavailableReason).toBe('CATALOG_WITHOUT_COLLECTIONS');
   });
 });
 

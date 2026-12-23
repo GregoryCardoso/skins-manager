@@ -2800,7 +2800,10 @@
       "classified": "Geheim",
       "covert": "Verdeckt",
       "contraband": "Schmuggelware",
-      "extraordinary": "Außergewöhnlich"
+      "extraordinary": "Außergewöhnlich",
+      "highGrade": "Hohe Qualität",
+      "remarkable": "Bemerkenswert",
+      "exotic": "Exotisch"
     }
   },
   "openings": {
@@ -2863,7 +2866,7 @@
     "contents": {
       "title": "Was herauskommen kann",
       "hint": "Laut Katalog. Die Reihenfolge der Gegenstände sagt nichts über die Chance.",
-      "pick": "Wähle in der Liste eine Kiste, ein Paket oder ein Terminal, um zu sehen, was herauskommen kann.",
+      "pick": "Wähle in der Liste eine Kiste, eine Kapsel, ein Paket oder ein Terminal, um zu sehen, was herauskommen kann.",
       "loadError": "Der Inhalt konnte nicht geladen werden ({reason}).",
       "forName": "Inhalt von {name}",
       "unavailable": {

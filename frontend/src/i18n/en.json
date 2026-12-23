@@ -2800,7 +2800,10 @@
       "classified": "Classified",
       "covert": "Covert",
       "contraband": "Contraband",
-      "extraordinary": "Extraordinary"
+      "extraordinary": "Extraordinary",
+      "highGrade": "High Grade",
+      "remarkable": "Remarkable",
+      "exotic": "Exotic"
     }
   },
   "openings": {
@@ -2863,7 +2866,7 @@
     "contents": {
       "title": "What can come out",
       "hint": "From the catalog. The order of the items says nothing about the chance.",
-      "pick": "Pick a case, package or terminal in the list to see what can come out of it.",
+      "pick": "Pick a case, capsule, package or terminal in the list to see what can come out of it.",
       "loadError": "Could not load the contents ({reason}).",
       "forName": "Contents of {name}",
       "unavailable": {

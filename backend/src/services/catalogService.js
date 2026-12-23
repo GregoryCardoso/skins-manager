@@ -276,11 +276,15 @@ async function downloadCatalog({ fetchFn = globalThis.fetch, timeoutMs = CATALOG
 
 // --- Gravação -----------------------------------------------------------------------------------
 
-// Grupos (coleções e caixas) das linhas SKINS: [{ catalogId, kind, groupId, groupName }].
+// Fontes com grupos: as skins (coleções e caixas) e o conteúdo das cápsulas (stickers e patches, só caixas; D434).
+const GROUP_SOURCES = Object.freeze(['SKINS', 'STICKERS', 'PATCHES']);
+const CAPSULE_SOURCES = Object.freeze(['STICKERS', 'PATCHES']);
+
+// Grupos das linhas do catálogo: [{ catalogId, kind, groupId, groupName }].
 function groupEntries(rows) {
   const entries = [];
   for (const row of rows) {
-    if (row.source !== 'SKINS') continue;
+    if (!GROUP_SOURCES.includes(row.source)) continue;
     for (const g of row.collections || []) entries.push({ catalogId: row.id, kind: 'COLLECTION', groupId: g.id, groupName: g.name });
     for (const g of row.crates || []) entries.push({ catalogId: row.id, kind: 'CRATE', groupId: g.id, groupName: g.name });
   }
@@ -291,15 +295,21 @@ const GROUP_KINDS = Object.freeze(['COLLECTION', 'CRATE']);
 
 // Grava o catálogo. A decisão é POR TIPO (D412, D433): só o tipo (coleção ou caixa) que veio em ao menos uma skin do lote substitui o
 // gravado das skins do lote; o tipo que não veio em nenhuma (fonte mudou, download parcial ou snapshot antigo) fica como está e
-// `collectionsMissing` volta `true`.
+// `collectionsMissing` volta `true`. Stickers e patches seguem a mesma regra, cada fonte por si (D434), sem mexer em `collectionsMissing`.
 function writeCatalog(rows, { now, catalogUpdatedAt }) {
-  const entries = groupEntries(rows);
+  const skins = rows.filter((r) => r.source === 'SKINS');
+  const entries = groupEntries(skins);
   const kinds = GROUP_KINDS.filter((kind) => entries.some((e) => e.kind === kind));
   const collectionsMissing = kinds.length < GROUP_KINDS.length;
   runInTransaction(() => {
     CatalogItem.upsertMany(rows, { now });
     if (kinds.length > 0) {
-      CatalogItemCollection.replaceForCatalogIds(rows.filter((r) => r.source === 'SKINS').map((r) => r.id), entries, kinds);
+      CatalogItemCollection.replaceForCatalogIds(skins.map((r) => r.id), entries, kinds);
+    }
+    for (const source of CAPSULE_SOURCES) {
+      const contents = rows.filter((r) => r.source === source);
+      const contentEntries = groupEntries(contents);
+      if (contentEntries.length > 0) CatalogItemCollection.replaceForCatalogIds(contents.map((r) => r.id), contentEntries, ['CRATE']);
     }
     Setting.update({ catalogUpdatedAt }, { now });
   });
@@ -500,10 +510,13 @@ function syncBundledCatalog({ now = new Date(), snapshotPath = CATALOG_SNAPSHOT_
       keepStoredNames(parsed.rows);
       writeCatalog(parsed.rows, { now, catalogUpdatedAt: parsed.generatedAt });
       result.imported = parsed.rows.length;
-    } else if (CatalogItemCollection.count() === 0) {
-      // Catálogo já instalado e mais novo que o embutido (ou igual) mas sem coleções (D412): importa SÓ os grupos, sem regravar nomes,
-      // imagens nem floats, e sem mexer em `catalog_updated_at`.
-      const entries = groupEntries(parsed.rows);
+    } else {
+      // Catálogo já instalado e mais novo que o embutido (ou igual) mas sem coleções (D412) ou sem o conteúdo das cápsulas (D434): importa
+      // SÓ os grupos das fontes que não têm nenhum, sem regravar nomes, imagens nem floats, e sem mexer em `catalog_updated_at`.
+      const crates = CatalogItemCollection.countCratesBySource();
+      const missing = CAPSULE_SOURCES.filter((source) => !crates[source]);
+      if (!crates.SKINS && CatalogItemCollection.countByKind().COLLECTION === 0) missing.push('SKINS');
+      const entries = groupEntries(parsed.rows.filter((row) => missing.includes(row.source)));
       if (entries.length > 0) result.collectionsImported = CatalogItemCollection.insertMissing(entries);
     }
   } catch (err) {

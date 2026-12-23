@@ -2800,7 +2800,10 @@
       "classified": "Sınıflandırılmış",
       "covert": "Gizli",
       "contraband": "Kaçak",
-      "extraordinary": "Olağanüstü"
+      "extraordinary": "Olağanüstü",
+      "highGrade": "Yüksek Kalite",
+      "remarkable": "Dikkat Çekici",
+      "exotic": "Egzotik"
     }
   },
   "openings": {
@@ -2863,7 +2866,7 @@
     "contents": {
       "title": "Neler çıkabilir",
       "hint": "Katalogdan. Eşyaların sırası şans hakkında hiçbir şey söylemez.",
-      "pick": "Nelerin çıkabileceğini görmek için listeden bir kasa, paket veya terminal seçin.",
+      "pick": "Nelerin çıkabileceğini görmek için listeden bir kasa, kapsül, paket veya terminal seçin.",
       "loadError": "İçerik yüklenemedi ({reason}).",
       "forName": "{name} içeriği",
       "unavailable": {

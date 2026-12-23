@@ -568,7 +568,8 @@ describe('catálogo embutido real (data/seed/catalog.json)', () => {
     freshDb();
     const r = svc.syncBundledCatalog({ now: NOW });
     expect(r.error).toBeNull();
-    const expected = skins.reduce((n, s) => n + s.collections.length + s.crates.length, 0);
+    const all = svc.parseSnapshot(fs.readFileSync(CATALOG_SNAPSHOT_PATH, 'utf8')).rows; // skins e, desde a D434, stickers e patches
+    const expected = all.reduce((n, row) => n + row.collections.length + row.crates.length, 0);
     expect(CatalogItemCollection.count()).toBe(expected);
     expect(getDb().pragma('foreign_key_check')).toEqual([]);
   });

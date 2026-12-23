@@ -250,14 +250,15 @@ function listOpenables({ now = new Date() } = {}) {
       offSale: isOffSale(item),
       requiredKeyName: kind === 'CASE' ? openingRules.caseKeyName(item.name) : null,
       compatibleKeyCount: kind === 'CASE' ? stockKeys.filter((key) => openingRules.keyMatchesCase(key.name, item.name)).length : 0,
-      hasContents: label !== 'CAPSULE' && (contentCounts.get(item.catalogId) ?? 0) > 0,
+      hasContents: (contentCounts.get(item.catalogId) ?? 0) > 0,
     };
   });
   containers.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0) || Date.parse(a.acquiredAt) - Date.parse(b.acquiredAt) || a.itemId - b.itemId);
   return { containers, steamStore: steamStoreView() };
 }
 
-// "O que pode sair" de um recipiente do catálogo (existe mesmo que o usuário ainda não o tenha). Cápsulas não têm conteúdo no catálogo.
+// "O que pode sair" de um recipiente do catálogo (existe mesmo que o usuário ainda não o tenha). As cápsulas de pins não têm
+// conteúdo: os pins não estão no catálogo (D434).
 function getContents(catalogId) {
   const entry = catalogService.getCatalogItem(catalogId);
   if (!entry) throw new NotFoundError('Item do catálogo não encontrado.', 'CATALOG_ITEM_NOT_FOUND');
@@ -269,10 +270,10 @@ function getContents(catalogId) {
     catalogId: entry.id, name: entry.name, localizedName: entry.localizedName, imageUrl: entry.imageUrl, kind: label,
     officialOdds: label === 'CASE' ? openingRules.OFFICIAL_CASE_ODDS.map((row) => ({ ...row })) : null,
   };
-  if (label === 'CAPSULE') return { ...base, available: false, unavailableReason: 'NO_CONTENTS', groups: [] };
   const members = CatalogItemCollection.findMembers('CRATE', [entry.id]);
   if (members.length === 0) {
-    return { ...base, available: false, unavailableReason: CatalogItemCollection.countByKind().CRATE === 0 ? 'CATALOG_WITHOUT_COLLECTIONS' : 'NO_CONTENTS', groups: [] };
+    const loaded = CatalogItemCollection.countCratesBySource()[label === 'CAPSULE' ? 'STICKERS' : 'SKINS'] > 0;
+    return { ...base, available: false, unavailableReason: loaded ? 'NO_CONTENTS' : 'CATALOG_WITHOUT_COLLECTIONS', groups: [] };
   }
   const groups = openingRules.groupContents(members);
   const views = new Map(catalogService.getCatalogItemsByIds(groups.flatMap((g) => g.items.flatMap((i) => i.catalogIds))).map((c) => [c.id, c]));

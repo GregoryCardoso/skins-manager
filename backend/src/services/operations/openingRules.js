@@ -77,8 +77,11 @@ function containerKindLabel(item, kind) {
   return item.category === 'CAPSULA' ? 'CAPSULE' : 'PACKAGE';
 }
 
-// Raridades do catálogo da mais alta para a mais baixa (D423). Facas e luvas ficam à parte, no grupo "item raro especial".
-const RARITY_ORDER = Object.freeze(['Contraband', 'Extraordinary', 'Covert', 'Classified', 'Restricted', 'Mil-Spec Grade', 'Industrial Grade', 'Consumer Grade']);
+// Raridades do catálogo da mais alta para a mais baixa (D423); Exotic, Remarkable e High Grade são as de stickers e patches (D434). Facas e luvas ficam à parte, no grupo "item raro especial".
+const RARITY_ORDER = Object.freeze([
+  'Contraband', 'Extraordinary', 'Covert', 'Classified', 'Restricted', 'Mil-Spec Grade', 'Industrial Grade', 'Consumer Grade',
+  'Exotic', 'Remarkable', 'High Grade',
+]);
 
 // Chance divulgada pela Valve para as caixas com chave (E16-Q15, D427): por raridade, nunca por item. Fonte: tabela de chances que a Valve
 // publica para as caixas de armas (CS:GO/CS2, a partir de 2017; as caixas anteriores também usam esta tabela). Terminais, pacotes e cápsulas

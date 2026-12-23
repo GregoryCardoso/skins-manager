@@ -22,8 +22,11 @@ const RARITY_SLUGS: Record<string, string> = {
 };
 export const RARITY_ORDER = Object.keys(RARITY_SLUGS);
 
+// Raridades de stickers e patches (conteúdo das cápsulas): fora da ordem acima, que é só a das skins.
+const STICKER_RARITY_SLUGS: Record<string, string> = { 'High Grade': 'highGrade', Remarkable: 'remarkable', Exotic: 'exotic' };
+
 // Chave de tradução da raridade; nula se o catálogo trouxe um nome que o app não conhece (a tela mostra o nome em inglês).
-export const raritySlug = (rarity: string | null | undefined): string | null => (rarity ? RARITY_SLUGS[rarity] ?? null : null);
+export const raritySlug = (rarity: string | null | undefined): string | null => (rarity ? RARITY_SLUGS[rarity] ?? STICKER_RARITY_SLUGS[rarity] ?? null : null);
 
 // Vagas do contrato: 5 quando todas as entradas já escolhidas são Covert (contrato de Secretos); senão 10.
 export function slotCapacity(selected: readonly Pick<TradeUpCandidate, 'rarity'>[]): number {

@@ -97,4 +97,11 @@ function countByKind() {
   return counts;
 }
 
-module.exports = { replaceForCatalogIds, insertMissing, count, countByKind, findByCatalogIds, findByGroup, findMembers, countByGroups };
+// Quantos vínculos com caixas e cápsulas há por fonte do item: { SKINS: n, STICKERS: n, PATCHES: n } (fonte sem vínculo não aparece).
+function countCratesBySource() {
+  const sql = `SELECT c.source AS source, COUNT(*) AS n FROM catalog_item_collections g JOIN catalog_items c ON c.id = g.catalog_id
+                WHERE g.kind = 'CRATE' GROUP BY c.source`;
+  return Object.fromEntries(getDb().prepare(sql).all().map((row) => [row.source, row.n]));
+}
+
+module.exports = { replaceForCatalogIds, insertMissing, count, countByKind, countCratesBySource, findByCatalogIds, findByGroup, findMembers, countByGroups };

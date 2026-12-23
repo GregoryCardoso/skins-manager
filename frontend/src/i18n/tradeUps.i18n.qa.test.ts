@@ -86,10 +86,10 @@ describe('i18n dos contratos de troca (16.3)', () => {
     for (const reason of textual) expect([...reasons], `texto sobrando ${reason}`).toContain(reason);
   });
 
-  test.each(Object.keys(LANGS))('%s: as 8 raridades (com a Extraordinária da 16.4) têm nomes diferentes entre si', (lang) => {
+  test.each(Object.keys(LANGS))('%s: as 11 raridades (com a Extraordinária da 16.4 e as 3 de stickers e patches) têm nomes diferentes entre si', (lang) => {
     const names = Object.entries(flat[lang]).filter(([k]) => k.startsWith('tradeUps.rarity.')).map(([, v]) => v);
-    expect(names).toHaveLength(8);
-    expect(new Set(names).size, `nomes repetidos em ${lang}: ${names.join(' | ')}`).toBe(8);
+    expect(names).toHaveLength(11);
+    expect(new Set(names).size, `nomes repetidos em ${lang}: ${names.join(' | ')}`).toBe(11);
   });
 
   test.each(Object.keys(LANGS))('%s: o texto da data é mostrado ({date}) em todo motivo que depende dela', (lang) => {

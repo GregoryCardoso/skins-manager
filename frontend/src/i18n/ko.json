@@ -2707,7 +2707,10 @@
       "classified": "비밀",
       "covert": "기밀",
       "contraband": "밀수품",
-      "extraordinary": "특별함"
+      "extraordinary": "특별함",
+      "highGrade": "고급",
+      "remarkable": "주목할 만함",
+      "exotic": "이국적"
     }
   },
   "openings": {
@@ -2770,7 +2773,7 @@
     "contents": {
       "title": "나올 수 있는 것",
       "hint": "카탈로그 기준이에요. 아이템 순서는 확률과 관계가 없어요.",
-      "pick": "목록에서 케이스, 패키지 또는 터미널을 고르면 나올 수 있는 것을 볼 수 있어요.",
+      "pick": "목록에서 케이스, 캡슐, 패키지 또는 터미널을 고르면 나올 수 있는 것을 볼 수 있어요.",
       "loadError": "내용을 불러오지 못했어요({reason}).",
       "forName": "{name}의 내용",
       "unavailable": {

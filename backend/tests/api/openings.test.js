@@ -160,8 +160,8 @@ describe('GET /api/openings/contents', () => {
     expect(pkg.groups[0].items.map((i) => i.name)).toEqual(['PKG | Covert']);
   });
 
-  test('cápsula: NO_CONTENTS e sem chance; caixa sem membros: NO_CONTENTS; catálogo sem coleções: CATALOG_WITHOUT_COLLECTIONS', async () => {
-    expect((await contents(CAT.CAPSULE_KATO14)).body.data).toMatchObject({ kind: 'CAPSULE', available: false, unavailableReason: 'NO_CONTENTS', groups: [], officialOdds: null });
+  test('cápsula com o catálogo sem o conteúdo delas: pede para atualizar, sem chance; caixa sem membros: NO_CONTENTS; catálogo sem coleções: CATALOG_WITHOUT_COLLECTIONS', async () => {
+    expect((await contents(CAT.CAPSULE_KATO14)).body.data).toMatchObject({ kind: 'CAPSULE', available: false, unavailableReason: 'CATALOG_WITHOUT_COLLECTIONS', groups: [], officialOdds: null });
     expect((await contents(ID.EMPTY_CASE)).body.data).toMatchObject({ kind: 'CASE', available: false, unavailableReason: 'NO_CONTENTS', groups: [] });
     getDb().prepare('DELETE FROM catalog_item_collections').run();
     const without = (await contents(ID.CASE_A)).body.data;

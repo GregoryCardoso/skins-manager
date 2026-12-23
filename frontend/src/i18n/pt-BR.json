@@ -2800,7 +2800,10 @@
       "classified": "Secreto",
       "covert": "Oculto",
       "contraband": "Contrabando",
-      "extraordinary": "Extraordinário"
+      "extraordinary": "Extraordinário",
+      "highGrade": "Alta Qualidade",
+      "remarkable": "Notável",
+      "exotic": "Exótico"
     }
   },
   "openings": {
@@ -2863,7 +2866,7 @@
     "contents": {
       "title": "O que pode sair",
       "hint": "Pelo catálogo. A ordem dos itens não diz nada sobre a chance.",
-      "pick": "Escolha uma caixa, pacote ou terminal na lista para ver o que pode sair dele.",
+      "pick": "Escolha uma caixa, cápsula, pacote ou terminal na lista para ver o que pode sair dele.",
       "loadError": "Não foi possível carregar o conteúdo ({reason}).",
       "forName": "Conteúdo de {name}",
       "unavailable": {

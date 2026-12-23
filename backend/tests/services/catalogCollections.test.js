@@ -132,7 +132,7 @@ describe('adaptador: coleções e caixas', () => {
     expect(rows.map((r) => [r.category, r.crates.map((c) => c.id)])).toEqual([['FACA', ['crate-1']], ['LUVA', ['crate-2']]]);
   });
 
-  test('só a fonte SKINS tem grupos', () => {
+  test('collections/crates do próprio sticker são ignorados (o conteúdo das cápsulas vem do crates.json)', () => {
     const { rows } = adapter.mapCatalog({ en: { STICKERS: [{ id: 's1', name: 'Sticker | A', collections: [COL_A] }] } });
     expect(rows[0].collections).toBeUndefined();
   });
@@ -194,8 +194,15 @@ describe('snapshot formato 3', () => {
     expect(skins.filter((r) => r.category === 'FACA' && r.crates.length > 0).length).toBeGreaterThan(400);
     expect(skins.filter((r) => r.category === 'LUVA' && r.crates.length > 0).length).toBeGreaterThan(50);
     expect(new Set(skins.flatMap((r) => r.collections.map((g) => g.id))).size).toBeGreaterThan(50);
-    // só skins têm grupos
-    expect(svc.parseSnapshot(text).rows.filter((r) => r.source !== 'SKINS').every((r) => r.collections.length === 0 && r.crates.length === 0)).toBe(true);
+    // fora das skins, só o conteúdo das cápsulas (D434): stickers e patches com caixas, nunca com coleções
+    const others = svc.parseSnapshot(text).rows.filter((r) => r.source !== 'SKINS');
+    expect(others.every((r) => r.collections.length === 0)).toBe(true);
+    expect(others.filter((r) => !['STICKERS', 'PATCHES'].includes(r.source)).every((r) => r.crates.length === 0)).toBe(true);
+    const capsules = new Set(others.filter((r) => r.category === 'CAPSULA').map((r) => r.id));
+    const linked = new Set(others.flatMap((r) => r.crates.map((g) => g.id)));
+    expect([...linked].every((id) => capsules.has(id))).toBe(true);
+    // só ficam sem conteúdo as 4 de pins (fora do catálogo) e as que a fonte não descreve
+    expect([...capsules].filter((id) => !linked.has(id)).length).toBeLessThanOrEqual(8);
     // AK-47 | Redline: coleção Phoenix (sanidade com o jogo)
     const redline = skins.find((r) => r.name === 'AK-47 | Redline');
     expect(redline.collections.map((g) => g.name)).toContain('The Phoenix Collection');

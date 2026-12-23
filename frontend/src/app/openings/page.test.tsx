@@ -138,7 +138,7 @@ describe('página Abertura de caixas: o que pode sair (16.4)', () => {
   test('sem recipiente escolhido, pede para escolher', async () => {
     renderPage();
     await screen.findByText('Kilowatt Case');
-    expect(screen.getByText(/Pick a case, package or terminal in the list/)).toBeInTheDocument();
+    expect(screen.getByText(/Pick a case, capsule, package or terminal in the list/)).toBeInTheDocument();
     expect(api.getOpeningContents).not.toHaveBeenCalled();
   });
 
@@ -178,6 +178,22 @@ describe('página Abertura de caixas: o que pode sair (16.4)', () => {
     await user.click(screen.getByRole('button', { name: 'Show what can come out of Katowice Capsule' }));
     expect(await screen.findByText('The catalog does not list what comes out of this item.')).toBeInTheDocument();
     expect(screen.queryByText('Terminal Skin')).not.toBeInTheDocument();
+  });
+
+  test('cápsula com conteúdo: stickers por raridade, com o nome da raridade traduzido e sem chance', async () => {
+    const user = userEvent.setup();
+    const base = makeContents();
+    const item = base.groups[0].items[0];
+    api.getOpeningContents.mockResolvedValue(makeContents({
+      catalogId: 'caps-1', name: 'Katowice Capsule', kind: 'CAPSULE', officialOdds: null,
+      groups: [{ rarity: 'High Grade', rareSpecial: false, items: [{ ...item, name: 'Sticker | One', localizedName: null, category: 'STICKER', phases: [] }] }],
+    }));
+    renderPage();
+    await screen.findByText('Kilowatt Case');
+    await user.click(screen.getByRole('button', { name: 'Show what can come out of Katowice Capsule' }));
+    expect(await screen.findByText('Sticker | One')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'High Grade' })).toBeInTheDocument();
+    expect(screen.queryByText(/Chance \d/)).not.toBeInTheDocument();
   });
 
   test('catálogo sem coleções: dica para atualizar o catálogo', async () => {

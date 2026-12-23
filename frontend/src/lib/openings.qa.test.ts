@@ -143,7 +143,7 @@ describe('textos usados pelo código existem no inglês e em todos os idiomas', 
     const needed = [
       'openings.kind.CASE', 'openings.kind.CAPSULE', 'openings.kind.PACKAGE', 'openings.kind.TERMINAL',
       'openings.contents.unavailable.NO_CONTENTS', 'openings.contents.unavailable.CATALOG_WITHOUT_COLLECTIONS',
-      'tradeUps.rarity.extraordinary', 'tradeUps.rarity.contraband',
+      'tradeUps.rarity.extraordinary', 'tradeUps.rarity.contraband', 'tradeUps.rarity.highGrade', 'tradeUps.rarity.remarkable', 'tradeUps.rarity.exotic',
     ];
     for (const language of LANGUAGES as string[]) {
       const dict = flat((await import(`@/i18n/${language}.json`)).default);

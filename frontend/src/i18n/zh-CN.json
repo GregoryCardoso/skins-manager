@@ -2781,7 +2781,10 @@
       "classified": "保密级",
       "covert": "隐秘级",
       "contraband": "违禁",
-      "extraordinary": "非凡级"
+      "extraordinary": "非凡级",
+      "highGrade": "高级",
+      "remarkable": "卓越",
+      "exotic": "奇异"
     }
   },
   "openings": {
@@ -2844,7 +2847,7 @@
     "contents": {
       "title": "可能开出什么",
       "hint": "来自目录。物品的顺序不代表概率。",
-      "pick": "在列表中选择一个武器箱、包裹或终端机，查看可能开出什么。",
+      "pick": "在列表中选择一个武器箱、胶囊、包裹或终端机，查看可能开出什么。",
       "loadError": "无法加载内容（{reason}）。",
       "forName": "{name} 的内容",
       "unavailable": {

@@ -140,7 +140,7 @@ const GROUP_ID_MAX_LENGTH = 100;
 
 // Coleções (`collections`) e caixas (`crates`) de uma skin do skins.json (D412): [{ id, name }] sem repetir id; entradas sem id válido
 // ou sem nome são ignoradas. As facas e luvas também trazem `crates` no skins.json (conferido em 2026-12-22 contra `contains_rare` do
-// crates.json: 42 caixas, 100% iguais), então o crates.json não é usado.
+// crates.json: 42 caixas, 100% iguais), então para elas o crates.json não é usado.
 function mapGroups(list) {
   const out = [];
   if (!Array.isArray(list)) return out;
@@ -204,6 +204,24 @@ function mapPatches(raw, nameMaps) {
   return mapSource(raw, nameMaps, { source: 'PATCHES', categoryOf: () => 'PATCH' });
 }
 
+// Conteúdo das cápsulas (D434): liga os stickers e patches do lote às cápsulas que os listam em `contains` (crates.json), como `crates` da
+// linha. O patches.json não traz as cápsulas, e nos stickers os dois arquivos dizem o mesmo (conferido em 2026-12-23). Só recipientes da
+// categoria CAPSULA; ids fora do catálogo (os pins das cápsulas de pins) são ignorados.
+function linkCapsuleContents(rows, rawCrates) {
+  const byId = new Map(rows.filter((r) => r.source === 'STICKERS' || r.source === 'PATCHES').map((r) => [r.id, r]));
+  const capsules = (Array.isArray(rawCrates) ? rawCrates : []).filter((c) => c && CRATE_TYPE_TO_CATEGORY[c.type] === 'CAPSULA');
+  for (const capsule of capsules) {
+    const [group] = mapGroups([capsule]);
+    if (!group || !Array.isArray(capsule.contains)) continue;
+    for (const content of capsule.contains) {
+      const row = content ? byId.get(content.id) : undefined;
+      if (!row) continue;
+      if (!row.crates) row.crates = [];
+      if (!row.crates.some((g) => g.id === group.id)) row.crates.push(group);
+    }
+  }
+}
+
 const MAPPERS = { SKINS: mapSkins, STICKERS: mapStickers, CRATES: mapCrates, KEYCHAINS: mapKeychains, AGENTS: mapAgents, PATCHES: mapPatches };
 
 // `en`: { SKINS, STICKERS, CRATES, KEYCHAINS, AGENTS, PATCHES } com o JSON bruto. `translations`: { idioma: { fonte: JSON bruto } }
@@ -221,6 +239,7 @@ function mapCatalog({ en, translations, ptBr } = {}) {
     rows.push(...result.rows);
     skipped += result.skipped;
   }
+  linkCapsuleContents(rows, en && en.CRATES);
   return { rows, skipped };
 }
 

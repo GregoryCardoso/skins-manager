@@ -2986,7 +2986,10 @@
       "classified": "Niejawne",
       "covert": "Tajne",
       "contraband": "Kontrabanda",
-      "extraordinary": "Niezwykłe"
+      "extraordinary": "Niezwykłe",
+      "highGrade": "Wysoka jakość",
+      "remarkable": "Wyjątkowe",
+      "exotic": "Egzotyczne"
     }
   },
   "openings": {
@@ -3049,7 +3052,7 @@
     "contents": {
       "title": "Co może wypaść",
       "hint": "Z katalogu. Kolejność przedmiotów nic nie mówi o szansie.",
-      "pick": "Wybierz z listy skrzynię, paczkę lub terminal, aby zobaczyć, co z niej może wypaść.",
+      "pick": "Wybierz z listy skrzynię, kapsułę, paczkę lub terminal, aby zobaczyć, co z niej może wypaść.",
       "loadError": "Nie udało się wczytać zawartości ({reason}).",
       "forName": "Zawartość: {name}",
       "unavailable": {
