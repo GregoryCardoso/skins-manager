@@ -67,7 +67,7 @@ test('backup com a selagem ativa e depois com ela desfeita volta idêntico', asy
   database.getDb().prepare('DELETE FROM item_operations').run();
   const res = await octet(file);
   expect(res.status).toBe(200);
-  expect(res.body.data).toMatchObject({ fileVersion: 32, schemaVersion: 32, migrationsApplied: [] });
+  expect(res.body.data).toMatchObject({ fileVersion: 33, schemaVersion: 33, migrationsApplied: [] });
   expect(snapshot()).toEqual(before);
   expect((await request(app).get('/api/profit/summary')).body.data).toEqual(profitBefore);
   // A selagem importada continua desfazível.

@@ -133,7 +133,8 @@
       "CRATES": "Кейсы",
       "KEYCHAINS": "Брелки",
       "AGENTS": "Агенты",
-      "PATCHES": "Нашивки"
+      "PATCHES": "Нашивки",
+      "COLLECTIBLES": "Значки"
     },
     "itemsCount": {
       "zero": "нет предметов",
@@ -656,7 +657,8 @@
       "PERSONAGEM": "Агент",
       "PASSE_BATALHA": "Боевой пропуск",
       "OUTRO": "Другое",
-      "PATCH": "Нашивка"
+      "PATCH": "Нашивка",
+      "BROCHE": "Значок"
     },
     "variant": {
       "NORMAL": "Обычный",

@@ -40,7 +40,7 @@ describe('parseFilters', () => {
   });
 
   test('categoria: as 11 são aceitas', () => {
-    expect(CATEGORIES).toHaveLength(11);
+    expect(CATEGORIES).toHaveLength(12);
     for (const c of CATEGORIES) expect(parse(`category=${c}`).category).toBe(c);
   });
 });

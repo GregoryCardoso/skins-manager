@@ -129,7 +129,8 @@
       "CRATES": "Caixas",
       "KEYCHAINS": "Chaveiros",
       "AGENTS": "Agentes",
-      "PATCHES": "Patches"
+      "PATCHES": "Patches",
+      "COLLECTIBLES": "Broches"
     },
     "itemsCount": {
       "zero": "nenhum item",
@@ -636,7 +637,8 @@
       "PERSONAGEM": "Agente",
       "PASSE_BATALHA": "Passe de batalha",
       "OUTRO": "Outro",
-      "PATCH": "Patch"
+      "PATCH": "Patch",
+      "BROCHE": "Broche"
     },
     "variant": {
       "NORMAL": "Normal",

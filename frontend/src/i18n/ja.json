@@ -127,7 +127,8 @@
       "CRATES": "ケース",
       "KEYCHAINS": "チャーム",
       "AGENTS": "エージェント",
-      "PATCHES": "パッチ"
+      "PATCHES": "パッチ",
+      "COLLECTIBLES": "ピンバッジ"
     },
     "itemsCount": {
       "zero": "アイテムなし",
@@ -626,7 +627,8 @@
       "PERSONAGEM": "エージェント",
       "PASSE_BATALHA": "バトルパス",
       "OUTRO": "その他",
-      "PATCH": "パッチ"
+      "PATCH": "パッチ",
+      "BROCHE": "ピンバッジ"
     },
     "variant": {
       "NORMAL": "ノーマル",

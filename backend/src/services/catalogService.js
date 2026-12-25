@@ -15,7 +15,7 @@ const { runInTransaction } = require('../models/modelHelpers');
 const { ValidationError, NotFoundError, ConflictError, UpstreamError } = require('../errors/AppError');
 const { CATEGORIES, CATALOG_CATEGORIES } = require('./itemAttributesService');
 const { readLimitedText } = require('./fxRates/fxHttp');
-const { SOURCES, normalizeSearchText, buildSearchText, toSafeImageUrl, mapCatalog } = require('./catalog/csgoApiAdapter');
+const { SOURCES, CAPSULE_CONTENT_SOURCES, normalizeSearchText, buildSearchText, toSafeImageUrl, mapCatalog } = require('./catalog/csgoApiAdapter');
 
 // Formato 2 (11.5): a coluna `namePtBr` virou `names` (objeto { idioma: nome } ou nulo). Formato 3 (16.1, D412): duas colunas no fim,
 // `collections` e `crates` ([[id, nome], ...] ou nulo). Os formatos 1 e 2 ainda são aceitos na leitura (sem coleções).
@@ -229,9 +229,9 @@ async function downloadCatalog({ fetchFn = globalThis.fetch, timeoutMs = CATALOG
     const skippedLanguages = new Map();
     for (const [lang, folder] of Object.entries(CATALOG_LANGUAGE_FOLDERS)) {
       for (const source of SOURCES) {
-        // Todo idioma além do inglês é opcional em todas as fontes; os patches (10.3, D362) também no inglês: sem a fonte, o
-        // catálogo fica sem PATCH e as funções de patch ficam escondidas, sem bloquear o resto.
-        const optional = lang !== 'en' || source === 'PATCHES';
+        // Todo idioma além do inglês é opcional em todas as fontes; os patches (10.3, D362) e os broches (D444) também no inglês: sem a
+        // fonte, o catálogo fica com o que já tinha, sem bloquear o resto.
+        const optional = lang !== 'en' || source === 'PATCHES' || source === 'COLLECTIBLES';
         let job = fetchJson(fetchFn, urlFor(folder, CATALOG_FILES[source]), { signal: controller.signal, optional }).then((json) => {
           if (json !== null && !Array.isArray(json)) {
             throw new UpstreamError('O catálogo baixado está em um formato inválido.', 'CATALOG_INVALID_FORMAT');
@@ -276,9 +276,9 @@ async function downloadCatalog({ fetchFn = globalThis.fetch, timeoutMs = CATALOG
 
 // --- Gravação -----------------------------------------------------------------------------------
 
-// Fontes com grupos: as skins (coleções e caixas) e o conteúdo das cápsulas (stickers e patches, só caixas; D434).
-const GROUP_SOURCES = Object.freeze(['SKINS', 'STICKERS', 'PATCHES']);
-const CAPSULE_SOURCES = Object.freeze(['STICKERS', 'PATCHES']);
+// Fontes com grupos: as skins (coleções e caixas) e o conteúdo das cápsulas (stickers, patches e broches, só caixas; D434, D444).
+const CAPSULE_SOURCES = CAPSULE_CONTENT_SOURCES;
+const GROUP_SOURCES = Object.freeze(['SKINS', ...CAPSULE_SOURCES]);
 
 // Grupos das linhas do catálogo: [{ catalogId, kind, groupId, groupName }].
 function groupEntries(rows) {
@@ -295,7 +295,7 @@ const GROUP_KINDS = Object.freeze(['COLLECTION', 'CRATE']);
 
 // Grava o catálogo. A decisão é POR TIPO (D412, D433): só o tipo (coleção ou caixa) que veio em ao menos uma skin do lote substitui o
 // gravado das skins do lote; o tipo que não veio em nenhuma (fonte mudou, download parcial ou snapshot antigo) fica como está e
-// `collectionsMissing` volta `true`. Stickers e patches seguem a mesma regra, cada fonte por si (D434), sem mexer em `collectionsMissing`.
+// `collectionsMissing` volta `true`. Stickers, patches e broches seguem a mesma regra, cada fonte por si (D434), sem mexer em `collectionsMissing`.
 function writeCatalog(rows, { now, catalogUpdatedAt }) {
   const skins = rows.filter((r) => r.source === 'SKINS');
   const entries = groupEntries(skins);
@@ -513,6 +513,14 @@ function syncBundledCatalog({ now = new Date(), snapshotPath = CATALOG_SNAPSHOT_
     } else {
       // Catálogo já instalado e mais novo que o embutido (ou igual) mas sem coleções (D412) ou sem o conteúdo das cápsulas (D434): importa
       // SÓ os grupos das fontes que não têm nenhum, sem regravar nomes, imagens nem floats, e sem mexer em `catalog_updated_at`.
+      // Os broches (D444) chegaram depois: se não há nenhum gravado, as linhas deles também entram.
+      if (CatalogItem.countBySource().COLLECTIBLES === 0) {
+        const pins = parsed.rows.filter((row) => row.source === 'COLLECTIBLES');
+        if (pins.length > 0) {
+          CatalogItem.upsertMany(pins, { now });
+          result.imported = pins.length;
+        }
+      }
       const crates = CatalogItemCollection.countCratesBySource();
       const missing = CAPSULE_SOURCES.filter((source) => !crates[source]);
       if (!crates.SKINS && CatalogItemCollection.countByKind().COLLECTION === 0) missing.push('SKINS');
@@ -567,6 +575,14 @@ function linkLegacyItems({ now = new Date() } = {}) {
         const candidates = CatalogItem.findByNameKey(normalizeSearchText(item.name), 'PATCH');
         if (candidates.length !== 1) continue;
         Item.update(item.id, { category: 'PATCH', catalogId: candidates[0].id, name: candidates[0].name }, { now });
+        linked += 1;
+      }
+      // O mesmo para os broches antigos em OUTRO ("X Pin", D444).
+      for (const item of Item.findFreeNameByPrefix('OUTRO', '')) {
+        if (!/ Pin\s*$/i.test(item.name)) continue;
+        const candidates = CatalogItem.findByNameKey(normalizeSearchText(item.name), 'BROCHE');
+        if (candidates.length !== 1) continue;
+        Item.update(item.id, { category: 'BROCHE', catalogId: candidates[0].id, name: candidates[0].name }, { now });
         linked += 1;
       }
       return linked;

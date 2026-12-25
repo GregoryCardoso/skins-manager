@@ -67,7 +67,7 @@ test('v30 sobre v29 cheio de operações: dados, ids, contador, índice e FKs id
   const before = seedV29(dbPath);
   const db = openDatabase(dbPath, { now: NOW });
   try {
-    expect(db.pragma('user_version', { simple: true })).toBe(32);
+    expect(db.pragma('user_version', { simple: true })).toBe(33);
     expect(db.pragma('foreign_key_check')).toEqual([]);
     expect(db.pragma('foreign_keys', { simple: true })).toBe(1);
     expect({ ...dump(db), seq: db.prepare("SELECT seq FROM sqlite_sequence WHERE name = 'item_operations'").get().seq }).toEqual(before);
@@ -104,7 +104,7 @@ test('v30 em banco sem operações e aplicada duas vezes (idempotente pelo user_
   first.close();
   const again = openDatabase(dbPath, { now: NOW });
   try {
-    expect(again.pragma('user_version', { simple: true })).toBe(32);
+    expect(again.pragma('user_version', { simple: true })).toBe(33);
   } finally {
     again.close();
   }

@@ -129,7 +129,8 @@
       "CRATES": "Caisses",
       "KEYCHAINS": "Breloques",
       "AGENTS": "Agents",
-      "PATCHES": "Écussons"
+      "PATCHES": "Écussons",
+      "COLLECTIBLES": "Pin's"
     },
     "itemsCount": {
       "zero": "aucun objet",
@@ -636,7 +637,8 @@
       "PERSONAGEM": "Agent",
       "PASSE_BATALHA": "Pass de combat",
       "OUTRO": "Autre",
-      "PATCH": "Écusson"
+      "PATCH": "Écusson",
+      "BROCHE": "Pin's"
     },
     "variant": {
       "NORMAL": "Normal",

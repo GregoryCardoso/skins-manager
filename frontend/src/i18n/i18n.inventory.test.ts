@@ -9,7 +9,7 @@ function get(node: unknown, key: string): unknown {
 
 // Valores dos tipos de src/types/api.ts (espelham o backend).
 const ENUMS: Record<string, string[]> = {
-  category: ['SKIN', 'FACA', 'LUVA', 'CAIXA', 'CAPSULA', 'STICKER', 'PINGENTE', 'PERSONAGEM', 'PASSE_BATALHA', 'OUTRO', 'PATCH'],
+  category: ['SKIN', 'FACA', 'LUVA', 'CAIXA', 'CAPSULA', 'STICKER', 'PINGENTE', 'PERSONAGEM', 'PASSE_BATALHA', 'OUTRO', 'PATCH', 'BROCHE'],
   variant: ['NORMAL', 'STATTRAK', 'SOUVENIR'],
   exterior: ['FN', 'MW', 'FT', 'WW', 'BS'],
   exteriorShort: ['FN', 'MW', 'FT', 'WW', 'BS'],

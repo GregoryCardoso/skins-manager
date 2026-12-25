@@ -14,7 +14,7 @@ const { CAT, readFixture, importCatalogFixture } = require('../helpers/catalog')
 
 const API_FIX = path.join(__dirname, '..', 'fixtures', 'csgo-api');
 const NOW = new Date('2026-11-20T12:00:00.000Z');
-const FILES = ['skins', 'stickers', 'crates', 'keychains', 'agents', 'patches'];
+const FILES = ['skins', 'stickers', 'crates', 'keychains', 'agents', 'patches', 'collectibles'];
 
 let tmpRoot;
 beforeAll(() => {
@@ -64,17 +64,17 @@ const row = (id, name, extra = {}) => ({
 });
 
 describe('refreshCatalog', () => {
-  test('caminho feliz: 78 URLs, contagens, catalogUpdatedAt = now e skipped', async () => {
+  test('caminho feliz: 91 URLs, contagens, catalogUpdatedAt = now e skipped', async () => {
     const fetchFn = makeFetch();
     const result = await svc.refreshCatalog({ fetchFn, now: NOW });
-    expect(fetchFn.calls).toHaveLength(78); // 13 idiomas x 6 fontes (pastas não hospedadas dão 404 e são toleradas)
+    expect(fetchFn.calls).toHaveLength(91); // 13 idiomas x 7 fontes (pastas não hospedadas dão 404 e são toleradas)
     expect(fetchFn.calls).toContain(`${CATALOG_BASE_URL}es-MX/skins.json`); // o espanhol usa a pasta es-MX (E-P3-Q7)
     for (const lang of ['en', 'pt-BR']) {
       for (const f of FILES) expect(fetchFn.calls).toContain(`${CATALOG_BASE_URL}${lang}/${f}.json`);
     }
     expect(result).toEqual({
       catalogUpdatedAt: NOW.toISOString(),
-      countsBySource: { SKINS: 8, STICKERS: 2, CRATES: 9, KEYCHAINS: 1, AGENTS: 1, PATCHES: 0 },
+      countsBySource: { SKINS: 8, STICKERS: 2, CRATES: 9, KEYCHAINS: 1, AGENTS: 1, PATCHES: 0, COLLECTIBLES: 0 },
       total: 21,
       hasCollections: false,
       collectionsMissing: true,
@@ -430,7 +430,7 @@ describe('consultas', () => {
   test('getCatalogStatus', () => {
     expect(svc.getCatalogStatus()).toEqual({
       catalogUpdatedAt: '2026-11-01T00:00:00.000Z',
-      countsBySource: { SKINS: 12, STICKERS: 2, CRATES: 5, KEYCHAINS: 1, AGENTS: 1, PATCHES: 0 },
+      countsBySource: { SKINS: 12, STICKERS: 2, CRATES: 5, KEYCHAINS: 1, AGENTS: 1, PATCHES: 0, COLLECTIBLES: 0 },
       total: 21,
       hasCollections: false,
     });

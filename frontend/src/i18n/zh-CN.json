@@ -129,7 +129,8 @@
       "CRATES": "武器箱",
       "KEYCHAINS": "挂件",
       "AGENTS": "探员",
-      "PATCHES": "布章"
+      "PATCHES": "布章",
+      "COLLECTIBLES": "胸章"
     },
     "itemsCount": {
       "zero": "没有物品",
@@ -636,7 +637,8 @@
       "PERSONAGEM": "探员",
       "PASSE_BATALHA": "通行证",
       "OUTRO": "其他",
-      "PATCH": "布章"
+      "PATCH": "布章",
+      "BROCHE": "胸章"
     },
     "variant": {
       "NORMAL": "普通",

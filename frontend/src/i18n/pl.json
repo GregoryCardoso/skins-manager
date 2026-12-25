@@ -133,7 +133,8 @@
       "CRATES": "Skrzynie",
       "KEYCHAINS": "Breloki",
       "AGENTS": "Agenci",
-      "PATCHES": "Naszywki"
+      "PATCHES": "Naszywki",
+      "COLLECTIBLES": "Przypinki"
     },
     "itemsCount": {
       "zero": "brak przedmiotów",
@@ -656,7 +657,8 @@
       "PERSONAGEM": "Agent",
       "PASSE_BATALHA": "Przepustka bojowa",
       "OUTRO": "Inne",
-      "PATCH": "Naszywka"
+      "PATCH": "Naszywka",
+      "BROCHE": "Przypinka"
     },
     "variant": {
       "NORMAL": "Zwykły",

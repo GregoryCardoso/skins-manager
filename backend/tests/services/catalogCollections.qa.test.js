@@ -74,7 +74,7 @@ describe('migração v031 com dados reais de exemplo', () => {
 
     const db = openDatabase(dbPath, { now: NOW });
     try {
-      expect(db.pragma('user_version', { simple: true })).toBe(32);
+      expect(db.pragma('user_version', { simple: true })).toBe(33);
       expect(dumpAll(db, ['catalog_item_collections', 'craft_plans', 'craft_plan_inputs', 'craft_plan_outcomes'])).toEqual(before);
       expect(db.prepare('SELECT COUNT(*) AS n FROM catalog_item_collections').get().n).toBe(0);
       expect(db.pragma('foreign_key_check')).toEqual([]);
@@ -109,7 +109,7 @@ describe('migração v031 com dados reais de exemplo', () => {
 
     for (let i = 0; i < 3; i += 1) {
       db = openDatabase(dbPath, { now: new Date(NOW.getTime() + 60000 * (i + 1)) });
-      expect(db.pragma('user_version', { simple: true })).toBe(32);
+      expect(db.pragma('user_version', { simple: true })).toBe(33);
       expect(dumpAll(db)).toEqual(snapshot);
       db.close();
     }

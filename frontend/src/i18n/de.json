@@ -129,7 +129,8 @@
       "CRATES": "Kisten",
       "KEYCHAINS": "Anhänger",
       "AGENTS": "Agenten",
-      "PATCHES": "Patches"
+      "PATCHES": "Patches",
+      "COLLECTIBLES": "Anstecknadeln"
     },
     "itemsCount": {
       "zero": "keine Items",
@@ -636,7 +637,8 @@
       "PERSONAGEM": "Agent",
       "PASSE_BATALHA": "Battle Pass",
       "OUTRO": "Sonstiges",
-      "PATCH": "Patch"
+      "PATCH": "Patch",
+      "BROCHE": "Anstecknadel"
     },
     "variant": {
       "NORMAL": "Normal",

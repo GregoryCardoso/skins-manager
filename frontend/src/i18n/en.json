@@ -129,7 +129,8 @@
       "CRATES": "Cases",
       "KEYCHAINS": "Charms",
       "AGENTS": "Agents",
-      "PATCHES": "Patches"
+      "PATCHES": "Patches",
+      "COLLECTIBLES": "Pins"
     },
     "itemsCount": {
       "zero": "no items",
@@ -636,7 +637,8 @@
       "PERSONAGEM": "Agent",
       "PASSE_BATALHA": "Battle pass",
       "OUTRO": "Other",
-      "PATCH": "Patch"
+      "PATCH": "Patch",
+      "BROCHE": "Pin"
     },
     "variant": {
       "NORMAL": "Normal",

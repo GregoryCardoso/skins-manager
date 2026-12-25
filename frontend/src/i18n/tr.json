@@ -129,7 +129,8 @@
       "CRATES": "Kasalar",
       "KEYCHAINS": "Anahtarlıklar",
       "AGENTS": "Ajanlar",
-      "PATCHES": "Yamalar"
+      "PATCHES": "Yamalar",
+      "COLLECTIBLES": "Rozetler"
     },
     "itemsCount": {
       "zero": "eşya yok",
@@ -636,7 +637,8 @@
       "PERSONAGEM": "Ajan",
       "PASSE_BATALHA": "Savaş bileti",
       "OUTRO": "Diğer",
-      "PATCH": "Yama"
+      "PATCH": "Yama",
+      "BROCHE": "Rozet"
     },
     "variant": {
       "NORMAL": "Normal",

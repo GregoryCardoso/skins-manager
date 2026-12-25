@@ -83,6 +83,12 @@ test('v031 cheio migra sem perder nada, com backup igual; backup v031 importa; v
   const Database = require('better-sqlite3');
   const raw = new Database(v31File);
   for (const table of CRAFT_TABLES) raw.exec(`DROP TABLE ${table}`);
+  // Desfaz também as listas da v033 (broches), que só mudam o CHECK de `items` e `catalog_items`.
+  raw.unsafeMode(true);
+  raw.pragma('writable_schema = ON');
+  raw.prepare("UPDATE sqlite_master SET sql = replace(replace(sql, ',''BROCHE''', ''), ',''COLLECTIBLES''', '') WHERE name IN ('items', 'catalog_items')").run();
+  raw.pragma('writable_schema = RESET');
+  raw.unsafeMode(false);
   raw.pragma('user_version = 31');
   const reference = database.openDatabase(path.join(dir, 'ref31.sqlite'), { migrations: MIGRATIONS.filter((m) => m.version <= 31) });
   expect(schemaOf(raw)).toEqual(schemaOf(reference));
@@ -94,7 +100,7 @@ test('v031 cheio migra sem perder nada, com backup igual; backup v031 importa; v
   const oldBytes = fs.readFileSync(v31File);
 
   const migrated = database.openDatabase(v31File, { now: NOW });
-  expect(migrated.pragma('user_version', { simple: true })).toBe(32);
+  expect(migrated.pragma('user_version', { simple: true })).toBe(33);
   // As tabelas do catálogo ficam de fora: ao abrir, o app pode completar o catálogo embutido (não é dado do usuário).
   const userData = (d) => Object.fromEntries(Object.entries(d).filter(([t]) => !t.startsWith('catalog')));
   expect(userData(dump(migrated, CRAFT_TABLES))).toEqual(userData(before));
@@ -132,7 +138,7 @@ test('v031 cheio migra sem perder nada, com backup igual; backup v031 importa; v
 
   // Backup v031 por cima: migra, os dados são os dele e os crafts ficam vazios.
   const imported = await octet(oldBytes);
-  expect(imported.body.data).toMatchObject({ fileVersion: 31, schemaVersion: 32, migrationsApplied: [32] });
+  expect(imported.body.data).toMatchObject({ fileVersion: 31, schemaVersion: 33, migrationsApplied: [32, 33] });
   expect(await ok(request(app).get('/api/crafts'), 200)).toEqual({ crafts: [] });
   expect(database.getDb().prepare('SELECT COUNT(*) AS n FROM items').get().n).toBe(before.items.length);
   expect(database.getDb().pragma('foreign_key_check')).toEqual([]);

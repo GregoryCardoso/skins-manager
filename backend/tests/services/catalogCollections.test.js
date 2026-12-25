@@ -17,7 +17,7 @@ const { freshDb } = require('../helpers/fixtures');
 
 const API_FIX = path.join(__dirname, '..', 'fixtures', 'csgo-api');
 const NOW = new Date('2026-12-22T12:00:00.000Z');
-const FILES = ['skins', 'stickers', 'crates', 'keychains', 'agents', 'patches'];
+const FILES = ['skins', 'stickers', 'crates', 'keychains', 'agents', 'patches', 'collectibles'];
 
 let tmpRoot;
 beforeAll(() => { tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'skins-collections-')); });
@@ -82,7 +82,7 @@ describe('migração v031', () => {
 
     const db = openDatabase(dbPath, { now: NOW });
     try {
-      expect(db.pragma('user_version', { simple: true })).toBe(32);
+      expect(db.pragma('user_version', { simple: true })).toBe(33);
       expect(db.pragma('foreign_key_check')).toEqual([]);
       for (const t of tables) expect(db.prepare(`SELECT * FROM ${t} ORDER BY 1`).all()).toEqual(before[t]);
       expect(db.prepare('SELECT COUNT(*) AS n FROM catalog_item_collections').get().n).toBe(0);
@@ -197,12 +197,13 @@ describe('snapshot formato 3', () => {
     // fora das skins, só o conteúdo das cápsulas (D434): stickers e patches com caixas, nunca com coleções
     const others = svc.parseSnapshot(text).rows.filter((r) => r.source !== 'SKINS');
     expect(others.every((r) => r.collections.length === 0)).toBe(true);
-    expect(others.filter((r) => !['STICKERS', 'PATCHES'].includes(r.source)).every((r) => r.crates.length === 0)).toBe(true);
+    expect(others.filter((r) => !['STICKERS', 'PATCHES', 'COLLECTIBLES'].includes(r.source)).every((r) => r.crates.length === 0)).toBe(true);
     const capsules = new Set(others.filter((r) => r.category === 'CAPSULA').map((r) => r.id));
     const linked = new Set(others.flatMap((r) => r.crates.map((g) => g.id)));
     expect([...linked].every((id) => capsules.has(id))).toBe(true);
-    // só ficam sem conteúdo as 4 de pins (fora do catálogo) e as que a fonte não descreve
-    expect([...capsules].filter((id) => !linked.has(id)).length).toBeLessThanOrEqual(8);
+    // só ficam sem conteúdo as que a fonte não descreve; as 4 de broches têm (D444)
+    expect([...capsules].filter((id) => !linked.has(id)).length).toBeLessThanOrEqual(4);
+    for (const id of ['crate-4235', 'crate-4284', 'crate-4481', 'crate-4693']) expect(linked.has(id)).toBe(true);
     // AK-47 | Redline: coleção Phoenix (sanidade com o jogo)
     const redline = skins.find((r) => r.name === 'AK-47 | Redline');
     expect(redline.collections.map((g) => g.name)).toContain('The Phoenix Collection');

@@ -257,8 +257,8 @@ function listOpenables({ now = new Date() } = {}) {
   return { containers, steamStore: steamStoreView() };
 }
 
-// "O que pode sair" de um recipiente do catálogo (existe mesmo que o usuário ainda não o tenha). As cápsulas de pins não têm
-// conteúdo: os pins não estão no catálogo (D434).
+// "O que pode sair" de um recipiente do catálogo (existe mesmo que o usuário ainda não o tenha). As cápsulas de broches listam
+// os broches do catálogo (D444).
 function getContents(catalogId) {
   const entry = catalogService.getCatalogItem(catalogId);
   if (!entry) throw new NotFoundError('Item do catálogo não encontrado.', 'CATALOG_ITEM_NOT_FOUND');

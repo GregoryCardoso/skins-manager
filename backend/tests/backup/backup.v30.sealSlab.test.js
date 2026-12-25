@@ -48,7 +48,7 @@ test('importar um backup v29 com operações migra para a v30 e mantém operaç�
 
   const res = await octet(fs.readFileSync(file));
   expect(res.status).toBe(200);
-  expect(res.body.data).toMatchObject({ fileVersion: 29, schemaVersion: 32, migrationsApplied: [30, 31, 32] });
+  expect(res.body.data).toMatchObject({ fileVersion: 29, schemaVersion: 33, migrationsApplied: [30, 31, 32, 33] });
   const db = database.getDb();
   expect(db.prepare('SELECT id, kind FROM item_operations').all()).toEqual([{ id: op, kind: 'APPLY_COMPONENT' }]);
   expect(db.prepare('SELECT COUNT(*) AS n FROM item_operation_links').get().n).toBe(2);
@@ -69,6 +69,6 @@ test('exportar e importar de volta um banco v30 com uma selagem ativa', async ()
   db.prepare('DELETE FROM item_operations WHERE id = ?').run(id);
   const res = await octet(exported);
   expect(res.status).toBe(200);
-  expect(res.body.data).toMatchObject({ fileVersion: 32, schemaVersion: 32, migrationsApplied: [] });
+  expect(res.body.data).toMatchObject({ fileVersion: 33, schemaVersion: 33, migrationsApplied: [] });
   expect(database.getDb().prepare("SELECT kind FROM item_operations WHERE kind = 'SEAL_SLAB'").all()).toHaveLength(1);
 });

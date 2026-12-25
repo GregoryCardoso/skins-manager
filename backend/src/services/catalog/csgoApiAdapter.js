@@ -8,7 +8,7 @@ const { CATALOG_ID_MAX_LENGTH } = require('../../config/constants');
 
 const ID_PATTERN = /^[A-Za-z0-9_-]+$/;
 
-const SOURCES = Object.freeze(['SKINS', 'STICKERS', 'CRATES', 'KEYCHAINS', 'AGENTS', 'PATCHES']);
+const SOURCES = Object.freeze(['SKINS', 'STICKERS', 'CRATES', 'KEYCHAINS', 'AGENTS', 'PATCHES', 'COLLECTIBLES']);
 
 // Ids de categoria da CSGO-API (skins.json) que não são "arma comum".
 const KNIFE_CATEGORY_ID = 'sfui_invpanel_filter_melee';
@@ -204,11 +204,20 @@ function mapPatches(raw, nameMaps) {
   return mapSource(raw, nameMaps, { source: 'PATCHES', categoryOf: () => 'PATCH' });
 }
 
-// Conteúdo das cápsulas (D434): liga os stickers e patches do lote às cápsulas que os listam em `contains` (crates.json), como `crates` da
+// Broches (D444): do collectibles.json só entram os `type: 'Pin'` (inclusive os "Genuine"); medalhas, moedas, troféus e passes ficam de fora e
+// não contam como entradas ignoradas.
+function mapCollectibles(raw, nameMaps) {
+  const pins = (Array.isArray(raw) ? raw : []).filter((e) => e && e.type === 'Pin');
+  return mapSource(pins, nameMaps, { source: 'COLLECTIBLES', categoryOf: () => 'BROCHE' });
+}
+
+const CAPSULE_CONTENT_SOURCES = Object.freeze(['STICKERS', 'PATCHES', 'COLLECTIBLES']);
+
+// Conteúdo das cápsulas (D434, D444): liga os stickers, patches e broches do lote às cápsulas que os listam em `contains` (crates.json), como `crates` da
 // linha. O patches.json não traz as cápsulas, e nos stickers os dois arquivos dizem o mesmo (conferido em 2026-12-23). Só recipientes da
-// categoria CAPSULA; ids fora do catálogo (os pins das cápsulas de pins) são ignorados.
+// categoria CAPSULA; ids fora do catálogo são ignorados.
 function linkCapsuleContents(rows, rawCrates) {
-  const byId = new Map(rows.filter((r) => r.source === 'STICKERS' || r.source === 'PATCHES').map((r) => [r.id, r]));
+  const byId = new Map(rows.filter((r) => CAPSULE_CONTENT_SOURCES.includes(r.source)).map((r) => [r.id, r]));
   const capsules = (Array.isArray(rawCrates) ? rawCrates : []).filter((c) => c && CRATE_TYPE_TO_CATEGORY[c.type] === 'CAPSULA');
   for (const capsule of capsules) {
     const [group] = mapGroups([capsule]);
@@ -222,9 +231,9 @@ function linkCapsuleContents(rows, rawCrates) {
   }
 }
 
-const MAPPERS = { SKINS: mapSkins, STICKERS: mapStickers, CRATES: mapCrates, KEYCHAINS: mapKeychains, AGENTS: mapAgents, PATCHES: mapPatches };
+const MAPPERS = { SKINS: mapSkins, STICKERS: mapStickers, CRATES: mapCrates, KEYCHAINS: mapKeychains, AGENTS: mapAgents, PATCHES: mapPatches, COLLECTIBLES: mapCollectibles };
 
-// `en`: { SKINS, STICKERS, CRATES, KEYCHAINS, AGENTS, PATCHES } com o JSON bruto. `translations`: { idioma: { fonte: JSON bruto } }
+// `en`: { SKINS, STICKERS, CRATES, KEYCHAINS, AGENTS, PATCHES, COLLECTIBLES } com o JSON bruto. `translations`: { idioma: { fonte: JSON bruto } }
 // (qualquer idioma ou fonte pode faltar; `ptBr` é o atalho antigo de `translations['pt-BR']`). As linhas vêm do `en`; dos demais
 // idiomas só se usa o nome, pelo mesmo id. Cada linha sai com `names: { idioma: nome }`.
 function mapCatalog({ en, translations, ptBr } = {}) {
@@ -245,6 +254,7 @@ function mapCatalog({ en, translations, ptBr } = {}) {
 
 module.exports = {
   SOURCES,
+  CAPSULE_CONTENT_SOURCES,
   normalizeSearchText,
   buildSearchText,
   toSafeImageUrl,
@@ -255,5 +265,6 @@ module.exports = {
   mapKeychains,
   mapAgents,
   mapPatches,
+  mapCollectibles,
   mapCatalog,
 };

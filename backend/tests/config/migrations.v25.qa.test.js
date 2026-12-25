@@ -99,7 +99,7 @@ describe('v25 sobre um banco v24 cheio', () => {
     delete after.catalog_item_names; // tabela da v026
     delete after.catalog_item_collections; // tabela da v031
     delete after.craft_plans; delete after.craft_plan_inputs; delete after.craft_plan_outcomes; // tabelas da v032
-    expect(db.pragma('user_version', { simple: true })).toBe(32);
+    expect(db.pragma('user_version', { simple: true })).toBe(33);
     for (const name of Object.keys(ctx.tables)) {
       if (name === 'deposits' || name === 'withdrawals') expect(stripNewColumn(after[name])).toEqual(ctx.tables[name]);
       else expect({ [name]: after[name] }).toEqual({ [name]: ctx.tables[name] });
@@ -125,7 +125,7 @@ describe('v25 sobre um banco v24 cheio', () => {
     for (const key of Object.keys(after)) if (/craft_plan/.test(key)) delete after[key]; // tabelas da v032
     expect(Object.keys(after).sort()).toEqual(Object.keys(ctx.master).sort());
     const changed = Object.keys(after).filter((key) => JSON.stringify(after[key]) !== JSON.stringify(ctx.master[key])).sort();
-    expect(changed).toEqual(['table:deposits', 'table:item_operations', 'table:items', 'table:settings', 'table:stores', 'table:withdrawals']) // settings: coluna da v027;
+    expect(changed).toEqual(['table:catalog_items', 'table:deposits', 'table:item_operations', 'table:items', 'table:settings', 'table:stores', 'table:withdrawals']); // settings: coluna da v027; catalog_items: CHECK da v033
     expect(after['table:stores'].sql).not.toMatch(/IN \('USD','BRL'\)/);
     expect(after['table:items'].sql).not.toMatch(/IN \('USD','BRL'\)/);
     expect(after['table:stores'].sql).toMatch(/AUTOINCREMENT/);

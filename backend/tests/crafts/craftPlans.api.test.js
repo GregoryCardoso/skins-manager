@@ -185,7 +185,7 @@ test('migração v032: só cria as tabelas, com backup antes; v031 com dados con
     database.openDatabase(file, { migrations: MIGRATIONS.filter((m) => m.version <= 31) }).close();
     const db = database.openDatabase(file, { now: new Date(NOW) });
     try {
-      expect(db.pragma('user_version', { simple: true })).toBe(32);
+      expect(db.pragma('user_version', { simple: true })).toBe(33);
       for (const table of ['craft_plans', 'craft_plan_inputs', 'craft_plan_outcomes']) {
         expect(db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get().n).toBe(0);
       }

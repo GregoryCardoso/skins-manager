@@ -39,7 +39,7 @@ export interface BackupInfo {
   canOpenFolder: boolean;
 }
 
-export type CatalogSource = 'SKINS' | 'STICKERS' | 'CRATES' | 'KEYCHAINS' | 'AGENTS' | 'PATCHES';
+export type CatalogSource = 'SKINS' | 'STICKERS' | 'CRATES' | 'KEYCHAINS' | 'AGENTS' | 'PATCHES' | 'COLLECTIBLES';
 export interface CatalogStatus {
   catalogUpdatedAt: string | null;
   countsBySource: Record<CatalogSource, number>;
@@ -144,7 +144,7 @@ export interface FxRefreshResult {
 // Moeda de uma loja ou de uma operação: qualquer das 42 moedas do app (D369, 11.4).
 export type Currency = CurrencyCode;
 export type Category =
-  | 'SKIN' | 'FACA' | 'LUVA' | 'CAIXA' | 'CAPSULA' | 'STICKER' | 'PINGENTE' | 'PERSONAGEM' | 'PASSE_BATALHA' | 'OUTRO' | 'PATCH';
+  | 'SKIN' | 'FACA' | 'LUVA' | 'CAIXA' | 'CAPSULA' | 'STICKER' | 'PINGENTE' | 'PERSONAGEM' | 'PASSE_BATALHA' | 'OUTRO' | 'PATCH' | 'BROCHE';
 export type Variant = 'NORMAL' | 'STATTRAK' | 'SOUVENIR';
 export type Exterior = 'FN' | 'MW' | 'FT' | 'WW' | 'BS';
 // `GERADO` (10.3, D362): unidade criada por uma transformação (não é escolhido no cadastro). `CONSUMIDO`: unidade queimada numa aplicação.

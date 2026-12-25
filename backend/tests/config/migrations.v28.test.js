@@ -30,7 +30,7 @@ test('v28 sobre v27 com dados: lojas e itens idênticos, sells_here = 1 em todas
 
   const db = openDatabase(dbPath, { now: NOW });
   try {
-    expect(db.pragma('user_version', { simple: true })).toBe(32);
+    expect(db.pragma('user_version', { simple: true })).toBe(33);
     expect(db.pragma('foreign_key_check')).toEqual([]);
     const after = db.prepare('SELECT * FROM stores ORDER BY id').all();
     expect(after.every((s) => s.sells_here === 1)).toBe(true);

@@ -97,7 +97,7 @@ function countByKind() {
   return counts;
 }
 
-// Quantos vínculos com caixas e cápsulas há por fonte do item: { SKINS: n, STICKERS: n, PATCHES: n } (fonte sem vínculo não aparece).
+// Quantos vínculos com caixas e cápsulas há por fonte do item: { SKINS: n, STICKERS: n, PATCHES: n, COLLECTIBLES: n } (fonte sem vínculo não aparece).
 function countCratesBySource() {
   const sql = `SELECT c.source AS source, COUNT(*) AS n FROM catalog_item_collections g JOIN catalog_items c ON c.id = g.catalog_id
                 WHERE g.kind = 'CRATE' GROUP BY c.source`;

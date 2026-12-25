@@ -127,7 +127,8 @@
       "CRATES": "케이스",
       "KEYCHAINS": "키체인",
       "AGENTS": "에이전트",
-      "PATCHES": "패치"
+      "PATCHES": "패치",
+      "COLLECTIBLES": "핀"
     },
     "itemsCount": {
       "zero": "아이템 없음",
@@ -626,7 +627,8 @@
       "PERSONAGEM": "에이전트",
       "PASSE_BATALHA": "배틀 패스",
       "OUTRO": "기타",
-      "PATCH": "패치"
+      "PATCH": "패치",
+      "BROCHE": "핀"
     },
     "variant": {
       "NORMAL": "일반",

@@ -17,7 +17,7 @@ import Panel from './ui/Panel';
 import Skeleton from './ui/Skeleton';
 import { useToast } from './ui/Toast';
 
-const SOURCES: CatalogSource[] = ['SKINS', 'STICKERS', 'CRATES', 'KEYCHAINS', 'AGENTS', 'PATCHES'];
+const SOURCES: CatalogSource[] = ['SKINS', 'STICKERS', 'CRATES', 'KEYCHAINS', 'AGENTS', 'PATCHES', 'COLLECTIBLES'];
 
 // Total do catálogo, contagens por fonte e data da última atualização.
 export function CatalogSummary({ status }: { status: CatalogStatus }) {

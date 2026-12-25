@@ -129,7 +129,8 @@
       "CRATES": "Casse",
       "KEYCHAINS": "Ciondoli",
       "AGENTS": "Agenti",
-      "PATCHES": "Patch"
+      "PATCHES": "Patch",
+      "COLLECTIBLES": "Spille"
     },
     "itemsCount": {
       "zero": "nessun oggetto",
@@ -636,7 +637,8 @@
       "PERSONAGEM": "Agente",
       "PASSE_BATALHA": "Pass battaglia",
       "OUTRO": "Altro",
-      "PATCH": "Patch"
+      "PATCH": "Patch",
+      "BROCHE": "Spilla"
     },
     "variant": {
       "NORMAL": "Normale",

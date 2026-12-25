@@ -133,7 +133,8 @@
       "CRATES": "Кейси",
       "KEYCHAINS": "Брелоки",
       "AGENTS": "Агенти",
-      "PATCHES": "Нашивки"
+      "PATCHES": "Нашивки",
+      "COLLECTIBLES": "Значки"
     },
     "itemsCount": {
       "zero": "немає предметів",
@@ -656,7 +657,8 @@
       "PERSONAGEM": "Агент",
       "PASSE_BATALHA": "Бойова перепустка",
       "OUTRO": "Інше",
-      "PATCH": "Нашивка"
+      "PATCH": "Нашивка",
+      "BROCHE": "Значок"
     },
     "variant": {
       "NORMAL": "Звичайний",

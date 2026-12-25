@@ -77,7 +77,7 @@ function containerKindLabel(item, kind) {
   return item.category === 'CAPSULA' ? 'CAPSULE' : 'PACKAGE';
 }
 
-// Raridades do catálogo da mais alta para a mais baixa (D423); Exotic, Remarkable e High Grade são as de stickers e patches (D434). Facas e luvas ficam à parte, no grupo "item raro especial".
+// Raridades do catálogo da mais alta para a mais baixa (D423); Exotic, Remarkable e High Grade são as de stickers, patches e broches (D434, D444). Facas e luvas ficam à parte, no grupo "item raro especial".
 const RARITY_ORDER = Object.freeze([
   'Contraband', 'Extraordinary', 'Covert', 'Classified', 'Restricted', 'Mil-Spec Grade', 'Industrial Grade', 'Consumer Grade',
   'Exotic', 'Remarkable', 'High Grade',
