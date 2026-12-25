@@ -12,7 +12,7 @@ const { makeApp, NOW, expectError } = require('../helpers/apiFixtures');
 const { CAT, importCatalogFixture } = require('../helpers/catalog');
 
 const API_FIX = path.join(__dirname, '..', 'fixtures', 'csgo-api');
-const FILES = ['skins', 'stickers', 'crates', 'keychains', 'agents', 'patches', 'collectibles'];
+const FILES = ['skins', 'stickers', 'crates', 'keychains', 'agents', 'patches', 'collectibles', 'highlights'];
 
 beforeEach(() => freshDb());
 afterAll(() => closeDb());

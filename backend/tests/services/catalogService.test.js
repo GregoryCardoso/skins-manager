@@ -14,7 +14,7 @@ const { CAT, readFixture, importCatalogFixture } = require('../helpers/catalog')
 
 const API_FIX = path.join(__dirname, '..', 'fixtures', 'csgo-api');
 const NOW = new Date('2026-11-20T12:00:00.000Z');
-const FILES = ['skins', 'stickers', 'crates', 'keychains', 'agents', 'patches', 'collectibles'];
+const FILES = ['skins', 'stickers', 'crates', 'keychains', 'agents', 'patches', 'collectibles', 'highlights'];
 
 let tmpRoot;
 beforeAll(() => {
@@ -64,10 +64,10 @@ const row = (id, name, extra = {}) => ({
 });
 
 describe('refreshCatalog', () => {
-  test('caminho feliz: 91 URLs, contagens, catalogUpdatedAt = now e skipped', async () => {
+  test('caminho feliz: 104 URLs, contagens, catalogUpdatedAt = now e skipped', async () => {
     const fetchFn = makeFetch();
     const result = await svc.refreshCatalog({ fetchFn, now: NOW });
-    expect(fetchFn.calls).toHaveLength(91); // 13 idiomas x 7 fontes (pastas não hospedadas dão 404 e são toleradas)
+    expect(fetchFn.calls).toHaveLength(104); // 13 idiomas x 8 arquivos (pastas não hospedadas dão 404 e são toleradas)
     expect(fetchFn.calls).toContain(`${CATALOG_BASE_URL}es-MX/skins.json`); // o espanhol usa a pasta es-MX (E-P3-Q7)
     for (const lang of ['en', 'pt-BR']) {
       for (const f of FILES) expect(fetchFn.calls).toContain(`${CATALOG_BASE_URL}${lang}/${f}.json`);

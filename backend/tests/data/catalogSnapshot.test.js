@@ -45,8 +45,13 @@ describe('data/seed/catalog.json', () => {
     expect(counts.KEYCHAINS).toBeGreaterThan(10);
     expect(counts.AGENTS).toBeGreaterThan(20);
     expect(counts.PATCHES).toBeGreaterThan(20); // patches.json da CSGO-API (D362)
+    expect(parsed.rows.filter((r) => r.name.startsWith('Souvenir Charm | ') && r.source === 'KEYCHAINS' && r.category === 'PINGENTE' && r.imageUrl).length).toBeGreaterThan(800); // D445
     expect(counts.COLLECTIBLES).toBeGreaterThan(60); // só os broches do collectibles.json (D444)
     expect(parsed.rows.filter((r) => r.source === 'COLLECTIBLES').every((r) => r.category === 'BROCHE' && / Pin$/.test(r.name) && r.imageUrl)).toBe(true);
+  });
+
+  test('todo item do catálogo embutido tem imagem https', () => {
+    expect(parsed.rows.filter((r) => !r.imageUrl || !r.imageUrl.startsWith('https://')).map((r) => r.id)).toEqual([]);
   });
 
   test('tem facas com fase e luvas, e AK-47 | Redline com faixa de float', () => {

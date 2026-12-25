@@ -9,6 +9,9 @@ const { CATALOG_ID_MAX_LENGTH } = require('../../config/constants');
 const ID_PATTERN = /^[A-Za-z0-9_-]+$/;
 
 const SOURCES = Object.freeze(['SKINS', 'STICKERS', 'CRATES', 'KEYCHAINS', 'AGENTS', 'PATCHES', 'COLLECTIBLES']);
+// Arquivos baixados: as fontes e os chaveiros de destaque (highlights.json), gravados como `KEYCHAINS` (D445).
+const DOWNLOAD_SOURCES = Object.freeze([...SOURCES, 'HIGHLIGHTS']);
+const HIGHLIGHT_NAME_PREFIX = 'Souvenir Charm | ';
 
 // Ids de categoria da CSGO-API (skins.json) que não são "arma comum".
 const KNIFE_CATEGORY_ID = 'sfui_invpanel_filter_melee';
@@ -211,6 +214,13 @@ function mapCollectibles(raw, nameMaps) {
   return mapSource(pins, nameMaps, { source: 'COLLECTIBLES', categoryOf: () => 'BROCHE' });
 }
 
+// Chaveiros de destaque (D445): "Souvenir Charm | <Major> Highlight | <lance>"; mesma fonte e categoria dos chaveiros, sem migração.
+function mapHighlights(raw, nameMaps) {
+  return mapSource(raw, nameMaps, { source: 'KEYCHAINS', categoryOf: () => 'PINGENTE' });
+}
+
+const isHighlightRow = (row) => row.source === 'KEYCHAINS' && row.name.startsWith(HIGHLIGHT_NAME_PREFIX);
+
 const CAPSULE_CONTENT_SOURCES = Object.freeze(['STICKERS', 'PATCHES', 'COLLECTIBLES']);
 
 // Conteúdo das cápsulas (D434, D444): liga os stickers, patches e broches do lote às cápsulas que os listam em `contains` (crates.json), como `crates` da
@@ -231,9 +241,9 @@ function linkCapsuleContents(rows, rawCrates) {
   }
 }
 
-const MAPPERS = { SKINS: mapSkins, STICKERS: mapStickers, CRATES: mapCrates, KEYCHAINS: mapKeychains, AGENTS: mapAgents, PATCHES: mapPatches, COLLECTIBLES: mapCollectibles };
+const MAPPERS = { SKINS: mapSkins, STICKERS: mapStickers, CRATES: mapCrates, KEYCHAINS: mapKeychains, AGENTS: mapAgents, PATCHES: mapPatches, COLLECTIBLES: mapCollectibles, HIGHLIGHTS: mapHighlights };
 
-// `en`: { SKINS, STICKERS, CRATES, KEYCHAINS, AGENTS, PATCHES, COLLECTIBLES } com o JSON bruto. `translations`: { idioma: { fonte: JSON bruto } }
+// `en`: { SKINS, STICKERS, CRATES, KEYCHAINS, AGENTS, PATCHES, COLLECTIBLES, HIGHLIGHTS } com o JSON bruto. `translations`: { idioma: { fonte: JSON bruto } }
 // (qualquer idioma ou fonte pode faltar; `ptBr` é o atalho antigo de `translations['pt-BR']`). As linhas vêm do `en`; dos demais
 // idiomas só se usa o nome, pelo mesmo id. Cada linha sai com `names: { idioma: nome }`.
 function mapCatalog({ en, translations, ptBr } = {}) {
@@ -241,7 +251,7 @@ function mapCatalog({ en, translations, ptBr } = {}) {
   if (ptBr && !all['pt-BR']) all['pt-BR'] = ptBr;
   const rows = [];
   let skipped = 0;
-  for (const source of SOURCES) {
+  for (const source of DOWNLOAD_SOURCES) {
     const nameMaps = {};
     for (const [lang, data] of Object.entries(all)) if (data && data[source]) nameMaps[lang] = buildNameMap(data[source]);
     const result = MAPPERS[source]((en && en[source]) || [], nameMaps);
@@ -254,6 +264,9 @@ function mapCatalog({ en, translations, ptBr } = {}) {
 
 module.exports = {
   SOURCES,
+  DOWNLOAD_SOURCES,
+  HIGHLIGHT_NAME_PREFIX,
+  isHighlightRow,
   CAPSULE_CONTENT_SOURCES,
   normalizeSearchText,
   buildSearchText,
@@ -266,5 +279,6 @@ module.exports = {
   mapAgents,
   mapPatches,
   mapCollectibles,
+  mapHighlights,
   mapCatalog,
 };

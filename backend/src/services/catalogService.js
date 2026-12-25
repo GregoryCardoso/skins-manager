@@ -15,7 +15,9 @@ const { runInTransaction } = require('../models/modelHelpers');
 const { ValidationError, NotFoundError, ConflictError, UpstreamError } = require('../errors/AppError');
 const { CATEGORIES, CATALOG_CATEGORIES } = require('./itemAttributesService');
 const { readLimitedText } = require('./fxRates/fxHttp');
-const { SOURCES, CAPSULE_CONTENT_SOURCES, normalizeSearchText, buildSearchText, toSafeImageUrl, mapCatalog } = require('./catalog/csgoApiAdapter');
+const {
+  SOURCES, DOWNLOAD_SOURCES, CAPSULE_CONTENT_SOURCES, HIGHLIGHT_NAME_PREFIX, isHighlightRow, normalizeSearchText, buildSearchText, toSafeImageUrl, mapCatalog,
+} = require('./catalog/csgoApiAdapter');
 
 // Formato 2 (11.5): a coluna `namePtBr` virou `names` (objeto { idioma: nome } ou nulo). Formato 3 (16.1, D412): duas colunas no fim,
 // `collections` e `crates` ([[id, nome], ...] ou nulo). Os formatos 1 e 2 ainda são aceitos na leitura (sem coleções).
@@ -32,6 +34,8 @@ const GROUP_ID_MAX_LENGTH = 100;
 const LANGUAGE_CODE_PATTERN = /^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})?$/;
 const ID_PATTERN = /^[A-Za-z0-9_-]+$/;
 const MIN_QUERY_LENGTH = 2;
+// Arquivos opcionais também no inglês (D362, D444, D445): sem um deles, o catálogo fica com o que já tinha, sem bloquear o resto.
+const OPTIONAL_SOURCES = Object.freeze(['PATCHES', 'COLLECTIBLES', 'HIGHLIGHTS']);
 
 // Validação do conteúdo baixado (T36). Sobrescrevível por chamada (`validation`) e, nos testes, por
 // `setDefaultCatalogValidation` (fixtures pequenas).
@@ -202,7 +206,8 @@ function validateDownloadedCatalog({ rows, skipped }, validation = defaultValida
   const { minRows, maxSkippedRatio, requireSkinShape } = { ...STRICT_VALIDATION, ...validation };
   if (rows.length === 0) throw invalidDownload('nenhum item');
   const counts = Object.fromEntries(SOURCES.map((s) => [s, 0]));
-  for (const row of rows) counts[row.source] += 1;
+  // Os chaveiros de destaque não contam no mínimo dos chaveiros: esconderiam um keychains.json incompleto.
+  for (const row of rows) if (!isHighlightRow(row)) counts[row.source] += 1;
   for (const source of SOURCES) {
     const min = (minRows && minRows[source]) || 0;
     if (counts[source] < min) throw invalidDownload(`${source} tem ${counts[source]} itens, mínimo ${min}`);
@@ -228,10 +233,9 @@ async function downloadCatalog({ fetchFn = globalThis.fetch, timeoutMs = CATALOG
     // Idiomas opcionais (qualquer um além do en) que falharam: ignorados por inteiro, mantendo os nomes gravados (D369, 11.5).
     const skippedLanguages = new Map();
     for (const [lang, folder] of Object.entries(CATALOG_LANGUAGE_FOLDERS)) {
-      for (const source of SOURCES) {
-        // Todo idioma além do inglês é opcional em todas as fontes; os patches (10.3, D362) e os broches (D444) também no inglês: sem a
-        // fonte, o catálogo fica com o que já tinha, sem bloquear o resto.
-        const optional = lang !== 'en' || source === 'PATCHES' || source === 'COLLECTIBLES';
+      for (const source of DOWNLOAD_SOURCES) {
+        // Todo idioma além do inglês é opcional em todas as fontes.
+        const optional = lang !== 'en' || OPTIONAL_SOURCES.includes(source);
         let job = fetchJson(fetchFn, urlFor(folder, CATALOG_FILES[source]), { signal: controller.signal, optional }).then((json) => {
           if (json !== null && !Array.isArray(json)) {
             throw new UpstreamError('O catálogo baixado está em um formato inválido.', 'CATALOG_INVALID_FORMAT');
@@ -513,13 +517,12 @@ function syncBundledCatalog({ now = new Date(), snapshotPath = CATALOG_SNAPSHOT_
     } else {
       // Catálogo já instalado e mais novo que o embutido (ou igual) mas sem coleções (D412) ou sem o conteúdo das cápsulas (D434): importa
       // SÓ os grupos das fontes que não têm nenhum, sem regravar nomes, imagens nem floats, e sem mexer em `catalog_updated_at`.
-      // Os broches (D444) chegaram depois: se não há nenhum gravado, as linhas deles também entram.
-      if (CatalogItem.countBySource().COLLECTIBLES === 0) {
-        const pins = parsed.rows.filter((row) => row.source === 'COLLECTIBLES');
-        if (pins.length > 0) {
-          CatalogItem.upsertMany(pins, { now });
-          result.imported = pins.length;
-        }
+      // Os broches (D444) e os chaveiros de destaque (D445) chegaram depois: o tipo que não tem nenhum gravado também entra.
+      for (const isLateRow of [(row) => row.source === 'COLLECTIBLES', isHighlightRow]) {
+        const late = parsed.rows.filter(isLateRow);
+        if (late.length === 0 || CatalogItem.findByIds(late.map((row) => row.id)).length > 0) continue;
+        CatalogItem.upsertMany(late, { now });
+        result.imported += late.length;
       }
       const crates = CatalogItemCollection.countCratesBySource();
       const missing = CAPSULE_SOURCES.filter((source) => !crates[source]);
@@ -575,6 +578,13 @@ function linkLegacyItems({ now = new Date() } = {}) {
         const candidates = CatalogItem.findByNameKey(normalizeSearchText(item.name), 'PATCH');
         if (candidates.length !== 1) continue;
         Item.update(item.id, { category: 'PATCH', catalogId: candidates[0].id, name: candidates[0].name }, { now });
+        linked += 1;
+      }
+      // O mesmo para os chaveiros de destaque antigos em OUTRO (D445).
+      for (const item of Item.findFreeNameByPrefix('OUTRO', HIGHLIGHT_NAME_PREFIX)) {
+        const candidates = CatalogItem.findByNameKey(normalizeSearchText(item.name), 'PINGENTE');
+        if (candidates.length !== 1) continue;
+        Item.update(item.id, { category: 'PINGENTE', catalogId: candidates[0].id, name: candidates[0].name }, { now });
         linked += 1;
       }
       // O mesmo para os broches antigos em OUTRO ("X Pin", D444).

@@ -2,7 +2,7 @@
 
 // Trade -> item do catálogo e atributos do app (D297, D318 seção 6). Funções puras: o acesso ao catálogo é injetado
 // (`findByNameKeyAnyCategory`), então os testes não precisam de banco.
-const { normalizeSearchText } = require('../catalog/csgoApiAdapter');
+const { normalizeSearchText, HIGHLIGHT_NAME_PREFIX } = require('../catalog/csgoApiAdapter');
 const { isWeaponCategory } = require('../itemAttributesService');
 const { allowedKindsFor, CATALOG_CATEGORY, SLOT_MAX, MAX_STICKERS, MAX_HANGING, MAX_PATCHES } = require('../itemComponentService');
 const { DOPPLER_PHASES } = require('./adapters/csfloatStates');
@@ -15,11 +15,11 @@ const FREE_NAME_PREFIXES = Object.freeze(['Patch |', 'Sealed Graffiti |', 'Graff
 const FREE_NAME_SUFFIX = / Key$/;
 
 // Nome do catálogo a procurar: sem ★, sem "StatTrak™ " (se for StatTrak), sem "Souvenir " (se for Souvenir; assim não estraga
-// "Souvenir Package") e sem o sufixo de desgaste. Devolve o texto já normalizado (name_key).
+// "Souvenir Package"; em "Souvenir Charm | …", o chaveiro de destaque, faz parte do nome: D445) e sem o sufixo de desgaste. Devolve o texto já normalizado (name_key).
 function baseNameKey(item) {
   let name = item.marketHashName.trim().replace(/^★\s*/, '');
   if (item.isStattrak) name = name.replace(/^StatTrak™\s+/, '');
-  if (item.isSouvenir) name = name.replace(/^Souvenir\s+/, '');
+  if (item.isSouvenir && !name.startsWith(HIGHLIGHT_NAME_PREFIX)) name = name.replace(/^Souvenir\s+/, '');
   name = name.replace(EXTERIOR_SUFFIX, '');
   return normalizeSearchText(name);
 }

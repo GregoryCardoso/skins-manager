@@ -17,7 +17,7 @@ const { freshDb } = require('../helpers/fixtures');
 
 const API_FIX = path.join(__dirname, '..', 'fixtures', 'csgo-api');
 const NOW = new Date('2026-12-22T12:00:00.000Z');
-const FILES = ['skins', 'stickers', 'crates', 'keychains', 'agents', 'patches', 'collectibles'];
+const FILES = ['skins', 'stickers', 'crates', 'keychains', 'agents', 'patches', 'collectibles', 'highlights'];
 
 let tmpRoot;
 beforeAll(() => { tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'skins-collections-')); });
