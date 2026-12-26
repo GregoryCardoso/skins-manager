@@ -63,7 +63,7 @@ Skins Manager 是一款**本地应用**，用来管理你的 CS2 库存：它会
 
 ### 库存
 
-- **带图片的物品目录：** 从带名称和图片的列表中选择每件物品，不用自己手动输入。目录随应用附带，可以在**设置**中更新。
+- **带图片的物品目录：** 从带名称和图片的列表中选择每件物品，不用自己手动输入。目录随应用附带，可以在**设置**中更新。目录还包含胸章、大行动和锦标赛通行证，以及 Major 高光时刻挂件。
 - **Float、Pattern 和 Phase：** 记录每件皮肤的详细信息，包括 Doppler 和 Gamma Doppler 的 Phase。你**获赠**（免费）的物品，成本为零。
 - **保本价：** 对于你出售物品的每家商店，应用会算出扣除该商店手续费后仍能覆盖你成本的最低售价。
 - **Trade lock：** 查看哪些物品仍被锁定，以及何时解锁。
@@ -81,6 +81,9 @@ Skins Manager 是一款**本地应用**，用来管理你的 CS2 库存：它会
 - **从库存中应用：** 把你已有的物品（Sticker、挂件或布章）用在另一件物品上；它的成本会转到那件物品上，实际利润和余额不会变化。你可以撤销。
 - **拆下挂件/slab：** 把挂件或 slab 重新变回单独的一件，成本由两者分摊。
 - **开启武器箱、胶囊、包或终端机：** 你所开启物品的成本（以及武器箱钥匙的成本）会转到你获得的物品上。终端机可以从你的 Steam 商店购买，也可以记为损失。
+- **转换为 Souvenir：** 库存中的普通皮肤会变为 Souvenir。购买代币的金额计入它的成本，旧 Sticker 被移除，由你记录金色 Sticker。你可以撤销。
+- **封入 Sticker Slab：** 把库存中的 Sticker 变成 Sticker Slab，空 slab 的价格计入成本，然后用**从库存中应用**把它挂到武器上。你可以撤销。
+- **从 Sticker Slab 取出：** 打碎库存中的 slab，Sticker 会带着 slab 的全部成本返回库存。你可以撤销。
 
 <p align="center">
   <img src="../assets/screenshots/item-form.png" alt="带目录搜索和已应用 Sticker 的物品表单" width="720">
@@ -90,10 +93,40 @@ Skins Manager 是一款**本地应用**，用来管理你的 CS2 库存：它会
 
 - 你可以在自己的任意商店**出售**物品：应用会显示保本价和你将收到的金额，并记录利润。
 - **销售页面：** 每笔销售的利润、售出用时（从 Trade lock 结束时算起）、按商店和时间段筛选，以及汇总。
+- **统计页面：** 每件已售物品的数量、平均售出用时、平均价格和成本、平均利润和总利润，以及利润率。可按时间段和商店筛选，点击某一行即可查看该物品的历史。
 - **撤销出售**时会预览对商店余额的影响。
 
 <p align="center">
   <img src="../assets/screenshots/sell-dialog.png" alt="显示保本价和实收净额的出售窗口" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/statistics.png" alt="显示各物品结果的统计页面" width="720">
+</p>
+
+### 汰换合同
+
+- **合同：** 用库存中的皮肤组合合同，查看可能的结果，以及每个结果的概率和预测 float。需要 10 件皮肤，或用 5 件隐秘级皮肤换取匕首或手套。记录实际得到的皮肤及其真实 float：所用皮肤的成本会转到新皮肤上。如果挂件或 Sticker Slab 会丢失，应用会提醒你，记录也可以撤销。
+- **测试汰换：** 混合使用库存和目录中的皮肤，查看成本、预期价值、盈利概率，以及是否比直接出售皮肤更划算。价格来自 CSFloat（使用你的密钥），或由你自己填写。库存、余额和实际利润都不会变化。
+- **推荐：** 用你现有的皮肤找到的最划算的汰换、只缺价格的组合，以及即将凑齐的组合。它们是找到的最佳组合，并非保证。
+- **已保存的汰换：** 给汰换起名保存，以后打开时会按当前价格重新计算。
+
+<p align="center">
+  <img src="../assets/screenshots/trade-up-contract.png" alt="显示完整合同及其可能结果的汰换合同页面" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/craft-test.png" alt="显示预期利润和可能结果的“测试汰换”标签页" width="720">
+</p>
+
+### 开箱
+
+- **集中在一处：** 你的武器箱、胶囊、包和终端机，以及库存中的钥匙和开启每一件的按钮。
+- **可能开出什么：** 根据目录显示每一件的内容；需要钥匙开启的武器箱还会显示 Valve 按稀有度公布的官方概率。
+- **历史和汇总：** 你开启和获得了什么、花费了多少、损失了什么，并且可以撤销。
+
+<p align="center">
+  <img src="../assets/screenshots/case-openings.png" alt="显示武器箱可能开出什么的开箱页面" width="720">
 </p>
 
 ### 实际利润
@@ -177,6 +210,14 @@ Skins Manager 是一款**本地应用**，用来管理你的 CS2 库存：它会
   <tr>
     <td><img src="../assets/screenshots/settings.png" alt="设置页面" width="420"><br><sub>语言、换算货币和设置</sub></td>
     <td><img src="../assets/screenshots/small-window-ja.png" alt="日语小窗口" width="420"><br><sub>小窗口，日语界面</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/statistics.png" alt="各物品的统计" width="420"><br><sub>各物品的统计</sub></td>
+    <td><img src="../assets/screenshots/trade-up-contract.png" alt="汰换合同" width="420"><br><sub>汰换合同</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/craft-test.png" alt="测试汰换" width="420"><br><sub>测试汰换</sub></td>
+    <td><img src="../assets/screenshots/case-openings.png" alt="开箱" width="420"><br><sub>开箱</sub></td>
   </tr>
 </table>
 

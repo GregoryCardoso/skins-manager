@@ -63,7 +63,7 @@ Skins Manager es una **app local** para controlar tu inventario de CS2: registra
 
 ### Inventario
 
-- **Catálogo de ítems con imágenes:** elige cada ítem de una lista con su nombre e imagen, en vez de escribirlo todo a mano. El catálogo viene con la app y se puede actualizar en **Configuración**.
+- **Catálogo de ítems con imágenes:** elige cada ítem de una lista con su nombre e imagen, en vez de escribirlo todo a mano. El catálogo viene con la app y se puede actualizar en **Configuración**. También incluye insignias, pases de operación y de torneo, y los llaveros de jugadas destacadas de los Majors.
 - **Float, pattern y fase:** guarda los detalles de cada skin, incluida la fase de las Doppler y Gamma Doppler. Los ítems que **recibiste** (gratis) tienen costo cero.
 - **Precio mínimo (sin pérdida):** para cada tienda donde vendes, la app calcula el precio más bajo que aún cubre lo que pagaste, después de la comisión de esa tienda.
 - **Trade lock:** mira qué ítems siguen bloqueados y cuándo se desbloquean.
@@ -81,6 +81,9 @@ Skins Manager es una **app local** para controlar tu inventario de CS2: registra
 - **Aplicar desde el stock:** usa un ítem que ya tienes (un sticker, un llavero o un parche) en otro; su costo pasa al ítem, y la ganancia real y los saldos no cambian. Se puede deshacer.
 - **Separar llavero/slab:** convierte de nuevo un llavero o slab en una unidad propia, con el costo dividido entre los dos.
 - **Abrir caja, cápsula, paquete o terminal:** el costo de lo que abriste (y de la llave de la caja) pasa al ítem que obtienes. El ítem de un terminal se puede comprar en tu tienda Steam o registrar como pérdida.
+- **Convertir en Souvenir:** una skin Normal del stock se convierte en Souvenir. Lo que pagaste por los tokens se suma a su costo, los stickers antiguos se quitan y registras los dorados. Se puede deshacer.
+- **Sellar en Sticker Slab:** convierte un sticker del stock en un Sticker Slab, con el precio del slab vacío sumado al costo, y luego cuélgalo en un arma con **Aplicar desde el stock**. Se puede deshacer.
+- **Retirar del Sticker Slab:** rompe un slab del stock y el sticker vuelve con el costo completo del slab. Se puede deshacer.
 
 <p align="center">
   <img src="../assets/screenshots/item-form.png" alt="El formulario del ítem, con la búsqueda en el catálogo y los stickers aplicados" width="720">
@@ -90,10 +93,40 @@ Skins Manager es una **app local** para controlar tu inventario de CS2: registra
 
 - **Vender** un ítem en cualquiera de tus tiendas: la app muestra el precio mínimo y cuánto vas a recibir, y registra la ganancia.
 - **Página Ventas:** ganancia de cada venta, tiempo hasta vender (contado desde el fin del trade lock), filtros por tienda y período, y un resumen.
+- **Página Estadísticas:** por cada ítem vendido: unidades, tiempo medio hasta vender, precio y costo medios, ganancia media y total, y margen. Filtra por período y tienda, y haz clic en una fila para ver el historial del ítem.
 - **Deshacer venta** con una vista previa del efecto en el saldo de la tienda.
 
 <p align="center">
   <img src="../assets/screenshots/sell-dialog.png" alt="La ventana de venta, con el precio mínimo y el importe neto" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/statistics.png" alt="La página Estadísticas, con los resultados por ítem" width="720">
+</p>
+
+### Contratos de intercambio
+
+- **Contratos:** arma un contrato con skins de tu stock y mira los resultados posibles, con la probabilidad y el float previsto de cada uno. Son 10 skins, o 5 de rareza Encubierto para un cuchillo o guantes. Registra lo que salió con su float real: el costo de las skins usadas pasa a la nueva. La app avisa cuando se perdería un llavero o Sticker Slab, y puedes deshacer el registro.
+- **Probar craft:** mezcla skins de tu stock y del catálogo y mira el costo, el valor esperado, la probabilidad de ganancia y si conviene más que vender las skins. Los precios vienen de CSFloat (con tu clave) o los escribes tú. Nada cambia en el stock, el saldo ni la ganancia real.
+- **Sugerencias:** los crafts más convenientes encontrados con lo que tienes, los que solo necesitan precios y los casi completos. Son las mejores combinaciones encontradas, no una garantía.
+- **Crafts guardados:** guarda un craft con un nombre y ábrelo después, recalculado con los precios actuales.
+
+<p align="center">
+  <img src="../assets/screenshots/trade-up-contract.png" alt="La página Contratos de intercambio, con un contrato completo y sus resultados posibles" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/craft-test.png" alt="La pestaña Probar craft, con la ganancia esperada y los resultados posibles" width="720">
+</p>
+
+### Apertura de cajas
+
+- **Todo en un solo lugar:** tus cajas, cápsulas, paquetes y terminales, con las llaves que tienes en stock y el botón para abrir cada uno.
+- **Qué puede salir:** el contenido de cada uno, según el catálogo, con las probabilidades oficiales de Valve por rareza en las cajas que se abren con llave.
+- **Historial y resumen:** lo que abriste y obtuviste, cuánto gastaste y lo que se perdió, con la opción de deshacer.
+
+<p align="center">
+  <img src="../assets/screenshots/case-openings.png" alt="La página Apertura de cajas, con lo que puede salir de una caja" width="720">
 </p>
 
 ### Ganancia real
@@ -177,6 +210,14 @@ Las capturas están en inglés; la app está en tu idioma.
   <tr>
     <td><img src="../assets/screenshots/settings.png" alt="Página Configuración" width="420"><br><sub>Idioma, moneda de conversión y configuración</sub></td>
     <td><img src="../assets/screenshots/small-window-ja.png" alt="Ventana pequeña en japonés" width="420"><br><sub>Una ventana pequeña, en japonés</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/statistics.png" alt="Estadísticas por ítem" width="420"><br><sub>Estadísticas por ítem</sub></td>
+    <td><img src="../assets/screenshots/trade-up-contract.png" alt="Contratos de intercambio" width="420"><br><sub>Contratos de intercambio</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/craft-test.png" alt="Prueba de un craft" width="420"><br><sub>Prueba de un craft</sub></td>
+    <td><img src="../assets/screenshots/case-openings.png" alt="Apertura de cajas" width="420"><br><sub>Apertura de cajas</sub></td>
   </tr>
 </table>
 

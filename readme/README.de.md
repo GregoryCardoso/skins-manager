@@ -63,7 +63,7 @@ Skins Manager ist eine **lokale App**, um dein CS2-Inventar zu verwalten: Sie h�
 
 ### Inventar
 
-- **Item-Katalog mit Bildern:** Wähle jedes Item aus einer Liste mit Namen und Bild, statt alles von Hand einzutippen. Der Katalog wird mit der App geliefert und lässt sich in den **Einstellungen** aktualisieren.
+- **Item-Katalog mit Bildern:** Wähle jedes Item aus einer Liste mit Namen und Bild, statt alles von Hand einzutippen. Der Katalog wird mit der App geliefert und lässt sich in den **Einstellungen** aktualisieren. Er enthält auch Anstecknadeln, Operations- und Turnierpässe sowie die Highlight-Anhänger der Majors.
 - **Float, Pattern und Phase:** Speichere die Details jedes Skins, auch die Phase der Doppler und Gamma Doppler. Items, die du **geschenkt** bekommen hast (kostenlos), haben Kosten von null.
 - **Preis ohne Verlust:** Für jeden Shop, in dem du verkaufst, berechnet die App den niedrigsten Preis, der nach der Gebühr dieses Shops noch deine Kosten deckt.
 - **Trade lock:** Sieh, welche Items noch gesperrt sind und wann sie freigegeben werden.
@@ -81,6 +81,9 @@ Skins Manager ist eine **lokale App**, um dein CS2-Inventar zu verwalten: Sie h�
 - **Aus dem Bestand anbringen:** Nutze ein Item, das du schon besitzt (einen Sticker, einen Anhänger oder einen Patch), an einem anderen; seine Kosten gehen auf das Item über, und echter Gewinn und Guthaben ändern sich nicht. Du kannst es rückgängig machen.
 - **Anhänger/Slab trennen:** Mache einen Anhänger oder Slab wieder zu einer eigenen Einheit, mit auf beide aufgeteilten Kosten.
 - **Kiste, Kapsel, Paket oder Terminal öffnen:** Die Kosten dessen, was du geöffnet hast (und des Schlüssels der Kiste), gehen auf das Item über, das du bekommst. Das Item eines Terminals kann in deinem Steam-Shop gekauft oder als Verlust erfasst werden.
+- **In Souvenir umwandeln:** Ein normaler Skin im Bestand wird zum Souvenir. Der für die Tokens bezahlte Betrag kommt zu seinen Kosten hinzu, die alten Sticker werden entfernt und du erfasst die goldenen. Du kannst es rückgängig machen.
+- **In Sticker Slab versiegeln:** Mache aus einem Sticker im Bestand einen Sticker Slab, wobei der Preis des leeren Slabs zu den Kosten hinzukommt, und hänge ihn dann mit **Aus dem Bestand anbringen** an eine Waffe. Du kannst es rückgängig machen.
+- **Aus Sticker Slab entnehmen:** Zerbrich einen Slab im Bestand, und der Sticker kommt mit den gesamten Kosten des Slabs zurück. Du kannst es rückgängig machen.
 
 <p align="center">
   <img src="../assets/screenshots/item-form.png" alt="Das Item-Formular mit Katalogsuche und angebrachten Stickern" width="720">
@@ -90,10 +93,40 @@ Skins Manager ist eine **lokale App**, um dein CS2-Inventar zu verwalten: Sie h�
 
 - **Verkaufen** kannst du ein Item in jedem deiner Shops: Die App zeigt den Preis ohne Verlust und wie viel du bekommst, und erfasst den Gewinn.
 - **Seite Verkäufe:** Gewinn pro Verkauf, Verkaufsdauer (ab dem Ende des Trade lock gezählt), Filter nach Shop und Zeitraum sowie eine Zusammenfassung.
+- **Seite Statistik:** Für jedes verkaufte Item: Einheiten, durchschnittliche Verkaufsdauer, Durchschnittspreis und -kosten, durchschnittlicher und gesamter Gewinn sowie Marge. Filtere nach Zeitraum und Shop und klicke auf eine Zeile, um den Verlauf des Items zu sehen.
 - **Verkauf rückgängig** mit einer Vorschau der Auswirkung auf das Guthaben des Shops.
 
 <p align="center">
   <img src="../assets/screenshots/sell-dialog.png" alt="Das Verkaufsfenster mit dem Preis ohne Verlust und dem Nettobetrag" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/statistics.png" alt="Die Seite Statistik mit den Ergebnissen pro Item" width="720">
+</p>
+
+### Tauschverträge
+
+- **Verträge:** Stelle einen Vertrag mit Skins aus deinem Bestand zusammen und sieh die möglichen Ergebnisse mit Chance und erwartetem Float. Nötig sind 10 Skins, oder 5 der Seltenheit Verdeckt für ein Messer oder Handschuhe. Erfasse, was du bekommen hast, mit dem echten Float: Die Kosten der eingesetzten Skins gehen auf den neuen über. Die App warnt, wenn ein Anhänger oder Sticker Slab verloren ginge, und du kannst den Eintrag rückgängig machen.
+- **Craft testen:** Kombiniere Skins aus deinem Bestand und dem Katalog und sieh Kosten, erwarteten Wert, Gewinnchance und ob es sich mehr lohnt als der Verkauf der Skins. Die Preise kommen von CSFloat (mit deinem Schlüssel) oder du gibst sie ein. Bestand, Guthaben und echter Gewinn ändern sich nicht.
+- **Vorschläge:** Die lohnendsten Crafts, die mit deinem Bestand gefunden wurden, solche, bei denen nur Preise fehlen, und fast vollständige. Es sind die besten gefundenen Kombinationen, keine Garantie.
+- **Gespeicherte Crafts:** Speichere einen Craft unter einem Namen und öffne ihn später, neu berechnet mit den aktuellen Preisen.
+
+<p align="center">
+  <img src="../assets/screenshots/trade-up-contract.png" alt="Die Seite Tauschverträge mit einem vollständigen Vertrag und seinen möglichen Ergebnissen" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/craft-test.png" alt="Der Tab Craft testen mit dem erwarteten Gewinn und den möglichen Ergebnissen" width="720">
+</p>
+
+### Kisten öffnen
+
+- **Alles an einem Ort:** Deine Kisten, Kapseln, Pakete und Terminals, mit den Schlüsseln in deinem Bestand und der Schaltfläche zum Öffnen.
+- **Was herauskommen kann:** Der Inhalt laut Katalog, mit den offiziellen Chancen von Valve nach Seltenheit bei Kisten, die mit einem Schlüssel geöffnet werden.
+- **Verlauf und Übersicht:** Was du geöffnet und bekommen hast, wie viel du ausgegeben hast und was verloren ging, mit der Möglichkeit, es rückgängig zu machen.
+
+<p align="center">
+  <img src="../assets/screenshots/case-openings.png" alt="Die Seite Kisten öffnen mit dem möglichen Inhalt einer Kiste" width="720">
 </p>
 
 ### Echter Gewinn
@@ -177,6 +210,14 @@ Die Screenshots sind auf Englisch; die App ist in deiner Sprache.
   <tr>
     <td><img src="../assets/screenshots/settings.png" alt="Seite Einstellungen" width="420"><br><sub>Sprache, Umrechnungswährung und Einstellungen</sub></td>
     <td><img src="../assets/screenshots/small-window-ja.png" alt="Kleines Fenster auf Japanisch" width="420"><br><sub>Ein kleines Fenster, auf Japanisch</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/statistics.png" alt="Statistik pro Item" width="420"><br><sub>Statistik pro Item</sub></td>
+    <td><img src="../assets/screenshots/trade-up-contract.png" alt="Tauschverträge" width="420"><br><sub>Tauschverträge</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/craft-test.png" alt="Einen Craft testen" width="420"><br><sub>Einen Craft testen</sub></td>
+    <td><img src="../assets/screenshots/case-openings.png" alt="Kisten öffnen" width="420"><br><sub>Kisten öffnen</sub></td>
   </tr>
 </table>
 

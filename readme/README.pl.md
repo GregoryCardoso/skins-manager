@@ -63,7 +63,7 @@ Skins Manager to **aplikacja lokalna** do zarządzania Twoim ekwipunkiem CS2: za
 
 ### Ekwipunek
 
-- **Katalog przedmiotów z obrazkami:** wybieraj każdy przedmiot z listy z nazwą i obrazkiem, zamiast wpisywać wszystko ręcznie. Katalog jest dołączony do aplikacji i można go zaktualizować w **Ustawieniach**.
+- **Katalog przedmiotów z obrazkami:** wybieraj każdy przedmiot z listy z nazwą i obrazkiem, zamiast wpisywać wszystko ręcznie. Katalog jest dołączony do aplikacji i można go zaktualizować w **Ustawieniach**. Zawiera też przypinki, przepustki operacji i turniejów oraz breloki z najlepszymi akcjami z Majorów.
 - **Float, pattern i faza:** zapisuj szczegóły każdego skina, w tym fazę Doppler i Gamma Doppler. Przedmioty **otrzymane** (za darmo) mają koszt zero.
 - **Cena bez straty:** dla każdego sklepu, w którym sprzedajesz, aplikacja wylicza najniższą cenę, która po prowizji tego sklepu nadal pokrywa Twój koszt.
 - **Trade lock:** sprawdzaj, które przedmioty są jeszcze zablokowane i kiedy się odblokują.
@@ -81,6 +81,9 @@ Skins Manager to **aplikacja lokalna** do zarządzania Twoim ekwipunkiem CS2: za
 - **Zastosuj z magazynu:** użyj przedmiotu, który już masz (stickera, breloka lub naszywki), na innym; jego koszt przechodzi na przedmiot, a rzeczywisty zysk i salda się nie zmieniają. Możesz to cofnąć.
 - **Oddziel brelok/slab:** zamień brelok lub slab z powrotem w osobną sztukę, z kosztem podzielonym między oba.
 - **Otwórz skrzynię, kapsułę, paczkę lub terminal:** koszt tego, co zostało otwarte (i klucza do skrzyni), przechodzi na przedmiot, który otrzymasz. Przedmiot z terminala można kupić w Twoim sklepie Steam albo zapisać jako stratę.
+- **Zamień w Souvenir:** zwykły skin z magazynu staje się Souvenirem. Kwota zapłacona za żetony jest doliczana do jego kosztu, stare stickery są usuwane, a Ty zapisujesz złote. Możesz to cofnąć.
+- **Zapieczętuj w Sticker Slab:** zamień sticker z magazynu w Sticker Slab, z ceną pustego slabu doliczoną do kosztu, a potem zawieś go na broni przez **Zastosuj z magazynu**. Możesz to cofnąć.
+- **Wyjmij ze Sticker Slab:** rozbij slab z magazynu, a sticker wróci z całym kosztem slabu. Możesz to cofnąć.
 
 <p align="center">
   <img src="../assets/screenshots/item-form.png" alt="Formularz przedmiotu z wyszukiwaniem w katalogu i zastosowanymi stickerami" width="720">
@@ -90,10 +93,40 @@ Skins Manager to **aplikacja lokalna** do zarządzania Twoim ekwipunkiem CS2: za
 
 - **Sprzedawaj** przedmiot w dowolnym ze swoich sklepów: aplikacja pokazuje cenę bez straty i ile dostaniesz, oraz zapisuje zysk.
 - **Strona Sprzedaże:** zysk z każdej sprzedaży, czas sprzedaży (liczony od końca trade lock), filtry według sklepu i okresu oraz podsumowanie.
+- **Strona Statystyki:** dla każdego sprzedanego przedmiotu: liczba sztuk, średni czas sprzedaży, średnia cena i koszt, średni i łączny zysk oraz marża. Filtruj według okresu i sklepu, a po kliknięciu wiersza zobaczysz historię przedmiotu.
 - **Cofnij sprzedaż** z podglądem wpływu na saldo sklepu.
 
 <p align="center">
   <img src="../assets/screenshots/sell-dialog.png" alt="Okno sprzedaży z ceną bez straty i kwotą netto" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/statistics.png" alt="Strona Statystyki z wynikami dla każdego przedmiotu" width="720">
+</p>
+
+### Kontrakty wymiany
+
+- **Kontrakty:** złóż kontrakt ze skinów z magazynu i zobacz możliwe wyniki, z szansą i przewidywanym float każdego. Potrzeba 10 skinów albo 5 o rzadkości Tajne, by dostać nóż lub rękawice. Zapisz, co wypadło, z prawdziwym float: koszt użytych skinów przechodzi na nowy. Aplikacja ostrzega, gdy brelok lub Sticker Slab miałby przepaść, a zapis można cofnąć.
+- **Przetestuj craft:** połącz skiny z magazynu i z katalogu i zobacz koszt, oczekiwaną wartość, szansę zysku oraz czy opłaca się to bardziej niż sprzedaż skinów. Ceny pochodzą z CSFloat (z Twoim kluczem) albo wpisujesz je samodzielnie. Magazyn, saldo i rzeczywisty zysk się nie zmieniają.
+- **Propozycje:** najbardziej opłacalne crafty znalezione z tego, co masz, te, którym brakuje tylko cen, i prawie kompletne. To najlepsze znalezione kombinacje, a nie gwarancja.
+- **Zapisane crafty:** zapisz craft pod nazwą i otwórz go później, przeliczony według aktualnych cen.
+
+<p align="center">
+  <img src="../assets/screenshots/trade-up-contract.png" alt="Strona Kontrakty wymiany z kompletnym kontraktem i możliwymi wynikami" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/craft-test.png" alt="Karta Przetestuj craft z oczekiwanym zyskiem i możliwymi wynikami" width="720">
+</p>
+
+### Otwieranie skrzyń
+
+- **Wszystko w jednym miejscu:** Twoje skrzynie, kapsuły, paczki i terminale, z kluczami z magazynu i przyciskiem otwierania każdego z nich.
+- **Co może wypaść:** zawartość każdego z nich według katalogu, z oficjalnymi szansami Valve według rzadkości dla skrzyń otwieranych kluczem.
+- **Historia i podsumowanie:** co zostało otwarte i zdobyte, ile kosztowało i co przepadło, z możliwością cofnięcia.
+
+<p align="center">
+  <img src="../assets/screenshots/case-openings.png" alt="Strona Otwieranie skrzyń z tym, co może wypaść ze skrzyni" width="720">
 </p>
 
 ### Rzeczywisty zysk
@@ -177,6 +210,14 @@ Zrzuty ekranu są po angielsku; aplikacja jest w Twoim języku.
   <tr>
     <td><img src="../assets/screenshots/settings.png" alt="Strona Ustawienia" width="420"><br><sub>Język, waluta przeliczeniowa i ustawienia</sub></td>
     <td><img src="../assets/screenshots/small-window-ja.png" alt="Małe okno po japońsku" width="420"><br><sub>Małe okno, po japońsku</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/statistics.png" alt="Statystyki przedmiotów" width="420"><br><sub>Statystyki przedmiotów</sub></td>
+    <td><img src="../assets/screenshots/trade-up-contract.png" alt="Kontrakty wymiany" width="420"><br><sub>Kontrakty wymiany</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/craft-test.png" alt="Testowanie craftu" width="420"><br><sub>Testowanie craftu</sub></td>
+    <td><img src="../assets/screenshots/case-openings.png" alt="Otwieranie skrzyń" width="420"><br><sub>Otwieranie skrzyń</sub></td>
   </tr>
 </table>
 

@@ -63,7 +63,7 @@ Skins Manager est une **app locale** pour gérer votre inventaire CS2 : elle enr
 
 ### Inventaire
 
-- **Catalogue d'objets avec images :** choisissez chaque objet dans une liste avec son nom et son image au lieu de tout saisir. Le catalogue est fourni avec l'app et peut être mis à jour dans les **Réglages**.
+- **Catalogue d'objets avec images :** choisissez chaque objet dans une liste avec son nom et son image au lieu de tout saisir. Le catalogue est fourni avec l'app et peut être mis à jour dans les **Réglages**. Il contient aussi les pin's, les pass d'opération et de tournoi, et les breloques des temps forts des Majors.
 - **Float, pattern et phase :** conservez les détails de chaque skin, y compris la phase des Doppler et Gamma Doppler. Les objets que vous avez **reçus** (gratuitement) ont un coût nul.
 - **Prix d'équilibre :** pour chaque boutique où vous vendez, l'app calcule le prix le plus bas qui couvre encore ce que vous avez payé, après les frais de cette boutique.
 - **Trade lock :** voyez quels objets sont encore bloqués et quand ils seront débloqués.
@@ -81,6 +81,9 @@ Skins Manager est une **app locale** pour gérer votre inventaire CS2 : elle enr
 - **Appliquer depuis le stock :** utilisez un objet que vous possédez déjà (un sticker, une breloque ou un écusson) sur un autre ; son coût passe à l'objet, et le bénéfice réel et les soldes ne changent pas. Vous pouvez annuler.
 - **Séparer la breloque/le slab :** retransformez une breloque ou un slab en unité à part entière, avec le coût réparti entre les deux.
 - **Ouvrir la caisse, la capsule, le colis ou le terminal :** le coût de ce que vous avez ouvert (et de la clé de la caisse) passe à l'objet obtenu. L'objet d'un terminal peut être acheté dans votre boutique Steam, ou enregistré comme une perte.
+- **Convertir en Souvenir :** un skin Normal en stock devient Souvenir. Le montant payé pour les jetons s'ajoute à son coût, les anciens stickers sont retirés et vous enregistrez les dorés. Vous pouvez annuler.
+- **Sceller dans un Sticker Slab :** transformez un sticker en stock en Sticker Slab, avec le prix du slab vide ajouté au coût, puis accrochez-le à une arme avec **Appliquer depuis le stock**. Vous pouvez annuler.
+- **Retirer du Sticker Slab :** brisez un slab en stock et le sticker revient avec le coût entier du slab. Vous pouvez annuler.
 
 <p align="center">
   <img src="../assets/screenshots/item-form.png" alt="Le formulaire d'objet, avec la recherche dans le catalogue et les stickers appliqués" width="720">
@@ -90,10 +93,40 @@ Skins Manager est une **app locale** pour gérer votre inventaire CS2 : elle enr
 
 - **Vendre** un objet dans n'importe laquelle de vos boutiques : l'app affiche le prix d'équilibre et ce que vous allez recevoir, et enregistre le bénéfice.
 - **Page Ventes :** bénéfice de chaque vente, délai de vente (compté à partir de la fin du trade lock), filtres par boutique et par période, et un résumé.
+- **Page Statistiques :** pour chaque objet vendu : unités, délai de vente moyen, prix et coût moyens, bénéfice moyen et total, et marge. Filtrez par période et par boutique, et cliquez sur une ligne pour voir l'historique de l'objet.
 - **Annuler la vente** avec un aperçu de l'effet sur le solde de la boutique.
 
 <p align="center">
   <img src="../assets/screenshots/sell-dialog.png" alt="La fenêtre de vente, avec le prix d'équilibre et le montant net" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/statistics.png" alt="La page Statistiques, avec les résultats par objet" width="720">
+</p>
+
+### Contrats d'échange
+
+- **Contrats :** composez un contrat avec des skins de votre stock et voyez les résultats possibles, avec la probabilité et le float prévu de chacun. Il faut 10 skins, ou 5 de rareté Secret pour un couteau ou des gants. Enregistrez ce que vous avez obtenu avec son float réel : le coût des skins utilisés passe au nouveau. L'app prévient quand une breloque ou un Sticker Slab serait perdu, et vous pouvez annuler l'enregistrement.
+- **Tester un craft :** mélangez des skins de votre stock et du catalogue et voyez le coût, la valeur attendue, la probabilité de bénéfice et si cela vaut mieux que vendre les skins. Les prix viennent de CSFloat (avec votre clé) ou sont saisis par vous. Rien ne change dans le stock, le solde ni le bénéfice réel.
+- **Suggestions d'échange :** les crafts les plus intéressants trouvés avec ce que vous possédez, ceux où il ne manque que des prix et les presque complets. Ce sont les meilleures combinaisons trouvées, pas une garantie.
+- **Crafts enregistrés :** gardez un craft sous un nom et rouvrez-le plus tard, recalculé avec les prix actuels.
+
+<p align="center">
+  <img src="../assets/screenshots/trade-up-contract.png" alt="La page Contrats d'échange, avec un contrat complet et ses résultats possibles" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/craft-test.png" alt="L'onglet Tester un craft, avec le bénéfice attendu et les résultats possibles" width="720">
+</p>
+
+### Ouverture de caisses
+
+- **Tout au même endroit :** vos caisses, capsules, colis et terminaux, avec les clés que vous avez en stock et le bouton pour ouvrir chacun.
+- **Ce qui peut sortir :** le contenu de chacun, d'après le catalogue, avec les probabilités officielles de Valve par rareté pour les caisses ouvertes avec une clé.
+- **Historique et résumé :** ce que vous avez ouvert et obtenu, ce que vous avez dépensé et ce qui a été perdu, avec possibilité d'annuler.
+
+<p align="center">
+  <img src="../assets/screenshots/case-openings.png" alt="La page Ouverture de caisses, avec ce qui peut sortir d'une caisse" width="720">
 </p>
 
 ### Bénéfice réel
@@ -177,6 +210,14 @@ Les captures sont en anglais ; l'app est dans votre langue.
   <tr>
     <td><img src="../assets/screenshots/settings.png" alt="Page Réglages" width="420"><br><sub>Langue, devise de conversion et réglages</sub></td>
     <td><img src="../assets/screenshots/small-window-ja.png" alt="Petite fenêtre en japonais" width="420"><br><sub>Une petite fenêtre, en japonais</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/statistics.png" alt="Statistiques par objet" width="420"><br><sub>Statistiques par objet</sub></td>
+    <td><img src="../assets/screenshots/trade-up-contract.png" alt="Contrats d'échange" width="420"><br><sub>Contrats d'échange</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/craft-test.png" alt="Test d'un craft" width="420"><br><sub>Test d'un craft</sub></td>
+    <td><img src="../assets/screenshots/case-openings.png" alt="Ouverture de caisses" width="420"><br><sub>Ouverture de caisses</sub></td>
   </tr>
 </table>
 

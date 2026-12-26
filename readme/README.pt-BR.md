@@ -61,7 +61,7 @@ O Skins Manager é um **app local** para controlar o seu inventário de CS2: reg
 
 ### Inventário
 
-- **Catálogo de itens com imagem:** escolha o item numa lista com nome e imagem, sem digitar tudo à mão. O catálogo vem com o app e pode ser atualizado em **Configurações**.
+- **Catálogo de itens com imagem:** escolha o item numa lista com nome e imagem, sem digitar tudo à mão. O catálogo vem com o app e pode ser atualizado em **Configurações**. Ele também tem broches, passes de operação e de torneio e os chaveiros de destaque dos Majors.
 - **Float, pattern e fase:** guarde os detalhes de cada skin, incluindo a fase das Doppler e Gamma Doppler. Itens que você **ganhou** (de graça) têm custo zero.
 - **Preço mínimo sem prejuízo:** para cada loja onde você vende, o app calcula o menor preço que ainda cobre o que você pagou, já descontando a taxa dessa loja.
 - **Trade lock:** veja quais itens ainda estão bloqueados e quando são liberados.
@@ -79,6 +79,9 @@ O Skins Manager é um **app local** para controlar o seu inventário de CS2: reg
 - **Aplicar do estoque:** use um item que você já tem (sticker, chaveiro ou patch) em outro; o custo dele passa para o item, e o lucro real e os saldos não mudam. Dá para desfazer.
 - **Separar chaveiro/slab:** transforme um chaveiro ou slab de novo em uma unidade própria, com o custo dividido entre os dois.
 - **Abrir caixa, cápsula, pacote ou terminal:** o custo do que você abriu (e da chave da caixa) passa para o item que você recebeu. O item de um terminal pode ser comprado na sua loja Steam, ou registrado como perda.
+- **Converter em lembrança:** uma skin Normal do estoque vira Souvenir. O valor pago pelos tokens soma ao custo dela, os stickers antigos saem e você registra os dourados. Dá para desfazer.
+- **Selar no Sticker Slab:** transforme um sticker do estoque em Sticker Slab, com o preço do slab vazio somado ao custo, e depois pendure numa arma com **Aplicar do estoque**. Dá para desfazer.
+- **Retirar do slab:** quebre um slab do estoque e o sticker volta com o custo inteiro do slab. Dá para desfazer.
 
 <p align="center">
   <img src="../assets/screenshots/item-form.png" alt="O formulário do item, com a busca no catálogo e os stickers aplicados" width="720">
@@ -88,10 +91,40 @@ O Skins Manager é um **app local** para controlar o seu inventário de CS2: reg
 
 - **Vender** um item em qualquer das suas lojas: o app mostra o preço mínimo e quanto você vai receber, e registra o lucro.
 - **Página Vendas:** lucro de cada venda, tempo até vender (contado do fim do trade lock), filtros por loja e período e um resumo.
+- **Página Estatísticas:** para cada item vendido: unidades, tempo médio até vender, preço e custo médios, lucro médio e total e margem. Filtre por período e loja e clique numa linha para ver o histórico do item.
 - **Desfazer venda** com uma prévia do efeito no saldo da loja.
 
 <p align="center">
   <img src="../assets/screenshots/sell-dialog.png" alt="A janela de venda, com o preço mínimo e o valor líquido" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/statistics.png" alt="A página Estatísticas, com os resultados por item" width="720">
+</p>
+
+### Contratos de troca
+
+- **Contratos:** monte um contrato com skins do seu estoque e veja os resultados possíveis, com a chance e o float previsto de cada um. São 10 skins, ou 5 da raridade Oculto para faca ou luvas. Registre o que veio com o float real: o custo das skins usadas passa para a nova. O app avisa quando um chaveiro ou Sticker Slab seria perdido, e dá para desfazer o registro.
+- **Testar craft:** misture skins do estoque e do catálogo e veja o custo, o valor esperado, a chance de lucro e se compensa mais do que vender as skins. Os preços vêm do CSFloat (com a sua chave) ou são digitados por você. Nada muda no estoque, no saldo nem no lucro real.
+- **Sugestões:** os crafts mais vantajosos encontrados com o que você tem, os que só precisam de preços e os quase completos. São as melhores combinações encontradas, não uma garantia.
+- **Crafts salvos:** guarde um craft com um nome e abra depois, recalculado com os preços atuais.
+
+<p align="center">
+  <img src="../assets/screenshots/trade-up-contract.png" alt="A página Contratos de troca, com um contrato completo e os resultados possíveis" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/craft-test.png" alt="A aba Testar craft, com o lucro esperado e os resultados possíveis" width="720">
+</p>
+
+### Abertura de caixas
+
+- **Tudo num lugar só:** suas caixas, cápsulas, pacotes e terminais, com as chaves que você tem em estoque e o botão para abrir cada um.
+- **O que pode sair:** o conteúdo de cada um, pelo catálogo, com as chances oficiais da Valve por raridade nas caixas abertas com chave.
+- **Histórico e resumo:** o que você abriu e ganhou, quanto gastou e o que foi perdido, com a opção de desfazer.
+
+<p align="center">
+  <img src="../assets/screenshots/case-openings.png" alt="A página Abertura de caixas, com o que pode sair de uma caixa" width="720">
 </p>
 
 ### Lucro real
@@ -175,6 +208,14 @@ Os prints estão em inglês; o app fica no seu idioma.
   <tr>
     <td><img src="../assets/screenshots/settings.png" alt="Página Configurações" width="420"><br><sub>Idioma, moeda de conversão e configurações</sub></td>
     <td><img src="../assets/screenshots/small-window-ja.png" alt="Janela pequena em japonês" width="420"><br><sub>Uma janela pequena, em japonês</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/statistics.png" alt="Estatísticas por item" width="420"><br><sub>Estatísticas por item</sub></td>
+    <td><img src="../assets/screenshots/trade-up-contract.png" alt="Contratos de troca" width="420"><br><sub>Contratos de troca</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/craft-test.png" alt="Teste de um craft" width="420"><br><sub>Teste de um craft</sub></td>
+    <td><img src="../assets/screenshots/case-openings.png" alt="Abertura de caixas" width="420"><br><sub>Abertura de caixas</sub></td>
   </tr>
 </table>
 

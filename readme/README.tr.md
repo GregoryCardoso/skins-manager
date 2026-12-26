@@ -63,7 +63,7 @@ Skins Manager, CS2 envanterinizi yönetmek için **yerel bir uygulamadır**: her
 
 ### Envanter
 
-- **Resimli eşya kataloğu:** her şeyi elle yazmak yerine her eşyayı adı ve resmiyle bir listeden seçin. Katalog uygulamayla birlikte gelir ve **Ayarlar** bölümünden güncellenebilir.
+- **Resimli eşya kataloğu:** her şeyi elle yazmak yerine her eşyayı adı ve resmiyle bir listeden seçin. Katalog uygulamayla birlikte gelir ve **Ayarlar** bölümünden güncellenebilir. Rozetler, operasyon ve turnuva biletleri ile Major öne çıkan an anahtarlıkları da katalogdadır.
 - **Float, pattern ve faz:** her skin'in ayrıntılarını, Doppler ve Gamma Doppler fazı dahil, kaydedin. **Hediye** olarak aldığınız (ücretsiz) eşyaların maliyeti sıfırdır.
 - **Başabaş fiyatı:** sattığınız her mağaza için uygulama, o mağazanın ücretinden sonra yine de maliyetinizi karşılayan en düşük fiyatı hesaplar.
 - **Trade lock:** hangi eşyaların hâlâ kilitli olduğunu ve ne zaman açılacağını görün.
@@ -81,6 +81,9 @@ Skins Manager, CS2 envanterinizi yönetmek için **yerel bir uygulamadır**: her
 - **Stoktan uygula:** zaten sahip olduğunuz bir eşyayı (sticker, anahtarlık veya yama) başka bir eşyada kullanın; maliyeti eşyaya geçer, gerçek kâr ve bakiyeler değişmez. Geri alabilirsiniz.
 - **Anahtarlığı/slab'ı ayır:** bir anahtarlığı veya slab'ı yeniden kendi birimi yapın; maliyet ikisi arasında bölünür.
 - **Kasa, kapsül, paket veya terminal aç:** açtığınız şeyin (ve kasanın anahtarının) maliyeti, elde ettiğiniz eşyaya geçer. Bir terminalin eşyası Steam mağazanızdan satın alınabilir veya zarar olarak kaydedilebilir.
+- **Souvenir'e dönüştür:** stoktaki Normal bir skin Souvenir olur. Jetonlar için ödediğiniz tutar maliyetine eklenir, eski sticker'lar çıkar ve altın olanları kaydedersiniz. Geri alabilirsiniz.
+- **Sticker Slab'e mühürle:** stoktaki bir sticker'ı Sticker Slab yapın; boş slab'ın fiyatı maliyete eklenir. Ardından **Stoktan uygula** ile bir silaha asın. Geri alabilirsiniz.
+- **Sticker Slab'den çıkar:** stoktaki bir slab'ı kırın; sticker, slab'ın tüm maliyetiyle geri döner. Geri alabilirsiniz.
 
 <p align="center">
   <img src="../assets/screenshots/item-form.png" alt="Katalog araması ve uygulanmış sticker'larla eşya formu" width="720">
@@ -90,10 +93,40 @@ Skins Manager, CS2 envanterinizi yönetmek için **yerel bir uygulamadır**: her
 
 - Eşyayı mağazalarınızdan herhangi birinde **satın**: uygulama başabaş fiyatını ve ne kadar alacağınızı gösterir, kârı kaydeder.
 - **Satışlar sayfası:** satış başına kâr, satılma süresi (trade lock bitişinden itibaren sayılır), mağazaya ve döneme göre filtreler ve bir özet.
+- **İstatistikler sayfası:** satılan her eşya için adet, ortalama satılma süresi, ortalama fiyat ve maliyet, ortalama ve toplam kâr ile marj. Döneme ve mağazaya göre filtreleyin; eşyanın geçmişini görmek için bir satıra tıklayın.
 - **Satışı geri al**, mağaza bakiyesine etkisinin önizlemesiyle.
 
 <p align="center">
   <img src="../assets/screenshots/sell-dialog.png" alt="Başabaş fiyatı ve net tutarla satış penceresi" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/statistics.png" alt="Eşya bazında sonuçlarla İstatistikler sayfası" width="720">
+</p>
+
+### Takas sözleşmeleri
+
+- **Sözleşmeler:** stokunuzdaki skin'lerle bir sözleşme kurun; olası sonuçları, her birinin şansını ve tahmini float değerini görün. 10 skin gerekir; bıçak veya eldiven için Gizli nadirlikte 5 skin. Çıkanı gerçek float değeriyle kaydedin: kullanılan skin'lerin maliyeti yenisine geçer. Bir anahtarlık veya Sticker Slab kaybolacaksa uygulama uyarır; kaydı geri alabilirsiniz.
+- **Craft dene:** stokunuzdaki ve katalogdaki skin'leri karıştırın; maliyeti, beklenen değeri, kâr şansını ve skin'leri satmaktan daha iyi olup olmadığını görün. Fiyatlar CSFloat'tan gelir (anahtarınızla) veya siz yazarsınız. Stok, bakiye ve gerçek kâr değişmez.
+- **Öneriler:** elinizdekilerle bulunan en avantajlı craft'lar, yalnızca fiyatı eksik olanlar ve neredeyse tamamlananlar. Bunlar bulunan en iyi kombinasyonlardır, garanti değildir.
+- **Kayıtlı craft'lar:** bir craft'ı adla saklayın ve sonra güncel fiyatlarla yeniden hesaplanmış olarak açın.
+
+<p align="center">
+  <img src="../assets/screenshots/trade-up-contract.png" alt="Tamamlanmış bir sözleşme ve olası sonuçlarıyla Takas sözleşmeleri sayfası" width="720">
+</p>
+
+<p align="center">
+  <img src="../assets/screenshots/craft-test.png" alt="Beklenen kâr ve olası sonuçlarla Craft dene sekmesi" width="720">
+</p>
+
+### Kasa açılışları
+
+- **Hepsi tek yerde:** kasalarınız, kapsülleriniz, paketleriniz ve terminalleriniz; stoktaki anahtarlarınız ve her birini açma düğmesiyle birlikte.
+- **Neler çıkabilir:** katalogdaki bilgilere göre her birinin içeriği; anahtarla açılan kasalarda Valve'in nadirliğe göre resmi şanslarıyla.
+- **Geçmiş ve özet:** ne açıp ne elde ettiğiniz, ne kadar harcadığınız ve neyin kaybedildiği; geri alma seçeneğiyle.
+
+<p align="center">
+  <img src="../assets/screenshots/case-openings.png" alt="Bir kasadan nelerin çıkabileceğini gösteren Kasa açılışları sayfası" width="720">
 </p>
 
 ### Gerçek kâr
@@ -177,6 +210,14 @@ Ekran görüntüleri İngilizcedir; uygulama sizin dilinizdedir.
   <tr>
     <td><img src="../assets/screenshots/settings.png" alt="Ayarlar sayfası" width="420"><br><sub>Dil, dönüştürme para birimi ve ayarlar</sub></td>
     <td><img src="../assets/screenshots/small-window-ja.png" alt="Japonca küçük pencere" width="420"><br><sub>Küçük bir pencere, Japonca</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/statistics.png" alt="Eşya bazında istatistikler" width="420"><br><sub>Eşya bazında istatistikler</sub></td>
+    <td><img src="../assets/screenshots/trade-up-contract.png" alt="Takas sözleşmeleri" width="420"><br><sub>Takas sözleşmeleri</sub></td>
+  </tr>
+  <tr>
+    <td><img src="../assets/screenshots/craft-test.png" alt="Craft deneme" width="420"><br><sub>Craft deneme</sub></td>
+    <td><img src="../assets/screenshots/case-openings.png" alt="Kasa açılışları" width="420"><br><sub>Kasa açılışları</sub></td>
   </tr>
 </table>
 

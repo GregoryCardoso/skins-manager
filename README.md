@@ -61,7 +61,7 @@ Skins Manager is a **local app** to manage your CS2 inventory: it records what y
 
 ### Inventory
 
-- **Item catalog with pictures:** pick each item from a list with its name and image instead of typing everything. The catalog comes with the app and can be updated in **Settings**.
+- **Item catalog with pictures:** pick each item from a list with its name and image instead of typing everything. The catalog comes with the app and can be updated in **Settings**. It also has pins, operation and tournament passes, and the highlight charms of the Majors.
 - **Float, pattern and phase:** keep the details of each skin, including the phase of Doppler and Gamma Doppler. Items you **received** (free) have a cost of zero.
 - **Break-even price:** for each store where you sell, the app works out the lowest price that still covers what you paid, after that store's fee.
 - **Trade lock:** see which items are still locked and when they unlock.
@@ -79,6 +79,9 @@ Skins Manager is a **local app** to manage your CS2 inventory: it records what y
 - **Apply from stock:** use an item you already own (a sticker, charm or patch) on another one; its cost moves to the item, and real profit and balances do not change. You can undo it.
 - **Separate charm/slab:** turn a charm or slab back into its own unit, with the cost split between the two.
 - **Open case, capsule, package or terminal:** the cost of what you opened (and of the case's key) moves to the item you get. A terminal can be bought from your Steam store, or recorded as a loss.
+- **Convert to Souvenir:** a Normal skin in stock becomes a Souvenir. What you paid for the tokens is added to its cost, the old stickers come off and you record the gold ones. You can undo it.
+- **Seal in Sticker Slab:** turn a sticker in stock into a Sticker Slab, with the price of the empty slab added to the cost, and then hang it on a weapon with **Apply from stock**. You can undo it.
+- **Remove from Sticker Slab:** break a slab in stock and the sticker comes back with the whole cost of the slab. You can undo it.
 
 <p align="center">
   <img src="assets/screenshots/item-form.png" alt="The item form with catalog search and applied stickers" width="720">
@@ -88,10 +91,40 @@ Skins Manager is a **local app** to manage your CS2 inventory: it records what y
 
 - **Sell** an item in any of your stores: the app shows the break-even price and how much you will receive, and records the profit.
 - **Sales page:** profit per sale, the time it took to sell (counted from the end of the trade lock), filters by store and period, and a summary.
+- **Statistics page:** for each item you sold: units, average time to sell, average price and cost, average and total profit, and margin. Filter by period and store, and click a row to see the item history.
 - **Undo sale** with a preview of the effect on the store balance.
 
 <p align="center">
   <img src="assets/screenshots/sell-dialog.png" alt="The sell window with the break-even price and the net amount" width="720">
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/statistics.png" alt="The Statistics page with the results per item" width="720">
+</p>
+
+### Trade-up contracts
+
+- **Contracts:** build a contract with skins from your stock and see the possible results, with the chance and predicted float of each. It takes 10 skins, or 5 Covert ones for a knife or gloves. Record what you got with its real float: the cost of the skins used moves to the new one. The app warns you when a charm or Sticker Slab would be lost, and you can undo the record.
+- **Test a craft:** mix skins from your stock and from the catalog and see the cost, the expected value, the chance of profit and whether it beats selling the skins. Prices come from CSFloat (with your key) or are typed by you. Nothing changes in your stock, balance or real profit.
+- **Suggestions:** the most worthwhile crafts found with what you own, those only missing prices and those almost complete. They are the best combinations found, not a guarantee.
+- **Saved crafts:** keep a craft under a name and open it later, recalculated with the current prices.
+
+<p align="center">
+  <img src="assets/screenshots/trade-up-contract.png" alt="The Trade-up contracts page with a complete contract and its possible results" width="720">
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/craft-test.png" alt="The Test a craft tab with the expected profit and the possible results" width="720">
+</p>
+
+### Case openings
+
+- **Everything in one place:** your cases, capsules, packages and terminals, with the keys you have in stock and the button to open each one.
+- **What can come out:** the contents of each one, from the catalog, with the official Valve chances by rarity for cases opened with a key.
+- **History and summary:** what you opened and got, how much you spent and what was lost, with undo.
+
+<p align="center">
+  <img src="assets/screenshots/case-openings.png" alt="The Case openings page with what can come out of a case" width="720">
 </p>
 
 ### Real profit
@@ -175,6 +208,14 @@ The screenshots are in English; the app is in your language.
   <tr>
     <td><img src="assets/screenshots/settings.png" alt="Settings page" width="420"><br><sub>Language, conversion currency and settings</sub></td>
     <td><img src="assets/screenshots/small-window-ja.png" alt="Small window in Japanese" width="420"><br><sub>A small window, in Japanese</sub></td>
+  </tr>
+  <tr>
+    <td><img src="assets/screenshots/statistics.png" alt="Statistics per item" width="420"><br><sub>Statistics per item</sub></td>
+    <td><img src="assets/screenshots/trade-up-contract.png" alt="Trade-up contracts" width="420"><br><sub>Trade-up contracts</sub></td>
+  </tr>
+  <tr>
+    <td><img src="assets/screenshots/craft-test.png" alt="Testing a craft" width="420"><br><sub>Testing a craft</sub></td>
+    <td><img src="assets/screenshots/case-openings.png" alt="Case openings" width="420"><br><sub>Case openings</sub></td>
   </tr>
 </table>
 
