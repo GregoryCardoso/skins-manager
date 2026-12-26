@@ -21,6 +21,7 @@ const raw = () => ({
     { id: 'collectible-1', name: 'Howl Pin', type: 'Pin', rarity: { name: 'Extraordinary' }, image: 'https://img.test/howl.png' },
     { id: 'collectible-2', name: 'Guardian Pin', type: 'Pin', rarity: { name: 'High Grade' } },
     { id: 'collectible-3', name: 'Genuine Howl Pin', type: 'Pin', genuine: true, market_hash_name: null, rarity: { name: 'Extraordinary' } },
+    { id: 'collectible-6', name: 'Souvenir Token', type: 'Souvenir Token' },
     { id: 'collectible-4', name: '2015 Service Medal', type: 'Service Medal' },
     { id: 'collectible-5', name: 'Sem tipo Pin', type: null },
     null,

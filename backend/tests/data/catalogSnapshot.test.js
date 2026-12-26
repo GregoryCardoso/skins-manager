@@ -46,8 +46,9 @@ describe('data/seed/catalog.json', () => {
     expect(counts.AGENTS).toBeGreaterThan(20);
     expect(counts.PATCHES).toBeGreaterThan(20); // patches.json da CSGO-API (D362)
     expect(parsed.rows.filter((r) => r.name.startsWith('Souvenir Charm | ') && r.source === 'KEYCHAINS' && r.category === 'PINGENTE' && r.imageUrl).length).toBeGreaterThan(800); // D445
-    expect(counts.COLLECTIBLES).toBeGreaterThan(60); // só os broches do collectibles.json (D444)
-    expect(parsed.rows.filter((r) => r.source === 'COLLECTIBLES').every((r) => r.category === 'BROCHE' && / Pin$/.test(r.name) && r.imageUrl)).toBe(true);
+    expect(counts.COLLECTIBLES).toBeGreaterThan(90); // broches (D444) e passes (D446) do collectibles.json
+    expect(parsed.rows.filter((r) => r.source === 'COLLECTIBLES').every((r) => (r.category === 'BROCHE' ? / Pin$/ : /\bPass\b/).test(r.name))).toBe(true);
+    expect(parsed.rows.filter((r) => r.category === 'PASSE_BATALHA').length).toBeGreaterThan(30);
   });
 
   test('todo item do catálogo embutido tem imagem https', () => {

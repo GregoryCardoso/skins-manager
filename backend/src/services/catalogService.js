@@ -356,6 +356,9 @@ async function refreshCatalog({ fetchFn = globalThis.fetch, now = new Date(), ti
 
 // --- Snapshot embutido (D81) --------------------------------------------------------------------
 
+// Tipos que entraram no catálogo depois da primeira versão, cada um conferido por si no `syncBundledCatalog`.
+const LATE_ROW_TYPES = Object.freeze([(row) => row.category === 'BROCHE', (row) => row.category === 'PASSE_BATALHA', isHighlightRow]);
+
 function invalidSnapshot(detail) {
   return new UpstreamError(`Snapshot do catálogo inválido: ${detail}.`, 'CATALOG_INVALID_FORMAT');
 }
@@ -517,8 +520,8 @@ function syncBundledCatalog({ now = new Date(), snapshotPath = CATALOG_SNAPSHOT_
     } else {
       // Catálogo já instalado e mais novo que o embutido (ou igual) mas sem coleções (D412) ou sem o conteúdo das cápsulas (D434): importa
       // SÓ os grupos das fontes que não têm nenhum, sem regravar nomes, imagens nem floats, e sem mexer em `catalog_updated_at`.
-      // Os broches (D444) e os chaveiros de destaque (D445) chegaram depois: o tipo que não tem nenhum gravado também entra.
-      for (const isLateRow of [(row) => row.source === 'COLLECTIBLES', isHighlightRow]) {
+      // Os broches (D444), os passes (D446) e os chaveiros de destaque (D445) chegaram depois: o tipo que não tem nenhum gravado também entra.
+      for (const isLateRow of LATE_ROW_TYPES) {
         const late = parsed.rows.filter(isLateRow);
         if (late.length === 0 || CatalogItem.findByIds(late.map((row) => row.id)).length > 0) continue;
         CatalogItem.upsertMany(late, { now });
@@ -559,6 +562,16 @@ function matchLegacyItem(item, candidates) {
   return candidate;
 }
 
+// Itens de nome livre que ganharam entrada no catálogo depois: com UM único item do catálogo de mesmo nome na categoria `to`, são
+// vinculados e passam para ela. Patches (2.2), chaveiros de destaque (D445), broches (D444) e passes (D446).
+const FREE_NAME_LINKS = Object.freeze([
+  { from: 'OUTRO', prefix: 'Patch | ', to: 'PATCH' },
+  { from: 'OUTRO', prefix: HIGHLIGHT_NAME_PREFIX, to: 'PINGENTE' },
+  { from: 'OUTRO', pattern: / Pin\s*$/i, to: 'BROCHE' },
+  { from: 'OUTRO', pattern: /\bPass\b/i, to: 'PASSE_BATALHA' },
+  { from: 'PASSE_BATALHA', to: 'PASSE_BATALHA' },
+]);
+
 // Vincula legados ao catálogo (nome + categoria). Nunca lança; devolve a quantidade vinculada.
 function linkLegacyItems({ now = new Date() } = {}) {
   try {
@@ -573,27 +586,14 @@ function linkLegacyItems({ now = new Date() } = {}) {
         Item.update(item.id, patch, { now });
         linked += 1;
       }
-      // Patches antigos em OUTRO (nome livre "Patch | X", 2.2): com UM único patch do catálogo de mesmo nome, viram PATCH vinculados.
-      for (const item of Item.findFreeNameByPrefix('OUTRO', 'Patch | ')) {
-        const candidates = CatalogItem.findByNameKey(normalizeSearchText(item.name), 'PATCH');
-        if (candidates.length !== 1) continue;
-        Item.update(item.id, { category: 'PATCH', catalogId: candidates[0].id, name: candidates[0].name }, { now });
-        linked += 1;
-      }
-      // O mesmo para os chaveiros de destaque antigos em OUTRO (D445).
-      for (const item of Item.findFreeNameByPrefix('OUTRO', HIGHLIGHT_NAME_PREFIX)) {
-        const candidates = CatalogItem.findByNameKey(normalizeSearchText(item.name), 'PINGENTE');
-        if (candidates.length !== 1) continue;
-        Item.update(item.id, { category: 'PINGENTE', catalogId: candidates[0].id, name: candidates[0].name }, { now });
-        linked += 1;
-      }
-      // O mesmo para os broches antigos em OUTRO ("X Pin", D444).
-      for (const item of Item.findFreeNameByPrefix('OUTRO', '')) {
-        if (!/ Pin\s*$/i.test(item.name)) continue;
-        const candidates = CatalogItem.findByNameKey(normalizeSearchText(item.name), 'BROCHE');
-        if (candidates.length !== 1) continue;
-        Item.update(item.id, { category: 'BROCHE', catalogId: candidates[0].id, name: candidates[0].name }, { now });
-        linked += 1;
+      for (const { from, prefix = '', pattern, to } of FREE_NAME_LINKS) {
+        for (const item of Item.findFreeNameByPrefix(from, prefix)) {
+          if (pattern && !pattern.test(item.name)) continue;
+          const candidates = CatalogItem.findByNameKey(normalizeSearchText(item.name), to);
+          if (candidates.length !== 1) continue;
+          Item.update(item.id, { category: to, catalogId: candidates[0].id, name: candidates[0].name }, { now });
+          linked += 1;
+        }
       }
       return linked;
     });

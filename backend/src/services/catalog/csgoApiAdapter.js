@@ -207,11 +207,13 @@ function mapPatches(raw, nameMaps) {
   return mapSource(raw, nameMaps, { source: 'PATCHES', categoryOf: () => 'PATCH' });
 }
 
-// Broches (D444): do collectibles.json só entram os `type: 'Pin'` (inclusive os "Genuine"); medalhas, moedas, troféus e passes ficam de fora e
-// não contam como entradas ignoradas.
+// Broches (D444) e passes de operação e de torneio (D446): do collectibles.json só entram estes tipos (os broches "Genuine" inclusive);
+// medalhas, moedas, troféus e fichas ficam de fora e não contam como entradas ignoradas.
+const COLLECTIBLE_TYPE_TO_CATEGORY = Object.freeze({ Pin: 'BROCHE', 'Operation Pass': 'PASSE_BATALHA', 'Tournament Pass': 'PASSE_BATALHA' });
+
 function mapCollectibles(raw, nameMaps) {
-  const pins = (Array.isArray(raw) ? raw : []).filter((e) => e && e.type === 'Pin');
-  return mapSource(pins, nameMaps, { source: 'COLLECTIBLES', categoryOf: () => 'BROCHE' });
+  const wanted = (Array.isArray(raw) ? raw : []).filter((e) => e && Object.prototype.hasOwnProperty.call(COLLECTIBLE_TYPE_TO_CATEGORY, e.type));
+  return mapSource(wanted, nameMaps, { source: 'COLLECTIBLES', categoryOf: (e) => COLLECTIBLE_TYPE_TO_CATEGORY[e.type] });
 }
 
 // Chaveiros de destaque (D445): "Souvenir Charm | <Major> Highlight | <lance>"; mesma fonte e categoria dos chaveiros, sem migração.
