@@ -66,8 +66,10 @@ function createMainWindow({ logger, onRenderGoneTwice, now = () => Date.now(), w
     title: 'Skins Manager',
     icon: WINDOW_ICON,
     backgroundColor: backgroundFor({ theme, systemDark }),
-    // Sem barra de título (D447): a página desenha os botões; arrastar, encaixar nas bordas e redimensionar seguem com o Windows.
+    // Sem barra de título (D447): a página desenha os botões; arrastar e redimensionar seguem com o Windows.
     titleBarStyle: 'hidden',
+    // Sem o contorno cinza de 1 px do Windows, a pedido do usuário; junto saem a sombra e o encaixe nas bordas da tela.
+    thickFrame: false,
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),

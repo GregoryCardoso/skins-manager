@@ -135,6 +135,7 @@ describe('createMainWindow: webPreferences', () => {
     expect(fs.existsSync(small.options.icon)).toBe(true);
     expect(small.options.frame).toBeUndefined();
     expect(small.options.titleBarStyle).toBe('hidden');
+    expect(small.options.thickFrame).toBe(false);
     expect(small.options.titleBarOverlay).toBeUndefined();
   });
 
