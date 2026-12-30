@@ -10,6 +10,20 @@
 .main { width: 100%; min-width: 0; }
 .main:focus-visible { outline: none; }
 
+/* App desktop (D447): faixa do topo, da cor do fundo, para arrastar a janela; o conteúdo rola por trás dela. */
+.titleBar { display: none; }
+:global(html[data-desktop]) .titleBar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: var(--nav-w);
+  z-index: calc(var(--z-sticky) + 1);
+  display: block;
+  height: var(--titlebar-h);
+  background: var(--bg);
+  -webkit-app-region: drag;
+}
+
 /* "Pular para o conteúdo": só aparece com o foco, como o primeiro elemento da página. */
 .skipLink {
   position: fixed;

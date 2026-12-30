@@ -3,7 +3,7 @@
 .columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; min-width: 0; }
 @media (min-width: 1100px) {
   .columns { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .side { position: sticky; top: var(--space-3); }
+  .side { position: sticky; top: calc(var(--titlebar-h) + var(--space-3)); }
 }
 .side { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
 .stack { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }

@@ -53,6 +53,11 @@
     "skipToContent": "Перейти к содержимому",
     "documentTitle": "{page} · {app}"
   },
+  "windowControls": {
+    "minimize": "Свернуть",
+    "maximize": "Развернуть",
+    "restore": "Восстановить"
+  },
   "unavailable": {
     "title": "Приложение не отвечает",
     "intro": "Skins Manager не смог связаться со своей локальной службой. Ничего не потеряно: ваши данные сохранены на этом компьютере.",

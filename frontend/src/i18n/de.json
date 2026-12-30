@@ -49,6 +49,11 @@
     "skipToContent": "Zum Inhalt springen",
     "documentTitle": "{page} · {app}"
   },
+  "windowControls": {
+    "minimize": "Minimieren",
+    "maximize": "Maximieren",
+    "restore": "Wiederherstellen"
+  },
   "unavailable": {
     "title": "Die App reagiert nicht",
     "intro": "Skins Manager konnte seinen eigenen lokalen Dienst nicht erreichen. Es ist nichts verloren gegangen: Deine Daten sind auf diesem Computer gespeichert.",

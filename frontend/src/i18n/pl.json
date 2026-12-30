@@ -53,6 +53,11 @@
     "skipToContent": "Przejdź do treści",
     "documentTitle": "{page} · {app}"
   },
+  "windowControls": {
+    "minimize": "Minimalizuj",
+    "maximize": "Maksymalizuj",
+    "restore": "Przywróć"
+  },
   "unavailable": {
     "title": "Aplikacja nie odpowiada",
     "intro": "Skins Manager nie mógł połączyć się z własną usługą lokalną. Nic nie przepadło: Twoje dane są zapisane na tym komputerze.",

@@ -27,6 +27,8 @@ function registerIpc({
   checkForUpdates,
   getUpdateState,
   respondToUpdate,
+  runWindowAction,
+  getWindowState,
   getMainWebContents = () => null,
   loadingFile = null,
   getScreenState,
@@ -53,6 +55,27 @@ function registerIpc({
     const main = getMainWebContents();
     if (!main || event.sender !== main) throw new Error('Remetente não autorizado.');
   };
+
+  // Botões da janela (D447): valem na interface e na tela de carregamento, sempre na janela principal.
+  const guardWindowControls = (event) => {
+    const url = event.senderFrame && event.senderFrame.url;
+    if (loadingFile && isScreenSender(url, loadingFile)) guardScreen(event);
+    else guardMainWindow(event);
+  };
+
+  if (typeof runWindowAction === 'function') {
+    ipcMain.handle('desktop:windowAction', (event, action) => {
+      guardWindowControls(event);
+      return runWindowAction(action); // só ações da lista fixa de window.js
+    });
+  }
+
+  if (typeof getWindowState === 'function') {
+    ipcMain.handle('desktop:windowState', (event) => {
+      guardWindowControls(event);
+      return getWindowState();
+    });
+  }
 
   if (typeof getScreenState === 'function') {
     ipcMain.handle(SCREEN_STATE_CHANNEL, (event) => {

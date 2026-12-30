@@ -206,6 +206,7 @@ async function startup() {
       quitApp();
     },
   });
+  windowSetup.publishWindowState(mainWindow);
   mainWindow.on('closed', () => {
     mainWindow = null;
   });
@@ -288,6 +289,8 @@ if (!app.requestSingleInstanceLock()) {
       checkForUpdates: () => updater.check({ manual: true }),
       getUpdateState: () => updater.getState(),
       respondToUpdate: (payload) => updater.respond(payload),
+      runWindowAction: (action) => windowSetup.runWindowAction(mainWindow, action),
+      getWindowState: () => windowSetup.windowState(mainWindow),
       getMainWebContents,
       loadingFile: LOADING_FILE,
       getScreenState: () => screens.getState(),

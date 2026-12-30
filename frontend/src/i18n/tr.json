@@ -49,6 +49,11 @@
     "skipToContent": "İçeriğe geç",
     "documentTitle": "{page} · {app}"
   },
+  "windowControls": {
+    "minimize": "Simge durumuna küçült",
+    "maximize": "Ekranı kapla",
+    "restore": "Önceki boyuta getir"
+  },
   "unavailable": {
     "title": "Uygulama yanıt vermiyor",
     "intro": "Skins Manager kendi yerel hizmetine ulaşamadı. Hiçbir şey kaybolmadı: verileriniz bu bilgisayarda kayıtlı.",

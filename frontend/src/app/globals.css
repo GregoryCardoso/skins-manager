@@ -35,6 +35,18 @@ main:has([data-wide-table]) { max-width: 120rem; }
   main { padding: 1rem 0.75rem; }
 }
 
+/* App desktop sem barra de título (D447): os botões da janela (WindowControls) ficam nos 32 px do topo
+   (mesma altura em desktop/src/loading.html). O conteúdo começa abaixo da faixa e a barra de rolagem não passa por trás dos botões. */
+:root[data-desktop] { --titlebar-h: 32px; scroll-padding-top: calc(var(--titlebar-h) + var(--space-2)); }
+:root[data-desktop] main { padding-top: calc(var(--titlebar-h) + var(--space-2)); }
+:root[data-desktop]::-webkit-scrollbar { width: 14px; height: 14px; }
+:root[data-desktop]::-webkit-scrollbar-track { margin-top: var(--titlebar-h); background: var(--bg); }
+:root[data-desktop]::-webkit-scrollbar-corner { background: var(--bg); }
+:root[data-desktop]::-webkit-scrollbar-thumb { border: 3px solid var(--bg); border-radius: var(--radius-pill); background: color-mix(in srgb, var(--muted) 55%, var(--bg)); }
+:root[data-desktop]::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+/* A área de arrastar engole cliques mesmo coberta: o que abre por cima dela fica fora. */
+:root[data-desktop] :is([role='dialog'], [role='alertdialog'], [data-radix-popper-content-wrapper]) { -webkit-app-region: no-drag; }
+
 h1 { margin-top: 0; }
 a { color: var(--brand); }
 

@@ -198,6 +198,12 @@ export function bootstrapPreferences(env?: BootstrapEnv): void {
     root.setAttribute('data-theme', resolved);
     root.style.colorScheme = resolved;
     root.setAttribute('lang', language);
+    // App desktop (D447): a janela não tem barra de título; o atributo liga a faixa de arrastar (globals.css).
+    try {
+      if ((window as { skinsDesktop?: { isDesktop?: boolean } }).skinsDesktop?.isDesktop) root.setAttribute('data-desktop', '1');
+    } catch {
+      // ignora
+    }
     // Menu lateral recolhido (12.4): o atributo vai antes da primeira pintura, para o menu não piscar aberto.
     try {
       if (storage && (storage as Pick<Storage, 'getItem'>).getItem('sm.navCollapsed') === '1') root.setAttribute('data-nav-collapsed', '1');

@@ -47,6 +47,11 @@
     "skipToContent": "본문으로 건너뛰기",
     "documentTitle": "{page} · {app}"
   },
+  "windowControls": {
+    "minimize": "최소화",
+    "maximize": "최대화",
+    "restore": "이전 크기로 복원"
+  },
   "unavailable": {
     "title": "앱이 응답하지 않습니다",
     "intro": "Skins Manager가 자체 로컬 서비스에 연결하지 못했습니다. 잃어버린 것은 없으며, 데이터는 이 컴퓨터에 저장되어 있습니다.",

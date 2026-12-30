@@ -8,6 +8,7 @@ import styles from './AppShell.module.css';
 import ConnectionGate from './ConnectionGate';
 import GlobalNotices from './GlobalNotices';
 import SideNav from './SideNav';
+import WindowControls from './WindowControls';
 import { navModeFor, useNavViewport } from './useNavMode';
 
 // Estrutura de toda página (D370, 12.4): "pular para o conteúdo", o menu lateral e a coluna do conteúdo (avisos globais + a página,
@@ -56,11 +57,13 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <a href="#main-content" className={styles.skipLink} onClick={skip}>
         {t('layout.skipToContent')}
       </a>
+      <div className={styles.titleBar} aria-hidden="true" />
       <SideNav mode={mode} short={short} onToggle={toggle} onCloseOverlay={closeOverlay} />
       <main id="main-content" tabIndex={-1} className={styles.main}>
         <GlobalNotices />
         <ConnectionGate>{children}</ConnectionGate>
       </main>
+      <WindowControls />
     </div>
   );
 }

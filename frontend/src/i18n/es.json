@@ -49,6 +49,11 @@
     "skipToContent": "Saltar al contenido",
     "documentTitle": "{page} · {app}"
   },
+  "windowControls": {
+    "minimize": "Minimizar",
+    "maximize": "Maximizar",
+    "restore": "Restaurar"
+  },
   "unavailable": {
     "title": "La app no responde",
     "intro": "Skins Manager no pudo comunicarse con su propio servicio local. No se perdió nada: tus datos están guardados en este equipo.",

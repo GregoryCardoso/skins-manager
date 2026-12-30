@@ -20,10 +20,26 @@ export interface UpdateCheckResult {
   percent?: number | null;
 }
 
+export interface WindowState {
+  maximized: boolean;
+}
+
+// Botões da janela, que não tem barra de título (D447).
+export interface WindowControlsBridge {
+  minimize: () => Promise<boolean>;
+  toggleMaximize: () => Promise<boolean>;
+  close: () => Promise<boolean>;
+  getState: () => Promise<WindowState>;
+  // Devolve a função que cancela a inscrição.
+  onState: (callback: (state: WindowState) => void) => () => void;
+}
+
 export interface SkinsDesktopBridge {
   isDesktop: true;
   getAppInfo: () => Promise<DesktopAppInfo>;
   checkForUpdates: () => Promise<UpdateCheckResult>;
+  // Ausente em um preload antigo.
+  windowControls?: WindowControlsBridge;
 }
 
 // ---- Atualização dentro do app (D188) ----

@@ -49,6 +49,11 @@
     "skipToContent": "跳到内容",
     "documentTitle": "{page} · {app}"
   },
+  "windowControls": {
+    "minimize": "最小化",
+    "maximize": "最大化",
+    "restore": "还原"
+  },
   "unavailable": {
     "title": "应用没有响应",
     "intro": "Skins Manager 无法连接到自己的本地服务。没有丢失任何数据：你的数据保存在这台电脑上。",

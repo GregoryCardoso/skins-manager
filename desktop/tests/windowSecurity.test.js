@@ -119,7 +119,7 @@ describe('createMainWindow: webPreferences', () => {
     expect(win.options.minHeight).toBe(600);
   });
 
-  test('tamanho inicial limitado à área útil, ícone, fundo pelo tema e barra de título nativa', () => {
+  test('tamanho inicial limitado à área útil, ícone, fundo pelo tema e sem barra de título', () => {
     const small = windowSetup.createMainWindow({ logger, onRenderGoneTwice: jest.fn(), workArea: { width: 1024, height: 700 } });
     expect(small.options.width).toBe(1024);
     expect(small.options.height).toBe(700);
@@ -134,7 +134,7 @@ describe('createMainWindow: webPreferences', () => {
     expect(small.options.icon).toBe(path.join(__dirname, '..', 'src', 'assets', 'icon.png'));
     expect(fs.existsSync(small.options.icon)).toBe(true);
     expect(small.options.frame).toBeUndefined();
-    expect(small.options.titleBarStyle).toBeUndefined();
+    expect(small.options.titleBarStyle).toBe('hidden');
     expect(small.options.titleBarOverlay).toBeUndefined();
   });
 
@@ -234,6 +234,58 @@ describe('IPC desktop:getAppInfo', () => {
   });
 });
 
+describe('botões da janela (D447)', () => {
+  function fakeWindow() {
+    const win = new EventEmitter();
+    win.max = false;
+    win.isDestroyed = () => false;
+    win.isMaximized = () => win.max;
+    for (const name of ['minimize', 'maximize', 'unmaximize', 'close']) win[name] = jest.fn();
+    win.webContents = { send: jest.fn() };
+    return win;
+  }
+
+  test('ações: só as da lista; maximizar alterna', () => {
+    const win = fakeWindow();
+    for (const action of ['minimize', 'toggleMaximize', 'close']) expect(windowSetup.runWindowAction(win, action)).toBe(true);
+    win.max = true;
+    windowSetup.runWindowAction(win, 'toggleMaximize');
+    for (const name of ['minimize', 'maximize', 'unmaximize', 'close']) expect(win[name]).toHaveBeenCalledTimes(1);
+    for (const bad of ['destroy', '', null, {}]) expect(windowSetup.runWindowAction(win, bad)).toBe(false);
+    expect(windowSetup.runWindowAction(null, 'close')).toBe(false);
+    expect(windowSetup.windowState(win)).toEqual({ maximized: true });
+    expect(windowSetup.windowState(null)).toEqual({ maximized: false });
+  });
+
+  test('a página é avisada ao maximizar e ao restaurar', () => {
+    const win = fakeWindow();
+    windowSetup.publishWindowState(win);
+    win.max = true;
+    win.emit('maximize');
+    win.max = false;
+    win.emit('unmaximize');
+    expect(win.webContents.send.mock.calls).toEqual([['desktop:windowState', { maximized: true }], ['desktop:windowState', { maximized: false }]]);
+  });
+
+  test('IPC: interface e tela de carregamento, sempre na janela principal', () => {
+    const main = {};
+    const loadingFile = path.join(__dirname, '..', 'src', 'loading.html');
+    const runWindowAction = jest.fn(() => true);
+    registerIpc({ getAppOrigin: () => ORIGIN, getAppInfo: () => ({}), runWindowAction, getWindowState: () => ({ maximized: false }), getMainWebContents: () => main, loadingFile });
+    const action = mockState.ipc['desktop:windowAction'];
+    const from = (url, sender = main) => ({ sender, senderFrame: { url } });
+    const loadingUrl = require('url').pathToFileURL(loadingFile).href;
+    expect(action(from(`${ORIGIN}/`), 'close')).toBe(true);
+    expect(action(from(loadingUrl), 'minimize')).toBe(true);
+    expect(mockState.ipc['desktop:windowState'](from(loadingUrl))).toEqual({ maximized: false });
+    expect(() => action(from('https://evil.com/'), 'close')).toThrow();
+    expect(() => action(from('file:///C:/outro.html'), 'close')).toThrow();
+    expect(() => action(from(`${ORIGIN}/`, {}), 'close')).toThrow();
+    expect(() => action(from(loadingUrl, {}), 'close')).toThrow();
+    expect(runWindowAction).toHaveBeenCalledTimes(2);
+  });
+});
+
 describe('preload', () => {
   test('expõe somente a API fixa (app, atualização), sem vazar ipcRenderer ou require', () => {
     jest.isolateModules(() => {
@@ -248,6 +300,7 @@ describe('preload', () => {
       'onUpdateState',
       'respondToUpdate',
       'screen',
+      'windowControls',
     ]);
     expect(api.isDesktop).toBe(true);
     expect(api.getAppInfo()).toBe('invoked');

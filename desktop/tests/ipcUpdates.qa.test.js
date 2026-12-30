@@ -175,11 +175,12 @@ describe('preload: superfície exposta e cancelamento', () => {
     const { api, name } = loadApi();
     expect(name).toBe('skinsDesktop');
     expect(Object.keys(api).sort()).toEqual(
-      ['checkForUpdates', 'getAppInfo', 'getUpdateState', 'isDesktop', 'onUpdateState', 'respondToUpdate', 'screen'].sort(),
+      ['checkForUpdates', 'getAppInfo', 'getUpdateState', 'isDesktop', 'onUpdateState', 'respondToUpdate', 'screen', 'windowControls'].sort(),
     );
     expect(api.isDesktop).toBe(true);
-    for (const key of Object.keys(api)) if (key !== 'isDesktop' && key !== 'screen') expect(typeof api[key]).toBe('function');
+    for (const key of Object.keys(api)) if (!['isDesktop', 'screen', 'windowControls'].includes(key)) expect(typeof api[key]).toBe('function');
     expect(Object.keys(api.screen).sort()).toEqual(['choose', 'getState', 'onState']);
+    expect(Object.keys(api.windowControls).sort()).toEqual(['close', 'getState', 'minimize', 'onState', 'toggleMaximize']);
   });
 
   test('o preload só usa canais fixos (nenhum canal vem do renderer)', () => {
@@ -197,6 +198,12 @@ describe('preload: superfície exposta e cancelamento', () => {
         'desktop:updateRespond',
         'desktop:updateState',
         'desktop:updateState',
+        'desktop:windowAction',
+        'desktop:windowAction',
+        'desktop:windowAction',
+        'desktop:windowState',
+        'desktop:windowState',
+        'desktop:windowState',
       ].sort(),
     );
     expect(source).not.toMatch(/ipcRenderer\.(send|sendSync|sendTo|postMessage)|\bremote\b|webFrame|require\((?!['"]electron['"])/);

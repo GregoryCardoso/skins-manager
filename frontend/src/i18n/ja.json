@@ -47,6 +47,11 @@
     "skipToContent": "コンテンツへスキップ",
     "documentTitle": "{page} · {app}"
   },
+  "windowControls": {
+    "minimize": "最小化",
+    "maximize": "最大化",
+    "restore": "元に戻す"
+  },
   "unavailable": {
     "title": "アプリが応答していません",
     "intro": "Skins Manager が自身のローカルサービスに接続できませんでした。何も失われていません。データはこのパソコンに保存されています。",

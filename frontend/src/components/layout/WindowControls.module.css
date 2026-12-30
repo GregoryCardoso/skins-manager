@@ -1,0 +1,28 @@
+/* Botões da janela no app desktop (D447). O alvo do clique tem a altura toda da faixa; só o miolo arredondado muda de cor.
+   Acima dos modais, como os botões de uma janela comum (pointer-events: o Radix desliga os do body com um modal aberto). */
+.root {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: var(--z-toast);
+  display: flex;
+  height: var(--titlebar-h);
+  padding-right: var(--space-1);
+  pointer-events: auto;
+  -webkit-app-region: no-drag;
+}
+.button { display: grid; place-items: center; width: 34px; height: 100%; padding: 0; border: 0; background: none; color: var(--muted); cursor: default; }
+.face {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 24px;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.face svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.button:hover .face { background: var(--surface-2); color: var(--text); }
+.close:hover .face { background: var(--loss); color: var(--loss-ink); }
+.button:active .face { opacity: 0.8; }
+.button:focus-visible { outline: none; }
+.button:focus-visible .face { box-shadow: inset 0 0 0 2px var(--focus); color: var(--text); }

@@ -66,7 +66,8 @@ function createMainWindow({ logger, onRenderGoneTwice, now = () => Date.now(), w
     title: 'Skins Manager',
     icon: WINDOW_ICON,
     backgroundColor: backgroundFor({ theme, systemDark }),
-    // Barra de título nativa do Windows (P4): encaixe, acessibilidade e nenhum risco de roubar cliques.
+    // Sem barra de título (D447): a página desenha os botões; arrastar, encaixar nas bordas e redimensionar seguem com o Windows.
+    titleBarStyle: 'hidden',
     autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
@@ -108,6 +109,31 @@ function createMainWindow({ logger, onRenderGoneTwice, now = () => Date.now(), w
   return win;
 }
 
+// Botões da janela desenhados pela página (D447).
+const WINDOW_ACTIONS = Object.freeze(['minimize', 'toggleMaximize', 'close']);
+
+function runWindowAction(win, action) {
+  if (!win || win.isDestroyed() || !WINDOW_ACTIONS.includes(action)) return false;
+  if (action === 'minimize') win.minimize();
+  else if (action === 'close') win.close();
+  else if (win.isMaximized()) win.unmaximize();
+  else win.maximize();
+  return true;
+}
+
+function windowState(win) {
+  return { maximized: Boolean(win && !win.isDestroyed() && win.isMaximized()) };
+}
+
+// Avisa a página quando a janela maximiza ou volta ao normal (também por duplo clique no topo ou atalho do Windows).
+function publishWindowState(win) {
+  const send = () => {
+    if (!win.isDestroyed()) win.webContents.send('desktop:windowState', windowState(win));
+  };
+  win.on('maximize', send);
+  win.on('unmaximize', send);
+}
+
 function showLoading(win) {
   return win.loadFile(LOADING_PAGE);
 }
@@ -119,4 +145,4 @@ function focusWindow(win) {
   win.focus();
 }
 
-module.exports = { createMainWindow, installGlobalGuards, installSessionSecurity, showLoading, focusWindow, openExternalUrl: (url) => shell.openExternal(url) };
+module.exports = { createMainWindow, runWindowAction, windowState, publishWindowState, installGlobalGuards, installSessionSecurity, showLoading, focusWindow, openExternalUrl: (url) => shell.openExternal(url) };

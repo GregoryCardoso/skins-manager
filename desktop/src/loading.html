@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-oY31eVRuk4MGysL1owGFfDFVp1uhq/NnVvuY+OAaDmg='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-pI3Jd7q/0UveaXUHrwXBQQ/qPW4CdHD9AuT+AzY9X3E='">
   <title>Skins Manager</title>
   <style>
     /* Cores iguais às de frontend/src/styles/tokens.css (claro e escuro). Fonte do sistema, para não empacotar a Manrope. */
@@ -31,6 +31,9 @@
       display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text);
     }
+    /* Sem barra de título (D447): faixa do topo para arrastar a janela. */
+    .drag { position: fixed; top: 0; left: 0; right: 0; height: 32px; -webkit-app-region: drag; }
+    .card { -webkit-app-region: no-drag; }
     .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
     [hidden] { display: none !important; }
     .logo { width: 72px; height: 72px; display: block; }
@@ -70,10 +73,23 @@
     button.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
     button.primary:hover { filter: brightness(1.06); }
     button:focus-visible, summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+    /* Botões da janela: iguais aos de frontend/src/components/layout/WindowControls.module.css. */
+    .window { position: fixed; top: 0; right: 0; z-index: 1; display: flex; height: 32px; padding-right: 4px; -webkit-app-region: no-drag; }
+    .window button { display: grid; place-items: center; width: 34px; height: 32px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--muted); cursor: default; }
+    .window span { display: grid; place-items: center; width: 28px; height: 24px; border-radius: 6px; }
+    .window svg { width: 10px; height: 10px; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+    .window button:hover span { background: var(--surface-2); color: var(--text); }
+    .window button.close:hover span { background: var(--loss); color: var(--bg); }
     button:disabled { opacity: 0.6; cursor: default; }
   </style>
 </head>
 <body>
+  <div class="drag" aria-hidden="true"></div>
+  <div class="window">
+    <button type="button" data-action="minimize" title="Minimizar / Minimize" aria-label="Minimizar / Minimize"><span><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1 5h8"/></svg></span></button>
+    <button type="button" data-action="toggleMaximize" title="Maximizar / Maximize" aria-label="Maximizar / Maximize"><span><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><rect x="1.25" y="1.25" width="7.5" height="7.5" rx="1.75"/></svg></span></button>
+    <button type="button" data-action="close" class="close" title="Fechar / Close" aria-label="Fechar / Close"><span><svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7"/></svg></span></button>
+  </div>
   <svg class="sprite" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5AD6C2"/><stop offset="1" stop-color="#35AE9C"/></linearGradient>
@@ -130,6 +146,12 @@
   <script>
 (function () {
   'use strict';
+  var controls = window.skinsDesktop && window.skinsDesktop.windowControls;
+  Array.prototype.forEach.call(document.querySelectorAll('.window button'), function (button) {
+    button.addEventListener('click', function () {
+      if (controls) controls[button.getAttribute('data-action')]();
+    });
+  });
   var api = window.skinsDesktop && window.skinsDesktop.screen;
   if (!api) return;
   var loading = document.getElementById('loading');

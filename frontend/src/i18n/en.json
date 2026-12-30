@@ -49,6 +49,11 @@
     "skipToContent": "Skip to content",
     "documentTitle": "{page} · {app}"
   },
+  "windowControls": {
+    "minimize": "Minimize",
+    "maximize": "Maximize",
+    "restore": "Restore"
+  },
   "unavailable": {
     "title": "The app is not responding",
     "intro": "Skins Manager could not reach its own local service. Nothing was lost: your data is saved on this computer.",

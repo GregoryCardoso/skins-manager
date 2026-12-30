@@ -131,6 +131,9 @@
   --z-toast: 300;
   --z-tooltip: 400;
 
+  /* Faixa do topo sem barra de título: só no app desktop (globals.css, D447). */
+  --titlebar-h: 0px;
+
   /* Densidade das linhas de tabela (a opção "confortável" chega na 12.5). */
   --row-height: 2.25rem;
   --row-height-comfortable: 2.75rem;
