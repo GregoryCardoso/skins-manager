@@ -61,6 +61,9 @@ function makeV6Backup(file) {
   old.prepare("INSERT INTO deposits (amount_brl_cents, deposited_at, store_id, note, created_at, updated_at) VALUES (50000, '2026-10-01T12:00:00.000Z', NULL, 'a', 'c', 'u')").run();
   old.prepare("INSERT INTO deposits (amount_brl_cents, deposited_at, store_id, note, created_at, updated_at) VALUES (30000, '2026-10-05T12:00:00.000Z', ?, 'b', 'c', 'u')").run(csf);
   old.prepare("INSERT INTO withdrawals (amount_brl_cents, withdrawn_at, created_at, updated_at) VALUES (10000, '2026-11-02T12:00:00.000Z', 'c', 'u')").run();
+  // O seed grava lojas e configurações com a hora atual: datas fixas, para o item ser sempre a última alteração.
+  old.prepare("UPDATE stores SET updated_at = '2026-01-01T00:00:00.000Z'").run();
+  old.prepare("UPDATE settings SET updated_at = '2026-01-01T00:00:00.000Z'").run();
   old.close();
 }
 
